@@ -1,0 +1,77 @@
+# Deklarative Quellen-Konfiguration für den lokalen Indexer (scripts/build_index.py)
+# und den MCP-Server "darmstadt-data" (data/darmstadt.db).
+
+# Ausgeschlossene Arbeits- und Cache-Dateien
+exclude:
+  - ".git/**"
+  - ".agents/**"
+  - "data/darmstadt.db*"
+  - "data/snapshots/**"
+
+sources:
+  satzung:
+    description: "Stadtrecht und Satzungen der Wissenschaftsstadt Darmstadt (inkl. Zweckverbände & Beihilfebescheide)"
+    paths:
+      - "Satzungen_Darmstadt/**/*.pdf"
+      - "Satzungen_Darmstadt/**/*.md"
+    metadata_file: "Satzungen_Darmstadt/uebersicht.json"
+    titles:
+      "Satzungen_Darmstadt/VII_Öffentliche_Einrichtungen/Zweckverband_Tierkoerperbeseitigung_Hessen-Sued_Verbandssatzung.md": "Verbandssatzung des Zweckverbandes Tierkörperbeseitigung Hessen-Süd"
+
+  landesrecht:
+    description: "Hessisches Landeskommunalrecht (HGO, EigBGes HE, KAG HE)"
+    paths:
+      - "Hessen_Gesetze/*.pdf"
+    titles:
+      "Hessen_Gesetze/GemO_HE_2005.pdf": "Hessische Gemeindeordnung (HGO / GemO HE)"
+      "Hessen_Gesetze/EigBetrG_HE_1957.pdf": "Hessisches Eigenbetriebsgesetz (EigBetrG HE)"
+      "Hessen_Gesetze/KAG_HE_2013.pdf": "Hessisches Kommunalabgabengesetz (KAG HE)"
+
+  stadtwirtschaft:
+    description: "Beteiligungsberichte, Beteiligungskodex und Stadtwirtschaftsstrategie 2030"
+    paths:
+      - "Stadtwirtschaft/**/*.pdf"
+      - "Stadtwirtschaft/**/*.md"
+    titles:
+      "Stadtwirtschaft/2025-0263_27_Beteiligungsbericht_2024_2025-0263.pdf": "27. Beteiligungsbericht 2024 – Magistratsvorlage (MV 2025/0263)"
+      "Stadtwirtschaft/2025-0263_27_Beteiligungsbericht_2024_anlage_1.pdf": "27. Beteiligungsbericht 2024 – Hauptbericht (Anlage 1 zu MV 2025/0263)"
+      "Stadtwirtschaft/2025-0263_27_Beteiligungsbericht_2024_anlage_2.pdf": "27. Beteiligungsbericht 2024 – Organigramm der Stadtwirtschaft (Anlage 2)"
+      "Stadtwirtschaft/2025-0325_Aufsichtsrat_Klinikum_Holding_GmbH_2025-0325.pdf": "Aufsichtsrat Klinikum Holding GmbH (MV 2025/0325)"
+      "Stadtwirtschaft/Darmstaedter-Beteiligungskodex-1.pdf": "Darmstädter Beteiligungskodex (5. Fassung vom 10.12.2025)"
+      "Stadtwirtschaft/Stadtwirtschaftsstrategie-2030-der-Wissenschaftsstadt-Darmstadt.pdf": "Stadtwirtschaftsstrategie 2030 der Wissenschaftsstadt Darmstadt"
+
+  rechtsberater:
+    description: "Juristisches Kompendium Stadtwirtschaft sowie kuratierte Prüf-Skills"
+    paths:
+      - "Rechtsberater/stadtwirtschaft-und-beteiligungen-hessen.md"
+      - "Rechtsberater/skills/**/*.md"
+
+  doku:
+    description: "Parlamentsrecht-Referenz, Magistrat/Dezernate und Architektur-Dokumentation"
+    paths:
+      - "docs/*.md"
+
+  statistik:
+    description: "Aufbereitete Darmstädter Statistik-Datenblätter, Kennzahlen und Open-Data-/Geodatenkataloge"
+    paths:
+      - "data/statistik/**/*.md"
+      - "data/statistik/**/*.pdf"
+    metrics_file: "data/statistik/metrics.json"
+    catalog_file: "data/statistik/datasets_catalog.json"
+
+  bericht:
+    description: "Wiederkehrende städtische Fachberichte (Sozial-, Haushalts-, Klimaberichte)"
+    paths:
+      - "data/berichte/**/*.pdf"
+      - "data/berichte/**/*.md"
+
+  presse:
+    description: "Pressemitteilungen der Wissenschaftsstadt Darmstadt (lokal synchronisiert via scripts/sync_presse.py)"
+    paths:
+      - "data/presse/**/*.md"
+
+  transkript:
+    description: "Livestream-Transkripte und Magistrats-Extrakte von Sitzungen der Stadtverordnetenversammlung Darmstadt"
+    paths:
+      - "Transkripte/*.md"
+      - "Transkripte/Magistrat_Extrakte/*.md"

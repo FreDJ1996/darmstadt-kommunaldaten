@@ -1,0 +1,2010 @@
+{
+  "source_html": "darmstadt_statistik.html",
+  "subpages": [
+    {
+      "category": "Statistik aktuell",
+      "url": "https://www.darmstadt.de/standort/statistik/statistik-aktuell",
+      "status": "ok",
+      "http_status": 200,
+      "items_found": 27,
+      "error": null
+    },
+    {
+      "category": "Darmstadt im Fokus",
+      "url": "https://www.darmstadt.de/standort/statistik/darmstadt-im-fokus",
+      "status": "ok",
+      "http_status": 200,
+      "items_found": 3,
+      "error": null
+    },
+    {
+      "category": "Faltblatt",
+      "url": "https://www.darmstadt.de/standort/statistik/faltblatt",
+      "status": "ok",
+      "http_status": 200,
+      "items_found": 5,
+      "error": null
+    },
+    {
+      "category": "Statistisches Jahrbuch",
+      "url": "https://www.darmstadt.de/standort/statistik/statistisches-jahrbuch",
+      "status": "ok",
+      "http_status": 200,
+      "items_found": 1,
+      "error": null
+    },
+    {
+      "category": "Open Data",
+      "url": "https://www.darmstadt.de/standort/statistik/open-data",
+      "status": "ok",
+      "http_status": 200,
+      "items_found": 1,
+      "error": null
+    },
+    {
+      "category": "Umfragen",
+      "url": "https://www.darmstadt.de/standort/statistik/umfragen",
+      "status": "ok",
+      "http_status": 200,
+      "items_found": 0,
+      "error": null
+    },
+    {
+      "category": "Bevölkerungsprognose",
+      "url": "https://www.darmstadt.de/standort/statistik/bevoelkerungsprognose",
+      "status": "ok",
+      "http_status": 200,
+      "items_found": 1,
+      "error": null
+    },
+    {
+      "category": "Archiv",
+      "url": "https://www.darmstadt.de/standort/statistik/archiv",
+      "status": "ok",
+      "http_status": 200,
+      "items_found": 0,
+      "error": null
+    },
+    {
+      "category": "Archiv / Datenreport",
+      "url": "https://www.darmstadt.de/standort/statistik/archiv/datenreport",
+      "status": "ok",
+      "http_status": 200,
+      "items_found": 2,
+      "error": null
+    },
+    {
+      "category": "Archiv / Statistische Berichte",
+      "url": "https://www.darmstadt.de/standort/statistik/archiv/statistische-berichte",
+      "status": "ok",
+      "http_status": 200,
+      "items_found": 22,
+      "error": null
+    },
+    {
+      "category": "Archiv / Statistische Mitteilungen",
+      "url": "https://www.darmstadt.de/standort/statistik/archiv/statistische-mitteilungen",
+      "status": "ok",
+      "http_status": 200,
+      "items_found": 12,
+      "error": null
+    },
+    {
+      "category": "Sozialatlas",
+      "url": "https://www.darmstadt.de/leben/soziales/sozialatlas-der-wissenschaftsstadt-darmstadt",
+      "status": "ok",
+      "http_status": 200,
+      "items_found": 7,
+      "error": null
+    },
+    {
+      "category": "Bildungsbericht",
+      "url": "https://www.darmstadt.de/leben/bildung/bildungsmanagement/bildungsbericht-1",
+      "status": "ok",
+      "http_status": 200,
+      "items_found": 26,
+      "error": null
+    },
+    {
+      "category": "Open Data Portal (Datensatzsuche)",
+      "url": "https://opendata.darmstadt.de/search/type/dataset",
+      "status": "ok",
+      "http_status": 200,
+      "items_found": 41,
+      "error": null
+    }
+  ],
+  "entries": [
+    {
+      "id": "bevoelkerungsprognose-2035-copy-jahreszahl-7ded632b",
+      "title": "Bevölkerungsprognose 2035",
+      "category": "Bevölkerungsprognose",
+      "all_categories": [
+        "Bevölkerungsprognose",
+        "Archiv / Statistische Mitteilungen"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/bevoelkerungsprognose",
+      "year": 2035,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Bev%C3%B6lkerungsprognose/Bev%C3%B6lkerungsprognose_2035_Copy_Jahreszahl.pdf",
+      "size_hint": "",
+      "description": "Bevölkerungsprognose 2035 Statistische Mitteilungen 1/2017 Demografiebericht 3 - Perspektiven für Darmstadt Statistische Mitteilungen 1/2012 Demografiebericht 2012 Perspektiven für Darmstadt Statistische Mitteilungen 1/2008 Demografiebericht Perspektiven für Darmstadt",
+      "local_path": "data/statistik/pdfs/Bevölkerungsprognose_2035_Copy_Jahreszahl.pdf",
+      "download_status": "skipped_existing"
+    },
+    {
+      "id": "zahleninkuerze2026-a35b6a59",
+      "title": "Zahlen in Kürze 2026",
+      "category": "Faltblatt",
+      "all_categories": [
+        "Faltblatt"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/faltblatt",
+      "year": 2026,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Faltblaetter/ZahlenInKuerze2026_.pdf",
+      "size_hint": "",
+      "description": "Jährlich erscheinendes Faltblatt mit Daten über Fläche und Lage, Bevölkerung, Gebäude und Wohnungen, Wahlen, Verkehr, Wirtschaft, Bildung, Kultur, Frei- und Hallenbäder und Tourismus in Darmstadt. Zahlen in Kürze 2026 Zahlen in Kürze 2025 Zahlen in Kürze 2024 Zahlen in Kürze 2023 Zahlen in Kürze 2022",
+      "local_path": "data/statistik/pdfs/ZahlenInKuerze2026.pdf",
+      "download_status": "skipped_existing"
+    },
+    {
+      "id": "dadabla-10-2026-11a5e1c3",
+      "title": "Darmstädter Datenblatt",
+      "category": "Hauptseite Statistik",
+      "all_categories": [
+        "Hauptseite Statistik"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik",
+      "year": 2026,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/DADABLA/Dadabla-10-2026.pdf",
+      "size_hint": "",
+      "description": "Darmstädter Datenblatt Aktuelle Zahlen zu den meist nachgefragten Themen",
+      "local_path": "data/statistik/pdfs/Dadabla-10-2026.pdf",
+      "download_status": "skipped_existing"
+    },
+    {
+      "id": "statistik-aktuell-1-2026-bevoelkerung-40fce2e6",
+      "title": "Statistik aktuell 1-2026 Bevölkerung",
+      "category": "Statistik aktuell",
+      "all_categories": [
+        "Statistik aktuell"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/statistik-aktuell",
+      "year": 2026,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Statistik_aktuell/2026/Statistik_aktuell_1_2026_Bev%C3%B6lkerung.pdf",
+      "size_hint": "519 KB",
+      "description": "Statistik aktuell 1-2026 Bevölkerung 519 KB",
+      "local_path": "data/statistik/pdfs/Statistik_aktuell_1_2026_Bevölkerung.pdf",
+      "download_status": "skipped_existing"
+    },
+    {
+      "id": "statistik-aktuell-2-2026-bildung-87fcd28a",
+      "title": "Statistik aktuell 2-2026 Bildung",
+      "category": "Statistik aktuell",
+      "all_categories": [
+        "Statistik aktuell"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/statistik-aktuell",
+      "year": 2026,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Statistik_aktuell/2026/Statistik_aktuell_2_2026_Bildung.pdf",
+      "size_hint": "146 KB",
+      "description": "Statistik aktuell 2-2026 Bildung 146 KB",
+      "local_path": "data/statistik/pdfs/Statistik_aktuell_2_2026_Bildung.pdf",
+      "download_status": "skipped_existing"
+    },
+    {
+      "id": "statistik-aktuell-3-2026-open-data-60b840fb",
+      "title": "Statistik aktuell 3-2026 Open Data",
+      "category": "Statistik aktuell",
+      "all_categories": [
+        "Statistik aktuell"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/statistik-aktuell",
+      "year": 2026,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Statistik_aktuell/2026/Statistik_aktuell_3_2026_Open_Data.pdf",
+      "size_hint": "424 KB",
+      "description": "Statistik aktuell 3-2026 Open Data 424 KB",
+      "local_path": "data/statistik/pdfs/Statistik_aktuell_3_2026_Open_Data.pdf",
+      "download_status": "skipped_existing"
+    },
+    {
+      "id": "statistik-aktuell-4-2026-klima-09d64430",
+      "title": "Statistik aktuell 4-2026 Klima",
+      "category": "Statistik aktuell",
+      "all_categories": [
+        "Statistik aktuell"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/statistik-aktuell",
+      "year": 2026,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Statistik_aktuell/2026/Statistik_aktuell_4_2026_Klima.pdf",
+      "size_hint": "326 KB",
+      "description": "Statistik aktuell 4-2026 Klima 326 KB",
+      "local_path": "data/statistik/pdfs/Statistik_aktuell_4_2026_Klima.pdf",
+      "download_status": "skipped_existing"
+    },
+    {
+      "id": "statistik-aktuell-05-2026-verkehr-4316217a",
+      "title": "Statistik aktuell 5-2026 Verkehr",
+      "category": "Statistik aktuell",
+      "all_categories": [
+        "Hauptseite Statistik",
+        "Statistik aktuell"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/statistik-aktuell",
+      "year": 2026,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Statistik_aktuell/2026/Statistik_aktuell_05_2026_Verkehr.pdf",
+      "size_hint": "983 KB",
+      "description": "Statistik aktuell 5-2026 Verkehr Verkehrsaufkommen 2025 auf Vorjahresniveau",
+      "local_path": "data/statistik/pdfs/Statistik_aktuell_05_2026_Verkehr.pdf",
+      "download_status": "skipped_existing"
+    },
+    {
+      "id": "statistik-aktuell-6-2026-bevoelkerung-91092635",
+      "title": "Statistik aktuell 6-2026 Bevölkerung",
+      "category": "Statistik aktuell",
+      "all_categories": [
+        "Hauptseite Statistik",
+        "Statistik aktuell"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/statistik-aktuell",
+      "year": 2026,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Statistik_aktuell/2026/Statistik_aktuell_6_2026_Bev%C3%B6lkerung.pdf",
+      "size_hint": "216 KB",
+      "description": "Statistik aktuell 6-2026 Bevölkerung Neu erschienen",
+      "local_path": "data/statistik/pdfs/Statistik_aktuell_6_2026_Bevölkerung.pdf",
+      "download_status": "skipped_existing"
+    },
+    {
+      "id": "darmstadt-im-fokus-btw25-internet-2408e3a9",
+      "title": "Darmstadt im Fokus 01/2025 - Bundestagswahl 2025 - Ergebnisse der repräsentativen Wahlstatistik für Darmstadt",
+      "category": "Darmstadt im Fokus",
+      "all_categories": [
+        "Darmstadt im Fokus"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/darmstadt-im-fokus",
+      "year": 2025,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Darmstadt_im_Fokus/Darmstadt_im_Fokus_BTW25_Internet.pdf",
+      "size_hint": "501 KB",
+      "description": "Darmstadt im Fokus 01/2025 - Bundestagswahl 2025 - Ergebnisse der repräsentativen Wahlstatistik für Darmstadt | 501 KB",
+      "local_path": "data/statistik/pdfs/Darmstadt_im_Fokus_BTW25_Internet.pdf",
+      "download_status": "skipped_existing"
+    },
+    {
+      "id": "da-im-fokus-2-2025-bevoelkerung-internet-8a035050",
+      "title": "Darmstadt im Fokus 2/2025 Bevölkerung",
+      "category": "Darmstadt im Fokus",
+      "all_categories": [
+        "Darmstadt im Fokus"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/darmstadt-im-fokus",
+      "year": 2025,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Darmstadt_im_Fokus/DA_im_Fokus_2_2025_Bev%C3%B6lkerung_internet.pdf",
+      "size_hint": "1 MB",
+      "description": "Darmstadt im Fokus 2/2025 Bevölkerung | 1 MB",
+      "local_path": "data/statistik/pdfs/DA_im_Fokus_2_2025_Bevölkerung_internet.pdf",
+      "download_status": "skipped_existing"
+    },
+    {
+      "id": "zahleninkuerze2025-internet-e8cd5328",
+      "title": "Zahlen in Kürze 2025",
+      "category": "Faltblatt",
+      "all_categories": [
+        "Faltblatt"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/faltblatt",
+      "year": 2025,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Faltblaetter/ZahlenInKuerze2025_Internet.pdf",
+      "size_hint": "",
+      "description": "Jährlich erscheinendes Faltblatt mit Daten über Fläche und Lage, Bevölkerung, Gebäude und Wohnungen, Wahlen, Verkehr, Wirtschaft, Bildung, Kultur, Frei- und Hallenbäder und Tourismus in Darmstadt. Zahlen in Kürze 2026 Zahlen in Kürze 2025 Zahlen in Kürze 2024 Zahlen in Kürze 2023 Zahlen in Kürze 2022",
+      "local_path": "data/statistik/pdfs/ZahlenInKuerze2025_Internet.pdf",
+      "download_status": "skipped_existing"
+    },
+    {
+      "id": "sozialatlas-2025-darmstadt-ba0624f2",
+      "title": "Sozialatlas 2025",
+      "category": "Sozialatlas",
+      "all_categories": [
+        "Sozialatlas"
+      ],
+      "source_page": "https://www.darmstadt.de/leben/soziales/sozialatlas-der-wissenschaftsstadt-darmstadt",
+      "year": 2025,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/01_LEBEN/01_Soziales/08_Miteinander-im-Quartier/BfSP/Sozialatlas_2025/Sozialatlas_2025_Darmstadt.pdf",
+      "size_hint": "4 MB",
+      "description": "Sozialatlas 2025 Den neu konzipierten Sozialatlas 2025 der Wissenschaftsstadt Darmstadt finden Sie hier zum Download.",
+      "local_path": "data/statistik/pdfs/Sozialatlas_2025_Darmstadt.pdf",
+      "download_status": "skipped_existing"
+    },
+    {
+      "id": "statistik-aktuell-klima-2025-f206ea30",
+      "title": "Statistik Aktuell 1-2025 Klima",
+      "category": "Statistik aktuell",
+      "all_categories": [
+        "Statistik aktuell"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/statistik-aktuell",
+      "year": 2025,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Statistik_aktuell/2025/Statistik_aktuell_Klima_2025.pdf",
+      "size_hint": "267 KB",
+      "description": "Statistik Aktuell 1-2025 Klima 267 KB",
+      "local_path": "data/statistik/pdfs/Statistik_aktuell_Klima_2025.pdf",
+      "download_status": "skipped_existing"
+    },
+    {
+      "id": "statistik-aktuell-2-2025-bildung-ece72e58",
+      "title": "Statistik aktuell 2-2025 Bildung",
+      "category": "Statistik aktuell",
+      "all_categories": [
+        "Statistik aktuell"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/statistik-aktuell",
+      "year": 2025,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Statistik_aktuell/2025/Statistik_aktuell_2_2025_Bildung.pdf",
+      "size_hint": "175 KB",
+      "description": "Statistik aktuell 2-2025 Bildung 175 KB",
+      "local_path": "data/statistik/pdfs/Statistik_aktuell_2_2025_Bildung.pdf",
+      "download_status": "skipped_existing"
+    },
+    {
+      "id": "statistik-aktuell-3-2025-bevoelkerung-4b26db85",
+      "title": "Statistik aktuell 3-2025 Bevölkerung",
+      "category": "Statistik aktuell",
+      "all_categories": [
+        "Statistik aktuell"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/statistik-aktuell",
+      "year": 2025,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Statistik_aktuell/2025/Statistik_aktuell_3_2025_Bev%C3%B6lkerung.pdf",
+      "size_hint": "321 KB",
+      "description": "Statistik aktuell 3-2025 Bevölkerung 321 KB",
+      "local_path": "data/statistik/pdfs/Statistik_aktuell_3_2025_Bevölkerung.pdf",
+      "download_status": "skipped_existing"
+    },
+    {
+      "id": "darmstadt-im-fokus-ltw23-eb149857",
+      "title": "Darmstadt im Fokus 01/2024 - Landtagswahl 2023 - Ergebnisse der repräsentativen Wahlstatistik für Darmstadt",
+      "category": "Darmstadt im Fokus",
+      "all_categories": [
+        "Darmstadt im Fokus"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/darmstadt-im-fokus",
+      "year": 2024,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Darmstadt_im_Fokus/Darmstadt_im_Fokus_LTW23.pdf",
+      "size_hint": "386 KB",
+      "description": "Darmstadt im Fokus 01/2024 - Landtagswahl 2023 - Ergebnisse der repräsentativen Wahlstatistik für Darmstadt | 386 KB",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "zahleninkuerze2024-internet-b575b74c",
+      "title": "Zahlen in Kürze 2024",
+      "category": "Faltblatt",
+      "all_categories": [
+        "Faltblatt"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/faltblatt",
+      "year": 2024,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Faltblaetter/ZahlenInKuerze2024_Internet.pdf",
+      "size_hint": "",
+      "description": "Jährlich erscheinendes Faltblatt mit Daten über Fläche und Lage, Bevölkerung, Gebäude und Wohnungen, Wahlen, Verkehr, Wirtschaft, Bildung, Kultur, Frei- und Hallenbäder und Tourismus in Darmstadt. Zahlen in Kürze 2026 Zahlen in Kürze 2025 Zahlen in Kürze 2024 Zahlen in Kürze 2023 Zahlen in Kürze 2022",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "statistik-aktuell-1-24-30766ca0",
+      "title": "Statistik aktuell 01/2024 - Bevölkerungszahlen zum 31.12.2023",
+      "category": "Statistik aktuell",
+      "all_categories": [
+        "Statistik aktuell"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/statistik-aktuell",
+      "year": 2024,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Statistik_aktuell/2024/Statistik_aktuell_1_24.pdf",
+      "size_hint": "419 KB",
+      "description": "Statistik aktuell 01/2024 - Bevölkerungszahlen zum 31.12.2023 | 419 KB",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "statistik-aktuell-2-24-klima-c84a4cec",
+      "title": "Statistik aktuell 02/2024 - Klima 2023",
+      "category": "Statistik aktuell",
+      "all_categories": [
+        "Statistik aktuell"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/statistik-aktuell",
+      "year": 2024,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Statistik_aktuell/2024/Statistik_aktuell_2_24_Klima.pdf",
+      "size_hint": "255 KB",
+      "description": "Statistik aktuell 02/2024 - Klima 2023 | 255 KB",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "statistik-aktuell-03-2024-2eea62a6",
+      "title": "Statistik aktuell 03/2024 - Bevölkerungszahlen zum 31.03.2024",
+      "category": "Statistik aktuell",
+      "all_categories": [
+        "Statistik aktuell"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/statistik-aktuell",
+      "year": 2024,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Statistik_aktuell/2024/Statistik_aktuell_03_2024.pdf",
+      "size_hint": "436 KB",
+      "description": "Statistik aktuell 03/2024 - Bevölkerungszahlen zum 31.03.2024 | 436 KB",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "statistik-aktuell-4-24-f27298d6",
+      "title": "Statistik Aktuell 04/2024 - Mobilität",
+      "category": "Statistik aktuell",
+      "all_categories": [
+        "Statistik aktuell"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/statistik-aktuell",
+      "year": 2024,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Statistik_aktuell/2024/Statistik_aktuell_4_24.pdf",
+      "size_hint": "427 KB",
+      "description": "Statistik Aktuell 04/2024 - Mobilität | 427 KB",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "statistik-aktuell-5-24-352ffb4c",
+      "title": "Statistik aktuell 05/2024 - Bevölkerungszahlen zum 30.06.2024",
+      "category": "Statistik aktuell",
+      "all_categories": [
+        "Statistik aktuell"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/statistik-aktuell",
+      "year": 2024,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Statistik_aktuell/2024/Statistik_aktuell_5_24_.pdf",
+      "size_hint": "990 KB",
+      "description": "Statistik aktuell 05/2024 - Bevölkerungszahlen zum 30.06.2024 | 990 KB",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "statistik-aktuell-6-24-6461f974",
+      "title": "Statistik aktuell 06/2024 - Bevölkerungszahlen zum 30.09.2024",
+      "category": "Statistik aktuell",
+      "all_categories": [
+        "Statistik aktuell"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/statistik-aktuell",
+      "year": 2024,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Statistik_aktuell/2024/Statistik_aktuell_6_24.pdf",
+      "size_hint": "421 KB",
+      "description": "Statistik aktuell 06/2024 - Bevölkerungszahlen zum 30.09.2024 | 421 KB",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "statistisches-jahrbuch-2024-neu-3e70d6f9",
+      "title": "Statistisches Jahrbuch 2024",
+      "category": "Statistisches Jahrbuch",
+      "all_categories": [
+        "Statistisches Jahrbuch"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/statistisches-jahrbuch",
+      "year": 2024,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Statistisches_Jahrbuch/Statistisches_Jahrbuch_2024_-Neu.pdf",
+      "size_hint": "13 MB",
+      "description": "Statistisches Jahrbuch 2024 13 MB",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "handlungsempfehlungen-schule-beruf-2-ec36469b",
+      "title": "(2023) Übergang Schule - Beruf",
+      "category": "Bildungsbericht",
+      "all_categories": [
+        "Bildungsbericht"
+      ],
+      "source_page": "https://www.darmstadt.de/leben/bildung/bildungsmanagement/bildungsbericht-1",
+      "year": 2023,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/01_LEBEN/02_Bildung/02_Bildungsmanagement/Bildungsbericht/Handlungsempfehlungen/Handlungsempfehlungen_Schule-Beruf-2.pdf",
+      "size_hint": "280 KB",
+      "description": "(2023) Übergang Schule - Beruf | 280 KB",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "zahleninkuerze2023-1ce63cd5",
+      "title": "Zahlen in Kürze 2023",
+      "category": "Faltblatt",
+      "all_categories": [
+        "Faltblatt"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/faltblatt",
+      "year": 2023,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Faltblaetter/ZahlenInKuerze2023.pdf",
+      "size_hint": "",
+      "description": "Jährlich erscheinendes Faltblatt mit Daten über Fläche und Lage, Bevölkerung, Gebäude und Wohnungen, Wahlen, Verkehr, Wirtschaft, Bildung, Kultur, Frei- und Hallenbäder und Tourismus in Darmstadt. Zahlen in Kürze 2026 Zahlen in Kürze 2025 Zahlen in Kürze 2024 Zahlen in Kürze 2023 Zahlen in Kürze 2022",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "statistik-aktuell-1-23-fe725753",
+      "title": "Statistik aktuell 01/2023 - Bevölkerungszahlen zum 31.12.2022",
+      "category": "Statistik aktuell",
+      "all_categories": [
+        "Statistik aktuell"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/statistik-aktuell",
+      "year": 2023,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Statistik_aktuell/2023/Statistik_aktuell_1_23.pdf",
+      "size_hint": "320 KB",
+      "description": "Statistik aktuell 01/2023 - Bevölkerungszahlen zum 31.12.2022 | 320 KB",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "statistik-aktuell-2-23-78d9f5e2",
+      "title": "Statistik aktuell 02/2023 - Klima 2022",
+      "category": "Statistik aktuell",
+      "all_categories": [
+        "Statistik aktuell"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/statistik-aktuell",
+      "year": 2023,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Statistik_aktuell/2023/Statistik_aktuell_2_23.pdf",
+      "size_hint": "293 KB",
+      "description": "Statistik aktuell 02/2023 - Klima 2022 | 293 KB",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "statistik-aktuell-3-23-52504699",
+      "title": "Statistik aktuell 03/2023 - Bevölkerungszahlen zum 31.03.2023",
+      "category": "Statistik aktuell",
+      "all_categories": [
+        "Statistik aktuell"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/statistik-aktuell",
+      "year": 2023,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Statistik_aktuell/2023/Statistik_aktuell_3_23.pdf",
+      "size_hint": "271 KB",
+      "description": "Statistik aktuell 03/2023 - Bevölkerungszahlen zum 31.03.2023 | 271 KB",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "statistik-aktuell-4-23-2f0ca8dc",
+      "title": "Statistik aktuell 04/2023 - Fahrzeugbestand zum 01.01.2023",
+      "category": "Statistik aktuell",
+      "all_categories": [
+        "Statistik aktuell"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/statistik-aktuell",
+      "year": 2023,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Statistik_aktuell/2023/Statistik_aktuell_4_23.pdf",
+      "size_hint": "412 KB",
+      "description": "Statistik aktuell 04/2023 - Fahrzeugbestand zum 01.01.2023 | 412 KB",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "statistik-aktuell-5-23-b92be649",
+      "title": "Statistik aktuell 05/2023 - Bevölkerungszahlen zum 30.06.2023",
+      "category": "Statistik aktuell",
+      "all_categories": [
+        "Statistik aktuell"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/statistik-aktuell",
+      "year": 2023,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Statistik_aktuell/2023/Statistik_aktuell_5_23.pdf",
+      "size_hint": "266 KB",
+      "description": "Statistik aktuell 05/2023 - Bevölkerungszahlen zum 30.06.2023 | 266 KB",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "statistik-aktuell-6-23-a95e037e",
+      "title": "Statistik aktuell 06/2023 - Bevölkerungszahlen zum 30.09.2023",
+      "category": "Statistik aktuell",
+      "all_categories": [
+        "Statistik aktuell"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/statistik-aktuell",
+      "year": 2023,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Statistik_aktuell/2023/Statistik_aktuell_6_23.pdf",
+      "size_hint": "263 KB",
+      "description": "Statistik aktuell 06/2023 - Bevölkerungszahlen zum 30.09.2023 | 263 KB",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "statistik-aktuell-7-23-6be10315",
+      "title": "Statistik aktuell 07/2023 - Pendler und Verkehrsaufkommen 2022",
+      "category": "Statistik aktuell",
+      "all_categories": [
+        "Statistik aktuell"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/statistik-aktuell",
+      "year": 2023,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Statistik_aktuell/2023/Statistik_aktuell_7_23.pdf",
+      "size_hint": "499 KB",
+      "description": "Statistik aktuell 07/2023 - Pendler und Verkehrsaufkommen 2022 | 499 KB",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "handlungsempfehlungen-uebergang-grundschule-weiterfuehrende-schu-3861e7a9",
+      "title": "(2022) Übergang Grundschule - weiterführende Schule",
+      "category": "Bildungsbericht",
+      "all_categories": [
+        "Bildungsbericht"
+      ],
+      "source_page": "https://www.darmstadt.de/leben/bildung/bildungsmanagement/bildungsbericht-1",
+      "year": 2022,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/01_LEBEN/02_Bildung/02_Bildungsmanagement/Bildungsbericht/Handlungsempfehlungen/Handlungsempfehlungen_UEbergang_Grundschule_-_weiterfuehrende_Schule-3.pdf",
+      "size_hint": "739 KB",
+      "description": "(2022) Übergang Grundschule - weiterführende Schule | 739 KB",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "fortschreibung-2022-230828-3-7e600daf",
+      "title": "Datenfortschreibung 2022",
+      "category": "Bildungsbericht",
+      "all_categories": [
+        "Bildungsbericht"
+      ],
+      "source_page": "https://www.darmstadt.de/leben/bildung/bildungsmanagement/bildungsbericht-1",
+      "year": 2022,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/01_LEBEN/02_Bildung/02_Bildungsmanagement/Bildungsbericht/Datenfortschreibung/Fortschreibung_2022_230828-3.pdf",
+      "size_hint": "817 KB",
+      "description": "Datenfortschreibung 2022 | 817 KB",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "zahleninkuerze2022-internet-6f7d458b",
+      "title": "Zahlen in Kürze 2022",
+      "category": "Faltblatt",
+      "all_categories": [
+        "Faltblatt"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/faltblatt",
+      "year": 2022,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Faltblaetter/ZahlenInKuerze2022_Internet.pdf",
+      "size_hint": "",
+      "description": "Jährlich erscheinendes Faltblatt mit Daten über Fläche und Lage, Bevölkerung, Gebäude und Wohnungen, Wahlen, Verkehr, Wirtschaft, Bildung, Kultur, Frei- und Hallenbäder und Tourismus in Darmstadt. Zahlen in Kürze 2026 Zahlen in Kürze 2025 Zahlen in Kürze 2024 Zahlen in Kürze 2023 Zahlen in Kürze 2022",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "statistik-aktuell-1-22-bevoelkerung-3672a537",
+      "title": "Statistik aktuell 01/2022 - Bevölkerungszahlen zum 31.03.2022",
+      "category": "Statistik aktuell",
+      "all_categories": [
+        "Statistik aktuell"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/statistik-aktuell",
+      "year": 2022,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Statistik_aktuell/2022/Statistik_aktuell_1_22_Bev%C3%B6lkerung.pdf",
+      "size_hint": "434 KB",
+      "description": "Statistik aktuell 01/2022 - Bevölkerungszahlen zum 31.03.2022 | 434 KB",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "statistik-aktuell-2-22-7cfc6e16",
+      "title": "Statistik aktuell 02/2022 - Fahrzeugbestand zum 01.01.2022",
+      "category": "Statistik aktuell",
+      "all_categories": [
+        "Statistik aktuell"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/statistik-aktuell",
+      "year": 2022,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Statistik_aktuell/2022/Statistik_aktuell_2_22.pdf",
+      "size_hint": "222 KB",
+      "description": "Statistik aktuell 02/2022 - Fahrzeugbestand zum 01.01.2022 | 222 KB",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "statistik-aktuell-3-22-ec1940b2",
+      "title": "Statistik aktuell 03/2022 - Bevölkerungszahlen zum 30.06.2022",
+      "category": "Statistik aktuell",
+      "all_categories": [
+        "Statistik aktuell"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/statistik-aktuell",
+      "year": 2022,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Statistik_aktuell/2022/Statistik_aktuell_3_22.pdf",
+      "size_hint": "262 KB",
+      "description": "Statistik aktuell 03/2022 - Bevölkerungszahlen zum 30.06.2022 | 262 KB",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "statistik-aktuell-4-22-da787a28",
+      "title": "Statistik aktuell 04/2022 - Pendler und Verkehrsaufkommen 2021",
+      "category": "Statistik aktuell",
+      "all_categories": [
+        "Statistik aktuell"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/statistik-aktuell",
+      "year": 2022,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Statistik_aktuell/2022/Statistik_aktuell_4_22.pdf",
+      "size_hint": "1 MB",
+      "description": "Statistik aktuell 04/2022 - Pendler und Verkehrsaufkommen 2021 | 1 MB",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "statistik-aktuell-5-22-664952e3",
+      "title": "Statistik aktuell 05/2022 - Bevölkerungszahlen zum 30.09.2022",
+      "category": "Statistik aktuell",
+      "all_categories": [
+        "Statistik aktuell"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/statistik-aktuell",
+      "year": 2022,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Statistik_aktuell/2022/Statistik_aktuell_5_22.pdf",
+      "size_hint": "221 KB",
+      "description": "Statistik aktuell 05/2022 - Bevölkerungszahlen zum 30.09.2022 | 221 KB",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "datenreport-2021-gesamt-bd696af9",
+      "title": "Datenreport 2021",
+      "category": "Archiv / Datenreport",
+      "all_categories": [
+        "Archiv / Datenreport"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/archiv/datenreport",
+      "year": 2021,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Archiv/jahrbuch/Datenreport_2021_gesamt.pdf",
+      "size_hint": "",
+      "description": "Datenreport 2021 Datenreport 2020",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "fortschreibung-2021-230208-2-fc4cbd42",
+      "title": "Datenfortschreibung 2021",
+      "category": "Bildungsbericht",
+      "all_categories": [
+        "Bildungsbericht"
+      ],
+      "source_page": "https://www.darmstadt.de/leben/bildung/bildungsmanagement/bildungsbericht-1",
+      "year": 2021,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/01_LEBEN/02_Bildung/02_Bildungsmanagement/Bildungsbericht/Datenfortschreibung/Fortschreibung_2021_230208-2.pdf",
+      "size_hint": "662 KB",
+      "description": "Datenfortschreibung 2021 | 662 KB",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "sozialatlas-2021-5-9fd4251c",
+      "title": "Sozialatlas 2021",
+      "category": "Sozialatlas",
+      "all_categories": [
+        "Sozialatlas"
+      ],
+      "source_page": "https://www.darmstadt.de/leben/soziales/sozialatlas-der-wissenschaftsstadt-darmstadt",
+      "year": 2021,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/01_LEBEN/01_Soziales/08_Miteinander-im-Quartier/BfSP/Sozialatlas/Sozialatlas_2021-5.pdf",
+      "size_hint": "3 MB",
+      "description": "Sozialatlas 2021 | 3 MB",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "datenreport-2020-gesamt-5a9b5ad1",
+      "title": "Datenreport 2020",
+      "category": "Archiv / Datenreport",
+      "all_categories": [
+        "Archiv / Datenreport"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/archiv/datenreport",
+      "year": 2020,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Archiv/jahrbuch/Datenreport_2020_gesamt.pdf",
+      "size_hint": "",
+      "description": "Datenreport 2021 Datenreport 2020",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "statistische-berichte-1-2020-internet-70cbb1c4",
+      "title": "1. Halbjahr 2020",
+      "category": "Archiv / Statistische Berichte",
+      "all_categories": [
+        "Archiv / Statistische Berichte"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/archiv/statistische-berichte",
+      "year": 2020,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Archiv/statberichte/Statistische_Berichte_1_2020_Internet.pdf",
+      "size_hint": "",
+      "description": "2. Halbjahr 2020 Sonderbeitrag: Die Corona-Pandemie und ihre bisherigen Auswirkungen in Darmstadt 1. Halbjahr 2020 Sonderbeitrag: Klimawandel in Darmstadt",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "statistische-berichte-2-2020-internet-cacb872c",
+      "title": "2. Halbjahr 2020",
+      "category": "Archiv / Statistische Berichte",
+      "all_categories": [
+        "Archiv / Statistische Berichte"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/archiv/statistische-berichte",
+      "year": 2020,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Archiv/statberichte/Statistische_Berichte_2-2020-Internet.pdf",
+      "size_hint": "",
+      "description": "2. Halbjahr 2020 Sonderbeitrag: Die Corona-Pandemie und ihre bisherigen Auswirkungen in Darmstadt 1. Halbjahr 2020 Sonderbeitrag: Klimawandel in Darmstadt",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "handlungsempfehlungen-uebergang-kita-grundschule-3-19eb3d4a",
+      "title": "(2020) Übergang Kita - Grundschule",
+      "category": "Bildungsbericht",
+      "all_categories": [
+        "Bildungsbericht"
+      ],
+      "source_page": "https://www.darmstadt.de/leben/bildung/bildungsmanagement/bildungsbericht-1",
+      "year": 2020,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/01_LEBEN/02_Bildung/02_Bildungsmanagement/Bildungsbericht/Handlungsempfehlungen/Handlungsempfehlungen_Uebergang_Kita-Grundschule-3.pdf",
+      "size_hint": "923 KB",
+      "description": "(2020) Übergang Kita - Grundschule | 923 KB",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "fortschreibung-2020-230208-2-af3799e3",
+      "title": "Datenfortschreibung 2020",
+      "category": "Bildungsbericht",
+      "all_categories": [
+        "Bildungsbericht"
+      ],
+      "source_page": "https://www.darmstadt.de/leben/bildung/bildungsmanagement/bildungsbericht-1",
+      "year": 2020,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/01_LEBEN/02_Bildung/02_Bildungsmanagement/Bildungsbericht/Datenfortschreibung/Fortschreibung_2020_230208-2.pdf",
+      "size_hint": "662 KB",
+      "description": "Datenfortschreibung 2020 | 662 KB",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "statistische-bericht-1-2019-internet-3add0dab",
+      "title": "1. Halbjahr 2019",
+      "category": "Archiv / Statistische Berichte",
+      "all_categories": [
+        "Archiv / Statistische Berichte"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/archiv/statistische-berichte",
+      "year": 2019,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Archiv/statberichte/Statistische_Bericht_1_2019_Internet.pdf",
+      "size_hint": "",
+      "description": "2. Halbjahr 2019 Sonderbeitrag: Darmstadts Pendelströme 1. Halbjahr 2019 Sonderbeitrag: Die Entwicklung des Darmstädter Wohnungsmarktes aus Sicht der Darmstädter Bevölkerung",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "statistische-berichte-2-2019-internet-2cfefa94",
+      "title": "2. Halbjahr 2019",
+      "category": "Archiv / Statistische Berichte",
+      "all_categories": [
+        "Archiv / Statistische Berichte"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/archiv/statistische-berichte",
+      "year": 2019,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Archiv/statberichte/Statistische_Berichte_2_2019_Internet.pdf",
+      "size_hint": "",
+      "description": "2. Halbjahr 2019 Sonderbeitrag: Darmstadts Pendelströme 1. Halbjahr 2019 Sonderbeitrag: Die Entwicklung des Darmstädter Wohnungsmarktes aus Sicht der Darmstädter Bevölkerung",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "sm-bu2018-internet-828ceaae",
+      "title": "Statistische Mitteilungen 1/2019",
+      "category": "Archiv / Statistische Mitteilungen",
+      "all_categories": [
+        "Archiv / Statistische Mitteilungen"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/archiv/statistische-mitteilungen",
+      "year": 2019,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Archiv/statmitteilungen/SM-BU2018-Internet.pdf",
+      "size_hint": "",
+      "description": "Statistische Mitteilungen 1/2019 Bürgerumfrage 2018 in der Wissenschaftsstadt Darmstadt Statistische Mitteilungen 1/2016 Bürgerumfrage 2015 in der Wissenschaftsstadt Darmstadt Statistische Mitteilungen 1/2013 Bürgerumfrage 2012 in der Wissenschaftsstadt Darmstadt Statistische Mitteilungen 1/2010 Bürgerumfrage 2009 in der Wissenschaftsstadt Darmstad",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "dokumentation-gesamtdokument-4-ae88a0dc",
+      "title": "(2019) Dokumentation Auftaktveranstaltung",
+      "category": "Bildungsbericht",
+      "all_categories": [
+        "Bildungsbericht"
+      ],
+      "source_page": "https://www.darmstadt.de/leben/bildung/bildungsmanagement/bildungsbericht-1",
+      "year": 2019,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/01_LEBEN/02_Bildung/02_Bildungsmanagement/Bildungsbericht/Handlungsempfehlungen/Dokumentation_Gesamtdokument-4.pdf",
+      "size_hint": "7 MB",
+      "description": "(2019) Dokumentation Auftaktveranstaltung | 7 MB",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "fortschreibung-2019-final-2-766de1f4",
+      "title": "Datenfortschreibung 2019",
+      "category": "Bildungsbericht",
+      "all_categories": [
+        "Bildungsbericht"
+      ],
+      "source_page": "https://www.darmstadt.de/leben/bildung/bildungsmanagement/bildungsbericht-1",
+      "year": 2019,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/01_LEBEN/02_Bildung/02_Bildungsmanagement/Bildungsbericht/Datenfortschreibung/Fortschreibung_2019_final-2.pdf",
+      "size_hint": "1 MB",
+      "description": "Datenfortschreibung 2019 | 1 MB",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "statberichte-1-hj-2018-internet-747e35fc",
+      "title": "1. Halbjahr 2018",
+      "category": "Archiv / Statistische Berichte",
+      "all_categories": [
+        "Archiv / Statistische Berichte"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/archiv/statistische-berichte",
+      "year": 2018,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Archiv/statberichte/StatBerichte_1_HJ_2018_Internet.pdf",
+      "size_hint": "",
+      "description": "2. Halbjahr 2018 Sonderbeitrag: Landtagswahl 2018 - Ergebnisse der repräsentativen Wahlstatistik 1. Halbjahr 2018 Sonderbeitrag: Sozialversicherungspflichtig Beschäftigte in Darmstadt",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "statistische-berichte-2-2018-internet-0c68181f",
+      "title": "2. Halbjahr 2018",
+      "category": "Archiv / Statistische Berichte",
+      "all_categories": [
+        "Archiv / Statistische Berichte"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/archiv/statistische-berichte",
+      "year": 2018,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Archiv/statberichte/Statistische_Berichte_2_2018_Internet.pdf",
+      "size_hint": "",
+      "description": "2. Halbjahr 2018 Sonderbeitrag: Landtagswahl 2018 - Ergebnisse der repräsentativen Wahlstatistik 1. Halbjahr 2018 Sonderbeitrag: Sozialversicherungspflichtig Beschäftigte in Darmstadt",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "fortschreibung-2018-final-3-92130501",
+      "title": "Datenfortschreibung 2018",
+      "category": "Bildungsbericht",
+      "all_categories": [
+        "Bildungsbericht"
+      ],
+      "source_page": "https://www.darmstadt.de/leben/bildung/bildungsmanagement/bildungsbericht-1",
+      "year": 2018,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/01_LEBEN/02_Bildung/02_Bildungsmanagement/Bildungsbericht/Datenfortschreibung/Fortschreibung_2018_final-3.pdf",
+      "size_hint": "1 MB",
+      "description": "Datenfortschreibung 2018 | 1 MB",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "sozialatlas-2018-web-f64d8d70",
+      "title": "Sozialatlas 2018",
+      "category": "Sozialatlas",
+      "all_categories": [
+        "Sozialatlas"
+      ],
+      "source_page": "https://www.darmstadt.de/leben/soziales/sozialatlas-der-wissenschaftsstadt-darmstadt",
+      "year": 2018,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/01_LEBEN/01_Soziales/08_Miteinander-im-Quartier/BfSP/Sozialatlas/Sozialatlas_2018_web.pdf",
+      "size_hint": "5 MB",
+      "description": "Sozialatlas 2018 | 5 MB",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "statberichte-1-hj-2017-internet-f17ad5fe",
+      "title": "1. Halbjahr 2017",
+      "category": "Archiv / Statistische Berichte",
+      "all_categories": [
+        "Archiv / Statistische Berichte"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/archiv/statistische-berichte",
+      "year": 2017,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Archiv/statberichte/StatBerichte_1_HJ_2017_Internet.pdf",
+      "size_hint": "",
+      "description": "2. Halbjahr 2017 Sonderbeitrag: Darmstadts Ein- und Auspendler 1. Halbjahr 2017 Sonderbeitrag: Repräsentative Wahlstatistik zur Bundestagswahl 2017 in der Wissenschaftsstadt Darmstadt",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "statberichte-2-hj-2017-internet-57033f41",
+      "title": "2. Halbjahr 2017",
+      "category": "Archiv / Statistische Berichte",
+      "all_categories": [
+        "Archiv / Statistische Berichte"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/archiv/statistische-berichte",
+      "year": 2017,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Archiv/statberichte/StatBerichte_2_HJ_2017_internet.pdf",
+      "size_hint": "",
+      "description": "2. Halbjahr 2017 Sonderbeitrag: Darmstadts Ein- und Auspendler 1. Halbjahr 2017 Sonderbeitrag: Repräsentative Wahlstatistik zur Bundestagswahl 2017 in der Wissenschaftsstadt Darmstadt",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "demografiebericht-3-sm-1-2017-33de5c2f",
+      "title": "Statistische Mitteilungen 1/2017",
+      "category": "Archiv / Statistische Mitteilungen",
+      "all_categories": [
+        "Archiv / Statistische Mitteilungen"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/archiv/statistische-mitteilungen",
+      "year": 2017,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Archiv/statmitteilungen/Demografiebericht_3_SM_1_2017.pdf",
+      "size_hint": "",
+      "description": "Bevölkerungsprognose 2035 Statistische Mitteilungen 1/2017 Demografiebericht 3 - Perspektiven für Darmstadt Statistische Mitteilungen 1/2012 Demografiebericht 2012 Perspektiven für Darmstadt Statistische Mitteilungen 1/2008 Demografiebericht Perspektiven für Darmstadt",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "datenergaenzung-2017-2-a7ad18ad",
+      "title": "Datenergänzung 2017",
+      "category": "Bildungsbericht",
+      "all_categories": [
+        "Bildungsbericht"
+      ],
+      "source_page": "https://www.darmstadt.de/leben/bildung/bildungsmanagement/bildungsbericht-1",
+      "year": 2017,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/01_LEBEN/02_Bildung/02_Bildungsmanagement/Bildungsbericht/Datenfortschreibung/Datenergaenzung_2017-2.pdf",
+      "size_hint": "829 KB",
+      "description": "Datenergänzung 2017 | 829 KB",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "statistischeberichte-1-2016-internet-2ece67e1",
+      "title": "1. Halbjahr 2016",
+      "category": "Archiv / Statistische Berichte",
+      "all_categories": [
+        "Archiv / Statistische Berichte"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/archiv/statistische-berichte",
+      "year": 2016,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Archiv/statberichte/StatistischeBerichte_1_2016_Internet.pdf",
+      "size_hint": "",
+      "description": "2. Halbjahr 2016 Sonderbeiträge: Darmstadts Vorschulkinder 2016 - eine Momentaufnahme zu Gesundheit und Deutschkenntnissen Repräsentative Wahlstatistik zur Oberbürgermeisterwahl in der Wissenschaftsstadt Darmstadt am 19.03.2017 1. Halbjahr 2016 Sonderbeitrag: Die Bevölkerung mit Migrationshintergrund in der Wissenschaftsstadt Darmstadt",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "statistische-berichte-2-2016-internet-cbd01b42",
+      "title": "2. Halbjahr 2016",
+      "category": "Archiv / Statistische Berichte",
+      "all_categories": [
+        "Archiv / Statistische Berichte"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/archiv/statistische-berichte",
+      "year": 2016,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Archiv/statberichte/Statistische_Berichte_2_2016_Internet.pdf",
+      "size_hint": "",
+      "description": "2. Halbjahr 2016 Sonderbeiträge: Darmstadts Vorschulkinder 2016 - eine Momentaufnahme zu Gesundheit und Deutschkenntnissen Repräsentative Wahlstatistik zur Oberbürgermeisterwahl in der Wissenschaftsstadt Darmstadt am 19.03.2017 1. Halbjahr 2016 Sonderbeitrag: Die Bevölkerung mit Migrationshintergrund in der Wissenschaftsstadt Darmstadt",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "sm-bu2015-internet-88c2766b",
+      "title": "Statistische Mitteilungen 1/2016",
+      "category": "Archiv / Statistische Mitteilungen",
+      "all_categories": [
+        "Archiv / Statistische Mitteilungen"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/archiv/statistische-mitteilungen",
+      "year": 2016,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Archiv/statmitteilungen/SM_BU2015_Internet.pdf",
+      "size_hint": "",
+      "description": "Statistische Mitteilungen 1/2019 Bürgerumfrage 2018 in der Wissenschaftsstadt Darmstadt Statistische Mitteilungen 1/2016 Bürgerumfrage 2015 in der Wissenschaftsstadt Darmstadt Statistische Mitteilungen 1/2013 Bürgerumfrage 2012 in der Wissenschaftsstadt Darmstadt Statistische Mitteilungen 1/2010 Bürgerumfrage 2009 in der Wissenschaftsstadt Darmstad",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "statistischeberichte-1-2015-be815aa4",
+      "title": "1. Halbjahr 2015",
+      "category": "Archiv / Statistische Berichte",
+      "all_categories": [
+        "Archiv / Statistische Berichte"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/archiv/statistische-berichte",
+      "year": 2015,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Archiv/statberichte/StatistischeBerichte_1_2015.pdf",
+      "size_hint": "",
+      "description": "2. Halbjahr 2015 Sonderbeitrag: Repräsentative Wahlstatistik zur Wahl der Stadtverordnetenversammlung 2016 1. Halbjahr 2015 Sonderbeitrag: Geringfügig Beschäftigte in der Wissenschaftsstadt Darmstadt",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "statistischeberichte-2-2015-internet-a3c02ea8",
+      "title": "2. Halbjahr 2015",
+      "category": "Archiv / Statistische Berichte",
+      "all_categories": [
+        "Archiv / Statistische Berichte"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/archiv/statistische-berichte",
+      "year": 2015,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Archiv/statberichte/StatistischeBerichte-2-2015-Internet.pdf",
+      "size_hint": "",
+      "description": "2. Halbjahr 2015 Sonderbeitrag: Repräsentative Wahlstatistik zur Wahl der Stadtverordnetenversammlung 2016 1. Halbjahr 2015 Sonderbeitrag: Geringfügig Beschäftigte in der Wissenschaftsstadt Darmstadt",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "statber-1-2014-internet-850183c1",
+      "title": "1. Halbjahr 2014",
+      "category": "Archiv / Statistische Berichte",
+      "all_categories": [
+        "Archiv / Statistische Berichte"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/archiv/statistische-berichte",
+      "year": 2014,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Archiv/statberichte/StatBer-1-2014-Internet.pdf",
+      "size_hint": "",
+      "description": "2. Halbjahr 2014 Sonderbeitrag: Kindertagesstätten in der Wissenschaftsstadt Darmstadt Ergebnisse der Elternbefragung 2014 1. Halbjahr 2014 Sonderbeitrag: Studierende in der Wissenschaftsstadt Darmstadt",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "statberichte-2-2014-internet-dd5bf9ea",
+      "title": "2. Halbjahr 2014",
+      "category": "Archiv / Statistische Berichte",
+      "all_categories": [
+        "Archiv / Statistische Berichte"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/archiv/statistische-berichte",
+      "year": 2014,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Archiv/statberichte/StatBerichte-2-2014-internet.pdf",
+      "size_hint": "",
+      "description": "2. Halbjahr 2014 Sonderbeitrag: Kindertagesstätten in der Wissenschaftsstadt Darmstadt Ergebnisse der Elternbefragung 2014 1. Halbjahr 2014 Sonderbeitrag: Studierende in der Wissenschaftsstadt Darmstadt",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "statistischeberichte-1-2013-internet-99df5c4f",
+      "title": "1. Halbjahr 2013",
+      "category": "Archiv / Statistische Berichte",
+      "all_categories": [
+        "Archiv / Statistische Berichte"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/archiv/statistische-berichte",
+      "year": 2013,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Archiv/statberichte/StatistischeBerichte-1-2013-Internet.pdf",
+      "size_hint": "",
+      "description": "2. Halbjahr 2013 Sonderbeitrag: Die Gebäude- und Wohnungszählung in der Wissenschaftsstadt Darmstadt - Ergebnisse des Zensus 2011 1. Halbjahr 2013 Sonderbeitrag: Repräsentative Wahlstatistik zur Bundestagswahl und zur Landtagswahl in der Wissenschaftsstadt Darmstadt 2013",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "statberichte-2-2013-internet-b1f6645a",
+      "title": "2. Halbjahr 2013",
+      "category": "Archiv / Statistische Berichte",
+      "all_categories": [
+        "Archiv / Statistische Berichte"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/archiv/statistische-berichte",
+      "year": 2013,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Archiv/statberichte/StatBerichte-2-2013-Internet.pdf",
+      "size_hint": "",
+      "description": "2. Halbjahr 2013 Sonderbeitrag: Die Gebäude- und Wohnungszählung in der Wissenschaftsstadt Darmstadt - Ergebnisse des Zensus 2011 1. Halbjahr 2013 Sonderbeitrag: Repräsentative Wahlstatistik zur Bundestagswahl und zur Landtagswahl in der Wissenschaftsstadt Darmstadt 2013",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "statmitteilung-1-2013-bu2012-internet-64ed505c",
+      "title": "Statistische Mitteilungen 1/2013",
+      "category": "Archiv / Statistische Mitteilungen",
+      "all_categories": [
+        "Archiv / Statistische Mitteilungen"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/archiv/statistische-mitteilungen",
+      "year": 2013,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Archiv/statmitteilungen/StatMitteilung-1-2013-BU2012-internet.pdf",
+      "size_hint": "",
+      "description": "Statistische Mitteilungen 1/2019 Bürgerumfrage 2018 in der Wissenschaftsstadt Darmstadt Statistische Mitteilungen 1/2016 Bürgerumfrage 2015 in der Wissenschaftsstadt Darmstadt Statistische Mitteilungen 1/2013 Bürgerumfrage 2012 in der Wissenschaftsstadt Darmstadt Statistische Mitteilungen 1/2010 Bürgerumfrage 2009 in der Wissenschaftsstadt Darmstad",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "sozialatlas-2013-komprimiert-fb950122",
+      "title": "Sozialatlas 2013",
+      "category": "Sozialatlas",
+      "all_categories": [
+        "Sozialatlas"
+      ],
+      "source_page": "https://www.darmstadt.de/leben/soziales/sozialatlas-der-wissenschaftsstadt-darmstadt",
+      "year": 2013,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/01_LEBEN/01_Soziales/08_Miteinander-im-Quartier/BfSP/Sozialatlas/Sozialatlas_2013_komprimiert.pdf",
+      "size_hint": "3 MB",
+      "description": "Sozialatlas 2013 | 3 MB",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "statbericht-1-2012-internet-c6722a63",
+      "title": "1. Halbjahr 2012",
+      "category": "Archiv / Statistische Berichte",
+      "all_categories": [
+        "Archiv / Statistische Berichte"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/archiv/statistische-berichte",
+      "year": 2012,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Archiv/statberichte/StatBericht-1-2012-internet.pdf",
+      "size_hint": "",
+      "description": "2. Halbjahr 2012 Sonderbeitrag: Umfrage zur Einkaufssituation in Eberstadt 1. Halbjahr 2012 Sonderbeitrag: Darmstadts ausländische Bevölkerung",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "statistischeberichte-2-2012-29621c9e",
+      "title": "2. Halbjahr 2012",
+      "category": "Archiv / Statistische Berichte",
+      "all_categories": [
+        "Archiv / Statistische Berichte"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/archiv/statistische-berichte",
+      "year": 2012,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Archiv/statberichte/StatistischeBerichte-2-2012.pdf",
+      "size_hint": "",
+      "description": "2. Halbjahr 2012 Sonderbeitrag: Umfrage zur Einkaufssituation in Eberstadt 1. Halbjahr 2012 Sonderbeitrag: Darmstadts ausländische Bevölkerung",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "demografiebericht-statmitteilungen-1-2012-internet-bff86938",
+      "title": "Statistische Mitteilungen 1/2012",
+      "category": "Archiv / Statistische Mitteilungen",
+      "all_categories": [
+        "Archiv / Statistische Mitteilungen"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/archiv/statistische-mitteilungen",
+      "year": 2012,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Archiv/statmitteilungen/Demografiebericht-StatMitteilungen-1-2012-internet.pdf",
+      "size_hint": "",
+      "description": "Bevölkerungsprognose 2035 Statistische Mitteilungen 1/2017 Demografiebericht 3 - Perspektiven für Darmstadt Statistische Mitteilungen 1/2012 Demografiebericht 2012 Perspektiven für Darmstadt Statistische Mitteilungen 1/2008 Demografiebericht Perspektiven für Darmstadt",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "statber1-2011-internet-c33dae59",
+      "title": "1. Halbjahr 2011",
+      "category": "Archiv / Statistische Berichte",
+      "all_categories": [
+        "Archiv / Statistische Berichte"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/archiv/statistische-berichte",
+      "year": 2011,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Archiv/statberichte/StatBer1-2011-internet.pdf",
+      "size_hint": "",
+      "description": "2. Halbjahr 2011 Sonderbeitrag: Wetter und Klima in Darmstadt 1. Halbjahr 2011 Sonderbeitrag: Repräsentative Wahlstatistik zur Wahl der Stadtverordnetenversammlung, zur Oberbürgermeisterdirektwahl und zur Stichwahl 2011",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "statistischeberichte2-2011-96dfcc68",
+      "title": "2. Halbjahr 2011",
+      "category": "Archiv / Statistische Berichte",
+      "all_categories": [
+        "Archiv / Statistische Berichte"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/archiv/statistische-berichte",
+      "year": 2011,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Archiv/statberichte/StatistischeBerichte2-2011.pdf",
+      "size_hint": "",
+      "description": "2. Halbjahr 2011 Sonderbeitrag: Wetter und Klima in Darmstadt 1. Halbjahr 2011 Sonderbeitrag: Repräsentative Wahlstatistik zur Wahl der Stadtverordnetenversammlung, zur Oberbürgermeisterdirektwahl und zur Stichwahl 2011",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "statmitmobilitaet2011-b1608000",
+      "title": "Statistische Mitteilungen 1/2011",
+      "category": "Archiv / Statistische Mitteilungen",
+      "all_categories": [
+        "Archiv / Statistische Mitteilungen"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/archiv/statistische-mitteilungen",
+      "year": 2011,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Archiv/statmitteilungen/StatMitMobilitaet2011.pdf",
+      "size_hint": "",
+      "description": "Statistische Mitteilungen 1/2011 Mobilität in Darmstadt Ergebnisbericht für interessierte Bürgerinnen und Bürger",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "statistischeberichte1-2010-e2881d97",
+      "title": "1. Halbjahr 2010",
+      "category": "Archiv / Statistische Berichte",
+      "all_categories": [
+        "Archiv / Statistische Berichte"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/archiv/statistische-berichte",
+      "year": 2010,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Archiv/statberichte/StatistischeBerichte1-2010.pdf",
+      "size_hint": "",
+      "description": "2. Halbjahr 2010 Sonderbeitrag: Darmstadts Grundschulkinder 1. Halbjahr 2010 Sonderbeitrag: Die kleinräumige Bevölkerungsentwicklung in Darmstadt",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "sb-2-2010-d700f4b1",
+      "title": "2. Halbjahr 2010",
+      "category": "Archiv / Statistische Berichte",
+      "all_categories": [
+        "Archiv / Statistische Berichte"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/archiv/statistische-berichte",
+      "year": 2010,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Archiv/statberichte/SB-2-2010.pdf",
+      "size_hint": "",
+      "description": "2. Halbjahr 2010 Sonderbeitrag: Darmstadts Grundschulkinder 1. Halbjahr 2010 Sonderbeitrag: Die kleinräumige Bevölkerungsentwicklung in Darmstadt",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "statmitteilung-1-2010-buergerumfrage-2009-9cc43e22",
+      "title": "Statistische Mitteilungen 1/2010",
+      "category": "Archiv / Statistische Mitteilungen",
+      "all_categories": [
+        "Archiv / Statistische Mitteilungen"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/archiv/statistische-mitteilungen",
+      "year": 2010,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Archiv/statmitteilungen/StatMitteilung_1-2010_Buergerumfrage_2009.pdf",
+      "size_hint": "",
+      "description": "Statistische Mitteilungen 1/2019 Bürgerumfrage 2018 in der Wissenschaftsstadt Darmstadt Statistische Mitteilungen 1/2016 Bürgerumfrage 2015 in der Wissenschaftsstadt Darmstadt Statistische Mitteilungen 1/2013 Bürgerumfrage 2012 in der Wissenschaftsstadt Darmstadt Statistische Mitteilungen 1/2010 Bürgerumfrage 2009 in der Wissenschaftsstadt Darmstad",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "sozialatlas-2010-4fd07e86",
+      "title": "Sozialatlas 2010",
+      "category": "Sozialatlas",
+      "all_categories": [
+        "Sozialatlas"
+      ],
+      "source_page": "https://www.darmstadt.de/leben/soziales/sozialatlas-der-wissenschaftsstadt-darmstadt",
+      "year": 2010,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/01_LEBEN/01_Soziales/08_Miteinander-im-Quartier/BfSP/Sozialatlas/Sozialatlas_2010.pdf",
+      "size_hint": "4 MB",
+      "description": "Sozialatlas 2010 | 4 MB",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "demografiebericht2008-0a5d76d4",
+      "title": "Statistische Mitteilungen 1/2008",
+      "category": "Archiv / Statistische Mitteilungen",
+      "all_categories": [
+        "Archiv / Statistische Mitteilungen"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/archiv/statistische-mitteilungen",
+      "year": 2008,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Archiv/statmitteilungen/Demografiebericht2008.pdf",
+      "size_hint": "",
+      "description": "Bevölkerungsprognose 2035 Statistische Mitteilungen 1/2017 Demografiebericht 3 - Perspektiven für Darmstadt Statistische Mitteilungen 1/2012 Demografiebericht 2012 Perspektiven für Darmstadt Statistische Mitteilungen 1/2008 Demografiebericht Perspektiven für Darmstadt",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "sozialatlas-2008-847fdf5d",
+      "title": "Sozialatlas 2008",
+      "category": "Sozialatlas",
+      "all_categories": [
+        "Sozialatlas"
+      ],
+      "source_page": "https://www.darmstadt.de/leben/soziales/sozialatlas-der-wissenschaftsstadt-darmstadt",
+      "year": 2008,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/01_LEBEN/01_Soziales/08_Miteinander-im-Quartier/BfSP/Sozialatlas/Sozialatlas_2008.pdf",
+      "size_hint": "4 MB",
+      "description": "Sozialatlas 2008 | 4 MB",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "bustadtteile2007-066900e8",
+      "title": "Statistische Mitteilungen 1/2007",
+      "category": "Archiv / Statistische Mitteilungen",
+      "all_categories": [
+        "Archiv / Statistische Mitteilungen"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/archiv/statistische-mitteilungen",
+      "year": 2007,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Archiv/statmitteilungen/BuStadtteile2007.pdf",
+      "size_hint": "",
+      "description": "Statistische Mitteilungen 1/2019 Bürgerumfrage 2018 in der Wissenschaftsstadt Darmstadt Statistische Mitteilungen 1/2016 Bürgerumfrage 2015 in der Wissenschaftsstadt Darmstadt Statistische Mitteilungen 1/2013 Bürgerumfrage 2012 in der Wissenschaftsstadt Darmstadt Statistische Mitteilungen 1/2010 Bürgerumfrage 2009 in der Wissenschaftsstadt Darmstad",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "buergerumfrage-2006-390a6eaf",
+      "title": "Statistische Mitteilungen 1/2006",
+      "category": "Archiv / Statistische Mitteilungen",
+      "all_categories": [
+        "Archiv / Statistische Mitteilungen"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/archiv/statistische-mitteilungen",
+      "year": 2006,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Archiv/statmitteilungen/Buergerumfrage_2006.pdf",
+      "size_hint": "",
+      "description": "Statistische Mitteilungen 1/2019 Bürgerumfrage 2018 in der Wissenschaftsstadt Darmstadt Statistische Mitteilungen 1/2016 Bürgerumfrage 2015 in der Wissenschaftsstadt Darmstadt Statistische Mitteilungen 1/2013 Bürgerumfrage 2012 in der Wissenschaftsstadt Darmstadt Statistische Mitteilungen 1/2010 Bürgerumfrage 2009 in der Wissenschaftsstadt Darmstad",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "strukturatlas2005-8fb24020",
+      "title": "Statistische Mitteilungen 1/2005",
+      "category": "Archiv / Statistische Mitteilungen",
+      "all_categories": [
+        "Archiv / Statistische Mitteilungen"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/archiv/statistische-mitteilungen",
+      "year": 2005,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Archiv/statmitteilungen/Strukturatlas2005.pdf",
+      "size_hint": "",
+      "description": "Statistische Mitteilungen 1/2005 Strukturatlas der Wissenschaftsstadt Darmstadt",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "sozialatlas-2000-compressed-5-712d6401",
+      "title": "Sozialatlas 2000",
+      "category": "Sozialatlas",
+      "all_categories": [
+        "Sozialatlas"
+      ],
+      "source_page": "https://www.darmstadt.de/leben/soziales/sozialatlas-der-wissenschaftsstadt-darmstadt",
+      "year": 2000,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/01_LEBEN/01_Soziales/08_Miteinander-im-Quartier/BfSP/Sozialatlas/Sozialatlas_2000_compressed-5.pdf",
+      "size_hint": "812 KB",
+      "description": "Sozialatlas 2000 | 812 KB",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "10-3-inklusive-beschulung-in-den-sekundarstufen-2-7a191c2d",
+      "title": "10.3 Inklusive Beschulung in den Sekundarstufen",
+      "category": "Bildungsbericht",
+      "all_categories": [
+        "Bildungsbericht"
+      ],
+      "source_page": "https://www.darmstadt.de/leben/bildung/bildungsmanagement/bildungsbericht-1",
+      "year": null,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/01_LEBEN/02_Bildung/02_Bildungsmanagement/Bildungsbericht/Bildungsbericht_1_Schule/10.3_Inklusive_Beschulung_in_den_Sekundarstufen-2.pdf",
+      "size_hint": "132 KB",
+      "description": "10.3 Inklusive Beschulung in den Sekundarstufen | 132 KB",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "10-4-schulformwechsel-2-62d958b5",
+      "title": "10.4 Schulformwechsel",
+      "category": "Bildungsbericht",
+      "all_categories": [
+        "Bildungsbericht"
+      ],
+      "source_page": "https://www.darmstadt.de/leben/bildung/bildungsmanagement/bildungsbericht-1",
+      "year": null,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/01_LEBEN/02_Bildung/02_Bildungsmanagement/Bildungsbericht/Bildungsbericht_1_Schule/10.4_Schulformwechsel-2.pdf",
+      "size_hint": "238 KB",
+      "description": "10.4 Schulformwechsel | 238 KB",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "13-1-schueler-an-beruflichen-schulen-2-8bc2ccc9",
+      "title": "13.1 Schülerinnen und Schüler an beruflichen Schulen",
+      "category": "Bildungsbericht",
+      "all_categories": [
+        "Bildungsbericht"
+      ],
+      "source_page": "https://www.darmstadt.de/leben/bildung/bildungsmanagement/bildungsbericht-1",
+      "year": null,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/01_LEBEN/02_Bildung/02_Bildungsmanagement/Bildungsbericht/Bildungsbericht_1_Schule/13.1_Schueler_an_beruflichen_Schulen-2.pdf",
+      "size_hint": "169 KB",
+      "description": "13.1 Schülerinnen und Schüler an beruflichen Schulen | 169 KB",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "13-2-pendler-an-beruflichen-schulen-2-444f5cda",
+      "title": "13.2 Pendlerinnen und Pendler an beruflichen Schulen",
+      "category": "Bildungsbericht",
+      "all_categories": [
+        "Bildungsbericht"
+      ],
+      "source_page": "https://www.darmstadt.de/leben/bildung/bildungsmanagement/bildungsbericht-1",
+      "year": null,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/01_LEBEN/02_Bildung/02_Bildungsmanagement/Bildungsbericht/Bildungsbericht_1_Schule/13.2_Pendler_an_beruflichen_Schulen-2.pdf",
+      "size_hint": "191 KB",
+      "description": "13.2 Pendlerinnen und Pendler an beruflichen Schulen | 191 KB",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "13-3-allgemeiner-schulabschluss-berufl-schulen-kategorien-2-1e0b844b",
+      "title": "13.3 Allgemeiner Schulabschluss an beruflichen Schulen",
+      "category": "Bildungsbericht",
+      "all_categories": [
+        "Bildungsbericht"
+      ],
+      "source_page": "https://www.darmstadt.de/leben/bildung/bildungsmanagement/bildungsbericht-1",
+      "year": null,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/01_LEBEN/02_Bildung/02_Bildungsmanagement/Bildungsbericht/Bildungsbericht_1_Schule/13.3_Allgemeiner_Schulabschluss_berufl_Schulen_Kategorien-2.pdf",
+      "size_hint": "195 KB",
+      "description": "13.3 Allgemeiner Schulabschluss an beruflichen Schulen | 195 KB",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "5-1-schuelerinnen-pendlerinnen-primarstufe-2-5a658342",
+      "title": "5.1 Schülerinnen und Schüler und Pendlerinnen und Pendler in der Primarstufe",
+      "category": "Bildungsbericht",
+      "all_categories": [
+        "Bildungsbericht"
+      ],
+      "source_page": "https://www.darmstadt.de/leben/bildung/bildungsmanagement/bildungsbericht-1",
+      "year": null,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/01_LEBEN/02_Bildung/02_Bildungsmanagement/Bildungsbericht/Bildungsbericht_1_Schule/5.1_Schuelerinnen_Pendlerinnen_Primarstufe-2.pdf",
+      "size_hint": "126 KB",
+      "description": "5.1 Schülerinnen und Schüler und Pendlerinnen und Pendler in der Primarstufe | 126 KB",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "5-4-inklusive-beschulung-in-der-primarstufe-1-f5902713",
+      "title": "5.4 Inklusive Beschulung in der Primarstufe",
+      "category": "Bildungsbericht",
+      "all_categories": [
+        "Bildungsbericht"
+      ],
+      "source_page": "https://www.darmstadt.de/leben/bildung/bildungsmanagement/bildungsbericht-1",
+      "year": null,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/01_LEBEN/02_Bildung/02_Bildungsmanagement/Bildungsbericht/Bildungsbericht_1_Schule/5.4_Inklusive_Beschulung_in_der_Primarstufe-1.pdf",
+      "size_hint": "124 KB",
+      "description": "5.4 Inklusive Beschulung in der Primarstufe | 124 KB",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "9-2-uebergang-grundschule-weiterfuehrende-schule-2-225b67b2",
+      "title": "9.2 Übergang Grundschule - Weiterführende Schule",
+      "category": "Bildungsbericht",
+      "all_categories": [
+        "Bildungsbericht"
+      ],
+      "source_page": "https://www.darmstadt.de/leben/bildung/bildungsmanagement/bildungsbericht-1",
+      "year": null,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/01_LEBEN/02_Bildung/02_Bildungsmanagement/Bildungsbericht/Bildungsbericht_1_Schule/9.2_Uebergang_Grundschule-Weiterfuehrende_Schule-2.pdf",
+      "size_hint": "77 KB",
+      "description": "9.2 Übergang Grundschule - Weiterführende Schule | 77 KB",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "d-bildung-im-sozialraum-3-a7fed5ca",
+      "title": "Bildung im Sozialraum",
+      "category": "Bildungsbericht",
+      "all_categories": [
+        "Bildungsbericht"
+      ],
+      "source_page": "https://www.darmstadt.de/leben/bildung/bildungsmanagement/bildungsbericht-1",
+      "year": null,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/01_LEBEN/02_Bildung/02_Bildungsmanagement/Bildungsbericht/Bildungsbericht_1_Rahmenbedingungen/Ueberblick/D_Bildung_im_Sozialraum-3.pdf",
+      "size_hint": "40 KB",
+      "description": "Bildung im Sozialraum | 40 KB",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "3-2-weitere-angebote-im-bereich-familienbildung-dotter-cafe-2-1e5d2d38",
+      "title": "Dotter-Café",
+      "category": "Bildungsbericht",
+      "all_categories": [
+        "Bildungsbericht"
+      ],
+      "source_page": "https://www.darmstadt.de/leben/bildung/bildungsmanagement/bildungsbericht-1",
+      "year": null,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/01_LEBEN/02_Bildung/02_Bildungsmanagement/Bildungsbericht/Bildungsbericht_1_Rahmenbedingungen/Weitere_Angebote_der_Familienbildung/3.2_Weitere_Angebote_im_Bereich_Familienbildung_Dotter-Cafe-2.pdf",
+      "size_hint": "112 KB",
+      "description": "Dotter-Café | 112 KB",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "3-2-weitere-angebote-im-bereich-familienbildung-drop-in-3-f37fea20",
+      "title": "Drop In",
+      "category": "Bildungsbericht",
+      "all_categories": [
+        "Bildungsbericht"
+      ],
+      "source_page": "https://www.darmstadt.de/leben/bildung/bildungsmanagement/bildungsbericht-1",
+      "year": null,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/01_LEBEN/02_Bildung/02_Bildungsmanagement/Bildungsbericht/Bildungsbericht_1_Rahmenbedingungen/Weitere_Angebote_der_Familienbildung/3.2_Weitere_Angebote_im_Bereich_Familienbildung_Drop_In-3.pdf",
+      "size_hint": "87 KB",
+      "description": "Drop In | 87 KB",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "3-2-weitere-angebote-im-bereich-familienbildung-elternempowermen-05e0fd37",
+      "title": "Elternempowerment",
+      "category": "Bildungsbericht",
+      "all_categories": [
+        "Bildungsbericht"
+      ],
+      "source_page": "https://www.darmstadt.de/leben/bildung/bildungsmanagement/bildungsbericht-1",
+      "year": null,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/01_LEBEN/02_Bildung/02_Bildungsmanagement/Bildungsbericht/Bildungsbericht_1_Rahmenbedingungen/Weitere_Angebote_der_Familienbildung/3.2_Weitere_Angebote_im_Bereich_Familienbildung_Elternempowerment-3.pdf",
+      "size_hint": "76 KB",
+      "description": "Elternempowerment | 76 KB",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "3-2-weitere-angebote-im-bereich-familienbildung-hippy-3-8d3c8aac",
+      "title": "HIPPY",
+      "category": "Bildungsbericht",
+      "all_categories": [
+        "Bildungsbericht"
+      ],
+      "source_page": "https://www.darmstadt.de/leben/bildung/bildungsmanagement/bildungsbericht-1",
+      "year": null,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/01_LEBEN/02_Bildung/02_Bildungsmanagement/Bildungsbericht/Bildungsbericht_1_Rahmenbedingungen/Weitere_Angebote_der_Familienbildung/3.2_Weitere_Angebote_im_Bereich_Familienbildung_HIPPY-3.pdf",
+      "size_hint": "125 KB",
+      "description": "HIPPY | 125 KB",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "3-2-weitere-angebote-im-bereich-familienbildung-mehrgenerationen-608db2ba",
+      "title": "Mehrgenerationenhaus und Mütterzentrum",
+      "category": "Bildungsbericht",
+      "all_categories": [
+        "Bildungsbericht"
+      ],
+      "source_page": "https://www.darmstadt.de/leben/bildung/bildungsmanagement/bildungsbericht-1",
+      "year": null,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/01_LEBEN/02_Bildung/02_Bildungsmanagement/Bildungsbericht/Bildungsbericht_1_Rahmenbedingungen/Weitere_Angebote_der_Familienbildung/3.2_Weitere_Angebote_im_Bereich_Familienbildung_Mehrgenerationenhaus-2.pdf",
+      "size_hint": "261 KB",
+      "description": "Mehrgenerationenhaus und Mütterzentrum | 261 KB",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "3-2-weitere-angebote-im-bereich-familienbildung-menschenskinder--1c0c02cc",
+      "title": "Menschenskinder",
+      "category": "Bildungsbericht",
+      "all_categories": [
+        "Bildungsbericht"
+      ],
+      "source_page": "https://www.darmstadt.de/leben/bildung/bildungsmanagement/bildungsbericht-1",
+      "year": null,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/01_LEBEN/02_Bildung/02_Bildungsmanagement/Bildungsbericht/Bildungsbericht_1_Rahmenbedingungen/Weitere_Angebote_der_Familienbildung/3.2_Weitere_Angebote_im_Bereich_Familienbildung_Menschenskinder-2.pdf",
+      "size_hint": "60 KB",
+      "description": "Menschenskinder | 60 KB",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "i-rahmenbedingungen-zusatzinformationen-3-758d2a25",
+      "title": "Rahmenbedingungen",
+      "category": "Bildungsbericht",
+      "all_categories": [
+        "Bildungsbericht"
+      ],
+      "source_page": "https://www.darmstadt.de/leben/bildung/bildungsmanagement/bildungsbericht-1",
+      "year": null,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/01_LEBEN/02_Bildung/02_Bildungsmanagement/Bildungsbericht/Bildungsbericht_1_Rahmenbedingungen/Ueberblick/I_Rahmenbedingungen_Zusatzinformationen-3.pdf",
+      "size_hint": "281 KB",
+      "description": "Rahmenbedingungen | 281 KB",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "open-data-strategie-internet-a2879901",
+      "title": "Open-Data-Strategie der Wissenschaftsstadt Darmstadt",
+      "category": "Open Data",
+      "all_categories": [
+        "Open Data"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/open-data",
+      "year": null,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/OpenData/Open_Data_Strategie_Internet.pdf",
+      "size_hint": "",
+      "description": "Sie finden dort maschinenlesbare Daten der Stadt Darmstadt zur freien Nutzung. Es handelt sich dabei um Daten, die von der Stadt erfasst oder generiert wurden. Einzelheiten zu den Nutzungsbedingungen und Lizenzen der Daten finden Sie hier . Wenn Sie bestimmte Daten suchen oder Fragen zum Thema Open Data bei der Wissenschaftsstadt Darmstadt haben, e",
+      "local_path": "data/statistik/pdfs/Open_Data_Strategie_Internet.pdf",
+      "download_status": "skipped_existing"
+    },
+    {
+      "id": "bevoelkerungsprognose-dbad75b4",
+      "title": "Bevölkerungs-prognose",
+      "category": "Hauptseite Statistik",
+      "all_categories": [
+        "Hauptseite Statistik"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik",
+      "year": null,
+      "format": "html",
+      "url": "https://www.darmstadt.de/standort/statistik/bevoelkerungsprognose",
+      "size_hint": "",
+      "description": "Statistik aktuell Kurzinformationen zur Entwicklung Darmstadts Zu den Veröffentlichungen Darmstadt im Fokus Ausführliche Analysen Zu den Veröffentlichungen Faltblatt Zahlen und Fakten auf einen Blick Mehr dazu Statistisches Jahrbuch Jährliche Zusammenstellung der wichtigsten Daten über Darmstadt Zu den Veröffentlichungen Sozialatlas Umfassendes Dat",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "darmstadt-im-fokus-161d24e2",
+      "title": "Darmstadt im Fokus",
+      "category": "Hauptseite Statistik",
+      "all_categories": [
+        "Hauptseite Statistik"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik",
+      "year": null,
+      "format": "html",
+      "url": "https://www.darmstadt.de/standort/statistik/darmstadt-im-fokus",
+      "size_hint": "",
+      "description": "Statistik aktuell Kurzinformationen zur Entwicklung Darmstadts Zu den Veröffentlichungen Darmstadt im Fokus Ausführliche Analysen Zu den Veröffentlichungen Faltblatt Zahlen und Fakten auf einen Blick Mehr dazu Statistisches Jahrbuch Jährliche Zusammenstellung der wichtigsten Daten über Darmstadt Zu den Veröffentlichungen Sozialatlas Umfassendes Dat",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "open-data-portal-9887d83d",
+      "title": "Open Data Portal",
+      "category": "Hauptseite Statistik",
+      "all_categories": [
+        "Hauptseite Statistik"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik",
+      "year": null,
+      "format": "html",
+      "url": "https://opendata.darmstadt.de/",
+      "size_hint": "",
+      "description": "Open Data Portal Hier finden Sie maschinenlesbare Daten der Stadt Darmstadt zur freien Nutzung Zum Open Data Portal",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "statistik-aktuell-f1ee71d5",
+      "title": "Statistik aktuell",
+      "category": "Hauptseite Statistik",
+      "all_categories": [
+        "Hauptseite Statistik"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik",
+      "year": null,
+      "format": "html",
+      "url": "https://www.darmstadt.de/standort/statistik/statistik-aktuell",
+      "size_hint": "",
+      "description": "Statistik aktuell Kurzinformationen zur Entwicklung Darmstadts Zu den Veröffentlichungen Darmstadt im Fokus Ausführliche Analysen Zu den Veröffentlichungen Faltblatt Zahlen und Fakten auf einen Blick Mehr dazu Statistisches Jahrbuch Jährliche Zusammenstellung der wichtigsten Daten über Darmstadt Zu den Veröffentlichungen Sozialatlas Umfassendes Dat",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "faltblatt-d45abf97",
+      "title": "Statistik aktuell",
+      "category": "Hauptseite Statistik",
+      "all_categories": [
+        "Hauptseite Statistik"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik",
+      "year": null,
+      "format": "html",
+      "url": "https://www.darmstadt.de/standort/statistik/faltblatt",
+      "size_hint": "",
+      "description": "Statistik aktuell Kurzinformationen zur Entwicklung Darmstadts Zu den Veröffentlichungen Darmstadt im Fokus Ausführliche Analysen Zu den Veröffentlichungen Faltblatt Zahlen und Fakten auf einen Blick Mehr dazu Statistisches Jahrbuch Jährliche Zusammenstellung der wichtigsten Daten über Darmstadt Zu den Veröffentlichungen Sozialatlas Umfassendes Dat",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "sozialatlas-der-wissenschaftsstadt-darmstadt-6eaea638",
+      "title": "Statistik aktuell",
+      "category": "Hauptseite Statistik",
+      "all_categories": [
+        "Hauptseite Statistik"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik",
+      "year": null,
+      "format": "html",
+      "url": "https://www.darmstadt.de/leben/soziales/sozialatlas-der-wissenschaftsstadt-darmstadt",
+      "size_hint": "",
+      "description": "Statistik aktuell Kurzinformationen zur Entwicklung Darmstadts Zu den Veröffentlichungen Darmstadt im Fokus Ausführliche Analysen Zu den Veröffentlichungen Faltblatt Zahlen und Fakten auf einen Blick Mehr dazu Statistisches Jahrbuch Jährliche Zusammenstellung der wichtigsten Daten über Darmstadt Zu den Veröffentlichungen Sozialatlas Umfassendes Dat",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "open-data-ea87da3d",
+      "title": "Statistik aktuell",
+      "category": "Hauptseite Statistik",
+      "all_categories": [
+        "Hauptseite Statistik"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik",
+      "year": null,
+      "format": "html",
+      "url": "https://www.darmstadt.de/standort/statistik/open-data",
+      "size_hint": "",
+      "description": "Statistik aktuell Kurzinformationen zur Entwicklung Darmstadts Zu den Veröffentlichungen Darmstadt im Fokus Ausführliche Analysen Zu den Veröffentlichungen Faltblatt Zahlen und Fakten auf einen Blick Mehr dazu Statistisches Jahrbuch Jährliche Zusammenstellung der wichtigsten Daten über Darmstadt Zu den Veröffentlichungen Sozialatlas Umfassendes Dat",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "umfragen-094e13ff",
+      "title": "Statistik aktuell",
+      "category": "Hauptseite Statistik",
+      "all_categories": [
+        "Hauptseite Statistik"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik",
+      "year": null,
+      "format": "html",
+      "url": "https://www.darmstadt.de/standort/statistik/umfragen",
+      "size_hint": "",
+      "description": "Statistik aktuell Kurzinformationen zur Entwicklung Darmstadts Zu den Veröffentlichungen Darmstadt im Fokus Ausführliche Analysen Zu den Veröffentlichungen Faltblatt Zahlen und Fakten auf einen Blick Mehr dazu Statistisches Jahrbuch Jährliche Zusammenstellung der wichtigsten Daten über Darmstadt Zu den Veröffentlichungen Sozialatlas Umfassendes Dat",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "bildungsbericht-1-a357b010",
+      "title": "Statistik aktuell",
+      "category": "Hauptseite Statistik",
+      "all_categories": [
+        "Hauptseite Statistik"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik",
+      "year": null,
+      "format": "html",
+      "url": "https://www.darmstadt.de/leben/bildung/bildungsmanagement/bildungsbericht-1",
+      "size_hint": "",
+      "description": "Statistik aktuell Kurzinformationen zur Entwicklung Darmstadts Zu den Veröffentlichungen Darmstadt im Fokus Ausführliche Analysen Zu den Veröffentlichungen Faltblatt Zahlen und Fakten auf einen Blick Mehr dazu Statistisches Jahrbuch Jährliche Zusammenstellung der wichtigsten Daten über Darmstadt Zu den Veröffentlichungen Sozialatlas Umfassendes Dat",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "archiv-9dd9a53f",
+      "title": "Statistik aktuell",
+      "category": "Hauptseite Statistik",
+      "all_categories": [
+        "Hauptseite Statistik"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik",
+      "year": null,
+      "format": "html",
+      "url": "https://www.darmstadt.de/standort/statistik/archiv",
+      "size_hint": "",
+      "description": "Statistik aktuell Kurzinformationen zur Entwicklung Darmstadts Zu den Veröffentlichungen Darmstadt im Fokus Ausführliche Analysen Zu den Veröffentlichungen Faltblatt Zahlen und Fakten auf einen Blick Mehr dazu Statistisches Jahrbuch Jährliche Zusammenstellung der wichtigsten Daten über Darmstadt Zu den Veröffentlichungen Sozialatlas Umfassendes Dat",
+      "local_path": null,
+      "download_status": "not_selected"
+    },
+    {
+      "id": "statistisches-jahrbuch-eea42497",
+      "title": "Statistisches Jahrbuch",
+      "category": "Hauptseite Statistik",
+      "all_categories": [
+        "Hauptseite Statistik"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik",
+      "year": null,
+      "format": "html",
+      "url": "https://www.darmstadt.de/standort/statistik/statistisches-jahrbuch",
+      "size_hint": "",
+      "description": "Statistik aktuell Kurzinformationen zur Entwicklung Darmstadts Zu den Veröffentlichungen Darmstadt im Fokus Ausführliche Analysen Zu den Veröffentlichungen Faltblatt Zahlen und Fakten auf einen Blick Mehr dazu Statistisches Jahrbuch Jährliche Zusammenstellung der wichtigsten Daten über Darmstadt Zu den Veröffentlichungen Sozialatlas Umfassendes Dat",
+      "local_path": null,
+      "download_status": "not_selected"
+    }
+  ]
+}

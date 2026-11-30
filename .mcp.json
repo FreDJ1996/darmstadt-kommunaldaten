@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "global-law": {
+      "type": "http",
+      "url": "https://global-law.lexifina.com/mcp"
+    },
+    "mandari-insight": {
+      "type": "http",
+      "url": "https://mandari.de/insight/mcp"
+    },
+    "darmstadt-data": {
+      "command": "python3",
+      "args": ["./mcp_server/server.py"]
+    }
+  }
+}

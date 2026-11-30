@@ -1,0 +1,10 @@
+# Lokale Datenbank & Laufzeit-Caches (werden per scripts/build_index.py neu gebaut)
+data/darmstadt.db
+data/darmstadt.db-wal
+data/darmstadt.db-shm
+data/presse/
+
+# Python & System-Dateien
+__pycache__/
+*.py[cod]
+.DS_Store
