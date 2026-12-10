@@ -52,3 +52,7 @@ Der Zeitplan läuft auf dem Standardbranch, sobald der Workflow dort liegt und G
 - **Code & Skripte (`mcp_server/`, `scripts/`):** Open Source (MIT).
 - **Rechtsberater-Skills (`Rechtsberater/skills/`):** Dual-License Apache-2.0 / MIT (siehe `Rechtsberater/LICENSE*`).
 - **Amtliche Werke & Open Data:** Gesetzestexte, Satzungen und amtliche Verlautbarungen sind gemäß § 5 UrhG gemeinfrei bzw. unterliegen den jeweiligen Open-Data-Nutzungsbedingungen der Wissenschaftsstadt Darmstadt (`opendata.darmstadt.de`).
+
+## 5. Historische Haushaltsanalyse
+
+Mit `python3 scripts/haushalt.py --build` entsteht die lokale Haushaltsdatenbank. `python3 scripts/haushalt.py --kennzahl 'Ordentliches Ergebnis' --stand Ist` zeigt Abschlusswerte mit Quellen. Die [Anleitung zur Haushaltsanalyse](docs/haushaltsanalyse.md) erläutert Datenabdeckung, Kennzahlen, den Kita-Vergleich und den Vorschlag für ein öffentliches Dashboard.

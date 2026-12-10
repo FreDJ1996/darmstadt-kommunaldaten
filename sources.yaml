@@ -7,6 +7,7 @@ exclude:
   - ".agents/**"
   - "data/darmstadt.db*"
   - "data/snapshots/**"
+  - "data/berichte/haushalt/mandari_pdfs/**"
 
 sources:
   satzung:

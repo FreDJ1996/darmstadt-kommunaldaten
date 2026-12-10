@@ -8,3 +8,5 @@ data/presse/
 __pycache__/
 *.py[cod]
 .DS_Store
+data/berichte/haushalt/mandari_pdfs/
+data/haushalt.sqlite*
