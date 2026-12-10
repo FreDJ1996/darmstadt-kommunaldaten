@@ -162,7 +162,7 @@
       "size_hint": "",
       "description": "Darmstädter Datenblatt Aktuelle Zahlen zu den meist nachgefragten Themen",
       "local_path": "data/statistik/pdfs/Dadabla-11-2026.pdf",
-      "download_status": "downloaded"
+      "download_status": "skipped_existing"
     },
     {
       "id": "statistik-aktuell-1-2026-bevoelkerung-40fce2e6",
