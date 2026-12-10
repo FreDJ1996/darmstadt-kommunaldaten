@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lokaler, abhängigkeitsfreier MCP-Server ('volt-stavo') für volt-darmstadt-stavo.
+"""Lokaler, abhängigkeitsfreier MCP-Server ('darmstadt-data') für darmstadt-kommunaldaten.
 
 Transport: JSON-RPC 2.0 über stdio (unterstützt automatisch sowohl Newline-delimited JSON
 als auch LSP-artiges Content-Length-Framing). Reine Python-3-Standardbibliothek + sqlite3 FTS5.
@@ -774,7 +774,7 @@ def get_stat_summary(
             )
             doc_hits = doc_res["results"]
         except Exception as exc:
-            print(f"[volt-stavo] Hinweis bei Statistik-Dokumentsuche: {exc}", file=sys.stderr)
+            print(f"[darmstadt-data] Hinweis bei Statistik-Dokumentsuche: {exc}", file=sys.stderr)
 
     return {
         "query": q,
@@ -1115,7 +1115,7 @@ def list_sources(
 
 
 def get_program_chapters(db_path: Path) -> dict[str, Any]:
-    """Hilfsfunktion für die Resource volt-stavo://program/chapters."""
+    """Hilfsfunktion für die Resource darmstadt-data://program/chapters."""
     with connect_ro(db_path) as conn:
         if not table_exists(conn, "program_items"):
             return {"chapters": []}
@@ -1189,8 +1189,8 @@ TOOL_DEFINITIONS: list[dict[str, Any]] = [
         "name": "search_knowledge",
         "description": (
             "Zentrale BM25-Volltextsuche über alle lokal indexierten Quellen in data/darmstadt.db "
-            "(Kommunalwahlprogramm, 137 Darmstädter Satzungen, HGO/EigBetrG/KAG, Stadtwirtschaft/"
-            "27. Beteiligungsbericht, Fraktionsvorlagen, Dokumentation, Statistik, Fachberichte). "
+            "(Darmstädter Satzungen, HGO/EigBetrG/KAG, Stadtwirtschaft/"
+            "Beteiligungsberichte, Transkripte, Dokumentation, Statistik, Fachberichte). "
             "Liefert doc_id, chunk_index, Kategorie, Titel, Abschnitt/Seitenzahl, Dateipfad und Snippet."
         ),
         "inputSchema": {
@@ -1203,8 +1203,8 @@ TOOL_DEFINITIONS: list[dict[str, Any]] = [
                 "category": {
                     "type": ["string", "null"],
                     "description": (
-                        "Optionale Kategorie-Filterung, z. B. 'programm', 'satzung', "
-                        "'landesrecht', 'stadtwirtschaft', 'fraktion', 'doku', 'statistik', 'bericht'."
+                        "Optionale Kategorie-Filterung, z. B. 'transkript', 'satzung', "
+                        "'landesrecht', 'stadtwirtschaft', 'presse', 'doku', 'statistik', 'bericht'."
                     ),
                 },
                 "limit": {
@@ -1222,7 +1222,7 @@ TOOL_DEFINITIONS: list[dict[str, Any]] = [
     {
         "name": "search_program",
         "description": (
-            "Spezialisierte Suche im Volt-Kommunalwahlprogramm Darmstadt 2026 (program_items). "
+            "Spezialisierte Suche im konfigurierten Kommunalwahlprogramm (program_items). "
             "Ermöglicht Filterung nach Kapitel ('1'..'4', '1.1'..'4.4' oder Themenname) sowie "
             "Abschnittstyp ('Ausgangslage', 'Vision 2036', 'Maßnahmenpaket', 'Best-Practices', 'Wirkung & KPIs')."
         ),
@@ -1390,19 +1390,19 @@ TOOL_DEFINITIONS: list[dict[str, Any]] = [
 
 RESOURCE_DEFINITIONS: list[dict[str, Any]] = [
     {
-        "uri": "volt-stavo://sources",
-        "name": "Quellenübersicht (volt-stavo)",
+        "uri": "darmstadt-data://sources",
+        "name": "Quellenübersicht (darmstadt-data)",
         "description": "Übersicht aller indexierten Kategorien, Sync-Stände und Dokumente in data/darmstadt.db",
         "mimeType": "application/json",
     },
     {
-        "uri": "volt-stavo://program/chapters",
+        "uri": "darmstadt-data://program/chapters",
         "name": "Wahlprogramm 2026 – Kapitelstruktur",
-        "description": "Kapitel- und Unterkapitelübersicht des Volt-Kommunalwahlprogramms Darmstadt 2026",
+        "description": "Kapitel- und Unterkapitelübersicht des optional eingebundenen Kommunalwahlprogramms",
         "mimeType": "application/json",
     },
     {
-        "uri": "volt-stavo://stats",
+        "uri": "darmstadt-data://stats",
         "name": "Statistik-Themenübersicht",
         "description": "Verfügbare Themen und Beispiel-Kennzahlen aus stat_metrics",
         "mimeType": "application/json",
@@ -1469,7 +1469,7 @@ class MCPServer:
         except LookupError as exc:
             return self._error_response(req_id, -32002, str(exc))
         except Exception as exc:
-            print(f"[volt-stavo] Interner Fehler bei {method}: {exc}", file=sys.stderr)
+            print(f"[darmstadt-data] Interner Fehler bei {method}: {exc}", file=sys.stderr)
             return self._error_response(req_id, -32603, f"Interner Serverfehler: {exc}")
 
         return {"jsonrpc": "2.0", "id": req_id, "result": result}
@@ -1575,11 +1575,13 @@ class MCPServer:
         if not isinstance(uri, str) or not uri:
             raise ValueError("Parameter 'uri' fehlt in 'resources/read'.")
 
-        if uri == "volt-stavo://sources":
+        # Auch bestehende Overlay-Clients können ihre Ressourcen weiter lesen.
+        uri = uri.replace("volt-stavo://", "darmstadt-data://", 1)
+        if uri == "darmstadt-data://sources":
             data = list_sources(self.db_path)
-        elif uri == "volt-stavo://program/chapters":
+        elif uri == "darmstadt-data://program/chapters":
             data = get_program_chapters(self.db_path)
-        elif uri == "volt-stavo://stats":
+        elif uri == "darmstadt-data://stats":
             data = get_stat_summary(self.db_path, limit=25)
         else:
             raise LookupError(f"Unbekannte Resource-URI: {uri}")
@@ -1687,7 +1689,7 @@ def run_stdio_server(db_path: Path, config_path: Path | None = None) -> int:
         except EOFError:
             break
         except Exception as exc:
-            print(f"[volt-stavo] Framing-Fehler: {exc}", file=sys.stderr)
+            print(f"[darmstadt-data] Framing-Fehler: {exc}", file=sys.stderr)
             err = MCPServer._error_response(None, -32700, f"Parse/Framing-Fehler: {exc}")
             write_stdio_message(out_stream, err, framing)
             continue

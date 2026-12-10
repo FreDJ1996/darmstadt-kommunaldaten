@@ -3,7 +3,7 @@
 
 Reads the local snapshot HTML (`Statistik _ Wissenschaftsstadt Darmstadt.html`) as well as
 live official subpages on darmstadt.de and opendata.darmstadt.de (with timeout=8 and
-graceful error handling), downloads current 2025/2026 core PDFs into `data/statistik/pdfs/`,
+graceful error handling), downloads current core PDFs into `data/statistik/pdfs/`,
 and writes:
   - `data/statistik/katalog.json`
   - `data/statistik/datasets_catalog.json` (ready for SQLite `datasets_fts`)
@@ -12,6 +12,7 @@ and writes:
 from __future__ import annotations
 
 import argparse
+from datetime import date
 import hashlib
 import json
 import re
@@ -29,7 +30,7 @@ DEFAULT_HTML = REPO_ROOT / "data" / "snapshots" / "darmstadt_statistik.html"
 DEFAULT_OUT_DIR = REPO_ROOT / "data" / "statistik"
 BASE_URL = "https://www.darmstadt.de"
 OPENDATA_BASE_URL = "https://opendata.darmstadt.de"
-USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64) VoltDarmstadtStavoSync/1.1"
+USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64) DarmstadtKommunaldatenSync/1.1"
 
 FILE_EXTENSIONS = {".pdf", ".csv", ".xlsx", ".xls", ".json", ".zip", ".xml", ".geojson"}
 GENERIC_LINK_TEXTS = {
@@ -478,7 +479,7 @@ def merge_catalog_items(all_lists: list[list[CatalogItem]]) -> list[CatalogItem]
 
 
 def should_download_pdf(item: CatalogItem, include_all_years: bool = False) -> bool:
-    """Select core Darmstadt statistics PDFs (mandatory + current 2025/2026 publications)."""
+    """Select core Darmstadt statistics PDFs (mandatory + current publications)."""
     if item.file_format != "pdf":
         return False
 
@@ -492,7 +493,7 @@ def should_download_pdf(item: CatalogItem, include_all_years: bool = False) -> b
     if item.category not in CORE_DOWNLOAD_CATEGORIES:
         return False
 
-    if item.year in (2025, 2026):
+    if item.year in (date.today().year - 1, date.today().year):
         return True
 
     if item.category == "Bevölkerungsprognose" and "2035" in item.url:
@@ -777,6 +778,7 @@ def run_sync(
     max_pdf_mb: float = 8.0,
     include_all_years: bool = False,
     skip_download: bool = False,
+    strict: bool = False,
 ) -> int:
     """Execute full catalog scraping, PDF downloads, and JSON exports."""
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -882,6 +884,11 @@ def run_sync(
                 counts["skipped_other"] += 1
                 print(f"  [übersprungen] {item.title}: {status}")
 
+    if strict and (not live_opendata or counts["error"] or any(
+        page["status"] != "ok" for page in subpage_statuses
+    )):
+        raise RuntimeError("Quellenabruf unvollständig. Kataloge wurden nicht ersetzt.")
+
     katalog_payload = {
         "source_html": html_path.name,
         "subpages": subpage_statuses,
@@ -910,8 +917,9 @@ def main() -> int:
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT_DIR, help="Zielverzeichnis (Standard: data/statistik)")
     parser.add_argument("--timeout", type=int, default=8, help="HTTP-Timeout je Unterseite in Sekunden (Standard: 8)")
     parser.add_argument("--max-pdf-mb", type=float, default=8.0, help="Maximale PDF-Größe für automatischen Download in MB")
-    parser.add_argument("--all-years", action="store_true", help="Auch ältere PDFs vor 2025 herunterladen")
+    parser.add_argument("--all-years", action="store_true", help="Auch PDFs früherer Jahre herunterladen")
     parser.add_argument("--skip-download", action="store_true", help="Nur Kataloge erzeugen, keine PDFs laden")
+    parser.add_argument("--strict", action="store_true", help="Bei Abruffehlern mit Fehlerstatus abbrechen")
     args = parser.parse_args()
 
     return run_sync(
@@ -921,6 +929,7 @@ def main() -> int:
         max_pdf_mb=args.max_pdf_mb,
         include_all_years=args.all_years,
         skip_download=args.skip_download,
+        strict=args.strict,
     )
 
 

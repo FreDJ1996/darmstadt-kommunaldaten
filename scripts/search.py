@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""CLI-Suchwerkzeug für die lokale volt-darmstadt-stavo-Wissensbasis (data/darmstadt.db).
+"""CLI-Suchwerkzeug für die lokale darmstadt-kommunaldaten-Wissensbasis (data/darmstadt.db).
 
-Nutzt dieselben Suchfunktionen wie der MCP-Server 'volt-stavo' (mcp_server/server.py).
+Nutzt dieselben Suchfunktionen wie der MCP-Server 'darmstadt-data' (mcp_server/server.py).
 """
 
 from __future__ import annotations
@@ -182,7 +182,7 @@ def _format_sources(data: dict[str, Any]) -> str:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="CLI-Suche auf der lokalen volt-darmstadt-stavo-Wissensbasis (data/darmstadt.db)"
+        description="CLI-Suche auf der lokalen darmstadt-kommunaldaten-Wissensbasis (data/darmstadt.db)"
     )
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument(

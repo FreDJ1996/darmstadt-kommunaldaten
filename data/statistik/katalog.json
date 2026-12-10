@@ -30,7 +30,7 @@
       "url": "https://www.darmstadt.de/standort/statistik/statistisches-jahrbuch",
       "status": "ok",
       "http_status": 200,
-      "items_found": 1,
+      "items_found": 2,
       "error": null
     },
     {
@@ -149,7 +149,7 @@
       "download_status": "skipped_existing"
     },
     {
-      "id": "dadabla-10-2026-11a5e1c3",
+      "id": "dadabla-11-2026-f3646b4c",
       "title": "Darmstädter Datenblatt",
       "category": "Hauptseite Statistik",
       "all_categories": [
@@ -158,11 +158,11 @@
       "source_page": "https://www.darmstadt.de/standort/statistik",
       "year": 2026,
       "format": "pdf",
-      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/DADABLA/Dadabla-10-2026.pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/DADABLA/Dadabla-11-2026.pdf",
       "size_hint": "",
       "description": "Darmstädter Datenblatt Aktuelle Zahlen zu den meist nachgefragten Themen",
-      "local_path": "data/statistik/pdfs/Dadabla-10-2026.pdf",
-      "download_status": "skipped_existing"
+      "local_path": "data/statistik/pdfs/Dadabla-11-2026.pdf",
+      "download_status": "downloaded"
     },
     {
       "id": "statistik-aktuell-1-2026-bevoelkerung-40fce2e6",
@@ -233,7 +233,6 @@
       "title": "Statistik aktuell 5-2026 Verkehr",
       "category": "Statistik aktuell",
       "all_categories": [
-        "Hauptseite Statistik",
         "Statistik aktuell"
       ],
       "source_page": "https://www.darmstadt.de/standort/statistik/statistik-aktuell",
@@ -241,7 +240,7 @@
       "format": "pdf",
       "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Statistik_aktuell/2026/Statistik_aktuell_05_2026_Verkehr.pdf",
       "size_hint": "983 KB",
-      "description": "Statistik aktuell 5-2026 Verkehr Verkehrsaufkommen 2025 auf Vorjahresniveau",
+      "description": "Statistik aktuell 5-2026 Verkehr 983 KB",
       "local_path": "data/statistik/pdfs/Statistik_aktuell_05_2026_Verkehr.pdf",
       "download_status": "skipped_existing"
     },
@@ -373,6 +372,23 @@
       "description": "Statistik aktuell 3-2025 Bevölkerung 321 KB",
       "local_path": "data/statistik/pdfs/Statistik_aktuell_3_2025_Bevölkerung.pdf",
       "download_status": "skipped_existing"
+    },
+    {
+      "id": "internetversion-statistisches-jahrbuch-2025-f9ae641b",
+      "title": "Statistisches Jahrbuch 2025",
+      "category": "Statistisches Jahrbuch",
+      "all_categories": [
+        "Hauptseite Statistik",
+        "Statistisches Jahrbuch"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/statistisches-jahrbuch",
+      "year": 2025,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Statistisches_Jahrbuch/Internetversion_Statistisches_Jahrbuch_2025.pdf",
+      "size_hint": "18 MB",
+      "description": "Statistisches Jahrbuch 2025 Neu erschienen",
+      "local_path": null,
+      "download_status": "not_selected"
     },
     {
       "id": "darmstadt-im-fokus-ltw23-eb149857",

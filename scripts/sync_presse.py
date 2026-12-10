@@ -25,7 +25,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = REPO_ROOT / "data" / "presse"
 
 HEADERS = {
-    "User-Agent": "volt-darmstadt-stavo/1.0 (+https://github.com/FreDJ1996/volt-darmstadt-stavo)"
+    "User-Agent": "darmstadt-kommunaldaten/1.0 (+https://github.com/FreDJ1996/darmstadt-kommunaldaten)"
 }
 
 

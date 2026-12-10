@@ -2,11 +2,7 @@
 
 Diese Übersicht bündelt die zentralen öffentlichen Haushaltsvorlagen, Satzungen, Haushaltssicherungskonzepte (HSK), Genehmigungsverfügungen der Aufsichtsbehörde, Finanzcontrolling-Berichte und Jahresabschlüsse aus dem Ratsinformationssystem (via `mandari-insight`).
 
-> **Hinweis zur Datenablage:**
-> - **Öffentliche Dokumente & Berichte:** `data/berichte/haushalt/` (Repo `darmstadt-kommunaldaten`)
-> - **Strukturierte Tabellen & Exporte (z. B. IKVS):** `data/statistik/haushalt/` (Repo `darmstadt-kommunaldaten`)
-> - **Fraktionsinterne Analysen:** `Wissensbasis/Haushalt/` (privates Repo `volt-darmstadt-stavo`)
-> - **Vertrauliche Unterlagen (§ 18 Nr. 12 GO-Mag / laufende Verhandlungen):** ausschließlich lokal unter `Magistratsvorlagen/Haushalt/` (weder in Git noch im Suchindex)
+Die sechs [IKVS-Tabellen zum Doppelhaushalt 2025/2026](../../statistik/haushalt/) enthalten Ergebnis- und Finanzhaushalt, Kennzahlen, Produktbereiche und Investitionen. Den interaktiven Haushaltsplan und die Bilanzen veröffentlicht die Stadt unter [Haushalt und Finanzen](https://www.darmstadt.de/rathaus/politik/haushalt-und-finanzen).
 
 ---
 
@@ -47,6 +43,8 @@ Diese Übersicht bündelt die zentralen öffentlichen Haushaltsvorlagen, Satzung
 ---
 
 ## 3. Jahresabschlüsse & Gesamtabschlüsse
+
+Der [Jahresabschluss des Kernhaushalts 2022](Jahresabschluss_Kernhaushalt_2022.pdf) ist lokal im Volltext durchsuchbar. [Original der Wissenschaftsstadt Darmstadt](https://www.darmstadt.de/fileadmin/Dateistruktur2024/04_RATHAUS/01_Politik/Haushalt_und_Finanzen/Jahresabschluss/Jahresabschl%C3%BCsse_Kernhaushalt/Jahresabschluss_der_Wissenschaftsstadt_Darmstadt_2022.pdf)
 
 | AZ | Datum | Titel | Status / Hinweis | Link (Mandari) |
 | :--- | :--- | :--- | :--- | :--- |

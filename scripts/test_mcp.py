@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Automatisierte End-to-End-Testsuite für den MCP-Server 'volt-stavo' über stdio.
+"""Automatisierte End-to-End-Testsuite für den MCP-Server 'darmstadt-data' über stdio.
 
 Testet sowohl Content-Length-Framing als auch Newline-delimited JSON gegen eine SQLite-DB
 (Default: data/darmstadt.db oder per --db übergebener Pfad).
@@ -239,11 +239,11 @@ def run_e2e_suite(db_path: Path) -> None:
             assert isinstance(t.get("description"), str) and t["description"]
             assert isinstance(t.get("inputSchema"), dict) and t["inputSchema"].get("type") == "object"
 
-        print("[4/12] Teste resources/list & resources/read (volt-stavo://sources) ...")
+        print("[4/12] Teste resources/list & resources/read (darmstadt-data://sources) ...")
         res_list = client.request("resources/list")["result"]["resources"]
         uris = {r["uri"] for r in res_list}
-        assert "volt-stavo://sources" in uris, f"volt-stavo://sources fehlt in {uris}"
-        read_res = client.request("resources/read", {"uri": "volt-stavo://sources"})["result"]
+        assert "darmstadt-data://sources" in uris, f"darmstadt-data://sources fehlt in {uris}"
+        read_res = client.request("resources/read", {"uri": "darmstadt-data://sources"})["result"]
         src_payload = json.loads(read_res["contents"][0]["text"])
         assert src_payload["totals"]["documents"] > 0
 

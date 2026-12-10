@@ -19,6 +19,15 @@
   },
   {
     "portal": "opendata_darmstadt",
+    "dataset_id": "monatliche-niederschlagsmengen-ab-1961",
+    "title": "Monatliche Niederschlagsmengen ab 1961",
+    "description": "Zeitreihe mit den monatlichen Niederschlagsmengen in mm (=Liter pro Quadratmeter) für Darmstadt. Die Daten beruhen auf Messungen des Deutschen Wetterdienstes und der Stadt Darmstadt. Der Standort der Messstation hat sich im Verlauf der...",
+    "tags": "Open Data, Darmstadt, CSV, JSON, Klima",
+    "license": "Datenlizenz Deutschland – Namensnennung – Version 2.0 (dl-by-de/2.0)",
+    "url": "https://opendata.darmstadt.de/dataset/monatliche-niederschlagsmengen-ab-1961"
+  },
+  {
+    "portal": "opendata_darmstadt",
     "dataset_id": "bevölkerungszahl-seit-1985",
     "title": "Bevölkerungszahl seit 1985",
     "description": "Der Datensatz enthält die Gesamtzahl der Einwohnerinnen und Einwohner mit Hauptwohnsitz in Darmstadt zum 31.12. eines Jahres. Enthalten sind die Jahre seit 1985. Datengrundlage ist das Melderegister.",
@@ -106,15 +115,6 @@
     "tags": "Open Data, Darmstadt, CSV, JSON, Klima",
     "license": "Datenlizenz Deutschland – Namensnennung – Version 2.0 (dl-by-de/2.0)",
     "url": "https://opendata.darmstadt.de/dataset/monatliche-durchschnittstemperatur-ab-1961"
-  },
-  {
-    "portal": "opendata_darmstadt",
-    "dataset_id": "monatliche-niederschlagsmengen-ab-1961",
-    "title": "Monatliche Niederschlagsmengen ab 1961",
-    "description": "Zeitreihe mit den monatlichen Niederschlagsmengen in mm für Darmstadt. Die Daten beruhen auf Messungen des Deutschen Wetterdienstes und der Stadt Darmstadt. Der Standort der Messstation hat sich im Verlauf der Aufzeichnungen mehrmals geändert:...",
-    "tags": "Open Data, Darmstadt, CSV, JSON, Klima",
-    "license": "Datenlizenz Deutschland – Namensnennung – Version 2.0 (dl-by-de/2.0)",
-    "url": "https://opendata.darmstadt.de/dataset/monatliche-niederschlagsmengen-ab-1961"
   },
   {
     "portal": "opendata_darmstadt",
@@ -406,12 +406,12 @@
   },
   {
     "portal": "statistik_darmstadt",
-    "dataset_id": "dadabla-10-2026-11a5e1c3",
+    "dataset_id": "dadabla-11-2026-f3646b4c",
     "title": "Darmstädter Datenblatt",
-    "description": "Darmstädter Datenblatt Aktuelle Zahlen zu den meist nachgefragten Themen | Rubrik: Hauptseite Statistik | Jahr: 2026 | Lokal: data/statistik/pdfs/Dadabla-10-2026.pdf",
+    "description": "Darmstädter Datenblatt Aktuelle Zahlen zu den meist nachgefragten Themen | Rubrik: Hauptseite Statistik | Jahr: 2026 | Lokal: data/statistik/pdfs/Dadabla-11-2026.pdf",
     "tags": "Hauptseite Statistik, PDF, 2026, Datenblatt",
     "license": "Amtliche Statistik / Wissenschaftsstadt Darmstadt",
-    "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/DADABLA/Dadabla-10-2026.pdf"
+    "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/DADABLA/Dadabla-11-2026.pdf"
   },
   {
     "portal": "statistik_darmstadt",
@@ -453,7 +453,7 @@
     "portal": "statistik_darmstadt",
     "dataset_id": "statistik-aktuell-05-2026-verkehr-4316217a",
     "title": "Statistik aktuell 5-2026 Verkehr",
-    "description": "Statistik aktuell 5-2026 Verkehr Verkehrsaufkommen 2025 auf Vorjahresniveau | Jahr: 2026 | Lokal: data/statistik/pdfs/Statistik_aktuell_05_2026_Verkehr.pdf",
+    "description": "Statistik aktuell 5-2026 Verkehr 983 KB | Jahr: 2026 | Lokal: data/statistik/pdfs/Statistik_aktuell_05_2026_Verkehr.pdf",
     "tags": "Statistik aktuell, PDF, 2026, Verkehr",
     "license": "Amtliche Statistik / Wissenschaftsstadt Darmstadt",
     "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Statistik_aktuell/2026/Statistik_aktuell_05_2026_Verkehr.pdf"
@@ -529,6 +529,15 @@
     "tags": "Statistik aktuell, PDF, 2025, Bevölkerung",
     "license": "Amtliche Statistik / Wissenschaftsstadt Darmstadt",
     "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Statistik_aktuell/2025/Statistik_aktuell_3_2025_Bev%C3%B6lkerung.pdf"
+  },
+  {
+    "portal": "statistik_darmstadt",
+    "dataset_id": "internetversion-statistisches-jahrbuch-2025-f9ae641b",
+    "title": "Statistisches Jahrbuch 2025",
+    "description": "Statistisches Jahrbuch 2025 Neu erschienen | Jahr: 2025",
+    "tags": "Statistisches Jahrbuch, PDF, 2025, Jahrbuch",
+    "license": "Amtliche Statistik / Wissenschaftsstadt Darmstadt",
+    "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Statistisches_Jahrbuch/Internetversion_Statistisches_Jahrbuch_2025.pdf"
   },
   {
     "portal": "statistik_darmstadt",

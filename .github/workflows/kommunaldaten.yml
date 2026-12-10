@@ -1,0 +1,51 @@
+name: Öffentliche Kommunaldaten aktualisieren
+on:
+  schedule:
+    - cron: '17 4 * * *'
+    - cron: '47 5 * * 1'
+  workflow_dispatch:
+    inputs:
+      quelle:
+        description: Datenquelle
+        type: choice
+        options:
+          - transkripte
+          - statistik
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: kommunaldaten-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      QUELLE: ${{ inputs.quelle || (github.event.schedule == '47 5 * * 1' && 'statistik' || 'transkripte') }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install requests beautifulsoup4 lxml
+      - name: Archiv und aktuelle Sitzung prüfen
+        if: env.QUELLE == 'transkripte'
+        run: |
+          python scripts/sync_livestream_vtt.py --sync-archive
+          git add -- Transkripte/
+      - name: Statistikpublikationen und Open-Data-Katalog abrufen
+        if: env.QUELLE == 'statistik'
+        run: |
+          html="$RUNNER_TEMP/darmstadt_statistik.html"
+          curl --fail --location --retry 2 --max-time 90 https://www.darmstadt.de/standort/statistik -o "$html"
+          python scripts/sync_statistik.py --html "$html" --strict
+          git add -- data/statistik/katalog.json data/statistik/datasets_catalog.json data/statistik/pdfs/
+      - name: Änderungen veröffentlichen
+        run: |
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Öffentliche Daten aktualisieren ($QUELLE)"
+          git push

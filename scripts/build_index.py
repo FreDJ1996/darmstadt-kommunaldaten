@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build and incrementally update the local SQLite + FTS5 knowledge index for volt-darmstadt-stavo."""
+"""Build and incrementally update the local SQLite + FTS5 knowledge index for darmstadt-kommunaldaten."""
 
 from __future__ import annotations
 
@@ -473,7 +473,7 @@ def parse_wahlprogramm(
     title_override: str | None = None,
     date_override: str | None = None,
 ) -> tuple[str, str | None, int, list[ChunkRecord], list[ProgramItemRecord]]:
-    """Specialized parser for Programm/Volt_Darmstadt_Kommunalwahlprogramm_2026.md."""
+    """Specialized parser for optional municipal election programs."""
     raw = path.read_text(encoding="utf-8", errors="replace").replace("\x00", "")
     lines = raw.splitlines()
 
@@ -703,7 +703,7 @@ def parse_wahlprogramm(
 
     flush_block()
 
-    title = title_override or "Volt Darmstadt Kommunalwahlprogramm 2026"
+    title = title_override or "Kommunalwahlprogramm"
     published_date = date_override or "2026-03-15"
     return title, published_date, len(chunks), chunks, program_items
 
@@ -1471,7 +1471,7 @@ def build_index(
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Indexiert lokale volt-darmstadt-stavo-Quellen in SQLite + FTS5."
+        description="Indexiert lokale darmstadt-kommunaldaten-Quellen in SQLite + FTS5."
     )
     parser.add_argument(
         "--db",

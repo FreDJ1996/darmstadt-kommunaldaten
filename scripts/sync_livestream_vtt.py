@@ -45,7 +45,7 @@ VTT_SHORT_TIMESTAMP_RE = re.compile(r"^\d{2}:\d{2}\.\d{3}\s*-->")
 VTT_TAG_RE = re.compile(r"</?(?:v|c|i|b|u|ruby|rt|lang)[^>]*>|<\d{2}:\d{2}(?::\d{2})?\.\d{3}>", re.IGNORECASE)
 URL_SEGMENT_RE = re.compile(r"^(https?://)?(.*_)(\d+)\.vtt(?:\?.*)?$", re.IGNORECASE)
 
-USER_AGENT = "volt-darmstadt-stavo/1.0 (+https://github.com/FreDJ1996/volt-darmstadt-stavo)"
+USER_AGENT = "darmstadt-kommunaldaten/1.0 (+https://github.com/FreDJ1996/darmstadt-kommunaldaten)"
 
 # Typische ASR-Fehlschreibungen in Live-Untertiteln (titel- bzw. kontextgebunden)
 ASR_REPLACEMENTS: list[tuple[re.Pattern[str], str]] = [
@@ -863,6 +863,8 @@ def main() -> int:
 
     if args.sync_archive:
         events = fetch_darmstadt_archive_events()
+        if not events:
+            raise RuntimeError("Keine Sitzungen auf den Livestream-Seiten gefunden")
         print(f"Archiv-Einträge gefunden: {len(events)}")
         saved = 0
         skipped = 0
