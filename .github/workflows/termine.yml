@@ -1,0 +1,61 @@
+name: Öffentliche Verwaltungstermine aktualisieren
+on:
+  schedule:
+    - cron: '15 6,8,12,16 * * 1-5'
+  workflow_dispatch:
+    inputs:
+      discover:
+        description: Dienstekatalog vor der Messung neu ermitteln
+        type: boolean
+        default: false
+        required: false
+permissions:
+  contents: write
+concurrency:
+  group: termine-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install requests beautifulsoup4 lxml
+      - name: Offline-Tests
+        run: python scripts/test_termine.py
+      - name: Katalog bei Bedarf aktualisieren
+        if: inputs.discover == true
+        run: python scripts/sync_termine.py --discover
+      - name: Messreihe aktualisieren
+        run: |
+          rc=0
+          python scripts/sync_termine.py --snapshot || rc=$?
+          if [ "$rc" -ne 0 ] && [ "$rc" -ne 3 ]; then exit "$rc"; fi
+      - name: Datenbank und Kennzahlen aufbauen
+        run: python scripts/sync_termine.py --build-db --export-kpi
+      - name: Termin-Daten veröffentlichen
+        run: |
+          git add -- data/termine/services.json data/termine/snapshots.jsonl data/termine/kpi_summary.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+users.noreply.github.com'
+          git commit -m 'Öffentliche Verwaltungstermine aktualisieren'
+          for attempt in 1 2 3; do
+            if ! git pull --rebase origin "${GITHUB_REF_NAME}"; then
+              git rebase --abort || true
+              exit 1
+            fi
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then exit 0; fi
+          done
+          exit 1
+      - name: Termin-Daten bei Fehler sichern
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: termine-${{ github.run_id }}-${{ github.run_attempt }}
+          path: data/termine/

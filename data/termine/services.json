@@ -1,0 +1,1925 @@
+[
+  {
+    "service_slug": "tevis-3-2188",
+    "service_id": "2188",
+    "office_id": "3",
+    "office": "Fahrerlaubnisbehörde",
+    "service_name": "Antrag auf erstmalige Erteilung einer Fahrerlaubnis (auch digital möglich)",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=3",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "53",
+        "name": "Bürger- und Ordnungsamt (Luisencenter)",
+        "address": "Luisenplatz 5, 64283 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-3-2205",
+    "service_id": "2205",
+    "office_id": "3",
+    "office": "Fahrerlaubnisbehörde",
+    "service_name": "Antrag auf erstmalige Erteilung einer Fahrerlaubnis (auch digital möglich) - Zusatztermine",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=3",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "53",
+        "name": "Bürger- und Ordnungsamt (Luisencenter)",
+        "address": "Luisenplatz 5, 64283 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-3-2203",
+    "service_id": "2203",
+    "office_id": "3",
+    "office": "Fahrerlaubnisbehörde",
+    "service_name": "Antrag auf Begleitendes Fahren ab 17",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=3",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "53",
+        "name": "Bürger- und Ordnungsamt (Luisencenter)",
+        "address": "Luisenplatz 5, 64283 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-3-2204",
+    "service_id": "2204",
+    "office_id": "3",
+    "office": "Fahrerlaubnisbehörde",
+    "service_name": "Antrag auf begleitetes Fahren mit 17 - Zusatztermine",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=3",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "53",
+        "name": "Bürger- und Ordnungsamt (Luisencenter)",
+        "address": "Luisenplatz 5, 64283 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-3-2196",
+    "service_id": "2196",
+    "office_id": "3",
+    "office": "Fahrerlaubnisbehörde",
+    "service_name": "Antrag auf Erweiterung einer bestehenden Fahrerlaubnis um die Klassen A, B oder BE",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=3",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "53",
+        "name": "Bürger- und Ordnungsamt (Luisencenter)",
+        "address": "Luisenplatz 5, 64283 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-3-2191",
+    "service_id": "2191",
+    "office_id": "3",
+    "office": "Fahrerlaubnisbehörde",
+    "service_name": "Antrag Erweiterung um die Klassen B96/B196/B197",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=3",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "53",
+        "name": "Bürger- und Ordnungsamt (Luisencenter)",
+        "address": "Luisenplatz 5, 64283 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-3-2192",
+    "service_id": "2192",
+    "office_id": "3",
+    "office": "Fahrerlaubnisbehörde",
+    "service_name": "Antrag Neuerteilung nach vorherigem Entzug/Verzicht",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=3",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "53",
+        "name": "Bürger- und Ordnungsamt (Luisencenter)",
+        "address": "Luisenplatz 5, 64283 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-3-2189",
+    "service_id": "2189",
+    "office_id": "3",
+    "office": "Fahrerlaubnisbehörde",
+    "service_name": "Antrag Ersatzführerschein (nach Verlust oder Diebstahl)",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=3",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "53",
+        "name": "Bürger- und Ordnungsamt (Luisencenter)",
+        "address": "Luisenplatz 5, 64283 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-3-2190",
+    "service_id": "2190",
+    "office_id": "3",
+    "office": "Fahrerlaubnisbehörde",
+    "service_name": "Antrag Ersatzführerschein (nach Namensänderung/Austrag Sehhilfe)",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=3",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "53",
+        "name": "Bürger- und Ordnungsamt (Luisencenter)",
+        "address": "Luisenplatz 5, 64283 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-3-2194",
+    "service_id": "2194",
+    "office_id": "3",
+    "office": "Fahrerlaubnisbehörde",
+    "service_name": "Antrag Umstellung Führerschein (Tausch von alt auf neu) (auch postalisch möglich)",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=3",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "53",
+        "name": "Bürger- und Ordnungsamt (Luisencenter)",
+        "address": "Luisenplatz 5, 64283 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-3-2193",
+    "service_id": "2193",
+    "office_id": "3",
+    "office": "Fahrerlaubnisbehörde",
+    "service_name": "Antrag Umschreibung einer ausländischen Fahrerlaubnis",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=3",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "53",
+        "name": "Bürger- und Ordnungsamt (Luisencenter)",
+        "address": "Luisenplatz 5, 64283 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-3-2197",
+    "service_id": "2197",
+    "office_id": "3",
+    "office": "Fahrerlaubnisbehörde",
+    "service_name": "Ausstellung eines Internationalen Führerscheins (auch postalisch möglich)",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=3",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "53",
+        "name": "Bürger- und Ordnungsamt (Luisencenter)",
+        "address": "Luisenplatz 5, 64283 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-3-2200",
+    "service_id": "2200",
+    "office_id": "3",
+    "office": "Fahrerlaubnisbehörde",
+    "service_name": "Abholung eines Führerscheins nach bestandener TÜV-Prüfung",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=3",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "53",
+        "name": "Bürger- und Ordnungsamt (Luisencenter)",
+        "address": "Luisenplatz 5, 64283 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-3-2195",
+    "service_id": "2195",
+    "office_id": "3",
+    "office": "Fahrerlaubnisbehörde",
+    "service_name": "Antrag Verlängerung der Fahrerlaubnis C- und D-Klassen",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=3",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "53",
+        "name": "Bürger- und Ordnungsamt (Luisencenter)",
+        "address": "Luisenplatz 5, 64283 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-3-2198",
+    "service_id": "2198",
+    "office_id": "3",
+    "office": "Fahrerlaubnisbehörde",
+    "service_name": "Antrag Ausstellung/Verlängerung Personenbeförderungsschein",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=3",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "53",
+        "name": "Bürger- und Ordnungsamt (Luisencenter)",
+        "address": "Luisenplatz 5, 64283 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-3-2199",
+    "service_id": "2199",
+    "office_id": "3",
+    "office": "Fahrerlaubnisbehörde",
+    "service_name": "Ausstellung eines Fahrerqualifikationsnachweises (FQN)",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=3",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "53",
+        "name": "Bürger- und Ordnungsamt (Luisencenter)",
+        "address": "Luisenplatz 5, 64283 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-3-2201",
+    "service_id": "2201",
+    "office_id": "3",
+    "office": "Fahrerlaubnisbehörde",
+    "service_name": "Antrag auf Erweiterung einer bestehenden Fahrerlaubnis um C- oder D-Klassen",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=3",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "53",
+        "name": "Bürger- und Ordnungsamt (Luisencenter)",
+        "address": "Luisenplatz 5, 64283 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-3-2202",
+    "service_id": "2202",
+    "office_id": "3",
+    "office": "Fahrerlaubnisbehörde",
+    "service_name": "Antrag auf Befreiung von der Pflicht des Sicherheitsgurtes/Helmes",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=3",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "53",
+        "name": "Bürger- und Ordnungsamt (Luisencenter)",
+        "address": "Luisenplatz 5, 64283 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-4-2208",
+    "service_id": "2208",
+    "office_id": "4",
+    "office": "Meldewesen",
+    "service_name": "Anmeldung (Einzelperson) - bitte Anzahl der anzumeldenden Personen angeben",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=4",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "52",
+        "name": "Bezirksverwaltung Wixhausen",
+        "address": "Falltorstraße 11, 64291 Darmstadt"
+      },
+      {
+        "id": "53",
+        "name": "Bürger- und Ordnungsamt (Luisencenter)",
+        "address": "Luisenplatz 5, 64283 Darmstadt"
+      },
+      {
+        "id": "55",
+        "name": "Bezirksverwaltung Arheilgen",
+        "address": "Rathausstraße 1, 64291 Darmstadt"
+      },
+      {
+        "id": "51",
+        "name": "Bezirksverwaltung Eberstadt",
+        "address": "Oberstraße 11, 64297 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-4-2206",
+    "service_id": "2206",
+    "office_id": "4",
+    "office": "Meldewesen",
+    "service_name": "Anmeldung (Familie) - bitte Anzahl der anzumeldenden Familien (nicht Personen) angeben",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=4",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "52",
+        "name": "Bezirksverwaltung Wixhausen",
+        "address": "Falltorstraße 11, 64291 Darmstadt"
+      },
+      {
+        "id": "53",
+        "name": "Bürger- und Ordnungsamt (Luisencenter)",
+        "address": "Luisenplatz 5, 64283 Darmstadt"
+      },
+      {
+        "id": "55",
+        "name": "Bezirksverwaltung Arheilgen",
+        "address": "Rathausstraße 1, 64291 Darmstadt"
+      },
+      {
+        "id": "51",
+        "name": "Bezirksverwaltung Eberstadt",
+        "address": "Oberstraße 11, 64297 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-4-2210",
+    "service_id": "2210",
+    "office_id": "4",
+    "office": "Meldewesen",
+    "service_name": "Ummeldung (Einzelperson) - bitte Anzahl der umzumeldenden Personen angeben",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=4",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "52",
+        "name": "Bezirksverwaltung Wixhausen",
+        "address": "Falltorstraße 11, 64291 Darmstadt"
+      },
+      {
+        "id": "53",
+        "name": "Bürger- und Ordnungsamt (Luisencenter)",
+        "address": "Luisenplatz 5, 64283 Darmstadt"
+      },
+      {
+        "id": "55",
+        "name": "Bezirksverwaltung Arheilgen",
+        "address": "Rathausstraße 1, 64291 Darmstadt"
+      },
+      {
+        "id": "51",
+        "name": "Bezirksverwaltung Eberstadt",
+        "address": "Oberstraße 11, 64297 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-4-2232",
+    "service_id": "2232",
+    "office_id": "4",
+    "office": "Meldewesen",
+    "service_name": "Ummeldung (Familie) - bitte Anzahl der umzumeldenden Familien (nicht Personen) angeben",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=4",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "52",
+        "name": "Bezirksverwaltung Wixhausen",
+        "address": "Falltorstraße 11, 64291 Darmstadt"
+      },
+      {
+        "id": "53",
+        "name": "Bürger- und Ordnungsamt (Luisencenter)",
+        "address": "Luisenplatz 5, 64283 Darmstadt"
+      },
+      {
+        "id": "55",
+        "name": "Bezirksverwaltung Arheilgen",
+        "address": "Rathausstraße 1, 64291 Darmstadt"
+      },
+      {
+        "id": "51",
+        "name": "Bezirksverwaltung Eberstadt",
+        "address": "Oberstraße 11, 64297 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-4-2231",
+    "service_id": "2231",
+    "office_id": "4",
+    "office": "Meldewesen",
+    "service_name": "Änderung KFZ-Schein bei Ummeldung",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=4",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "53",
+        "name": "Bürger- und Ordnungsamt (Luisencenter)",
+        "address": "Luisenplatz 5, 64283 Darmstadt"
+      },
+      {
+        "id": "52",
+        "name": "Bezirksverwaltung Wixhausen",
+        "address": "Falltorstraße 11, 64291 Darmstadt"
+      },
+      {
+        "id": "55",
+        "name": "Bezirksverwaltung Arheilgen",
+        "address": "Rathausstraße 1, 64291 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-4-2218",
+    "service_id": "2218",
+    "office_id": "4",
+    "office": "Meldewesen",
+    "service_name": "Abmeldung Wohnsitz (Wegzug ins Ausland)",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=4",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "53",
+        "name": "Bürger- und Ordnungsamt (Luisencenter)",
+        "address": "Luisenplatz 5, 64283 Darmstadt"
+      },
+      {
+        "id": "52",
+        "name": "Bezirksverwaltung Wixhausen",
+        "address": "Falltorstraße 11, 64291 Darmstadt"
+      },
+      {
+        "id": "55",
+        "name": "Bezirksverwaltung Arheilgen",
+        "address": "Rathausstraße 1, 64291 Darmstadt"
+      },
+      {
+        "id": "51",
+        "name": "Bezirksverwaltung Eberstadt",
+        "address": "Oberstraße 11, 64297 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-4-2211",
+    "service_id": "2211",
+    "office_id": "4",
+    "office": "Meldewesen",
+    "service_name": "Klärung Meldeangelegenheit",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=4",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "52",
+        "name": "Bezirksverwaltung Wixhausen",
+        "address": "Falltorstraße 11, 64291 Darmstadt"
+      },
+      {
+        "id": "53",
+        "name": "Bürger- und Ordnungsamt (Luisencenter)",
+        "address": "Luisenplatz 5, 64283 Darmstadt"
+      },
+      {
+        "id": "55",
+        "name": "Bezirksverwaltung Arheilgen",
+        "address": "Rathausstraße 1, 64291 Darmstadt"
+      },
+      {
+        "id": "51",
+        "name": "Bezirksverwaltung Eberstadt",
+        "address": "Oberstraße 11, 64297 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-4-2213",
+    "service_id": "2213",
+    "office_id": "4",
+    "office": "Meldewesen",
+    "service_name": "Meldebescheinigung",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=4",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "53",
+        "name": "Bürger- und Ordnungsamt (Luisencenter)",
+        "address": "Luisenplatz 5, 64283 Darmstadt"
+      },
+      {
+        "id": "52",
+        "name": "Bezirksverwaltung Wixhausen",
+        "address": "Falltorstraße 11, 64291 Darmstadt"
+      },
+      {
+        "id": "55",
+        "name": "Bezirksverwaltung Arheilgen",
+        "address": "Rathausstraße 1, 64291 Darmstadt"
+      },
+      {
+        "id": "51",
+        "name": "Bezirksverwaltung Eberstadt",
+        "address": "Oberstraße 11, 64297 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-4-2214",
+    "service_id": "2214",
+    "office_id": "4",
+    "office": "Meldewesen",
+    "service_name": "Lebensbescheinigung",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=4",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "53",
+        "name": "Bürger- und Ordnungsamt (Luisencenter)",
+        "address": "Luisenplatz 5, 64283 Darmstadt"
+      },
+      {
+        "id": "52",
+        "name": "Bezirksverwaltung Wixhausen",
+        "address": "Falltorstraße 11, 64291 Darmstadt"
+      },
+      {
+        "id": "55",
+        "name": "Bezirksverwaltung Arheilgen",
+        "address": "Rathausstraße 1, 64291 Darmstadt"
+      },
+      {
+        "id": "51",
+        "name": "Bezirksverwaltung Eberstadt",
+        "address": "Oberstraße 11, 64297 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-4-2209",
+    "service_id": "2209",
+    "office_id": "4",
+    "office": "Meldewesen",
+    "service_name": "Antrag auf Erteilung eines Führungszeugnisses",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=4",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "53",
+        "name": "Bürger- und Ordnungsamt (Luisencenter)",
+        "address": "Luisenplatz 5, 64283 Darmstadt"
+      },
+      {
+        "id": "52",
+        "name": "Bezirksverwaltung Wixhausen",
+        "address": "Falltorstraße 11, 64291 Darmstadt"
+      },
+      {
+        "id": "55",
+        "name": "Bezirksverwaltung Arheilgen",
+        "address": "Rathausstraße 1, 64291 Darmstadt"
+      },
+      {
+        "id": "51",
+        "name": "Bezirksverwaltung Eberstadt",
+        "address": "Oberstraße 11, 64297 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-4-2215",
+    "service_id": "2215",
+    "office_id": "4",
+    "office": "Meldewesen",
+    "service_name": "Kirchenaustrittserklärung",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=4",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "53",
+        "name": "Bürger- und Ordnungsamt (Luisencenter)",
+        "address": "Luisenplatz 5, 64283 Darmstadt"
+      },
+      {
+        "id": "52",
+        "name": "Bezirksverwaltung Wixhausen",
+        "address": "Falltorstraße 11, 64291 Darmstadt"
+      },
+      {
+        "id": "55",
+        "name": "Bezirksverwaltung Arheilgen",
+        "address": "Rathausstraße 1, 64291 Darmstadt"
+      },
+      {
+        "id": "51",
+        "name": "Bezirksverwaltung Eberstadt",
+        "address": "Oberstraße 11, 64297 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-4-2216",
+    "service_id": "2216",
+    "office_id": "4",
+    "office": "Meldewesen",
+    "service_name": "Selbstauskunft Steuer-ID",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=4",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "53",
+        "name": "Bürger- und Ordnungsamt (Luisencenter)",
+        "address": "Luisenplatz 5, 64283 Darmstadt"
+      },
+      {
+        "id": "52",
+        "name": "Bezirksverwaltung Wixhausen",
+        "address": "Falltorstraße 11, 64291 Darmstadt"
+      },
+      {
+        "id": "55",
+        "name": "Bezirksverwaltung Arheilgen",
+        "address": "Rathausstraße 1, 64291 Darmstadt"
+      },
+      {
+        "id": "51",
+        "name": "Bezirksverwaltung Eberstadt",
+        "address": "Oberstraße 11, 64297 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-4-2228",
+    "service_id": "2228",
+    "office_id": "4",
+    "office": "Meldewesen",
+    "service_name": "Eintragung einer ausländischen Eheschließung/-scheidung",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=4",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "53",
+        "name": "Bürger- und Ordnungsamt (Luisencenter)",
+        "address": "Luisenplatz 5, 64283 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-4-2229",
+    "service_id": "2229",
+    "office_id": "4",
+    "office": "Meldewesen",
+    "service_name": "Ausstellung eines Untersuchungsberechtgungsscheins",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=4",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "53",
+        "name": "Bürger- und Ordnungsamt (Luisencenter)",
+        "address": "Luisenplatz 5, 64283 Darmstadt"
+      },
+      {
+        "id": "52",
+        "name": "Bezirksverwaltung Wixhausen",
+        "address": "Falltorstraße 11, 64291 Darmstadt"
+      },
+      {
+        "id": "55",
+        "name": "Bezirksverwaltung Arheilgen",
+        "address": "Rathausstraße 1, 64291 Darmstadt"
+      },
+      {
+        "id": "51",
+        "name": "Bezirksverwaltung Eberstadt",
+        "address": "Oberstraße 11, 64297 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-4-2220",
+    "service_id": "2220",
+    "office_id": "4",
+    "office": "Meldewesen",
+    "service_name": "Antrag Personalausweis (ACHTUNG ab dem 01.05.2025 nur noch digitale Lichtbilder)",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=4",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "52",
+        "name": "Bezirksverwaltung Wixhausen",
+        "address": "Falltorstraße 11, 64291 Darmstadt"
+      },
+      {
+        "id": "53",
+        "name": "Bürger- und Ordnungsamt (Luisencenter)",
+        "address": "Luisenplatz 5, 64283 Darmstadt"
+      },
+      {
+        "id": "55",
+        "name": "Bezirksverwaltung Arheilgen",
+        "address": "Rathausstraße 1, 64291 Darmstadt"
+      },
+      {
+        "id": "51",
+        "name": "Bezirksverwaltung Eberstadt",
+        "address": "Oberstraße 11, 64297 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-4-2222",
+    "service_id": "2222",
+    "office_id": "4",
+    "office": "Meldewesen",
+    "service_name": "Antrag vorläufiger Personalausweis (ACHTUNG ab dem 01.05.2025 nur noch digitale Lichtbilder)",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=4",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "52",
+        "name": "Bezirksverwaltung Wixhausen",
+        "address": "Falltorstraße 11, 64291 Darmstadt"
+      },
+      {
+        "id": "53",
+        "name": "Bürger- und Ordnungsamt (Luisencenter)",
+        "address": "Luisenplatz 5, 64283 Darmstadt"
+      },
+      {
+        "id": "55",
+        "name": "Bezirksverwaltung Arheilgen",
+        "address": "Rathausstraße 1, 64291 Darmstadt"
+      },
+      {
+        "id": "51",
+        "name": "Bezirksverwaltung Eberstadt",
+        "address": "Oberstraße 11, 64297 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-4-2223",
+    "service_id": "2223",
+    "office_id": "4",
+    "office": "Meldewesen",
+    "service_name": "Antrag eID-Karte",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=4",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "53",
+        "name": "Bürger- und Ordnungsamt (Luisencenter)",
+        "address": "Luisenplatz 5, 64283 Darmstadt"
+      },
+      {
+        "id": "52",
+        "name": "Bezirksverwaltung Wixhausen",
+        "address": "Falltorstraße 11, 64291 Darmstadt"
+      },
+      {
+        "id": "55",
+        "name": "Bezirksverwaltung Arheilgen",
+        "address": "Rathausstraße 1, 64291 Darmstadt"
+      },
+      {
+        "id": "51",
+        "name": "Bezirksverwaltung Eberstadt",
+        "address": "Oberstraße 11, 64297 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-4-2224",
+    "service_id": "2224",
+    "office_id": "4",
+    "office": "Meldewesen",
+    "service_name": "Antrag vorläufiger Reisepass (ACHTUNG ab dem 01.05.2025 nur noch digitale Lichtbilder)",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=4",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "52",
+        "name": "Bezirksverwaltung Wixhausen",
+        "address": "Falltorstraße 11, 64291 Darmstadt"
+      },
+      {
+        "id": "53",
+        "name": "Bürger- und Ordnungsamt (Luisencenter)",
+        "address": "Luisenplatz 5, 64283 Darmstadt"
+      },
+      {
+        "id": "55",
+        "name": "Bezirksverwaltung Arheilgen",
+        "address": "Rathausstraße 1, 64291 Darmstadt"
+      },
+      {
+        "id": "51",
+        "name": "Bezirksverwaltung Eberstadt",
+        "address": "Oberstraße 11, 64297 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-4-2225",
+    "service_id": "2225",
+    "office_id": "4",
+    "office": "Meldewesen",
+    "service_name": "Antrag Reisepass (ACHTUNG ab dem 01.05.2025 nur noch digitale Lichtbilder)",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=4",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "52",
+        "name": "Bezirksverwaltung Wixhausen",
+        "address": "Falltorstraße 11, 64291 Darmstadt"
+      },
+      {
+        "id": "53",
+        "name": "Bürger- und Ordnungsamt (Luisencenter)",
+        "address": "Luisenplatz 5, 64283 Darmstadt"
+      },
+      {
+        "id": "55",
+        "name": "Bezirksverwaltung Arheilgen",
+        "address": "Rathausstraße 1, 64291 Darmstadt"
+      },
+      {
+        "id": "51",
+        "name": "Bezirksverwaltung Eberstadt",
+        "address": "Oberstraße 11, 64297 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-4-2227",
+    "service_id": "2227",
+    "office_id": "4",
+    "office": "Meldewesen",
+    "service_name": "Neusetzen Pin / Einschalten Online-Funktion",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=4",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "53",
+        "name": "Bürger- und Ordnungsamt (Luisencenter)",
+        "address": "Luisenplatz 5, 64283 Darmstadt"
+      },
+      {
+        "id": "52",
+        "name": "Bezirksverwaltung Wixhausen",
+        "address": "Falltorstraße 11, 64291 Darmstadt"
+      },
+      {
+        "id": "55",
+        "name": "Bezirksverwaltung Arheilgen",
+        "address": "Rathausstraße 1, 64291 Darmstadt"
+      },
+      {
+        "id": "51",
+        "name": "Bezirksverwaltung Eberstadt",
+        "address": "Oberstraße 11, 64297 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-4-2207",
+    "service_id": "2207",
+    "office_id": "4",
+    "office": "Meldewesen",
+    "service_name": "Beantragung eines Anwohnerparkausweises",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=4",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "53",
+        "name": "Bürger- und Ordnungsamt (Luisencenter)",
+        "address": "Luisenplatz 5, 64283 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-4-2217",
+    "service_id": "2217",
+    "office_id": "4",
+    "office": "Meldewesen",
+    "service_name": "Erteilung eines Berchtigungsnachweises",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=4",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "53",
+        "name": "Bürger- und Ordnungsamt (Luisencenter)",
+        "address": "Luisenplatz 5, 64283 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-4-2212",
+    "service_id": "2212",
+    "office_id": "4",
+    "office": "Meldewesen",
+    "service_name": "Beantragung eines Behindertenparkausweises",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=4",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "53",
+        "name": "Bürger- und Ordnungsamt (Luisencenter)",
+        "address": "Luisenplatz 5, 64283 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-4-2219",
+    "service_id": "2219",
+    "office_id": "4",
+    "office": "Meldewesen",
+    "service_name": "Erteilung einer Parkerleichterung für besondere Grupen schwerbehinderter Menschen",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=4",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "53",
+        "name": "Bürger- und Ordnungsamt (Luisencenter)",
+        "address": "Luisenplatz 5, 64283 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-4-2233",
+    "service_id": "2233",
+    "office_id": "4",
+    "office": "Meldewesen",
+    "service_name": "Gästekarten",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=4",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "53",
+        "name": "Bürger- und Ordnungsamt (Luisencenter)",
+        "address": "Luisenplatz 5, 64283 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-4-2221",
+    "service_id": "2221",
+    "office_id": "4",
+    "office": "Meldewesen",
+    "service_name": "Abholung von bereits beantragten Ausweisdokumenten",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=4",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "53",
+        "name": "Bürger- und Ordnungsamt (Luisencenter)",
+        "address": "Luisenplatz 5, 64283 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-4-2230",
+    "service_id": "2230",
+    "office_id": "4",
+    "office": "Meldewesen",
+    "service_name": "Abholung Führerschein",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=4",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "53",
+        "name": "Bürger- und Ordnungsamt (Luisencenter)",
+        "address": "Luisenplatz 5, 64283 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-5-2234",
+    "service_id": "2234",
+    "office_id": "5",
+    "office": "Zulassungsbehörde",
+    "service_name": "Außerbetriebsetzung eines Fahrzeugs (Abmeldung)",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=5",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "54",
+        "name": "KFZ-Zulassungsbehörde (Gebäude B)",
+        "address": "Rüdesheimer Straße 119, 64285 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-5-2235",
+    "service_id": "2235",
+    "office_id": "5",
+    "office": "Zulassungsbehörde",
+    "service_name": "Änderung auf Saisonkennzeichen",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=5",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "54",
+        "name": "KFZ-Zulassungsbehörde (Gebäude B)",
+        "address": "Rüdesheimer Straße 119, 64285 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-5-2236",
+    "service_id": "2236",
+    "office_id": "5",
+    "office": "Zulassungsbehörde",
+    "service_name": "Änderung der Fahrzeugpapiere Namensänderung",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=5",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "54",
+        "name": "KFZ-Zulassungsbehörde (Gebäude B)",
+        "address": "Rüdesheimer Straße 119, 64285 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-5-2237",
+    "service_id": "2237",
+    "office_id": "5",
+    "office": "Zulassungsbehörde",
+    "service_name": "Beratung Sonderfall/sonstige Dienstleistungen (die hier nicht aufgeführt sind)",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=5",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "54",
+        "name": "KFZ-Zulassungsbehörde (Gebäude B)",
+        "address": "Rüdesheimer Straße 119, 64285 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-5-2238",
+    "service_id": "2238",
+    "office_id": "5",
+    "office": "Zulassungsbehörde",
+    "service_name": "Änderung der Fahrzeugpapiere bei Umzug innerhalb von Darmstadt",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=5",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "54",
+        "name": "KFZ-Zulassungsbehörde (Gebäude B)",
+        "address": "Rüdesheimer Straße 119, 64285 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-5-2239",
+    "service_id": "2239",
+    "office_id": "5",
+    "office": "Zulassungsbehörde",
+    "service_name": "Änderung der Fahrzeugpapiere wegen technischer Veränderungen am Fahrzeug",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=5",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "54",
+        "name": "KFZ-Zulassungsbehörde (Gebäude B)",
+        "address": "Rüdesheimer Straße 119, 64285 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-5-2240",
+    "service_id": "2240",
+    "office_id": "5",
+    "office": "Zulassungsbehörde",
+    "service_name": "Ausfuhrkennzeichen",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=5",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "54",
+        "name": "KFZ-Zulassungsbehörde (Gebäude B)",
+        "address": "Rüdesheimer Straße 119, 64285 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-5-2241",
+    "service_id": "2241",
+    "office_id": "5",
+    "office": "Zulassungsbehörde",
+    "service_name": "Verlustanzeige Zulassungsbescheinigung Teil I (Schein)",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=5",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "54",
+        "name": "KFZ-Zulassungsbehörde (Gebäude B)",
+        "address": "Rüdesheimer Straße 119, 64285 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-5-2242",
+    "service_id": "2242",
+    "office_id": "5",
+    "office": "Zulassungsbehörde",
+    "service_name": "Feinstaubplakette",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=5",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "54",
+        "name": "KFZ-Zulassungsbehörde (Gebäude B)",
+        "address": "Rüdesheimer Straße 119, 64285 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-5-2243",
+    "service_id": "2243",
+    "office_id": "5",
+    "office": "Zulassungsbehörde",
+    "service_name": "H-Kennzeichen für historische Fahrzeuge",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=5",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "54",
+        "name": "KFZ-Zulassungsbehörde (Gebäude B)",
+        "address": "Rüdesheimer Straße 119, 64285 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-5-2244",
+    "service_id": "2244",
+    "office_id": "5",
+    "office": "Zulassungsbehörde",
+    "service_name": "Abgabe Unterlagen Rote-Dauer-Kennzeichen",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=5",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "54",
+        "name": "KFZ-Zulassungsbehörde (Gebäude B)",
+        "address": "Rüdesheimer Straße 119, 64285 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-5-2245",
+    "service_id": "2245",
+    "office_id": "5",
+    "office": "Zulassungsbehörde",
+    "service_name": "Ersatzausstellung Rotes Fahrzeugscheinheft",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=5",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "54",
+        "name": "KFZ-Zulassungsbehörde (Gebäude B)",
+        "address": "Rüdesheimer Straße 119, 64285 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-5-2246",
+    "service_id": "2246",
+    "office_id": "5",
+    "office": "Zulassungsbehörde",
+    "service_name": "Erteilung Ersatzplakette",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=5",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "54",
+        "name": "KFZ-Zulassungsbehörde (Gebäude B)",
+        "address": "Rüdesheimer Straße 119, 64285 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-5-2247",
+    "service_id": "2247",
+    "office_id": "5",
+    "office": "Zulassungsbehörde",
+    "service_name": "Kurzzeitkennzeichen",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=5",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "54",
+        "name": "KFZ-Zulassungsbehörde (Gebäude B)",
+        "address": "Rüdesheimer Straße 119, 64285 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-5-2248",
+    "service_id": "2248",
+    "office_id": "5",
+    "office": "Zulassungsbehörde",
+    "service_name": "Umkennzeichnung auf Wunsch",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=5",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "54",
+        "name": "KFZ-Zulassungsbehörde (Gebäude B)",
+        "address": "Rüdesheimer Straße 119, 64285 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-5-2249",
+    "service_id": "2249",
+    "office_id": "5",
+    "office": "Zulassungsbehörde",
+    "service_name": "Umschreibung eines Fahrzeuges nach Darmstadt",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=5",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "54",
+        "name": "KFZ-Zulassungsbehörde (Gebäude B)",
+        "address": "Rüdesheimer Straße 119, 64285 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-5-2250",
+    "service_id": "2250",
+    "office_id": "5",
+    "office": "Zulassungsbehörde",
+    "service_name": "Kennzeichenverlust/Umkennzeichnung nach Kennzeichenverlust",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=5",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "54",
+        "name": "KFZ-Zulassungsbehörde (Gebäude B)",
+        "address": "Rüdesheimer Straße 119, 64285 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-5-2251",
+    "service_id": "2251",
+    "office_id": "5",
+    "office": "Zulassungsbehörde",
+    "service_name": "Verlustanzeige Zulassungsbescheinigung Teil II (Fahrzeugbrief)",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=5",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "54",
+        "name": "KFZ-Zulassungsbehörde (Gebäude B)",
+        "address": "Rüdesheimer Straße 119, 64285 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-5-2252",
+    "service_id": "2252",
+    "office_id": "5",
+    "office": "Zulassungsbehörde",
+    "service_name": "Wiederzulassung eines Fahrzeuges auf dieselbe Person/Firma",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=5",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "54",
+        "name": "KFZ-Zulassungsbehörde (Gebäude B)",
+        "address": "Rüdesheimer Straße 119, 64285 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-5-2253",
+    "service_id": "2253",
+    "office_id": "5",
+    "office": "Zulassungsbehörde",
+    "service_name": "Zulassung eines Neufahrzeuges",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=5",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "54",
+        "name": "KFZ-Zulassungsbehörde (Gebäude B)",
+        "address": "Rüdesheimer Straße 119, 64285 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-5-2254",
+    "service_id": "2254",
+    "office_id": "5",
+    "office": "Zulassungsbehörde",
+    "service_name": "Zulassung eines Neufahrzeuges aus dem Ausland (Neuzulassung)",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=5",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "54",
+        "name": "KFZ-Zulassungsbehörde (Gebäude B)",
+        "address": "Rüdesheimer Straße 119, 64285 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-5-2255",
+    "service_id": "2255",
+    "office_id": "5",
+    "office": "Zulassungsbehörde",
+    "service_name": "Zulassung von gebrauchten Fahrzeugen aus einem EU-Land",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=5",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "54",
+        "name": "KFZ-Zulassungsbehörde (Gebäude B)",
+        "address": "Rüdesheimer Straße 119, 64285 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-5-2256",
+    "service_id": "2256",
+    "office_id": "5",
+    "office": "Zulassungsbehörde",
+    "service_name": "Zulassung von gebrauchten Fahrzeugen aus einem Nicht-EU-Land",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=5",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "54",
+        "name": "KFZ-Zulassungsbehörde (Gebäude B)",
+        "address": "Rüdesheimer Straße 119, 64285 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-5-2257",
+    "service_id": "2257",
+    "office_id": "5",
+    "office": "Zulassungsbehörde",
+    "service_name": "Zulassung von gebrauchten Fahrzeugen",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=5",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "54",
+        "name": "KFZ-Zulassungsbehörde (Gebäude B)",
+        "address": "Rüdesheimer Straße 119, 64285 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-5-2258",
+    "service_id": "2258",
+    "office_id": "5",
+    "office": "Zulassungsbehörde",
+    "service_name": "Zulassung eines Wohnmobil (Neuzulassung)",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=5",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "54",
+        "name": "KFZ-Zulassungsbehörde (Gebäude B)",
+        "address": "Rüdesheimer Straße 119, 64285 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-5-2259",
+    "service_id": "2259",
+    "office_id": "5",
+    "office": "Zulassungsbehörde",
+    "service_name": "Kennzeichendiebstahl/Umkennzeichnung bei Diebstahl",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=5",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "54",
+        "name": "KFZ-Zulassungsbehörde (Gebäude B)",
+        "address": "Rüdesheimer Straße 119, 64285 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-5-2260",
+    "service_id": "2260",
+    "office_id": "5",
+    "office": "Zulassungsbehörde",
+    "service_name": "Abholung Zulassungsbescheinigung Teil II nach Aufbietungsverfahren",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=5",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "54",
+        "name": "KFZ-Zulassungsbehörde (Gebäude B)",
+        "address": "Rüdesheimer Straße 119, 64285 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-5-2261",
+    "service_id": "2261",
+    "office_id": "5",
+    "office": "Zulassungsbehörde",
+    "service_name": "Änderung der Fahrzeugpapiere bei Umzug innerhalb von Deutschland mit Kennzeichenmitnahme",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=5",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "54",
+        "name": "KFZ-Zulassungsbehörde (Gebäude B)",
+        "address": "Rüdesheimer Straße 119, 64285 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-5-2262",
+    "service_id": "2262",
+    "office_id": "5",
+    "office": "Zulassungsbehörde",
+    "service_name": "Zulassung auf Taxi/Mietwagen",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=5",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "54",
+        "name": "KFZ-Zulassungsbehörde (Gebäude B)",
+        "address": "Rüdesheimer Straße 119, 64285 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-7-2264",
+    "service_id": "2264",
+    "office_id": "7",
+    "office": "Sicherheitswesen und Bußgeld",
+    "service_name": "Antrag auf Erteilung eines Kleinen Waffenscheins",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=7",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "53",
+        "name": "Bürger- und Ordnungsamt (Luisencenter)",
+        "address": "Luisenplatz 5, 64283 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-7-2266",
+    "service_id": "2266",
+    "office_id": "7",
+    "office": "Sicherheitswesen und Bußgeld",
+    "service_name": "Anzeige des Erwerbs einer Schusswaffe oder eines wesentlichen Waffenteils",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=7",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "53",
+        "name": "Bürger- und Ordnungsamt (Luisencenter)",
+        "address": "Luisenplatz 5, 64283 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-7-2269",
+    "service_id": "2269",
+    "office_id": "7",
+    "office": "Sicherheitswesen und Bußgeld",
+    "service_name": "Anzeige der Überlassung einer Schusswaffe oder eines wesentlichen Waffenteils",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=7",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "53",
+        "name": "Bürger- und Ordnungsamt (Luisencenter)",
+        "address": "Luisenplatz 5, 64283 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-7-2267",
+    "service_id": "2267",
+    "office_id": "7",
+    "office": "Sicherheitswesen und Bußgeld",
+    "service_name": "Antrag auf Erteilung einer Waffenbesitzkarte für Jäger",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=7",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "53",
+        "name": "Bürger- und Ordnungsamt (Luisencenter)",
+        "address": "Luisenplatz 5, 64283 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-7-2263",
+    "service_id": "2263",
+    "office_id": "7",
+    "office": "Sicherheitswesen und Bußgeld",
+    "service_name": "Antrag auf Erteilung einer Waffenbesitzkarte für Sportschützen",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=7",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "53",
+        "name": "Bürger- und Ordnungsamt (Luisencenter)",
+        "address": "Luisenplatz 5, 64283 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-7-2268",
+    "service_id": "2268",
+    "office_id": "7",
+    "office": "Sicherheitswesen und Bußgeld",
+    "service_name": "Antrag auf einen Voreintrag in der Waffenbesitzkarte",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=7",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "53",
+        "name": "Bürger- und Ordnungsamt (Luisencenter)",
+        "address": "Luisenplatz 5, 64283 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-7-2265",
+    "service_id": "2265",
+    "office_id": "7",
+    "office": "Sicherheitswesen und Bußgeld",
+    "service_name": "Antrag auf Erteilung eines Europäischen Feuerwaffenpasses",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=7",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "53",
+        "name": "Bürger- und Ordnungsamt (Luisencenter)",
+        "address": "Luisenplatz 5, 64283 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-7-2279",
+    "service_id": "2279",
+    "office_id": "7",
+    "office": "Sicherheitswesen und Bußgeld",
+    "service_name": "Abholung einer waffenrechtlichen Erlaubnis",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=7",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "53",
+        "name": "Bürger- und Ordnungsamt (Luisencenter)",
+        "address": "Luisenplatz 5, 64283 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-7-2270",
+    "service_id": "2270",
+    "office_id": "7",
+    "office": "Sicherheitswesen und Bußgeld",
+    "service_name": "Antrag auf Erteilung einer Sprengstofferlaubnis gem. § 27 SprengG",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=7",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "53",
+        "name": "Bürger- und Ordnungsamt (Luisencenter)",
+        "address": "Luisenplatz 5, 64283 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-7-2271",
+    "service_id": "2271",
+    "office_id": "7",
+    "office": "Sicherheitswesen und Bußgeld",
+    "service_name": "Antrag auf Erteilung einer Unbedenklichkeitsbescheinigung SprengG",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=7",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "53",
+        "name": "Bürger- und Ordnungsamt (Luisencenter)",
+        "address": "Luisenplatz 5, 64283 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-7-2280",
+    "service_id": "2280",
+    "office_id": "7",
+    "office": "Sicherheitswesen und Bußgeld",
+    "service_name": "Adressänderung Sprengstofferlaubnis gem. § 27 SprengG",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=7",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "53",
+        "name": "Bürger- und Ordnungsamt (Luisencenter)",
+        "address": "Luisenplatz 5, 64283 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-7-2277",
+    "service_id": "2277",
+    "office_id": "7",
+    "office": "Sicherheitswesen und Bußgeld",
+    "service_name": "Antrag auf Erteilung eines Jagdscheins",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=7",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "53",
+        "name": "Bürger- und Ordnungsamt (Luisencenter)",
+        "address": "Luisenplatz 5, 64283 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-7-2278",
+    "service_id": "2278",
+    "office_id": "7",
+    "office": "Sicherheitswesen und Bußgeld",
+    "service_name": "Antrag auf Verlängerung eines Jagdscheins",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=7",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "53",
+        "name": "Bürger- und Ordnungsamt (Luisencenter)",
+        "address": "Luisenplatz 5, 64283 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-7-2281",
+    "service_id": "2281",
+    "office_id": "7",
+    "office": "Sicherheitswesen und Bußgeld",
+    "service_name": "Adressänderung Jagdschein",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=7",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "53",
+        "name": "Bürger- und Ordnungsamt (Luisencenter)",
+        "address": "Luisenplatz 5, 64283 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-7-2274",
+    "service_id": "2274",
+    "office_id": "7",
+    "office": "Sicherheitswesen und Bußgeld",
+    "service_name": "Antrag auf Erteilung eines Fischereischeins",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=7",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "53",
+        "name": "Bürger- und Ordnungsamt (Luisencenter)",
+        "address": "Luisenplatz 5, 64283 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-7-2273",
+    "service_id": "2273",
+    "office_id": "7",
+    "office": "Sicherheitswesen und Bußgeld",
+    "service_name": "Entrichtung Fischereiabgabe für Jugendliche",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=7",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "53",
+        "name": "Bürger- und Ordnungsamt (Luisencenter)",
+        "address": "Luisenplatz 5, 64283 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "tevis-7-2275",
+    "service_id": "2275",
+    "office_id": "7",
+    "office": "Sicherheitswesen und Bußgeld",
+    "service_name": "Antrag auf Verlängerung eines Fischereischeins",
+    "portal_type": "tevis",
+    "url": "https://tevis.ekom21.de/stdar/select2?md=7",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste",
+    "locations": [
+      {
+        "id": "53",
+        "name": "Bürger- und Ordnungsamt (Luisencenter)",
+        "address": "Luisenplatz 5, 64283 Darmstadt"
+      }
+    ]
+  },
+  {
+    "service_slug": "traukalender-708",
+    "service_id": "708",
+    "office_id": "standesamt",
+    "office": "Standesamt",
+    "service_name": "Eheschließung",
+    "portal_type": "traukalender",
+    "locations": [
+      {
+        "id": "708",
+        "name": "Altes Rathaus"
+      }
+    ],
+    "url": "https://standesamt.darmstadt.de/de/Start-155.html?trauort=708",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste"
+  },
+  {
+    "service_slug": "traukalender-729",
+    "service_id": "729",
+    "office_id": "standesamt",
+    "office": "Standesamt",
+    "service_name": "Eheschließung",
+    "portal_type": "traukalender",
+    "locations": [
+      {
+        "id": "729",
+        "name": "Hochzeitsturm"
+      }
+    ],
+    "url": "https://standesamt.darmstadt.de/de/Start-155.html?trauort=729",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste"
+  },
+  {
+    "service_slug": "traukalender-752",
+    "service_id": "752",
+    "office_id": "standesamt",
+    "office": "Standesamt",
+    "service_name": "Eheschließung",
+    "portal_type": "traukalender",
+    "locations": [
+      {
+        "id": "752",
+        "name": "Dianaburg"
+      }
+    ],
+    "url": "https://standesamt.darmstadt.de/de/Start-155.html?trauort=752",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste"
+  },
+  {
+    "service_slug": "traukalender-52035",
+    "service_id": "52035",
+    "office_id": "standesamt",
+    "office": "Standesamt",
+    "service_name": "Eheschließung",
+    "portal_type": "traukalender",
+    "locations": [
+      {
+        "id": "52035",
+        "name": "Rondellsaal im Museum Jagdschloss Kranichstein"
+      }
+    ],
+    "url": "https://standesamt.darmstadt.de/de/Start-155.html?trauort=52035",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste"
+  },
+  {
+    "service_slug": "traukalender-52188",
+    "service_id": "52188",
+    "office_id": "standesamt",
+    "office": "Standesamt",
+    "service_name": "Eheschließung",
+    "portal_type": "traukalender",
+    "locations": [
+      {
+        "id": "52188",
+        "name": "Blauer Salon im Hotel Jagdschloss Kranichstein"
+      }
+    ],
+    "url": "https://standesamt.darmstadt.de/de/Start-155.html?trauort=52188",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste"
+  },
+  {
+    "service_slug": "traukalender-52280",
+    "service_id": "52280",
+    "office_id": "standesamt",
+    "office": "Standesamt",
+    "service_name": "Eheschließung",
+    "portal_type": "traukalender",
+    "locations": [
+      {
+        "id": "52280",
+        "name": "Lilien-Loge im Merck-Stadion am Böllenfalltor"
+      }
+    ],
+    "url": "https://standesamt.darmstadt.de/de/Start-155.html?trauort=52280",
+    "source_url": "https://digitales-rathaus.darmstadt.de/online-dienste"
+  }
+]
