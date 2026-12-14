@@ -48,3 +48,21 @@ python3 scripts/test_termine.py
 | 1 | Unbehandelte Python-Ausnahme. |
 | 2 | Behandelter fataler Fehler, ungültige Argumente oder Abbruch des gesamten Laufs an einer Zugangssperre. |
 | 3 | Snapshot abgeschlossen, mindestens ein Dienst mit Status `error`. |
+
+## Web-Dashboard (GitHub Pages & lokale Vorschau)
+
+Im Repository-Stammverzeichnis lässt sich das Dashboard lokal starten:
+
+```sh
+python3 -m http.server 8080
+```
+
+Anschließend `http://localhost:8080/site/` öffnen. Mit `?source=live` beziehungsweise `?source=local` lässt sich die Datenquelle umschalten.
+
+Die Bereitstellung auf GitHub Pages erfolgt über `.github/workflows/pages.yml`. Einmalig unter *Settings → Pages → Build and deployment → Source* die Option *GitHub Actions* auswählen.
+
+Live-Modus lädt `kpi_summary.json`, `services.json` und `snapshots.jsonl` direkt aus `https://raw.githubusercontent.com/FreDJ1996/darmstadt-kommunaldaten/main/data/termine/`. Dadurch werden Datenänderungen auf `main` ohne erneute Pages-Bereitstellung sichtbar. Falls `raw.githubusercontent.com` nicht erreichbar ist, dienen die mit dem Dashboard veröffentlichten Dateien unter `./data/termine/` als Fallback.
+
+Für jede Datei greift der Fallback unabhängig. Das Dashboard versucht für `services.json` und `snapshots.jsonl` zuerst die Quelle der geladenen `kpi_summary.json`, danach die übrigen zulässigen Quellen. Bei der lokalen Vorschau unter `/site/` gehört auch `../data/termine/` dazu. Die Anzeige „KPI-Quelle“ bezieht sich auf die Zusammenfassung.
+
+„Letzte Messung“ zeigt den jüngsten Beobachtungszeitpunkt (`date_range.max_timestamp_local`), bei null Messungen einen Strich. „Export“ zeigt, wann die Zusammenfassung erstellt wurde (`generated_at_local`).

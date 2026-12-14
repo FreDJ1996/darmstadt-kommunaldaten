@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verwaltungs-KPI Darmstadt – Termin-Erreichbarkeit</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt</a>
+<header><div class="wrap">
+  <nav aria-label="Hauptnavigation"><a class="brand" href="#main"><span aria-hidden="true">▥</span> Darmstadt · Kommunaldaten</a><a href="#dienste">Dienste durchsuchen ↓</a></nav>
+  <h1>Verwaltungs-KPI Darmstadt – <strong>Termin-Erreichbarkeit</strong></h1>
+  <p class="subtitle">Beobachtung der Online-Terminvergabe über das Digitale Rathaus Darmstadt.</p>
+  <div class="meta"><span>Letzte Messung <b id="stand">–</b></span><span>Export <b id="export">–</b></span><span>Läufe <b id="runs">–</b></span><span>Messungen <b id="measurements">–</b></span><span class="source">KPI-Quelle: <b id="source">Daten werden geladen</b></span><a id="switch" href="?source=live">Quelle wechseln</a><a href="https://github.com/FreDJ1996/darmstadt-kommunaldaten">GitHub ↗</a><a id="raw" href="https://raw.githubusercontent.com/FreDJ1996/darmstadt-kommunaldaten/main/data/termine/kpi_summary.json">KPI-JSON ↗</a></div>
+</div></header>
+<main id="main" class="wrap">
+  <noscript>Bitte JavaScript aktivieren, um die Daten zu laden.</noscript>
+  <section><h2>Terminlage im Überblick</h2><div id="kpis" class="cards"></div></section>
+  <section class="panel"><h2>Ämter im Vergleich</h2><p>Wartezeiten in Tagen und Status der aktuellen Dienste. Ein Klick auf das Amt filtert die Dienste-Tabelle.</p>
+    <div class="scroll"><table class="offices"><thead><tr><th>Amt</th><th>Median · Tage</th><th>P90</th><th>0-Termine-Quote¹</th><th>Verfügbar</th><th>Keine Termine</th><th>Ohne Vorschau</th><th>Gesperrt</th><th>Unbemessen</th></tr></thead><tbody id="offices"></tbody></table></div>
+  </section>
+  <div class="charts">
+    <section class="panel"><h2>Tageszeit-Profil</h2><p>Median-Wartezeit in Tagen je Berliner Ortsstunde</p><div id="hourly"></div></section>
+    <section class="panel"><h2>Zeitverlauf</h2><p>Median-Wartezeit in Tagen je Messlauf</p><div id="history" aria-live="polite">Messreihe wird geladen …</div></section>
+  </div>
+  <section class="panel" id="dienste"><h2>Dienste im Detail</h2>
+    <form id="filters"><label>Suche<input id="search" type="search" placeholder="Dienst, Amt, Standort oder Kürzel"></label><label>Amt<select id="office"><option value="">Alle Ämter</option></select></label><label>Status<select id="status"><option value="">Alle Status</option></select></label><button type="reset">Zurücksetzen</button></form>
+    <p id="count" aria-live="polite"></p>
+    <div class="scroll service-scroll" tabindex="0" aria-label="Sortierbare Dienste-Tabelle"><table><thead><tr id="columns"></tr></thead><tbody id="services"></tbody></table></div>
+  </section>
+  <footer><h2>Methodik &amp; Hinweise</h2>
+    <p>TEVIS zeigt je Standort den frühesten Terminvorschlag. „Nächster Termin“ bezeichnet das früheste dieser Daten. Die Zahl freier Termine in 7, 14 oder 30 Tagen bleibt in der Vorschau unbekannt (Felder <code>slots_next_*</code>).</p>
+    <p>Median und P90 berücksichtigen verfügbare Termine mit bekannter Wartezeit. P90 gibt an, innerhalb wie vieler Tage mindestens 90 % dieser Beobachtungen liegen. ¹ Die 0-Termine-Quote bezieht sich auf alle bisherigen Messungen mit Termindatum oder ausdrücklicher Ausbuchungsmeldung.</p>
+    <p>Bei der Fahrerlaubnisbehörde kann die Datumsvorschau fehlen (error). Beim Standesamt endet die Beobachtung vor der Eingabe von Personendaten (blocked). Beide Status bleiben außerhalb der 0-Termine-Quote. Die automatisierten Abrufe erfolgen schonend und ausschließlich lesend.</p>
+  </footer>
+</main></body></html>
