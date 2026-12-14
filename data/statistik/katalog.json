@@ -6,7 +6,7 @@
       "url": "https://www.darmstadt.de/standort/statistik/statistik-aktuell",
       "status": "ok",
       "http_status": 200,
-      "items_found": 27,
+      "items_found": 28,
       "error": null
     },
     {
@@ -249,7 +249,6 @@
       "title": "Statistik aktuell 6-2026 Bevölkerung",
       "category": "Statistik aktuell",
       "all_categories": [
-        "Hauptseite Statistik",
         "Statistik aktuell"
       ],
       "source_page": "https://www.darmstadt.de/standort/statistik/statistik-aktuell",
@@ -257,9 +256,26 @@
       "format": "pdf",
       "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Statistik_aktuell/2026/Statistik_aktuell_6_2026_Bev%C3%B6lkerung.pdf",
       "size_hint": "216 KB",
-      "description": "Statistik aktuell 6-2026 Bevölkerung Neu erschienen",
+      "description": "Statistik aktuell 6-2026 Bevölkerung 216 KB",
       "local_path": "data/statistik/pdfs/Statistik_aktuell_6_2026_Bevölkerung.pdf",
       "download_status": "skipped_existing"
+    },
+    {
+      "id": "statistik-aktuell-07-2026-verkehr-pkw-29e3396f",
+      "title": "Statistik aktuell 7-2026 Verkehr",
+      "category": "Statistik aktuell",
+      "all_categories": [
+        "Hauptseite Statistik",
+        "Statistik aktuell"
+      ],
+      "source_page": "https://www.darmstadt.de/standort/statistik/statistik-aktuell",
+      "year": 2026,
+      "format": "pdf",
+      "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Statistik_aktuell/2026/Statistik_aktuell_07_2026_Verkehr_PKW.pdf",
+      "size_hint": "665 KB",
+      "description": "Statistik aktuell 7-2026 Verkehr Neu erschienen",
+      "local_path": "data/statistik/pdfs/Statistik_aktuell_07_2026_Verkehr_PKW.pdf",
+      "download_status": "downloaded"
     },
     {
       "id": "darmstadt-im-fokus-btw25-internet-2408e3a9",

@@ -19,6 +19,24 @@
   },
   {
     "portal": "opendata_darmstadt",
+    "dataset_id": "verkehrsdaten-im-rohformat-2022",
+    "title": "Verkehrsdaten im Rohformat 2022",
+    "description": "In diesem Datensatz stehen die Verkehrsdaten aus dem Verkehrsleitrechner im Rohformat (Open Traffic Data) für das Jahr 2022 zur Verfügung. Für jede Kreuzung wird ein Ordner als ZIP-Datei der CSV-Dateien bereitgestellt. Die zeitliche Auflösung der...",
+    "tags": "Open Data, Darmstadt, ZIP, Verkehr",
+    "license": "Datenlizenz Deutschland – Namensnennung – Version 2.0 (dl-by-de/2.0)",
+    "url": "https://opendata.darmstadt.de/dataset/verkehrsdaten-im-rohformat-2022"
+  },
+  {
+    "portal": "opendata_darmstadt",
+    "dataset_id": "kreuzungspläne-stadt-darmstadt",
+    "title": "Kreuzungspläne Stadt Darmstadt",
+    "description": "In diesem Datensatz stehen die aktuellen Kreuzungspläne der Lichtsignalanlagen (LSA) im Stadtgebiet Darmstadt zur Verfügung. Der allgemeine Übersichtsplan bietet eine Gesamtübersicht aller LSA mitsamt ihren Kennungen. Die Daten aus den...",
+    "tags": "Open Data, Darmstadt, PDF, CSV, GEOJSON, Verkehr",
+    "license": "Datenlizenz Deutschland – Namensnennung – Version 2.0 (dl-by-de/2.0)",
+    "url": "https://opendata.darmstadt.de/dataset/kreuzungspl%C3%A4ne-stadt-darmstadt"
+  },
+  {
+    "portal": "opendata_darmstadt",
     "dataset_id": "monatliche-niederschlagsmengen-ab-1961",
     "title": "Monatliche Niederschlagsmengen ab 1961",
     "description": "Zeitreihe mit den monatlichen Niederschlagsmengen in mm (=Liter pro Quadratmeter) für Darmstadt. Die Daten beruhen auf Messungen des Deutschen Wetterdienstes und der Stadt Darmstadt. Der Standort der Messstation hat sich im Verlauf der...",
@@ -79,15 +97,6 @@
     "tags": "Open Data, Darmstadt, CSV, JSON, Bevölkerung",
     "license": "Datenlizenz Deutschland – Namensnennung – Version 2.0 (dl-by-de/2.0)",
     "url": "https://opendata.darmstadt.de/dataset/altersstruktur-der-bev%C3%B6lkerung"
-  },
-  {
-    "portal": "opendata_darmstadt",
-    "dataset_id": "verkehrsdaten-im-rohformat-2022",
-    "title": "Verkehrsdaten im Rohformat 2022",
-    "description": "In diesem Datensatz stehen die Verkehrsdaten aus dem Verkehrsleitrechner im Rohformat (Open Traffic Data) für das Jahr 2022 zur Verfügung. Für jede Kreuzung wird ein Ordner als ZIP-Datei der CSV-Dateien bereitgestellt. Die zeitliche Auflösung der...",
-    "tags": "Open Data, Darmstadt, ZIP, Verkehr",
-    "license": "Datenlizenz Deutschland – Namensnennung – Version 2.0 (dl-by-de/2.0)",
-    "url": "https://opendata.darmstadt.de/dataset/verkehrsdaten-im-rohformat-2022"
   },
   {
     "portal": "opendata_darmstadt",
@@ -178,15 +187,6 @@
     "tags": "Open Data, Darmstadt, CSV, JSON, Bevölkerung",
     "license": "Datenlizenz Deutschland – Namensnennung – Version 2.0 (dl-by-de/2.0)",
     "url": "https://opendata.darmstadt.de/dataset/bev%C3%B6lkerungsbestand"
-  },
-  {
-    "portal": "opendata_darmstadt",
-    "dataset_id": "kreuzungspläne-stadt-darmstadt",
-    "title": "Kreuzungspläne Stadt Darmstadt",
-    "description": "In diesem Datensatz stehen die aktuellen Kreuzungspläne der Lichtsignalanlagen (LSA) im Stadtgebiet Darmstadt zur Verfügung. Der allgemeine Übersichtsplan bietet eine Gesamtübersicht aller LSA mitsamt ihren Kennungen. Die Daten aus den...",
-    "tags": "Open Data, Darmstadt, PDF, CSV, GEOJSON, Verkehr",
-    "license": "Datenlizenz Deutschland – Namensnennung – Version 2.0 (dl-by-de/2.0)",
-    "url": "https://opendata.darmstadt.de/dataset/kreuzungspl%C3%A4ne-stadt-darmstadt"
   },
   {
     "portal": "opendata_darmstadt",
@@ -462,10 +462,19 @@
     "portal": "statistik_darmstadt",
     "dataset_id": "statistik-aktuell-6-2026-bevoelkerung-91092635",
     "title": "Statistik aktuell 6-2026 Bevölkerung",
-    "description": "Statistik aktuell 6-2026 Bevölkerung Neu erschienen | Jahr: 2026 | Lokal: data/statistik/pdfs/Statistik_aktuell_6_2026_Bevölkerung.pdf",
+    "description": "Statistik aktuell 6-2026 Bevölkerung 216 KB | Jahr: 2026 | Lokal: data/statistik/pdfs/Statistik_aktuell_6_2026_Bevölkerung.pdf",
     "tags": "Statistik aktuell, PDF, 2026, Bevölkerung",
     "license": "Amtliche Statistik / Wissenschaftsstadt Darmstadt",
     "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Statistik_aktuell/2026/Statistik_aktuell_6_2026_Bev%C3%B6lkerung.pdf"
+  },
+  {
+    "portal": "statistik_darmstadt",
+    "dataset_id": "statistik-aktuell-07-2026-verkehr-pkw-29e3396f",
+    "title": "Statistik aktuell 7-2026 Verkehr",
+    "description": "Statistik aktuell 7-2026 Verkehr Neu erschienen | Jahr: 2026 | Lokal: data/statistik/pdfs/Statistik_aktuell_07_2026_Verkehr_PKW.pdf",
+    "tags": "Statistik aktuell, PDF, 2026, Verkehr",
+    "license": "Amtliche Statistik / Wissenschaftsstadt Darmstadt",
+    "url": "https://www.darmstadt.de/fileadmin/Dateistruktur2024/03_STANDORT/07_Statistik/Statistik_aktuell/2026/Statistik_aktuell_07_2026_Verkehr_PKW.pdf"
   },
   {
     "portal": "statistik_darmstadt",
