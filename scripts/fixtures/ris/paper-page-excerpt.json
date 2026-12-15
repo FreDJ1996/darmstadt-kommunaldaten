@@ -1,0 +1,31 @@
+{
+  "data": [
+    {
+      "id": "https://darmstadt.gremien.info/oparl/paper/20261305100168",
+      "type": "https://schema.oparl.org/1.0/Paper",
+      "reference": "2026/0169",
+      "paperType": "Magistratsvorlage",
+      "date": "2026-05-13"
+    },
+    {
+      "id": "https://darmstadt.gremien.info/oparl/paper/20261905100174",
+      "type": "https://schema.oparl.org/1.0/Paper",
+      "reference": "2026/0175",
+      "paperType": "Magistratsvorlage",
+      "date": "2026-05-19"
+    }
+  ],
+  "pagination": {
+    "totalElements": 20892,
+    "elementsPerPage": 100,
+    "currentPage": 205,
+    "totalPages": 209
+  },
+  "links": {
+    "first": "https://darmstadt.gremien.info/oparl/body/WD/paper/page/1",
+    "prev": "https://darmstadt.gremien.info/oparl/body/WD/paper/page/204",
+    "self": "https://darmstadt.gremien.info/oparl/body/WD/paper/page/205",
+    "next": "https://darmstadt.gremien.info/oparl/body/WD/paper/page/206",
+    "last": "https://darmstadt.gremien.info/oparl/body/WD/paper/page/209"
+  }
+}

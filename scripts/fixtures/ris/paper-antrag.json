@@ -1,0 +1,41 @@
+{
+  "id": "https://darmstadt.gremien.info/oparl/paper/10262605100034",
+  "type": "https://schema.oparl.org/1.0/Paper",
+  "reference": "SV-2026/0035",
+  "name": "Antrag der Fraktion Die Linke & Tierschutzpartei vom 26. Mai 2026\r\nbetr. Verbesserung der Aufenthaltsqualität im Zentrum von Eberstadt Süd durch Schaffung eines \"Dritten Orts\"",
+  "date": "2026-05-26",
+  "paperType": "Antrag",
+  "deleted": false,
+  "consultation": [
+    {
+      "id": "https://darmstadt.gremien.info/oparl/consultation/54957",
+      "type": "https://schema.oparl.org/1.0/Consultation",
+      "agendaItem": "https://darmstadt.gremien.info/oparl/agendaItem/ni_2026-UmweltA-190%7C10262605100034%7C1",
+      "meeting": "https://darmstadt.gremien.info/oparl/meeting/2026-UmweltA-190",
+      "organization": [
+        "https://darmstadt.gremien.info/oparl/organization/UmweltA"
+      ],
+      "authoritative": false
+    },
+    {
+      "id": "https://darmstadt.gremien.info/oparl/consultation/54958",
+      "type": "https://schema.oparl.org/1.0/Consultation",
+      "agendaItem": "https://darmstadt.gremien.info/oparl/agendaItem/ni_2026-SozialA-187%7C10262605100034%7C1",
+      "meeting": "https://darmstadt.gremien.info/oparl/meeting/2026-SozialA-187",
+      "organization": [
+        "https://darmstadt.gremien.info/oparl/organization/SozialA"
+      ],
+      "authoritative": false
+    },
+    {
+      "id": "https://darmstadt.gremien.info/oparl/consultation/54959",
+      "type": "https://schema.oparl.org/1.0/Consultation",
+      "agendaItem": "https://darmstadt.gremien.info/oparl/agendaItem/ni_2026-Stavo-200%7C10262605100034%7C1",
+      "meeting": "https://darmstadt.gremien.info/oparl/meeting/2026-Stavo-200",
+      "organization": [
+        "https://darmstadt.gremien.info/oparl/organization/Stavo"
+      ],
+      "authoritative": false
+    }
+  ]
+}

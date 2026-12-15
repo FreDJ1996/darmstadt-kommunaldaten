@@ -1,0 +1,205 @@
+{
+  "generated_at_utc": "2026-12-15T14:19:04.228541+00:00",
+  "generated_at_local": "2026-12-15T15:19:04.228541+01:00",
+  "run_count": 1,
+  "paper_count": 1669,
+  "date_range": {
+    "min_date": "2021-04-06",
+    "max_date": "2026-11-26",
+    "last_run_local": "2026-12-15T15:14:14.653916+01:00",
+    "last_run_since": "2021-04-01",
+    "last_run_limit": 0,
+    "oldest_last_seen_utc": "2026-12-15T14:14:14.653916+00:00"
+  },
+  "inquiries_overview": {
+    "kleine_anfragen": {
+      "total": 6,
+      "answered_count": 6,
+      "answered_dated_count": 6,
+      "overdue_answered_count": 6,
+      "on_time_rate": 0.0,
+      "median_answer_days": 60.0,
+      "p90_answer_days": 141,
+      "deadline_days": 21,
+      "open_count": 0,
+      "unknown_count": 0,
+      "overdue_open_count": 0
+    },
+    "grosse_anfragen": {
+      "total": 8,
+      "answered_count": 5,
+      "answered_dated_count": 5,
+      "overdue_answered_count": 5,
+      "on_time_rate": 0.0,
+      "median_answer_days": 85,
+      "p90_answer_days": 125,
+      "deadline_days": 28,
+      "open_count": 1,
+      "unknown_count": 2,
+      "overdue_open_count": 1
+    },
+    "by_year": {
+      "2021": {
+        "total": 2,
+        "answered_count": 2,
+        "answered_dated_count": 2,
+        "overdue_answered_count": 2,
+        "on_time_rate": 0.0,
+        "median_answer_days": 76.5,
+        "p90_answer_days": 85
+      },
+      "2022": {
+        "total": 2,
+        "answered_count": 2,
+        "answered_dated_count": 2,
+        "overdue_answered_count": 2,
+        "on_time_rate": 0.0,
+        "median_answer_days": 73.5,
+        "p90_answer_days": 74
+      },
+      "2023": {
+        "total": 5,
+        "answered_count": 4,
+        "answered_dated_count": 4,
+        "overdue_answered_count": 4,
+        "on_time_rate": 0.0,
+        "median_answer_days": 52.5,
+        "p90_answer_days": 141
+      },
+      "2025": {
+        "total": 4,
+        "answered_count": 3,
+        "answered_dated_count": 3,
+        "overdue_answered_count": 3,
+        "on_time_rate": 0.0,
+        "median_answer_days": 124,
+        "p90_answer_days": 125
+      },
+      "2026": {
+        "total": 1,
+        "answered_count": 0,
+        "answered_dated_count": 0,
+        "overdue_answered_count": 0,
+        "on_time_rate": null,
+        "median_answer_days": null,
+        "p90_answer_days": null
+      }
+    },
+    "open_overdue_inquiries": [
+      {
+        "paper_id": "agenda:ni_2026-Stavo-201%7Czt_2%7C1",
+        "reference": "",
+        "title": "Große Anfrage der Fraktion KADA vom 2. Juli 2026 betr. Sachstand Besucherzentrum Osthang/Mathildenhöhe",
+        "paper_type": "Große Anfrage",
+        "category": "grosse_anfrage",
+        "date": "2026-07-02",
+        "web_url": null,
+        "oparl_url": "https://darmstadt.gremien.info/oparl/agendaItem/ni_2026-Stavo-201%7Czt_2%7C1",
+        "originators": [
+          "Fraktion KADA"
+        ],
+        "days_open": 166,
+        "days_overdue": 138
+      }
+    ]
+  },
+  "motions_overview": {
+    "total": 328,
+    "pruefauftraege_total": 18,
+    "antraege_total": 310,
+    "by_motion_status": {
+      "open": 2,
+      "decided_adopted": 70,
+      "decided_rejected": 97,
+      "referred": 0,
+      "reported_done": 0,
+      "withdrawn": 10,
+      "unknown": 149
+    },
+    "with_followup_report_count": 6,
+    "open_motions": [
+      {
+        "paper_id": "10221603100011",
+        "reference": "SV-2022/0012",
+        "title": "Antrag der SPD-Fraktion vom 16. März 2022 betr. Information des Bauausschusses über eingegangene Bauanträge und Bauvoranfragen",
+        "paper_type": "Antrag",
+        "category": "antrag",
+        "date": "2022-03-16",
+        "web_url": null,
+        "oparl_url": "https://darmstadt.gremien.info/oparl/paper/10221603100011",
+        "originators": [
+          "SPD-Fraktion"
+        ],
+        "days_open": 1735,
+        "motion_status": "open",
+        "decision_date": null
+      },
+      {
+        "paper_id": "10222906100041",
+        "reference": "SV-2022/0042",
+        "title": "Antrag der SPD-Fraktion vom 6. Juli 2022 betr. Erwerb einer Software zur besseren Kontrolle von E-Scootern",
+        "paper_type": "Antrag",
+        "category": "pruefauftrag",
+        "date": "2022-06-29",
+        "web_url": null,
+        "oparl_url": "https://darmstadt.gremien.info/oparl/paper/10222906100041",
+        "originators": [
+          "SPD-Fraktion"
+        ],
+        "days_open": 1630,
+        "motion_status": "decided_adopted",
+        "decision_date": "2022-07-21"
+      },
+      {
+        "paper_id": "10242103100013",
+        "reference": "SV-2024/0014",
+        "title": "Prüfantrag der Fraktionen Bü 90/Grüne, CDU und Volt vom 21. März 2024 betr. Transparenz für Ziele der Stadt durch Leistungskennzahlen",
+        "paper_type": "Antrag",
+        "category": "pruefauftrag",
+        "date": "2024-03-21",
+        "web_url": null,
+        "oparl_url": "https://darmstadt.gremien.info/oparl/paper/10242103100013",
+        "originators": [
+          "Fraktionen Bü 90/Grüne, CDU und Volt"
+        ],
+        "days_open": 999,
+        "motion_status": "decided_adopted",
+        "decision_date": "2024-05-02"
+      },
+      {
+        "paper_id": "10251103100005",
+        "reference": "SV-2025/0006",
+        "title": "Prüfantrag der Fraktionen Bü90/Die Grünen, CDU, Volt, SPD und FDP zur Effizienzsteigerung und Kostenreduzierung in der Verwaltung durch Künstliche Intelligenz",
+        "paper_type": "Antrag",
+        "category": "pruefauftrag",
+        "date": "2025-03-11",
+        "web_url": null,
+        "oparl_url": "https://darmstadt.gremien.info/oparl/paper/10251103100005",
+        "originators": [],
+        "days_open": 644,
+        "motion_status": "decided_adopted",
+        "decision_date": "2025-05-08"
+      },
+      {
+        "paper_id": "10252810100043",
+        "reference": "SV-2025/0044",
+        "title": "Antrag der SPD-Fraktion vom 27. Oktober 2025 betr. Mehr Verkehrssicherheit für Schulkinder",
+        "paper_type": "Antrag",
+        "category": "antrag",
+        "date": "2025-10-28",
+        "web_url": null,
+        "oparl_url": "https://darmstadt.gremien.info/oparl/paper/10252810100043",
+        "originators": [
+          "SPD-Fraktion"
+        ],
+        "days_open": 413,
+        "motion_status": "open",
+        "decision_date": null
+      }
+    ],
+    "open_motions_total": 5,
+    "open_or_referred_gt_90d": 5,
+    "open_or_referred_gt_180d": 5,
+    "open_or_referred_gt_365d": 5
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "data": [
+    {
+      "id": "https://darmstadt.gremien.info/oparl/meeting/ni_2026-Stavo-201",
+      "type": "https://schema.oparl.org/1.0/Meeting",
+      "name": "4. Sitzung der Stadtverordnetenversammlung",
+      "start": "2026-08-27T16:00:00+02:00",
+      "organization": [
+        "https://darmstadt.gremien.info/oparl/organization/Stavo"
+      ],
+      "agendaItem": [
+        {
+          "id": "https://darmstadt.gremien.info/oparl/agendaItem/ni_2026-Stavo-201%7Czt_2%7C1",
+          "type": "https://schema.oparl.org/1.0/AgendaItem",
+          "public": true,
+          "number": "24",
+          "name": "Große Anfrage der Fraktion KADA  vom 2. Juli 2026 \r\nbetr. Sachstand Besucherzentrum Osthang/Mathildenhöhe",
+          "meeting": "https://darmstadt.gremien.info/oparl/meeting/ni_2026-Stavo-201",
+          "resolutionFile": {
+            "id": "https://darmstadt.gremien.info/oparl/file/be%7Cni_2026-Stavo-201%7Czt_2%7C1",
+            "type": "https://schema.oparl.org/1.0/File",
+            "name": "Beschluss - Top 24",
+            "date": "2026-09-03",
+            "text": "Punkt 24: Große Anfrage der Fraktion KADA vom 2. Juli 2026  betr. Sachstand Besucherzentrum Osthang/Mathildenhöhe   Die Stadtverordnetenversammlung nimmt die Große Anfrage, deren Beantwortung nicht vorliegt, zur Kenntnis.      \r\n"
+          },
+          "auxiliaryFile": [
+            {
+              "id": "https://darmstadt.gremien.info/oparl/file/stanl%7Cni_2026-Stavo-201%7Czt_2%7C1%7C20260819104813-0_zt_2_1.pdf",
+              "type": "https://schema.oparl.org/1.0/File",
+              "name": "014 Große Anfrage Fraktion KADA Besucherzentrum",
+              "date": "2026-08-19"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "https://darmstadt.gremien.info/oparl/meeting/ni_2025-Stavo-194",
+      "type": "https://schema.oparl.org/1.0/Meeting",
+      "name": "41. Sitzung der Stadtverordnetenversammlung",
+      "start": "2025-12-11T15:00:00+01:00",
+      "organization": [
+        "https://darmstadt.gremien.info/oparl/organization/Stavo"
+      ],
+      "agendaItem": [
+        {
+          "id": "https://darmstadt.gremien.info/oparl/agendaItem/ni_2025-Stavo-194%7Czt_0%7C1",
+          "type": "https://schema.oparl.org/1.0/AgendaItem",
+          "public": true,
+          "number": "15",
+          "name": "Kleine Anfrage der Fraktion Volt vom 08.11.2025 betr. Antragsumsetzung",
+          "meeting": "https://darmstadt.gremien.info/oparl/meeting/ni_2025-Stavo-194",
+          "resolutionFile": {
+            "id": "https://darmstadt.gremien.info/oparl/file/be%7Cni_2025-Stavo-194%7Czt_0%7C1",
+            "type": "https://schema.oparl.org/1.0/File",
+            "name": "Beschluss - Top 15",
+            "date": "2025-12-15",
+            "text": "Punkt 15: Kleine Anfrage der Fraktion Volt vom 08.11.2025 betr. Antragsumsetzung   Die Beantwortung der Kleinen Anfrage wird nach eingehender Diskussion zur Kenntnis genommen.    \r\n"
+          },
+          "auxiliaryFile": [
+            {
+              "id": "https://darmstadt.gremien.info/oparl/file/stanl%7Cni_2025-Stavo-194%7Czt_0%7C1%7C20251203102343-0_zt_0_1.pdf",
+              "type": "https://schema.oparl.org/1.0/File",
+              "name": "Kleine_Anfrage_Volt-vom-08112025-Antragsumsetzung",
+              "date": "2025-12-03"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "https://darmstadt.gremien.info/oparl/meeting/ni_2025-Stavo-193",
+      "type": "https://schema.oparl.org/1.0/Meeting",
+      "name": "40. Sitzung der Stadtverordnetenversammlung",
+      "start": "2025-11-06T16:00:00+01:00",
+      "organization": [
+        "https://darmstadt.gremien.info/oparl/organization/Stavo"
+      ],
+      "agendaItem": [
+        {
+          "id": "https://darmstadt.gremien.info/oparl/agendaItem/ni_2025-Stavo-193%7Czt_3%7C1",
+          "type": "https://schema.oparl.org/1.0/AgendaItem",
+          "public": true,
+          "number": "12",
+          "name": "Große Anfrage der Fraktion Bü 90/Grüne vom 27. Juni 2025 \r\nbetr. Städtische Wirtschaftspolitik",
+          "meeting": "https://darmstadt.gremien.info/oparl/meeting/ni_2025-Stavo-193",
+          "resolutionFile": {
+            "id": "https://darmstadt.gremien.info/oparl/file/be%7Cni_2025-Stavo-193%7Czt_3%7C1",
+            "type": "https://schema.oparl.org/1.0/File",
+            "name": "Beschluss - Top 12",
+            "date": "2025-11-10",
+            "text": "Punkt 12: Große Anfrage der Fraktion Bü 90/Grüne vom 27. Juni 2025  betr. Städtische Wirtschaftspolitik   Die Beantwortung der Großen Anfrage wird nach ausgiebiger Debatte zur Kenntnis genommen.    \r\n"
+          },
+          "auxiliaryFile": [
+            {
+              "id": "https://darmstadt.gremien.info/oparl/file/stanl%7Cni_2025-Stavo-193%7Czt_3%7C1%7C20251029084345-0_zt_3_1.pdf",
+              "type": "https://schema.oparl.org/1.0/File",
+              "name": "Beantwortung Große Anfrage  Grüne - Wirtschaftspolitik I",
+              "date": "2025-10-29"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "links": {
+    "first": "https://darmstadt.gremien.info/oparl/organization/Stavo/meeting/page/1",
+    "self": "https://darmstadt.gremien.info/oparl/organization/Stavo/meeting/page/1",
+    "last": "https://darmstadt.gremien.info/oparl/organization/Stavo/meeting/page/1"
+  },
+  "pagination": {
+    "totalElements": 100,
+    "elementsPerPage": 100,
+    "currentPage": 1,
+    "totalPages": 1
+  }
+}

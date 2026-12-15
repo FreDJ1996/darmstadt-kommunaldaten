@@ -1,0 +1,27 @@
+{
+  "id": "https://darmstadt.gremien.info/oparl/meeting/ni_2026-Stavo-200",
+  "type": "https://schema.oparl.org/1.0/Meeting",
+  "start": "2026-06-18T16:00:00+02:00",
+  "name": "3. Sitzung der Stadtverordnetenversammlung",
+  "organization": [
+    "https://darmstadt.gremien.info/oparl/organization/Stavo"
+  ],
+  "agendaItem": [
+    {
+      "id": "https://darmstadt.gremien.info/oparl/agendaItem/ni_2026-Stavo-200%7C10262605100034%7C1",
+      "type": "https://schema.oparl.org/1.0/AgendaItem",
+      "name": "Antrag der Fraktion Die Linke & Tierschutzpartei vom 26. Mai 2026\r\nbetr. Verbesserung der Aufenthaltsqualität im Zentrum von Eberstadt Süd durch Schaffung eines \"Dritten Orts\"",
+      "number": "38",
+      "public": true,
+      "consultation": "https://darmstadt.gremien.info/oparl/consultation/54959",
+      "meeting": "https://darmstadt.gremien.info/oparl/meeting/ni_2026-Stavo-200",
+      "resolutionFile": {
+        "id": "https://darmstadt.gremien.info/oparl/file/be%7Cni_2026-Stavo-200%7C10262605100034%7C1",
+        "type": "https://schema.oparl.org/1.0/File",
+        "name": "Beschluss - Top 38",
+        "date": "2026-06-23",
+        "text": "Punkt 38: Antrag der Fraktion Die Linke & Tierschutzpartei vom 26. Mai 2026 betr. Verbesserung der Aufenthaltsqualität im Zentrum von Eberstadt Süd durch Schaffung eines  Dritten Orts    (V-Nr. SV-2026/0035)    Gemäß Empfehlung des Fachausschusses wird dem Antrag mit der Prämisse zugestimmt, dass keine Ortsfestlegung vorab festgelegt wird."
+      }
+    }
+  ]
+}

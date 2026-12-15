@@ -1,0 +1,72 @@
+name: Öffentliche RIS-KPIs aktualisieren
+'on':
+  schedule:
+    - cron: '45 5 * * *'
+  workflow_dispatch:
+    inputs:
+      since:
+        description: 'Frühestes Vorlagendatum (JJJJ-MM-TT)'
+        required: false
+        default: '2021-04-01'
+permissions:
+  contents: write
+concurrency:
+  group: ris-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install requests
+      - name: Offline-Tests
+        run: python scripts/test_ris_kpi.py
+      - name: RIS-Snapshot abrufen
+        env:
+          SINCE_INPUT: ${{ inputs.since }}
+        run: |
+          SINCE="${SINCE_INPUT:-2021-04-01}"
+          if ! [[ "$SINCE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
+            echo "since muss das Format JJJJ-MM-TT haben" >&2
+            exit 2
+          fi
+          rc=0
+          python scripts/sync_ris_kpi.py --snapshot --since "$SINCE" || rc=$?
+          if [ "$rc" -ne 0 ]; then
+            printf 'snapshot_exit=%s\n' "$rc" > ris-diagnostic.txt
+            exit "$rc"
+          fi
+      - name: Datenbank und Kennzahlen aufbauen
+        run: python scripts/sync_ris_kpi.py --build-db --export-kpi
+      - name: RIS-Daten veröffentlichen
+        run: |
+          git add -- data/ris/papers_current.json data/ris/runs.jsonl data/ris/kpi_summary.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+users.noreply.github.com'
+          git commit -m 'Öffentliche RIS-KPIs aktualisieren'
+          for attempt in 1 2 3; do
+            if ! git fetch origin "${GITHUB_REF_NAME}"; then continue; fi
+            if ! git rebase "origin/${GITHUB_REF_NAME}"; then
+              git rebase --abort || true
+              exit 1
+            fi
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then exit 0; fi
+          done
+          exit 1
+      - name: RIS-Daten bei Fehler sichern
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ris-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            data/ris/papers_current.json
+            data/ris/runs.jsonl
+            data/ris/kpi_summary.json
+            ris-diagnostic.txt
