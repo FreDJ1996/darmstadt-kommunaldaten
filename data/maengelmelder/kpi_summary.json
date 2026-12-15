@@ -1,0 +1,653 @@
+{
+  "generated_at_utc": "2026-12-14T20:15:51.347975+00:00",
+  "generated_at_local": "2026-12-14T21:15:51.347975+01:00",
+  "run_count": 1,
+  "report_count": 3586,
+  "date_range": {
+    "min_created_date": "2023-01-04",
+    "max_created_date": "2026-12-14",
+    "last_run_local": "2026-12-14T21:00:51.412280+01:00"
+  },
+  "overview": {
+    "open_count": 766,
+    "in_progress_count": 346,
+    "resolved_count": 2239,
+    "other_count": 235,
+    "rejected_count": 0,
+    "resolution_rate": 0.624372559955382,
+    "archived_count": 0,
+    "resolved_undated_count": 2184,
+    "details_fetched_count": 150,
+    "resolution_sample_count": 55,
+    "median_resolution_days": 4.758333333333334,
+    "p90_resolution_days": 11.561805555555555,
+    "open_gt_30d": 990,
+    "open_gt_90d": 821,
+    "open_gt_180d": 600
+  },
+  "by_category": {
+    "Beleuchtung > Beleuchtung": {
+      "open_count": 125,
+      "in_progress_count": 72,
+      "resolved_count": 357,
+      "other_count": 22,
+      "rejected_count": 0,
+      "resolution_rate": 0.6197916666666666,
+      "report_count": 576,
+      "resolution_sample_count": 16,
+      "median_resolution_days": 10.177777777777777,
+      "p90_resolution_days": 12.646527777777777,
+      "open_gt_30d": 185,
+      "open_gt_90d": 178
+    },
+    "Defekte & Störungen > Schäden an öffentlichen Einrichtungen": {
+      "open_count": 36,
+      "in_progress_count": 10,
+      "resolved_count": 42,
+      "other_count": 9,
+      "rejected_count": 0,
+      "resolution_rate": 0.4329896907216495,
+      "report_count": 97,
+      "resolution_sample_count": 1,
+      "median_resolution_days": 4.538194444444445,
+      "p90_resolution_days": 4.538194444444445,
+      "open_gt_30d": 35,
+      "open_gt_90d": 18
+    },
+    "Defekte & Störungen > Störung öffentlicher Uhren": {
+      "open_count": 3,
+      "in_progress_count": 0,
+      "resolved_count": 1,
+      "other_count": 0,
+      "rejected_count": 0,
+      "resolution_rate": 0.25,
+      "report_count": 4,
+      "resolution_sample_count": 0,
+      "median_resolution_days": null,
+      "p90_resolution_days": null,
+      "open_gt_30d": 3,
+      "open_gt_90d": 0
+    },
+    "E-Roller": {
+      "open_count": 3,
+      "in_progress_count": 0,
+      "resolved_count": 0,
+      "other_count": 0,
+      "rejected_count": 0,
+      "resolution_rate": 0.0,
+      "report_count": 3,
+      "resolution_sample_count": 0,
+      "median_resolution_days": null,
+      "p90_resolution_days": null,
+      "open_gt_30d": 2,
+      "open_gt_90d": 2
+    },
+    "Fahrzeuge ohne Zulassung > Fahrzeuge ohne Zulassung": {
+      "open_count": 15,
+      "in_progress_count": 17,
+      "resolved_count": 135,
+      "other_count": 5,
+      "rejected_count": 0,
+      "resolution_rate": 0.7848837209302325,
+      "report_count": 172,
+      "resolution_sample_count": 3,
+      "median_resolution_days": 1.0006944444444446,
+      "p90_resolution_days": 1.0222222222222221,
+      "open_gt_30d": 28,
+      "open_gt_90d": 16
+    },
+    "Gehwegschäden > Kleinere Gehwegschäden": {
+      "open_count": 132,
+      "in_progress_count": 22,
+      "resolved_count": 237,
+      "other_count": 22,
+      "rejected_count": 0,
+      "resolution_rate": 0.5738498789346247,
+      "report_count": 413,
+      "resolution_sample_count": 2,
+      "median_resolution_days": 6.440625,
+      "p90_resolution_days": 10.789583333333333,
+      "open_gt_30d": 135,
+      "open_gt_90d": 123
+    },
+    "Meldungen vom Kompass-Mängelmelder > Meldungen vom Kompass-Mängelmelder": {
+      "open_count": 20,
+      "in_progress_count": 5,
+      "resolved_count": 25,
+      "other_count": 8,
+      "rejected_count": 0,
+      "resolution_rate": 0.43103448275862066,
+      "report_count": 58,
+      "resolution_sample_count": 0,
+      "median_resolution_days": null,
+      "p90_resolution_days": null,
+      "open_gt_30d": 21,
+      "open_gt_90d": 10
+    },
+    "Radverkehr > Defekte Verkehrsschilder und Wegweiser": {
+      "open_count": 28,
+      "in_progress_count": 14,
+      "resolved_count": 40,
+      "other_count": 9,
+      "rejected_count": 0,
+      "resolution_rate": 0.43956043956043955,
+      "report_count": 91,
+      "resolution_sample_count": 0,
+      "median_resolution_days": null,
+      "p90_resolution_days": null,
+      "open_gt_30d": 38,
+      "open_gt_90d": 30
+    },
+    "Radverkehr > Fahrradständer: beschädigt, verschoben oder verschwunden": {
+      "open_count": 6,
+      "in_progress_count": 1,
+      "resolved_count": 11,
+      "other_count": 3,
+      "rejected_count": 0,
+      "resolution_rate": 0.5238095238095238,
+      "report_count": 21,
+      "resolution_sample_count": 0,
+      "median_resolution_days": null,
+      "p90_resolution_days": null,
+      "open_gt_30d": 7,
+      "open_gt_90d": 6
+    },
+    "Radverkehr > Oberflächenschäden": {
+      "open_count": 40,
+      "in_progress_count": 7,
+      "resolved_count": 33,
+      "other_count": 10,
+      "rejected_count": 0,
+      "resolution_rate": 0.36666666666666664,
+      "report_count": 90,
+      "resolution_sample_count": 0,
+      "median_resolution_days": null,
+      "p90_resolution_days": null,
+      "open_gt_30d": 44,
+      "open_gt_90d": 41
+    },
+    "Radverkehr > Scherben, Müll und Äste auf Radwegen": {
+      "open_count": 46,
+      "in_progress_count": 8,
+      "resolved_count": 72,
+      "other_count": 17,
+      "rejected_count": 0,
+      "resolution_rate": 0.5034965034965035,
+      "report_count": 143,
+      "resolution_sample_count": 1,
+      "median_resolution_days": 3.6819444444444445,
+      "p90_resolution_days": 3.6819444444444445,
+      "open_gt_30d": 54,
+      "open_gt_90d": 47
+    },
+    "Radverkehr > Winterdienst auf Radwegen": {
+      "open_count": 1,
+      "in_progress_count": 0,
+      "resolved_count": 10,
+      "other_count": 1,
+      "rejected_count": 0,
+      "resolution_rate": 0.8333333333333334,
+      "report_count": 12,
+      "resolution_sample_count": 0,
+      "median_resolution_days": null,
+      "p90_resolution_days": null,
+      "open_gt_30d": 1,
+      "open_gt_90d": 1
+    },
+    "Sauberkeit & Stadtbild > Entfernung von Graffiti im öffentlichen Raum": {
+      "open_count": 8,
+      "in_progress_count": 4,
+      "resolved_count": 18,
+      "other_count": 7,
+      "rejected_count": 0,
+      "resolution_rate": 0.4864864864864865,
+      "report_count": 37,
+      "resolution_sample_count": 1,
+      "median_resolution_days": 3.8493055555555555,
+      "p90_resolution_days": 3.8493055555555555,
+      "open_gt_30d": 11,
+      "open_gt_90d": 10
+    },
+    "Schrottfahrräder > Schrottfahrräder": {
+      "open_count": 7,
+      "in_progress_count": 7,
+      "resolved_count": 90,
+      "other_count": 15,
+      "rejected_count": 0,
+      "resolution_rate": 0.7563025210084033,
+      "report_count": 119,
+      "resolution_sample_count": 1,
+      "median_resolution_days": 6.823611111111111,
+      "p90_resolution_days": 6.823611111111111,
+      "open_gt_30d": 9,
+      "open_gt_90d": 6
+    },
+    "Spielplätze > Defekte an Spielgeräten": {
+      "open_count": 8,
+      "in_progress_count": 34,
+      "resolved_count": 84,
+      "other_count": 5,
+      "rejected_count": 0,
+      "resolution_rate": 0.6412213740458015,
+      "report_count": 131,
+      "resolution_sample_count": 0,
+      "median_resolution_days": null,
+      "p90_resolution_days": null,
+      "open_gt_30d": 41,
+      "open_gt_90d": 37
+    },
+    "Spielplätze > Müll auf Spielplätzen": {
+      "open_count": 10,
+      "in_progress_count": 7,
+      "resolved_count": 39,
+      "other_count": 2,
+      "rejected_count": 0,
+      "resolution_rate": 0.6724137931034483,
+      "report_count": 58,
+      "resolution_sample_count": 0,
+      "median_resolution_days": null,
+      "p90_resolution_days": null,
+      "open_gt_30d": 16,
+      "open_gt_90d": 14
+    },
+    "Straßenschilder > Ampeln": {
+      "open_count": 8,
+      "in_progress_count": 5,
+      "resolved_count": 95,
+      "other_count": 10,
+      "rejected_count": 0,
+      "resolution_rate": 0.8050847457627118,
+      "report_count": 118,
+      "resolution_sample_count": 1,
+      "median_resolution_days": 3.3270833333333334,
+      "p90_resolution_days": 3.3270833333333334,
+      "open_gt_30d": 6,
+      "open_gt_90d": 4
+    },
+    "Straßenschilder > Straßenschilder": {
+      "open_count": 87,
+      "in_progress_count": 70,
+      "resolved_count": 277,
+      "other_count": 31,
+      "rejected_count": 0,
+      "resolution_rate": 0.5956989247311828,
+      "report_count": 465,
+      "resolution_sample_count": 5,
+      "median_resolution_days": 4.68125,
+      "p90_resolution_days": 9.871527777777779,
+      "open_gt_30d": 140,
+      "open_gt_90d": 113
+    },
+    "Verschmutzungen": {
+      "open_count": 181,
+      "in_progress_count": 62,
+      "resolved_count": 662,
+      "other_count": 58,
+      "rejected_count": 0,
+      "resolution_rate": 0.6874350986500519,
+      "report_count": 963,
+      "resolution_sample_count": 24,
+      "median_resolution_days": 3.729513888888889,
+      "p90_resolution_days": 6.024305555555555,
+      "open_gt_30d": 212,
+      "open_gt_90d": 163
+    },
+    "Überfüllte Mülleimer in öffentlichen Parkanlagen > Überfüllte Mülleimer in öffentlichen Parkanlagen": {
+      "open_count": 2,
+      "in_progress_count": 1,
+      "resolved_count": 11,
+      "other_count": 1,
+      "rejected_count": 0,
+      "resolution_rate": 0.7333333333333333,
+      "report_count": 15,
+      "resolution_sample_count": 0,
+      "median_resolution_days": null,
+      "p90_resolution_days": null,
+      "open_gt_30d": 2,
+      "open_gt_90d": 2
+    }
+  },
+  "by_month": {
+    "2023-01": {
+      "created_count": 11,
+      "resolved_count": 0,
+      "open_still_count": 0
+    },
+    "2023-02": {
+      "created_count": 2,
+      "resolved_count": 0,
+      "open_still_count": 0
+    },
+    "2023-03": {
+      "created_count": 6,
+      "resolved_count": 0,
+      "open_still_count": 6
+    },
+    "2023-04": {
+      "created_count": 5,
+      "resolved_count": 0,
+      "open_still_count": 5
+    },
+    "2023-05": {
+      "created_count": 8,
+      "resolved_count": 0,
+      "open_still_count": 6
+    },
+    "2023-06": {
+      "created_count": 5,
+      "resolved_count": 0,
+      "open_still_count": 4
+    },
+    "2023-07": {
+      "created_count": 4,
+      "resolved_count": 0,
+      "open_still_count": 3
+    },
+    "2023-08": {
+      "created_count": 2,
+      "resolved_count": 0,
+      "open_still_count": 2
+    },
+    "2023-09": {
+      "created_count": 11,
+      "resolved_count": 0,
+      "open_still_count": 10
+    },
+    "2023-10": {
+      "created_count": 4,
+      "resolved_count": 0,
+      "open_still_count": 4
+    },
+    "2023-11": {
+      "created_count": 5,
+      "resolved_count": 0,
+      "open_still_count": 5
+    },
+    "2023-12": {
+      "created_count": 6,
+      "resolved_count": 0,
+      "open_still_count": 5
+    },
+    "2024-01": {
+      "created_count": 21,
+      "resolved_count": 0,
+      "open_still_count": 18
+    },
+    "2024-02": {
+      "created_count": 13,
+      "resolved_count": 0,
+      "open_still_count": 12
+    },
+    "2024-03": {
+      "created_count": 3,
+      "resolved_count": 0,
+      "open_still_count": 3
+    },
+    "2024-04": {
+      "created_count": 8,
+      "resolved_count": 0,
+      "open_still_count": 5
+    },
+    "2024-05": {
+      "created_count": 9,
+      "resolved_count": 0,
+      "open_still_count": 7
+    },
+    "2024-06": {
+      "created_count": 9,
+      "resolved_count": 0,
+      "open_still_count": 7
+    },
+    "2024-07": {
+      "created_count": 4,
+      "resolved_count": 0,
+      "open_still_count": 3
+    },
+    "2024-08": {
+      "created_count": 12,
+      "resolved_count": 0,
+      "open_still_count": 11
+    },
+    "2024-09": {
+      "created_count": 17,
+      "resolved_count": 0,
+      "open_still_count": 11
+    },
+    "2024-10": {
+      "created_count": 21,
+      "resolved_count": 0,
+      "open_still_count": 15
+    },
+    "2024-11": {
+      "created_count": 19,
+      "resolved_count": 0,
+      "open_still_count": 12
+    },
+    "2024-12": {
+      "created_count": 18,
+      "resolved_count": 0,
+      "open_still_count": 13
+    },
+    "2025-01": {
+      "created_count": 22,
+      "resolved_count": 0,
+      "open_still_count": 19
+    },
+    "2025-02": {
+      "created_count": 18,
+      "resolved_count": 0,
+      "open_still_count": 13
+    },
+    "2025-03": {
+      "created_count": 42,
+      "resolved_count": 0,
+      "open_still_count": 31
+    },
+    "2025-04": {
+      "created_count": 27,
+      "resolved_count": 0,
+      "open_still_count": 19
+    },
+    "2025-05": {
+      "created_count": 24,
+      "resolved_count": 0,
+      "open_still_count": 15
+    },
+    "2025-06": {
+      "created_count": 21,
+      "resolved_count": 0,
+      "open_still_count": 16
+    },
+    "2025-07": {
+      "created_count": 30,
+      "resolved_count": 0,
+      "open_still_count": 17
+    },
+    "2025-08": {
+      "created_count": 37,
+      "resolved_count": 0,
+      "open_still_count": 25
+    },
+    "2025-09": {
+      "created_count": 28,
+      "resolved_count": 0,
+      "open_still_count": 19
+    },
+    "2025-10": {
+      "created_count": 51,
+      "resolved_count": 0,
+      "open_still_count": 22
+    },
+    "2025-11": {
+      "created_count": 82,
+      "resolved_count": 0,
+      "open_still_count": 30
+    },
+    "2025-12": {
+      "created_count": 133,
+      "resolved_count": 0,
+      "open_still_count": 23
+    },
+    "2026-01": {
+      "created_count": 218,
+      "resolved_count": 0,
+      "open_still_count": 29
+    },
+    "2026-02": {
+      "created_count": 209,
+      "resolved_count": 0,
+      "open_still_count": 29
+    },
+    "2026-03": {
+      "created_count": 231,
+      "resolved_count": 0,
+      "open_still_count": 30
+    },
+    "2026-04": {
+      "created_count": 250,
+      "resolved_count": 0,
+      "open_still_count": 33
+    },
+    "2026-05": {
+      "created_count": 243,
+      "resolved_count": 0,
+      "open_still_count": 43
+    },
+    "2026-06": {
+      "created_count": 244,
+      "resolved_count": 0,
+      "open_still_count": 35
+    },
+    "2026-07": {
+      "created_count": 226,
+      "resolved_count": 0,
+      "open_still_count": 63
+    },
+    "2026-08": {
+      "created_count": 328,
+      "resolved_count": 0,
+      "open_still_count": 100
+    },
+    "2026-09": {
+      "created_count": 288,
+      "resolved_count": 0,
+      "open_still_count": 82
+    },
+    "2026-10": {
+      "created_count": 264,
+      "resolved_count": 0,
+      "open_still_count": 90
+    },
+    "2026-11": {
+      "created_count": 235,
+      "resolved_count": 3,
+      "open_still_count": 89
+    },
+    "2026-12": {
+      "created_count": 112,
+      "resolved_count": 52,
+      "open_still_count": 73
+    }
+  },
+  "by_district": {
+    "Arheilgen": {
+      "open_count": 33,
+      "in_progress_count": 21,
+      "resolved_count": 97,
+      "other_count": 6,
+      "rejected_count": 0,
+      "resolution_rate": 0.6178343949044586,
+      "report_count": 157,
+      "open_gt_30d": 46,
+      "open_gt_90d": 26
+    },
+    "Bessungen": {
+      "open_count": 40,
+      "in_progress_count": 12,
+      "resolved_count": 85,
+      "other_count": 7,
+      "rejected_count": 0,
+      "resolution_rate": 0.5902777777777778,
+      "report_count": 144,
+      "open_gt_30d": 36,
+      "open_gt_90d": 17
+    },
+    "Eberstadt": {
+      "open_count": 39,
+      "in_progress_count": 14,
+      "resolved_count": 106,
+      "other_count": 9,
+      "rejected_count": 0,
+      "resolution_rate": 0.6309523809523809,
+      "report_count": 168,
+      "open_gt_30d": 43,
+      "open_gt_90d": 29
+    },
+    "Kranichstein": {
+      "open_count": 6,
+      "in_progress_count": 3,
+      "resolved_count": 25,
+      "other_count": 4,
+      "rejected_count": 0,
+      "resolution_rate": 0.6578947368421053,
+      "report_count": 38,
+      "open_gt_30d": 6,
+      "open_gt_90d": 4
+    },
+    "Nord": {
+      "open_count": 35,
+      "in_progress_count": 23,
+      "resolved_count": 139,
+      "other_count": 6,
+      "rejected_count": 0,
+      "resolution_rate": 0.6847290640394089,
+      "report_count": 203,
+      "open_gt_30d": 45,
+      "open_gt_90d": 24
+    },
+    "Ost": {
+      "open_count": 30,
+      "in_progress_count": 11,
+      "resolved_count": 78,
+      "other_count": 11,
+      "rejected_count": 0,
+      "resolution_rate": 0.6,
+      "report_count": 130,
+      "open_gt_30d": 34,
+      "open_gt_90d": 19
+    },
+    "Unbekannt": {
+      "open_count": 539,
+      "in_progress_count": 248,
+      "resolved_count": 1578,
+      "other_count": 183,
+      "rejected_count": 0,
+      "resolution_rate": 0.619309262166405,
+      "report_count": 2548,
+      "open_gt_30d": 733,
+      "open_gt_90d": 677
+    },
+    "West": {
+      "open_count": 38,
+      "in_progress_count": 11,
+      "resolved_count": 107,
+      "other_count": 8,
+      "rejected_count": 0,
+      "resolution_rate": 0.6524390243902439,
+      "report_count": 164,
+      "open_gt_30d": 39,
+      "open_gt_90d": 20
+    },
+    "Wixhausen": {
+      "open_count": 6,
+      "in_progress_count": 3,
+      "resolved_count": 24,
+      "other_count": 1,
+      "rejected_count": 0,
+      "resolution_rate": 0.7058823529411765,
+      "report_count": 34,
+      "open_gt_30d": 8,
+      "open_gt_90d": 5
+    }
+  }
+}

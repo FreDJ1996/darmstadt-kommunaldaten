@@ -11,3 +11,4 @@ __pycache__/
 data/berichte/haushalt/mandari_pdfs/
 data/haushalt.sqlite*
 data/termine.sqlite*
+data/maengelmelder.sqlite*
