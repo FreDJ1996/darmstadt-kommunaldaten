@@ -3,20 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Verwaltungs-KPI Darmstadt – Termin-Erreichbarkeit</title>
+  <title>Verwaltungs-KPI Darmstadt</title>
   <link rel="stylesheet" href="./styles.css">
   <script defer src="./app.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Zum Inhalt</a>
 <header><div class="wrap">
-  <nav aria-label="Hauptnavigation"><a class="brand" href="#main"><span aria-hidden="true">▥</span> Darmstadt · Kommunaldaten</a><a href="#dienste">Dienste durchsuchen ↓</a></nav>
-  <h1>Verwaltungs-KPI Darmstadt – <strong>Termin-Erreichbarkeit</strong></h1>
-  <p class="subtitle">Beobachtung der Online-Terminvergabe über das Digitale Rathaus Darmstadt.</p>
-  <div class="meta"><span>Letzte Messung <b id="stand">–</b></span><span>Export <b id="export">–</b></span><span>Läufe <b id="runs">–</b></span><span>Messungen <b id="measurements">–</b></span><span class="source">KPI-Quelle: <b id="source">Daten werden geladen</b></span><a id="switch" href="?source=live">Quelle wechseln</a><a href="https://github.com/FreDJ1996/darmstadt-kommunaldaten">GitHub ↗</a><a id="raw" href="https://raw.githubusercontent.com/FreDJ1996/darmstadt-kommunaldaten/main/data/termine/kpi_summary.json">KPI-JSON ↗</a></div>
+  <nav aria-label="Hauptnavigation"><a class="brand" href="#main"><span aria-hidden="true">▥</span> Darmstadt · Kommunaldaten</a><a href="https://github.com/FreDJ1996/darmstadt-kommunaldaten">GitHub ↗</a></nav>
+  <h1>Verwaltungs-KPI Darmstadt</h1>
+  <div role="tablist" aria-label="Verwaltungskennzahlen">
+    <button type="button" role="tab" id="termine" aria-selected="true" aria-controls="panel-termine">Termin-Erreichbarkeit</button>
+    <button type="button" role="tab" id="maengelmelder" aria-selected="false" aria-controls="panel-maengelmelder" tabindex="-1">Mängelmelder („DA ist was!“)</button>
+  </div>
 </div></header>
 <main id="main" class="wrap">
   <noscript>Bitte JavaScript aktivieren, um die Daten zu laden.</noscript>
+  <section role="tabpanel" id="panel-termine" aria-labelledby="termine" tabindex="0">
+  <p>Beobachtung der Online-Terminvergabe über das Digitale Rathaus Darmstadt. <a href="#dienste">Dienste durchsuchen ↓</a></p>
+  <div class="meta"><span>Letzte Messung <b id="stand">–</b></span><span>Export <b id="export">–</b></span><span>Läufe <b id="runs">–</b></span><span>Messungen <b id="measurements">–</b></span><span class="source">KPI-Quelle: <b id="source">Daten werden geladen</b></span><a id="switch" href="?source=live">Quelle wechseln</a><a id="raw" aria-disabled="true">KPI-JSON ↗</a></div>
   <section><h2>Terminlage im Überblick</h2><div id="kpis" class="cards"></div></section>
   <section class="panel"><h2>Ämter im Vergleich</h2><p>Wartezeiten in Tagen und Status der aktuellen Dienste. Ein Klick auf das Amt filtert die Dienste-Tabelle.</p>
     <div class="scroll"><table class="offices"><thead><tr><th>Amt</th><th>Median · Tage</th><th>P90</th><th>0-Termine-Quote¹</th><th>Verfügbar</th><th>Keine Termine</th><th>Ohne Vorschau</th><th>Gesperrt</th><th>Unbemessen</th></tr></thead><tbody id="offices"></tbody></table></div>
@@ -35,4 +40,33 @@
     <p>Median und P90 berücksichtigen verfügbare Termine mit bekannter Wartezeit. P90 gibt an, innerhalb wie vieler Tage mindestens 90 % dieser Beobachtungen liegen. ¹ Die 0-Termine-Quote bezieht sich auf alle bisherigen Messungen mit Termindatum oder ausdrücklicher Ausbuchungsmeldung.</p>
     <p>Bei der Fahrerlaubnisbehörde kann die Datumsvorschau fehlen (error). Beim Standesamt endet die Beobachtung vor der Eingabe von Personendaten (blocked). Beide Status bleiben außerhalb der 0-Termine-Quote. Die automatisierten Abrufe erfolgen schonend und ausschließlich lesend.</p>
   </footer>
+  </section>
+  <section role="tabpanel" id="panel-maengelmelder" aria-labelledby="maengelmelder" tabindex="0" hidden>
+    <div class="meta">
+      <span>Letzter Lauf <b id="report-run">–</b></span>
+      <span>Meldezeitraum <b id="report-period">–</b></span>
+      <span>Export <b id="report-export">–</b></span>
+      <span class="source">KPI-Quelle: <b id="report-source">Daten werden geladen</b></span>
+      <a id="report-switch" href="?source=live&amp;tab=maengelmelder#maengelmelder">Quelle wechseln</a>
+      <a id="report-raw" aria-disabled="true">KPI-JSON ↗</a>
+    </div>
+    <section><h2>Mängelmeldungen im Überblick</h2><div class="cards" id="report-kpis" aria-live="polite"></div></section>
+    <section class="panel"><h2>Monatsverlauf</h2>
+      <p>Eingänge und zuletzt als sichtbar geführte offene Meldungen nach Meldemonat, datierte Erledigungen nach Abschlussmonat.</p>
+      <label>Zeitraum<select id="month-range"><option value="12">Letzte 12 Monate</option><option value="24">Letzte 24 Monate</option><option value="all">Alle Monate</option></select></label>
+      <div id="month-chart"></div>
+    </section>
+    <section class="panel"><h2>Stadtteile</h2><p>Meldungen nach Stadtteil, mit Lösungsquote und aktivem Rückstand über 90 Tage.</p><div id="district-chart"></div></section>
+    <section class="panel"><h2>Kategorien</h2>
+      <p>„Offen / In Bearb.“ zeigt beide Status getrennt. Beim Sortieren zählt ihre Summe.</p>
+      <form id="category-filter"><label>Kategorie suchen<input type="search" id="category-search" placeholder="Kategorie suchen…"></label><button type="reset">Zurücksetzen</button></form>
+      <p id="category-count" aria-live="polite"></p>
+      <div class="scroll service-scroll" tabindex="0" aria-label="Sortierbare Kategorien-Tabelle"><table><thead><tr id="category-columns"></tr></thead><tbody id="categories"></tbody></table></div>
+    </section>
+    <footer><h2>Methodik und Datenschutz</h2>
+      <p>Die Lösungsquote bezieht sich auf alle gespeicherten Meldungen. „Zuletzt offen / in Bearbeitung“ summiert die letzten Status „Ungeprüft“ und „In Bearbeitung“. Statuszahlen schließen archivierte Meldungen ein. Für den Rückstand und „Noch offen“ im Monatsverlauf zählen nur offene Meldungen, die zuletzt als im Portal sichtbar geführt wurden (<code>in_portal</code>). Archivierte Meldungen werden separat gezählt (<code>archived_count</code>).</p>
+      <p>Die Detailhistorien werden schrittweise abgerufen. Gelöste Meldungen ohne Abschlussdatum (<code>resolved_undated_count</code>) können dadurch später einem Abschlussmonat zugeordnet werden. Median und P90 beruhen auf gelösten Meldungen mit auswertbarem Anfang und Ende (<code>resolution_sample_count</code>). Der Median teilt diese Stichprobe in zwei Hälften. 90 % wurden spätestens nach der angegebenen P90-Dauer gelöst.</p>
+      <p>Personenbezogene Daten der Meldenden werden weder gespeichert noch veröffentlicht.</p>
+    </footer>
+  </section>
 </main></body></html>

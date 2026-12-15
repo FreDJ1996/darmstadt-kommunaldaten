@@ -69,37 +69,50 @@ nav a {
 }
 
 h1 {
-  font-size:clamp(1.05rem,2vw,1.4rem);
-  font-weight:500;
-  margin:32px 0 8px;
+  font-size:clamp(1.8rem,4vw,3rem);
+  margin:28px 0 20px;
 }
 
-h1 strong {
-  display:block;
-  font-size:clamp(1.9rem,5.3vw,4.7rem);
-  line-height:1.1;
-  letter-spacing:-.055em;
+[role="tablist"] {
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+}
+
+[role="tab"] {
+  color:white;
+  background:transparent;
+  border:1px solid #769791;
+  border-radius:6px 6px 0 0;
+  padding:10px 14px;
+}
+
+[role="tab"][aria-selected="true"] {
+  color:#103b3b;
+  background:#b4e9c9;
+  font-weight:700;
 }
 
 p {
   line-height:1.55;
 }
 
-.subtitle {
-  margin:10px 0 28px;
-  color:#dfede6;
-}
-
 .meta {
-  border-top:1px solid #456463;
+  border-bottom:1px solid var(--line);
+  margin-bottom:22px;
   padding:15px 0;
   font-size:.8rem;
-  color:#deebe6;
+  color:var(--muted);
   gap:10px 18px;
 }
 
+.meta a[aria-disabled="true"] {
+  color:var(--muted);
+  text-decoration:none;
+}
+
 .meta b {
-  color:white;
+  color:var(--ink);
 }
 
 .source,.badge {
@@ -108,6 +121,8 @@ p {
   padding:3px 9px;
   font-weight:630;
 }
+
+.meta .source b {color:white;}
 
 .source {
   background:#24514d;
@@ -221,7 +236,7 @@ button {
   cursor:pointer;
 }
 
-.office-link,#columns button {
+.office-link,.service-scroll th button {
   border:0;
   background:none;
   text-align:left;
@@ -256,16 +271,16 @@ button {
   font-size:11px;
 }
 
-.charts details {
+details {
   margin-top:1rem;
 }
 
-.charts summary {
+summary {
   cursor:pointer;
   color:var(--green);
 }
 
-.charts caption {
+caption {
   padding:.6rem;
   font-weight:650;
 }
@@ -399,3 +414,12 @@ footer p {
   }
 }
 
+
+#month-range {width:auto;}
+#report-kpis {grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));}
+.legend {display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.85rem;}
+.legend span {display:inline-flex;align-items:center;gap:6px;}
+.legend i {width:12px;height:12px;border-radius:2px;}
+.report-chart {display:block;width:100%;height:auto;}
+.report-chart text {font:13px system-ui,sans-serif;fill:var(--ink);}
+#category-filter {max-width:620px;}

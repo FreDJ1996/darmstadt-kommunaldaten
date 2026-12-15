@@ -28,13 +28,80 @@ const statusLabels = new Map(Object.entries({
   ok: 'Verfügbar', no_slots: 'Keine Termine', error: 'Ohne Vorschau (error)',
   blocked: 'Gesperrt (blocked)', unmeasured: 'Unbemessen'
 }));
-const live = 'https://raw.githubusercontent.com/FreDJ1996/darmstadt-kommunaldaten/main/data/termine/';
-const local = ['./data/termine/'];
+const live = 'https://raw.githubusercontent.com/FreDJ1996/darmstadt-kommunaldaten/main/data/';
+const local = ['./data/'];
 const onPages = window.location.hostname.endsWith('.github.io');
-if (!onPages && window.location.pathname.includes('/site/')) local.push('../data/termine/');
+if (!onPages && window.location.pathname.includes('/site/')) local.push('../data/');
 const preference = new URLSearchParams(window.location.search).get('source');
 const liveFirst = preference === 'live' || (preference !== 'local' && onPages);
 const bases = liveFirst ? [live, ...local] : [...local, live];
+const tabs = ['termine', 'maengelmelder'];
+
+function selectTab(selected, updateUrl) {
+  for (const id of tabs) {
+    const active = id === selected;
+    $(id).setAttribute('aria-selected', String(active));
+    $(id).tabIndex = active ? 0 : -1;
+    $('panel-' + id).hidden = !active;
+  }
+  if (updateUrl) {
+    const url = new URL(window.location.href);
+    url.hash = selected;
+    url.searchParams.set('tab', selected);
+    window.history.replaceState(null, '', url);
+  }
+}
+function tabFromUrl() {
+  const url = new URL(window.location.href);
+  const hash = url.hash.slice(1);
+  if (hash === 'dienste') return 'termine';
+  if (tabs.includes(hash)) return hash;
+  return tabs.includes(url.searchParams.get('tab')) ? url.searchParams.get('tab') : 'termine';
+}
+function setSource(tab, base, loaded) {
+  const prefix = tab === 'termine' ? '' : 'report-';
+  const toggle = new URL(window.location.href);
+  toggle.hash = tab;
+  toggle.searchParams.set('tab', tab);
+  toggle.searchParams.set('source', base === live ? 'local' : 'live');
+  $(prefix + 'switch').href = toggle.href;
+  $(prefix + 'switch').textContent = base === live ? 'Lokal laden' : 'Live laden';
+  if (loaded) {
+    const raw = $(prefix + 'raw');
+    raw.href = base + tab + '/kpi_summary.json';
+    raw.removeAttribute('aria-disabled');
+    $(prefix + 'source').textContent = base === live ? 'Live (GitHub main)' : 'Lokal';
+  }
+}
+for (const [index, id] of tabs.entries()) {
+  setSource(id, bases[0], false);
+  const sourceSwitch = $(id === 'termine' ? 'switch' : 'report-switch');
+  sourceSwitch.onclick = event => {
+    const target = new URL(sourceSwitch.href);
+    const current = window.location;
+    if (target.origin === current.origin && target.pathname === current.pathname && target.search === current.search) {
+      event.preventDefault();
+      current.reload();
+    }
+  };
+  $(id).onclick = () => selectTab(id, true);
+  $(id).onkeydown = event => {
+    const targets = {Home: 0, End: tabs.length - 1, ArrowLeft: (index + tabs.length - 1) % tabs.length,
+      ArrowRight: (index + 1) % tabs.length};
+    if (!Object.hasOwn(targets, event.key)) return;
+    event.preventDefault();
+    const next = tabs[targets[event.key]];
+    selectTab(next, true);
+    $(next).focus();
+  };
+}
+function showTabFromUrl() {
+  selectTab(tabFromUrl(), false);
+  if (window.location.hash === '#dienste') $('dienste').scrollIntoView();
+}
+showTabFromUrl();
+window.addEventListener('hashchange', showTabFromUrl);
+
 async function load(file, parse, candidates = bases) {
   for (const base of candidates) {
     try {
@@ -53,6 +120,10 @@ const columns = [
   ['next_available_date', 'Nächster Termin'], ['days_until_next', 'Wartezeit (Tage)'],
   ['median_days_until_next', 'Hist. Median'], ['p90_days_until_next', 'Hist. P90'], ['location', 'Standort']
 ];
+function compareValues(x, y, direction) {
+  if (x == null || y == null) return Number(x == null) - Number(y == null);
+  return direction * (typeof x === 'number' ? x - y : collator.compare(x, y));
+}
 function renderTable() {
   const query = $('search').value.trim().toLocaleLowerCase('de');
   const rows = services.filter(s =>
@@ -61,11 +132,7 @@ function renderTable() {
     [s.service_name, s.office, s.location, s.service_slug].some(v => String(v ?? '').toLocaleLowerCase('de').includes(query))
   );
   const sortValue = s => sortKey === 'status' ? statusLabels.get(s.status) : s[sortKey];
-  rows.sort((a, b) => {
-    const x = sortValue(a), y = sortValue(b);
-    if (x == null || y == null) return Number(x == null) - Number(y == null);
-    return direction * (typeof x === 'number' ? x - y : collator.compare(x, y));
-  });
+  rows.sort((a, b) => compareValues(sortValue(a), sortValue(b), direction));
   const body = document.createDocumentFragment();
   for (const row of rows) {
     const tr = el('tr');
@@ -80,8 +147,11 @@ function renderTable() {
   }
   $('services').replaceChildren(body);
   $('count').textContent = rows.length + ' von ' + services.length + ' Diensten';
+  markSort($('columns'), columns, sortKey, direction);
+}
+function markSort(header, columns, sortKey, direction) {
   columns.forEach(([key], index) => {
-    const th = $('columns').children[index];
+    const th = header.children[index];
     if (key === sortKey) th.setAttribute('aria-sort', direction === 1 ? 'ascending' : 'descending');
     else th.removeAttribute('aria-sort');
     th.firstChild.lastChild.textContent = key === sortKey ? (direction === 1 ? ' ↑' : ' ↓') : ' ↕';
@@ -92,21 +162,24 @@ function option(select, value, label) {
   node.value = value;
   select.append(node);
 }
-function initControls() {
-  for (const [key, label] of statusLabels) option($('status'), key, label);
+function sortHeaders(header, columns, onSort) {
   for (const [key, label] of columns) {
     const th = el('th'), button = el('button', label);
     const arrow = el('span');
     arrow.setAttribute('aria-hidden', 'true');
     button.append(arrow);
-    button.onclick = () => {
-      direction = key === sortKey ? -direction : 1;
-      sortKey = key;
-      renderTable();
-    };
+    button.onclick = () => onSort(key);
     th.append(button);
-    $('columns').append(th);
+    header.append(th);
   }
+}
+function initControls() {
+  for (const [key, label] of statusLabels) option($('status'), key, label);
+  sortHeaders($('columns'), columns, key => {
+    direction = key === sortKey ? -direction : 1;
+    sortKey = key;
+    renderTable();
+  });
   $('filters').oninput = renderTable;
   $('filters').onreset = () => setTimeout(renderTable, 0);
   $('filters').onsubmit = event => event.preventDefault();
@@ -126,10 +199,13 @@ function renderOverview(summary) {
     ['Ohne Vorschau', num(current.error), num(o.error_count) + ' Fehlermessungen insgesamt'],
     ['Gesperrt', num(current.blocked), num(o.blocked_count) + ' gesperrte Messungen insgesamt']
   ];
+  renderCards($('kpis'), items);
+}
+function renderCards(container, items) {
   for (const [label, value, hint] of items) {
     const card = el('article', undefined, 'card');
     card.append(el('h3', label), el('strong', value), el('small', hint));
-    $('kpis').append(card);
+    container.append(card);
   }
 }
 function renderOffices(data) {
@@ -284,18 +360,13 @@ function renderHistory(records) {
   box.append(plot, el('p', num(runs.filter(r => r.value != null).length) + ' von ' + num(runs.length) + ' Läufen mit auswertbarer Wartezeit', 'caption'), table);
 }
 async function start() {
-  const {data: summary, base} = await load('kpi_summary.json', JSON.parse);
+  const {data: summary, base} = await load('termine/kpi_summary.json', JSON.parse);
   const candidates = [base, ...bases.filter(b => b !== base)];
   $('stand').textContent = summary.snapshot_count > 0 ? date(summary.date_range?.max_timestamp_local) : dash;
   $('export').textContent = date(summary.generated_at_local);
   $('runs').textContent = num(summary.run_count);
   $('measurements').textContent = num(summary.snapshot_count);
-  $('raw').href = base + 'kpi_summary.json';
-  $('source').textContent = base === live ? 'Live (GitHub main)' : 'Lokal';
-  const toggle = new URL(window.location.href);
-  toggle.searchParams.set('source', base === live ? 'local' : 'live');
-  $('switch').href = toggle.href;
-  $('switch').textContent = base === live ? 'Lokal laden' : 'Live laden';
+  setSource('termine', base, true);
   const byService = Object.entries(summary.by_service ?? {});
   function updateServices(metadata) {
     services = byService.map(([slug, values]) => {
@@ -312,12 +383,12 @@ async function start() {
   updateServices(new Map());
   renderOverview(summary);
   renderHours(summary.hourly_profile ?? {});
-  const catalog = load('services.json', body => {
+  const catalog = load('termine/services.json', body => {
     const rows = JSON.parse(body);
     return new Map(rows.map(row => [row.service_slug, row]));
   }, candidates).then(({data}) => updateServices(data)).catch(() => {});
   try {
-    const {data, base: historyBase} = await load('snapshots.jsonl',
+    const {data, base: historyBase} = await load('termine/snapshots.jsonl',
       body => parseHistory(body, summary.snapshot_count > 0 || summary.run_count > 0), candidates);
     renderHistory(data.records);
     if (data.skippedLines > 0) $('history').append(el('p',
@@ -331,4 +402,168 @@ async function start() {
 start().catch(() => {
   $('source').textContent = 'Daten nicht verfügbar';
   $('history').textContent = 'Die KPI-Zusammenfassung konnte nicht geladen werden. Bitte die Datenquelle prüfen oder die Seite erneut laden.';
+});
+
+const decimal = value => Number.isFinite(value)
+  ? value.toLocaleString('de-DE', {minimumFractionDigits: 1, maximumFractionDigits: 1}) : dash;
+function openCount(row) {
+  return Number.isFinite(row.open_count) && Number.isFinite(row.in_progress_count)
+    ? row.open_count + row.in_progress_count : null;
+}
+function reportOverview(summary) {
+  const o = summary.overview ?? {};
+  const status = [num(o.open_count) + ' ungeprüft', num(o.in_progress_count) + ' in Bearbeitung'];
+  for (const [key, label] of [['other_count', 'sonstige'], ['rejected_count', 'abgelehnt'], ['archived_count', 'archiviert']]) {
+    if (o[key] > 0) status.push(num(o[key]) + ' ' + label);
+  }
+  if (o.archived_count > 0) status.push('inkl. Archiv');
+  if (o.archived_count === 0) status.push('alle im Portal sichtbar');
+  const sample = num(o.resolution_sample_count) + ' von ' + num(o.resolved_count) + ' gelösten Meldungen mit auswertbarer Dauer. '
+    + num(o.details_fetched_count) + ' Meldungen mit Detaildaten, ' + num(o.resolved_undated_count) + ' gelöste Meldungen ohne Abschlussdatum im Backfill.';
+  renderCards($('report-kpis'), [
+    ['Meldungen gesamt', num(summary.report_count), num(o.resolved_count) + ' gelöst'],
+    ['Lösungsquote', percent(o.resolution_rate), 'Anteil gelöster Meldungen am Gesamtbestand'],
+    ['Zuletzt offen / in Bearbeitung', num(openCount(o)), status.join(' · ')],
+    ['Aktiver Rückstand', num(o.open_gt_30d) + ' > 30 Tage', num(o.open_gt_90d) + ' > 90 Tage · ' + num(o.open_gt_180d) + ' > 180 Tage'],
+    ['Bearbeitungsdauer', decimal(o.median_resolution_days) + ' Tage', 'Median · P90 ' + decimal(o.p90_resolution_days) + ' Tage. ' + sample]
+  ]);
+}
+
+const monthSeries = [
+  ['created_count', 'Eingang', '#17695f'],
+  ['open_still_count', 'Noch offen', '#b06318'],
+  ['resolved_count', 'Datierte Erledigungen', '#5267a0']
+];
+function chartArea(label, width, height) {
+  const scroll = el('div', undefined, 'scroll');
+  const plot = svg('svg', {class: 'report-chart', viewBox: '0 0 ' + width + ' ' + height,
+    role: 'img', 'aria-label': label});
+  plot.style.minWidth = width + 'px';
+  plot.style.maxWidth = width + 'px';
+  scroll.append(plot);
+  return {scroll, plot};
+}
+function monthNumber(month) {
+  const [year, part] = month.split('-').map(Number);
+  return year * 12 + part - 1;
+}
+function renderMonths(data, lastRun) {
+  const all = Object.entries(data).sort(([a], [b]) => collator.compare(a, b));
+  const end = lastRun?.slice(0, 7) ?? all.at(-1)?.[0];
+  const range = $('month-range').value;
+  const rows = all.filter(([month]) => range === 'all' ||
+    (monthNumber(month) <= monthNumber(end) && monthNumber(month) > monthNumber(end) - Number(range)));
+  if (!rows.length) {
+    $('month-chart').replaceChildren(el('p', 'Keine Monatsdaten im gewählten Zeitraum.', 'empty'));
+    return;
+  }
+  const width = Math.max(400, 50 + rows.length * 52);
+  const {scroll, plot} = chartArea('Monatliche Meldungen und Erledigungen', width, 188);
+  const max = rows.reduce((m, [, row]) => Math.max(m, ...monthSeries.map(([key]) => row[key] ?? 0)), 1);
+  for (const [y, tick] of [[22, max], [150, 0]]) {
+    plot.append(svg('line', {x1: 40, x2: width, y1: y, y2: y, stroke: '#c4d1cb'}),
+      svg('text', {x: 34, y: y + 4, 'text-anchor': 'end'}, num(tick)));
+  }
+  rows.forEach(([month, row], index) => {
+    const x = 44 + 52 * index;
+    monthSeries.forEach(([key, label, color], i) => {
+      const height = 128 * (row[key] ?? 0) / max;
+      const group = svg('g', {});
+      group.append(svg('title', {}, month + ' · ' + label + ' · ' + num(row[key])),
+        svg('rect', {x: x + i * 14, y: 22, height: 128, width: 13, fill: 'transparent'}),
+        svg('rect', {x: x + i * 14, y: 150 - height, width: 12, height, fill: color}));
+      if (row[key] == null) group.append(svg('text', {x: x + i * 14, y: 147}, dash));
+      plot.append(group);
+    });
+    plot.append(svg('text', {x: x + 17, y: 175, 'text-anchor': 'middle'}, month.slice(5) + '/' + month.slice(2, 4)));
+  });
+  const legend = el('p', undefined, 'legend');
+  for (const [, label, color] of monthSeries) {
+    const item = el('span'), swatch = el('i');
+    swatch.style.backgroundColor = color;
+    item.append(swatch, label);
+    legend.append(item);
+  }
+  $('month-chart').replaceChildren(legend, scroll, valueTable('Monatsverlauf',
+    ['Monat', ...monthSeries.map(([, label]) => label)],
+    rows.map(([month, row]) => [month, ...monthSeries.map(([key]) => num(row[key]))])));
+}
+function renderDistricts(data) {
+  const rows = Object.entries(data).sort(([a, x], [b, y]) =>
+    compareValues(x.report_count, y.report_count, -1) || collator.compare(a, b));
+  if (!rows.length) {
+    $('district-chart').replaceChildren(el('p', 'Keine Stadtteildaten vorhanden.', 'empty'));
+    return;
+  }
+  const {scroll, plot} = chartArea('Meldungen, Lösungsquote und aktiver Rückstand je Stadtteil', 700, 40 + rows.length * 30);
+  const headers = ['Stadtteil', 'Meldungen', 'Lösungsquote', '> 90 Tage'];
+  [8, 205, 494, 605].forEach((x, i) => plot.append(svg('text', {x, y: 18, 'font-weight': 700}, headers[i])));
+  const max = Math.max(1, ...rows.map(([, row]) => row.report_count ?? 0));
+  const values = rows.map(([district, row], index) => {
+    const y = 44 + index * 30;
+    const cells = [district, num(row.report_count), percent(row.resolution_rate), num(row.open_gt_90d)];
+    const bar = svg('rect', {x: 205, y: y - 12, height: 15, width: 200 * (row.report_count ?? 0) / max,
+      fill: district === 'Unbekannt' ? '#717979' : '#237f72'});
+    bar.append(svg('title', {}, district + ' · ' + cells[1] + ' Meldungen'));
+    plot.append(bar);
+    [8, 415, 494, 605].forEach((x, i) => plot.append(svg('text', {x, y}, cells[i])));
+    return cells;
+  });
+  $('district-chart').replaceChildren(scroll, valueTable('Stadtteile', headers, values));
+}
+function initCategories(data) {
+  const fields = [['name', 'Kategorie'], ['report_count', 'Meldungen'], ['active', 'Offen / In Bearb.'],
+    ['resolved_count', 'Gelöst'], ['resolution_rate', 'Lösungsquote'], ['open_gt_30d', '> 30 Tage'],
+    ['open_gt_90d', '> 90 Tage'], ['median_resolution_days', 'Median (Tage)'],
+    ['p90_resolution_days', 'P90 (Tage)'], ['resolution_sample_count', 'Stichprobe']];
+  const all = Object.entries(data).map(([name, row]) => ({...row, name, active: openCount(row)}));
+  let key = 'report_count', order = -1;
+  function render() {
+    const query = $('category-search').value.trim().toLocaleLowerCase('de');
+    const rows = all.filter(row => row.name.toLocaleLowerCase('de').includes(query))
+      .sort((a, b) => compareValues(a[key], b[key], order) || collator.compare(a.name, b.name));
+    const body = document.createDocumentFragment();
+    for (const row of rows) {
+      const tr = el('tr');
+      for (const [field] of fields) {
+        let value = num(row[field]);
+        if (field === 'name') value = row.name;
+        if (field === 'active') value = num(row.open_count) + ' / ' + num(row.in_progress_count);
+        if (field === 'resolution_rate') value = percent(row[field]);
+        if (field.endsWith('_days')) value = decimal(row[field]);
+        tr.append(el('td', value));
+      }
+      body.append(tr);
+    }
+    $('categories').replaceChildren(body);
+    $('category-count').textContent = num(rows.length) + ' von ' + num(all.length) + ' Kategorien';
+    markSort($('category-columns'), fields, key, order);
+  }
+  sortHeaders($('category-columns'), fields, field => {
+    order = key === field ? -order : field === 'name' ? 1 : -1;
+    key = field;
+    render();
+  });
+  $('category-filter').oninput = render;
+  $('category-filter').onreset = () => setTimeout(render, 0);
+  $('category-filter').onsubmit = event => event.preventDefault();
+  render();
+}
+async function startReports() {
+  const {data, base} = await load('maengelmelder/kpi_summary.json', JSON.parse);
+  const range = data.date_range ?? {};
+  $('report-run').textContent = date(range.last_run_local);
+  $('report-period').textContent = date(range.min_created_date, fmtDate) + ' bis ' + date(range.max_created_date, fmtDate);
+  $('report-export').textContent = date(data.generated_at_local);
+  setSource('maengelmelder', base, true);
+  reportOverview(data);
+  const updateMonths = () => renderMonths(data.by_month ?? {}, range.last_run_local);
+  $('month-range').onchange = updateMonths;
+  updateMonths();
+  renderDistricts(data.by_district ?? {});
+  initCategories(data.by_category ?? {});
+}
+startReports().catch(() => {
+  $('report-source').textContent = 'Daten nicht verfügbar';
+  $('report-kpis').replaceChildren(el('p', 'Die Mängelmelder-Kennzahlen konnten nicht geladen werden. Bitte die Datenquelle prüfen oder die Seite erneut laden.', 'empty'));
 });

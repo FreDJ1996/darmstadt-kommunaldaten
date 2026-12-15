@@ -1,9 +1,18 @@
 name: Dashboard auf GitHub Pages bereitstellen
 
-on:
+"on":
   push:
     branches: [main]
-    paths: ['site/**', '.github/workflows/pages.yml']
+    paths:
+      - 'site/**'
+      - '.github/workflows/pages.yml'
+      - 'data/termine/kpi_summary.json'
+      - 'data/maengelmelder/kpi_summary.json'
+  workflow_run:
+    workflows:
+      - 'Öffentliche Verwaltungstermine aktualisieren'
+      - 'Öffentlichen Mängelmelder aktualisieren'
+    types: [completed]
   workflow_dispatch:
 
 concurrency:
@@ -12,6 +21,7 @@ concurrency:
 
 jobs:
   build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     permissions:
       contents: read
       pages: read
@@ -28,6 +38,10 @@ jobs:
             cp data/termine/snapshots.jsonl _site/data/termine/
           else
             touch _site/data/termine/snapshots.jsonl
+          fi
+          if [ -f data/maengelmelder/kpi_summary.json ]; then
+            mkdir -p _site/data/maengelmelder
+            cp data/maengelmelder/kpi_summary.json _site/data/maengelmelder/
           fi
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
