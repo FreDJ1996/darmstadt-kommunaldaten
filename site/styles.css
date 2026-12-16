@@ -434,3 +434,5 @@ footer p {
 .ris-note p {margin:.3rem 0 0;}
 #ris-kpis {grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));}
 #ris-kpis small {line-height:1.55;}
+#presse-kpis {grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));}
+#presse-kpis small {line-height:1.55;}

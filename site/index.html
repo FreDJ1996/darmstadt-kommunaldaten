@@ -16,6 +16,7 @@
     <button type="button" role="tab" id="termine" aria-selected="true" aria-controls="panel-termine">Termin-Erreichbarkeit</button>
     <button type="button" role="tab" id="maengelmelder" aria-selected="false" aria-controls="panel-maengelmelder" tabindex="-1">Mängelmelder („DA ist was!“)</button>
     <button type="button" role="tab" id="tab-ris" aria-selected="false" aria-controls="panel-ris" tabindex="-1">RIS / Stavo</button>
+    <button type="button" role="tab" id="tab-presse" aria-selected="false" aria-controls="panel-presse" tabindex="-1">Presseportal</button>
   </div>
 </div></header>
 <main id="main" class="wrap">
@@ -99,6 +100,26 @@
       <p>Die Antwortfrist beträgt für Kleine Anfragen 21 Tage (§ 23 GO Stavo) und für Große Anfragen 28 Tage (§ 21 GO Stavo). Für dringliche Große Anfragen nach § 22 verwendet die Auswertung ebenfalls 28 Tage als Vergleichswert. Die Fristquote gibt den Anteil fristgerechter Antworten unter den datierten Antworten an.</p>
       <p>Ist eine Kenntnisnahme ohne Antwortdatum dokumentiert, verwendet die Auswertung das Sitzungsdatum, ersatzweise das Datum des Beschlussdokuments. Wegen der lückenhaften Abdeckung laufender Anfragen lassen sich die gemessenen Antwortzeiten nur auf den veröffentlichten Bestand beziehen.</p>
       <p>Nach § 19 Abs. 3 GO Stavo müssen Anträge in geschäftsordnungsmäßiger Behandlung erneut auf die Tagesordnung der Stadtverordnetenversammlung, wenn sie nach drei Monaten noch unerledigt sind. Das Alter einer Vorlage allein ersetzt keine rechtliche Prüfung im Einzelfall. § 50 Abs. 3 HGO regelt die Unterrichtungspflicht des Magistrats. Der Rückstand umfasst offene und verwiesene Vorlagen sowie angenommene Prüfaufträge ohne verknüpften Folgebericht. Kontaktangaben in Titeln und Bezeichnungen werden vor der Speicherung redigiert.</p>
+    </footer>
+  </section>
+  <section role="tabpanel" id="panel-presse" aria-labelledby="tab-presse" tabindex="0" hidden>
+    <div class="meta">
+      <span>Letzter Lauf <b id="presse-run">–</b></span><span>Zeitraum <b id="presse-period">–</b></span>
+      <span>Export <b id="presse-export">–</b></span><span class="source">KPI-Quelle: <b id="presse-source">Daten werden geladen</b></span>
+      <a id="presse-switch" href="?source=live&amp;tab=presse#presse">Quelle wechseln</a><a id="presse-raw" aria-disabled="true">KPI-JSON ↗</a>
+    </div>
+    <section><h2>Presseportal im Überblick</h2><div class="cards" id="presse-kpis" aria-live="polite"></div></section>
+    <div class="charts">
+      <section class="panel"><h2>Personen im Vergleich</h2><p>Nennungen, wörtliche Zitate und Exklusiv-Artikel im erfassten Bestand.</p><div id="presse-persons-chart"></div></section>
+      <section class="panel"><h2>Monatsverlauf</h2><p>Artikel mit OB-Nennung im Vergleich zu Artikeln mit übrigen Dezernent:innen.</p><div id="presse-months-chart"></div></section>
+    </div>
+    <section class="panel"><h2>Alle erfassten Dezernent:innen &amp; OB</h2>
+      <div class="scroll service-scroll" tabindex="0" aria-label="Sortierbare Personen-Tabelle"><table><thead><tr id="presse-columns"></tr></thead><tbody id="presse-persons"></tbody></table></div>
+    </section>
+    <footer><h2>Methodik &amp; Hinweise</h2>
+      <p>Ausgewertet werden öffentliche Meldungen im Presseportal der Wissenschaftsstadt Darmstadt (<code>darmstadt.de/presseportal/pressemitteilungen</code>). Gezählt werden Namensnennungen (inkl. Amtstitel) sowie unmittelbar dem Zitat zugeordnete wörtliche Reden (<code>quoted</code>).</p>
+      <p>Ein Artikel kann sowohl den Oberbürgermeister als auch weitere Dezernent:innen nennen (Schnittmenge). Der Datenbestand wird inkrementell bis mindestens <code>2023-01-01</code> zurück aufgebaut; die Laufzeitbegrenzung (<code>max_articles</code>) steuert den schrittweisen Backfill.</p>
+      <p>Strikte Namens- und Titelprüfungen verhindern Verwechslungen (z. B. Stadtverordnetenvorsteher Yücel Akdeniz vs. Bürgermeisterin Barbara Akdeniz). Hinweis: Der behördeninterne Pressespiegel (Medienspiegel) ist nicht Teil dieses öffentlichen Feeds.</p>
     </footer>
   </section>
 </main></body></html>
