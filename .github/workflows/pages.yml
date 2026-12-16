@@ -8,10 +8,13 @@ name: Dashboard auf GitHub Pages bereitstellen
       - '.github/workflows/pages.yml'
       - 'data/termine/kpi_summary.json'
       - 'data/maengelmelder/kpi_summary.json'
+      - 'data/ris/kpi_summary.json'
   workflow_run:
+    branches: [main]
     workflows:
       - 'Öffentliche Verwaltungstermine aktualisieren'
       - 'Öffentlichen Mängelmelder aktualisieren'
+      - 'Öffentliche RIS-KPIs aktualisieren'
     types: [completed]
   workflow_dispatch:
 
@@ -42,6 +45,10 @@ jobs:
           if [ -f data/maengelmelder/kpi_summary.json ]; then
             mkdir -p _site/data/maengelmelder
             cp data/maengelmelder/kpi_summary.json _site/data/maengelmelder/
+          fi
+          if [ -f data/ris/kpi_summary.json ]; then
+            mkdir -p _site/data/ris
+            cp data/ris/kpi_summary.json _site/data/ris/
           fi
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3

@@ -1,5 +1,7 @@
 # Öffentliche RIS-Kennzahlen
 
+Der Tab **RIS / Stavo** im GitHub-Pages-Dashboard ist über `#ris` direkt erreichbar. Er zeigt Antwortzeiten, Fristquoten und den Bearbeitungsstand der veröffentlichten Vorlagen. Die offenen Anträge und Prüfaufträge lassen sich nach Status, Typ und Suchbegriff filtern. [Dashboard öffnen](https://fredj1996.github.io/darmstadt-kommunaldaten/#ris) · [Lokale Ansicht](http://localhost:8080/site/#ris)
+
 ## Ziel und Rechtsgrundlagen
 
 Die Kennzahlen beschreiben öffentlich im Ratsinformationssystem (RIS) erkennbare Antworten auf Anfragen sowie den dokumentierten Stand von Anträgen und Prüfaufträgen. Sie bilden keine internen Verwaltungsvorgänge ab.
@@ -12,7 +14,9 @@ Nach § 19 Abs. 3 GO Stavo müssen Anträge, die in geschäftsordnungsmäßige B
 
 Quelle ist die öffentliche OParl-Schnittstelle unter [`darmstadt.gremien.info/oparl`](https://darmstadt.gremien.info/oparl), insbesondere `/body/WD/paper` und `/organization/Stavo/meeting`. Abgerufen werden veröffentlichte Vorlagen und öffentliche Tagesordnungspunkte der Stadtverordnetenversammlung.
 
-Messbar sind nur über OParl veröffentlichte Vorlagen und öffentliche Stavo-Tagesordnungspunkte, zu denen Antwort oder Kenntnisnahme erkennbar dokumentiert ist. Kleine Anfragen, die nicht auf die Stavo-Tagesordnung gelangen, können im OParl fehlen. Bei einer Kenntnisnahme ohne belastbares Antwortdatum verwendet `consultation_meeting` das Sitzungsdatum als Proxy für die Kenntnisnahme. Fehlt ein gültiges Sitzungsdatum, dient das Datum des Beschlussdokuments als Ersatz. Zeitstempel rechnet die Funktion `day()` vor der Datumsbestimmung in die Zeitzone `Europe/Berlin` um. Reine Kalenderdaten bleiben erhalten. Ein fehlender Nachweis belegt daher nicht, dass keine Antwort oder Behandlung stattgefunden hat.
+Alle über OParl abgerufenen Anfragen fließen in die Gesamtzahlen ein; für Antwortzeiten und Fristquoten zählen datierte Antworten. Im Darmstädter OParl-Bestand fehlen laufende Anfragen weitgehend. Unter `/body/WD/paper` erscheinen Vorlagen teils mehrfach auf derselben Ergebnisseite. Die Anfragen-Kennzahlen spiegeln daher nur die über OParl veröffentlichten Vorgänge wider.
+
+Bei einer Kenntnisnahme ohne belastbares Antwortdatum verwendet `consultation_meeting` das Sitzungsdatum als Proxy für die Kenntnisnahme. Fehlt ein gültiges Sitzungsdatum, dient das Datum des Beschlussdokuments als Ersatz. Zeitstempel rechnet die Funktion `day()` vor der Datumsbestimmung in die Zeitzone `Europe/Berlin` um. Reine Kalenderdaten bleiben erhalten. Ein fehlender Nachweis belegt daher nicht, dass keine Antwort oder Behandlung stattgefunden hat.
 
 Kontaktangaben in Titeln und Bezeichnungen werden vor der Speicherung vollständig durch `[redigiert]` ersetzt. Personenbezogene Kontaktdaten werden nicht als KPI-Merkmal ausgewertet.
 

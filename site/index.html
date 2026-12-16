@@ -15,6 +15,7 @@
   <div role="tablist" aria-label="Verwaltungskennzahlen">
     <button type="button" role="tab" id="termine" aria-selected="true" aria-controls="panel-termine">Termin-Erreichbarkeit</button>
     <button type="button" role="tab" id="maengelmelder" aria-selected="false" aria-controls="panel-maengelmelder" tabindex="-1">Mängelmelder („DA ist was!“)</button>
+    <button type="button" role="tab" id="tab-ris" aria-selected="false" aria-controls="panel-ris" tabindex="-1">RIS / Stavo</button>
   </div>
 </div></header>
 <main id="main" class="wrap">
@@ -67,6 +68,37 @@
       <p>Die Lösungsquote bezieht sich auf alle gespeicherten Meldungen. „Zuletzt offen / in Bearbeitung“ summiert die letzten Status „Ungeprüft“ und „In Bearbeitung“. Statuszahlen schließen archivierte Meldungen ein. Für den Rückstand und „Noch offen“ im Monatsverlauf zählen nur offene Meldungen, die zuletzt als im Portal sichtbar geführt wurden (<code>in_portal</code>). Archivierte Meldungen werden separat gezählt (<code>archived_count</code>).</p>
       <p>Die Detailhistorien werden schrittweise abgerufen. Gelöste Meldungen ohne Abschlussdatum (<code>resolved_undated_count</code>) können dadurch später einem Abschlussmonat zugeordnet werden. Median und P90 beruhen auf gelösten Meldungen mit auswertbarem Anfang und Ende (<code>resolution_sample_count</code>). Der Median teilt diese Stichprobe in zwei Hälften. 90 % wurden spätestens nach der angegebenen P90-Dauer gelöst.</p>
       <p>Personenbezogene Daten der Meldenden werden weder gespeichert noch veröffentlicht.</p>
+    </footer>
+  </section>
+  <section role="tabpanel" id="panel-ris" aria-labelledby="tab-ris" tabindex="0" hidden>
+    <div class="meta">
+      <span>Letzter Lauf <b id="ris-run">–</b></span><span>Zeitraum <b id="ris-period">–</b></span>
+      <span>Export <b id="ris-export">–</b></span><span class="source">KPI-Quelle: <b id="ris-source">Daten werden geladen</b></span>
+      <a id="ris-switch" href="?source=live&amp;tab=ris#ris">Quelle wechseln</a><a id="ris-raw" aria-disabled="true">KPI-JSON ↗</a>
+    </div>
+    <aside class="ris-note"><strong>Lücke in der OParl-Schnittstelle</strong>
+      <p>Im Darmstädter OParl-Bestand fehlen laufende Anfragen weitgehend. Unter <code>/body/WD/paper</code> erscheinen Vorlagen teils mehrfach auf derselben Ergebnisseite. Die Anfragen-Kennzahlen beschreiben nur die über OParl veröffentlichten Vorgänge.</p>
+    </aside>
+    <section><h2>Anfragen und Anträge im Überblick</h2><div class="cards" id="ris-kpis" aria-live="polite"></div></section>
+    <div class="charts">
+      <section class="panel"><h2>Jahresverlauf der Antwortzeiten</h2><p>Median und P90 in Tagen, nach Eingangsjahr. Grundlage sind Antworten mit bekanntem Datum.</p><div id="ris-years"></div></section>
+      <section class="panel"><h2>Statusverteilung der Anträge und Prüfaufträge</h2><div id="ris-status-chart"></div></section>
+    </div>
+    <section class="panel"><h2>Überfällige offene Anfragen</h2><div class="scroll" id="ris-overdue"></div></section>
+    <section class="panel"><h2>Offene Anträge und Prüfaufträge</h2>
+      <form id="ris-filters">
+        <label>Suche<input type="search" id="ris-search" placeholder="Titel, Vorlage, Einbringer…"></label>
+        <label>Status<select id="ris-status"><option value="">Alle</option><option value="open">Offen</option><option value="decided_adopted">Angenommen (Prüfauftrag)</option><option value="referred">Verwiesen</option></select></label>
+        <label>Typ<select id="ris-category"><option value="">Alle</option><option value="antrag">Antrag</option><option value="pruefauftrag">Prüfauftrag</option></select></label>
+        <button type="reset">Zurücksetzen</button>
+      </form>
+      <p id="ris-count" aria-live="polite"></p>
+      <div class="scroll service-scroll" tabindex="0" aria-label="Sortierbare offene Vorlagen"><table><thead><tr id="ris-columns"></tr></thead><tbody id="ris-motions"></tbody></table></div>
+    </section>
+    <footer><h2>Methodik und Rechtsgrundlagen</h2>
+      <p>Die Antwortfrist beträgt für Kleine Anfragen 21 Tage (§ 23 GO Stavo) und für Große Anfragen 28 Tage (§ 21 GO Stavo). Für dringliche Große Anfragen nach § 22 verwendet die Auswertung ebenfalls 28 Tage als Vergleichswert. Die Fristquote gibt den Anteil fristgerechter Antworten unter den datierten Antworten an.</p>
+      <p>Ist eine Kenntnisnahme ohne Antwortdatum dokumentiert, verwendet die Auswertung das Sitzungsdatum, ersatzweise das Datum des Beschlussdokuments. Wegen der lückenhaften Abdeckung laufender Anfragen lassen sich die gemessenen Antwortzeiten nur auf den veröffentlichten Bestand beziehen.</p>
+      <p>Nach § 19 Abs. 3 GO Stavo müssen Anträge in geschäftsordnungsmäßiger Behandlung erneut auf die Tagesordnung der Stadtverordnetenversammlung, wenn sie nach drei Monaten noch unerledigt sind. Das Alter einer Vorlage allein ersetzt keine rechtliche Prüfung im Einzelfall. § 50 Abs. 3 HGO regelt die Unterrichtungspflicht des Magistrats. Der Rückstand umfasst offene und verwiesene Vorlagen sowie angenommene Prüfaufträge ohne verknüpften Folgebericht. Kontaktangaben in Titeln und Bezeichnungen werden vor der Speicherung redigiert.</p>
     </footer>
   </section>
 </main></body></html>

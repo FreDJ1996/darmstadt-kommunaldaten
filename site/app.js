@@ -35,13 +35,15 @@ if (!onPages && window.location.pathname.includes('/site/')) local.push('../data
 const preference = new URLSearchParams(window.location.search).get('source');
 const liveFirst = preference === 'live' || (preference !== 'local' && onPages);
 const bases = liveFirst ? [live, ...local] : [...local, live];
-const tabs = ['termine', 'maengelmelder'];
+const tabs = ['termine', 'maengelmelder', 'ris'];
+const tabButton = id => $(id === 'ris' ? 'tab-ris' : id);
+const sourcePrefix = {termine: '', maengelmelder: 'report-', ris: 'ris-'};
 
 function selectTab(selected, updateUrl) {
   for (const id of tabs) {
     const active = id === selected;
-    $(id).setAttribute('aria-selected', String(active));
-    $(id).tabIndex = active ? 0 : -1;
+    tabButton(id).setAttribute('aria-selected', String(active));
+    tabButton(id).tabIndex = active ? 0 : -1;
     $('panel-' + id).hidden = !active;
   }
   if (updateUrl) {
@@ -59,7 +61,7 @@ function tabFromUrl() {
   return tabs.includes(url.searchParams.get('tab')) ? url.searchParams.get('tab') : 'termine';
 }
 function setSource(tab, base, loaded) {
-  const prefix = tab === 'termine' ? '' : 'report-';
+  const prefix = sourcePrefix[tab];
   const toggle = new URL(window.location.href);
   toggle.hash = tab;
   toggle.searchParams.set('tab', tab);
@@ -73,26 +75,34 @@ function setSource(tab, base, loaded) {
     $(prefix + 'source').textContent = base === live ? 'Live (GitHub main)' : 'Lokal';
   }
 }
+function sourceFailed(tab) {
+  const prefix = sourcePrefix[tab];
+  $(prefix + 'source').textContent = 'Daten nicht verfügbar';
+  const raw = $(prefix + 'raw');
+  raw.removeAttribute('href');
+  raw.setAttribute('aria-disabled', 'true');
+}
 for (const [index, id] of tabs.entries()) {
   setSource(id, bases[0], false);
-  const sourceSwitch = $(id === 'termine' ? 'switch' : 'report-switch');
+  const sourceSwitch = $(sourcePrefix[id] + 'switch');
   sourceSwitch.onclick = event => {
     const target = new URL(sourceSwitch.href);
     const current = window.location;
     if (target.origin === current.origin && target.pathname === current.pathname && target.search === current.search) {
       event.preventDefault();
+      window.history.replaceState(null, '', target);
       current.reload();
     }
   };
-  $(id).onclick = () => selectTab(id, true);
-  $(id).onkeydown = event => {
+  tabButton(id).onclick = () => selectTab(id, true);
+  tabButton(id).onkeydown = event => {
     const targets = {Home: 0, End: tabs.length - 1, ArrowLeft: (index + tabs.length - 1) % tabs.length,
       ArrowRight: (index + 1) % tabs.length};
     if (!Object.hasOwn(targets, event.key)) return;
     event.preventDefault();
     const next = tabs[targets[event.key]];
     selectTab(next, true);
-    $(next).focus();
+    tabButton(next).focus();
   };
 }
 function showTabFromUrl() {
@@ -100,7 +110,10 @@ function showTabFromUrl() {
   if (window.location.hash === '#dienste') $('dienste').scrollIntoView();
 }
 showTabFromUrl();
-window.addEventListener('hashchange', showTabFromUrl);
+window.addEventListener('hashchange', () => {
+  const hash = window.location.hash.slice(1);
+  if (!hash || hash === 'dienste' || tabs.includes(hash)) showTabFromUrl();
+});
 
 async function load(file, parse, candidates = bases) {
   for (const base of candidates) {
@@ -400,7 +413,7 @@ async function start() {
   await catalog;
 }
 start().catch(() => {
-  $('source').textContent = 'Daten nicht verfügbar';
+  sourceFailed('termine');
   $('history').textContent = 'Die KPI-Zusammenfassung konnte nicht geladen werden. Bitte die Datenquelle prüfen oder die Seite erneut laden.';
 });
 
@@ -564,6 +577,193 @@ async function startReports() {
   initCategories(data.by_category ?? {});
 }
 startReports().catch(() => {
-  $('report-source').textContent = 'Daten nicht verfügbar';
+  sourceFailed('maengelmelder');
   $('report-kpis').replaceChildren(el('p', 'Die Mängelmelder-Kennzahlen konnten nicht geladen werden. Bitte die Datenquelle prüfen oder die Seite erneut laden.', 'empty'));
+});
+
+const motionStatuses = new Map(Object.entries({
+  open: 'Offen', referred: 'Verwiesen', decided_adopted: 'Angenommen', decided_rejected: 'Abgelehnt',
+  reported_done: 'Erledigt', withdrawn: 'Zurückgezogen', unknown: 'Unklar'
+}));
+const motionTypes = new Map([['antrag', 'Antrag'], ['pruefauftrag', 'Prüfauftrag']]);
+
+function renderRisCards(inquiries, motions) {
+  function inquiryCard(label, row, showOpen) {
+    return [label, num(row?.median_answer_days) + ' Tage',
+      'Median · P90 ' + num(row?.p90_answer_days) + ' Tage · ' + percent(row?.on_time_rate) + ' fristgerecht · ' +
+      num(row?.answered_count) + ' von ' + num(row?.total) + ' beantwortet · ' +
+      num(row?.overdue_open_count) + ' offen und überfällig' + (showOpen ? ' · ' + num(row?.open_count) + ' insgesamt offen' : '')];
+  }
+  renderCards($('ris-kpis'), [
+    inquiryCard('Kleine Anfragen · § 23 GO Stavo · 21 Tage', inquiries.kleine_anfragen, false),
+    inquiryCard('Große Anfragen · § 21 GO Stavo · 28 Tage', inquiries.grosse_anfragen, true),
+    ['Anträge und Prüfaufträge', num(motions.total), num(motions.antraege_total) + ' Anträge · ' +
+      num(motions.pruefauftraege_total) + ' Prüfaufträge · ' + num(motions.with_followup_report_count) +
+      ' mit Folgebericht · ' + num(motions.by_motion_status?.withdrawn) + ' zurückgezogen'],
+    ['Offener Rückstand', num(motions.open_motions_total), [90, 180, 365].map(days =>
+      num(motions['open_or_referred_gt_' + days + 'd']) + ' älter als ' + days + ' Tage').join(' · ')]
+  ]);
+}
+
+function renderRisYears(byYear) {
+  const years = Object.entries(byYear).sort(([a], [b]) => collator.compare(a, b));
+  const box = $('ris-years');
+  if (!years.length) {
+    box.replaceChildren(el('p', 'Keine Jahresdaten zu Antwortzeiten vorhanden.', 'empty'));
+    return;
+  }
+  const headers = ['Jahr', 'Median (Tage)', 'P90 (Tage)', 'Anfragen', 'Datierte Antworten', 'Verspätete Antworten', 'Fristgerecht'];
+  const width = Math.max(280, 50 + years.length * 62);
+  const {plot, scroll} = chartArea('Median und P90 in Tagen je Eingangsjahr', width, 180);
+  const max = Math.max(1, ...years.flatMap(([, r]) => [r?.median_answer_days ?? 0, r?.p90_answer_days ?? 0]));
+  for (const [y, tick] of [[24, max], [144, 0]]) {
+    plot.append(svg('line', {x1: 40, x2: width, y1: y, y2: y, stroke: '#c4d1cb'}),
+      svg('text', {x: 35, y: y + 4, 'text-anchor': 'end'}, num(tick)));
+  }
+  const rows = years.map(([year, r], i) => {
+    const values = [year, num(r?.median_answer_days), num(r?.p90_answer_days), num(r?.total),
+      num(r?.answered_dated_count), num(r?.overdue_answered_count), percent(r?.on_time_rate)];
+    const x = 46 + i * 62;
+    const group = svg('g', {});
+    group.append(svg('title', {}, values.map((v, j) => headers[j] + ' ' + v).join(' · ')),
+      svg('rect', {x, y: 10, width: 50, height: 155, fill: 'transparent'}));
+    [r?.median_answer_days, r?.p90_answer_days].forEach((value, j) => {
+      const left = x + j * 20;
+      if (value == null) group.append(svg('text', {x: left, y: 140}, dash));
+      else {
+        const height = 120 * value / max;
+        group.append(svg('rect', {x: left, y: 144 - height, width: 17, height, fill: j ? '#b06318' : '#17695f'}));
+        if (value === 0) group.append(svg('text', {x: left, y: 140}, '0'));
+      }
+    });
+    group.append(svg('text', {x: x + 17, y: 166, 'text-anchor': 'middle'}, year));
+    plot.append(group);
+    return values;
+  });
+  box.replaceChildren(el('p', 'Grün (links): Median · Ocker (rechts): P90', 'caption'), scroll,
+    valueTable('Antwortzeiten nach Eingangsjahr', headers, rows));
+}
+
+function renderMotionStatuses(status) {
+  const {plot, scroll} = chartArea('Anzahl der Vorlagen je Status', 355, motionStatuses.size * 28);
+  const max = Math.max(1, ...[...motionStatuses.keys()].map(key => status[key] ?? 0));
+  const rows = [];
+  for (const [key, label] of motionStatuses) {
+    const count = status[key], y = rows.length * 28 + 19;
+    plot.append(svg('text', {x: 3, y}, label), svg('text', {x: 305, y}, num(count)));
+    if (Number.isFinite(count)) plot.append(svg('rect', {x: 116, y: y - 12, width: 180 * count / max, height: 13, fill: '#237f72'}));
+    rows.push([label, num(count)]);
+  }
+  $('ris-status-chart').replaceChildren(scroll, valueTable('Vorlagen nach Status', ['Status', 'Anzahl'], rows));
+}
+
+function risUrl(raw) {
+  const origin = 'https://darmstadt.gremien.info';
+  if (typeof raw !== 'string' || /[\s?#@]|%40/i.test(raw) || !raw.startsWith(origin + '/')) return null;
+  try {
+    const url = new URL(raw);
+    if (url.origin === origin && !url.username && !url.password && !url.port &&
+        raw === origin + url.pathname && /^\/oparl\/(?:paper|meeting|organization|agendaItem)\/[\w%|.-]+$/.test(url.pathname)) {
+      return url.href;
+    }
+  } catch { /* Invalid URL. */ }
+  return null;
+}
+function paperValues(row) {
+  const web = risUrl(row.web_url), oparl = risUrl(row.oparl_url);
+  return {...row, paper: [row.reference, row.title].filter(Boolean).join(' · ') || null,
+    origin: row.originators?.filter(Boolean).join(', ') || null,
+    type: motionTypes.get(row.category) ?? row.paper_type,
+    status: motionStatuses.get(row.motion_status), link: web ?? oparl};
+}
+function paperRow(row, columns) {
+  const tr = el('tr');
+  for (const [key] of columns) {
+    const td = el('td');
+    if (key === 'link' && row.link) {
+      const link = el('a', 'OParl');
+      link.setAttribute('aria-label', 'OParl-Vorlage: ' + (row.reference || row.title || row.link));
+      link.setAttribute('href', row.link);
+      td.append(link);
+    } else if (key === 'date') td.textContent = date(row.date, fmtDate);
+    else td.textContent = row[key] ?? dash;
+    tr.append(td);
+  }
+  return tr;
+}
+
+function renderOverdue(rows) {
+  if (!rows.length) {
+    $('ris-overdue').replaceChildren(el('p', 'Keine überfälligen offenen Anfragen im Export.', 'empty'));
+    return;
+  }
+  const columns = [['paper', 'Vorlage / Titel'], ['type', 'Typ'], ['origin', 'Einbringer'], ['date', 'Datum'],
+    ['days_open', 'Tage offen'], ['days_overdue', 'Tage überfällig'], ['link', 'Link']];
+  const table = el('table'), head = el('thead'), labels = el('tr'), body = el('tbody');
+  for (const [, label] of columns) labels.append(el('th', label));
+  for (const row of rows) body.append(paperRow(paperValues(row), columns));
+  head.append(labels);
+  table.append(head, body);
+  $('ris-overdue').replaceChildren(table);
+}
+
+function initOpenMotions(motions) {
+  const all = motions.open_motions.map(paperValues);
+  const columns = [['date', 'Datum'], ['paper', 'Vorlage / Titel'], ['type', 'Typ'], ['origin', 'Einbringer'],
+    ['status', 'Status'], ['days_open', 'Tage offen'], ['link', 'Link']];
+  let key = 'date', order = 1;
+  function render() {
+    const status = $('ris-status').value, category = $('ris-category').value;
+    const query = $('ris-search').value.trim().toLocaleLowerCase('de');
+    const rows = all.filter(row => (!status || row.motion_status === status) && (!category || row.category === category) &&
+      [row.paper, row.origin].some(value => (value ?? '').toLocaleLowerCase('de').includes(query)));
+    rows.sort((a, b) => compareValues(a[key], b[key], order));
+    $('ris-motions').replaceChildren(...rows.map(row => paperRow(row, columns)));
+    const cap = motions.open_motions_total > all.length
+      ? ' · Der Export enthält die ältesten ' + num(all.length) + ' von insgesamt ' + num(motions.open_motions_total) + '.' : '';
+    $('ris-count').textContent = num(rows.length) + ' von ' + num(all.length) + ' offenen Vorlagen' + cap;
+    markSort($('ris-columns'), columns, key, order);
+  }
+  sortHeaders($('ris-columns'), columns, field => {
+    order = key === field ? -order : 1;
+    key = field;
+    render();
+  });
+  $('ris-filters').oninput = render;
+  $('ris-filters').onreset = () => setTimeout(render, 0);
+  $('ris-filters').onsubmit = event => event.preventDefault();
+  render();
+}
+
+function parseRis(text) {
+  const data = JSON.parse(text);
+  // JSON.parse produces only plain objects, arrays and primitive values.
+  const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+  const isRowList = value => Array.isArray(value) && value.every(isObject);
+  const inquiries = data?.inquiries_overview, motions = data?.motions_overview;
+  if (!isObject(data) || !isObject(inquiries) || !isObject(inquiries.kleine_anfragen) ||
+      !isObject(inquiries.grosse_anfragen) || !isObject(inquiries.by_year) ||
+      !isRowList(inquiries.open_overdue_inquiries) || !isObject(motions) ||
+      !isObject(motions.by_motion_status) || !isRowList(motions.open_motions)) {
+    throw new Error('Ungültiger RIS-Export');
+  }
+  return data;
+}
+
+async function startRis() {
+  const {base, data} = await load('ris/kpi_summary.json', parseRis);
+  const range = data.date_range ?? {}, inquiries = data.inquiries_overview, motions = data.motions_overview;
+  $('ris-run').textContent = date(range.last_run_local);
+  $('ris-period').textContent = date(range.min_date, fmtDate) + ' – ' + date(range.max_date, fmtDate);
+  $('ris-export').textContent = date(data.generated_at_local);
+  renderRisCards(inquiries, motions);
+  renderRisYears(inquiries.by_year);
+  renderMotionStatuses(motions.by_motion_status);
+  renderOverdue(inquiries.open_overdue_inquiries);
+  initOpenMotions(motions);
+  setSource('ris', base, true);
+}
+startRis().catch(() => {
+  sourceFailed('ris');
+  $('ris-kpis').replaceChildren(el('p', 'Die RIS-Kennzahlen konnten nicht geladen werden. Bitte die Datenquelle prüfen oder die Seite erneut laden.', 'empty'));
 });

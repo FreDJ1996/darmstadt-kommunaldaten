@@ -423,3 +423,14 @@ footer p {
 .report-chart {display:block;width:100%;height:auto;}
 .report-chart text {font:13px system-ui,sans-serif;fill:var(--ink);}
 #category-filter {max-width:620px;}
+
+.ris-note {
+  margin-bottom:22px;
+  padding:14px 18px;
+  border-left:4px solid #b06318;
+  background:#fff4df;
+}
+
+.ris-note p {margin:.3rem 0 0;}
+#ris-kpis {grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));}
+#ris-kpis small {line-height:1.55;}
