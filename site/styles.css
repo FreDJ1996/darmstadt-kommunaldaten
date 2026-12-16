@@ -447,3 +447,25 @@ footer p {
   border-radius:0 10px 10px 0;
 }
 .roadmap-lead p {margin:.45rem 0 0;}
+#sdg-kpis {grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));}
+.sdg-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(142px,1fr));
+  gap:8px;
+}
+.sdg-tile {
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:4px;
+  text-align:left;
+  background:#f8faf9;
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:9px 10px;
+  font-size:.8rem;
+}
+.sdg-tile strong {font-size:.86rem;}
+.sdg-tile small {color:var(--muted);font-size:.73rem;margin-top:auto;}
+.sdg-tile.active {background:#e2f2e9;border-color:var(--green);}
+.active-row {background:#ebf6f0;}

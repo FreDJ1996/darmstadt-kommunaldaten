@@ -1,0 +1,108 @@
+{
+  "years": [2019, 2024],
+  "regionsAndRegionFilters": [
+    {"friendlyUrl": "darmstadt", "name": "Darmstadt", "title": "Darmstadt, kreisfreie Stadt", "id": 1994, "ags": "06411000"},
+    {"friendlyUrl": "wiesbaden", "name": "Wiesbaden", "title": "Wiesbaden, kreisfreie Stadt", "id": 1995, "ags": "06414000"},
+    {"friendlyUrl": "offenbach-am-main", "name": "Offenbach am Main", "title": "Offenbach am Main", "id": 1996, "ags": "06413000"},
+    {"friendlyUrl": "kassel", "name": "Kassel", "title": "Kassel", "id": 1997, "ags": "06611000"},
+    {"friendlyUrl": "frankfurt-am-main", "name": "Frankfurt am Main", "title": "Frankfurt am Main", "id": 1998, "ags": "06412000"},
+    {"friendlyUrl": "hessen", "name": "Hessen", "title": "Hessen", "id": 6, "ags": "06000000"},
+    {"friendlyUrl": "deutschland", "name": "Deutschland", "title": "Deutschland", "id": 17, "ags": "17000000"}
+  ],
+  "indicatorsAndTopics": [
+    {
+      "id": 103,
+      "name": "Nachhaltigkeit / SDGs",
+      "indicators": [
+        {
+          "id": 96,
+          "name": "Kinderarmut",
+          "unit": "%",
+          "decimalPlaces": 1,
+          "friendlyUrl": "kinderarmut",
+          "explanation": "Anteil der unter 15-Jährigen im SGB-II-Bezug.",
+          "calculation": "Hilfebedürftige u15 / u15 gesamt * 100",
+          "source": "Statistische Ämter"
+        },
+        {
+          "id": 260,
+          "name": "Ladesäuleninfrastruktur",
+          "unit": "Ladepunkte je 1.000 Einwohner:innen",
+          "decimalPlaces": 2,
+          "friendlyUrl": "ladesaeuleninfrastruktur",
+          "explanation": "Öffentliche Ladepunkte je 1.000 EW.",
+          "calculation": "Ladepunkte / EW * 1000",
+          "source": "BNetzA"
+        },
+        {
+          "id": 230,
+          "name": "Wohnfläche pro Person",
+          "unit": "m²",
+          "decimalPlaces": 1,
+          "friendlyUrl": "wohnflaeche-pro-person",
+          "explanation": "Durchschnittliche Wohnfläche je Person.",
+          "calculation": "Wohnfläche / EW",
+          "source": "Statistik"
+        }
+      ]
+    }
+  ],
+  "data": {
+    "regions": [
+      {"friendlyUrl": "darmstadt", "name": "Darmstadt", "ags": "06411000"},
+      {"friendlyUrl": "wiesbaden", "name": "Wiesbaden", "ags": "06414000"},
+      {"friendlyUrl": "offenbach-am-main", "name": "Offenbach am Main", "ags": "06413000"},
+      {"friendlyUrl": "kassel", "name": "Kassel", "ags": "06611000"},
+      {"friendlyUrl": "frankfurt-am-main", "name": "Frankfurt am Main", "ags": "06412000"},
+      {"friendlyUrl": "hessen", "name": "Hessen", "ags": "06000000"},
+      {"friendlyUrl": "deutschland", "name": "Deutschland", "ags": "17000000"}
+    ],
+    "indicators": [
+      {
+        "id": 96,
+        "friendlyUrl": "kinderarmut",
+        "name": "Kinderarmut",
+        "unit": "%",
+        "regionYearValues": [
+          [20.4, 18.2],
+          [19.5, 20.1],
+          [28.0, 27.5],
+          [24.0, 23.0],
+          [21.0, 19.0],
+          [14.0, 15.0],
+          [14.5, 14.8]
+        ]
+      },
+      {
+        "id": 260,
+        "friendlyUrl": "ladesaeuleninfrastruktur",
+        "name": "Ladesäuleninfrastruktur",
+        "unit": "Ladepunkte je 1.000 Einwohner:innen",
+        "regionYearValues": [
+          [0.5, 2.8],
+          [0.4, 1.9],
+          [0.2, 1.1],
+          [0.3, 1.4],
+          [0.6, 2.2],
+          [0.3, 1.5],
+          [0.3, 1.6]
+        ]
+      },
+      {
+        "id": 230,
+        "friendlyUrl": "wohnflaeche-pro-person",
+        "name": "Wohnfläche pro Person",
+        "unit": "m²",
+        "regionYearValues": [
+          [40.2, 39.7],
+          [42.0, 41.8],
+          [37.0, 36.8],
+          [43.0, 42.9],
+          [38.0, 38.1],
+          [48.0, 48.4],
+          [47.0, 47.5]
+        ]
+      }
+    ]
+  }
+}

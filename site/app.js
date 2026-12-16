@@ -35,10 +35,10 @@ if (!onPages && window.location.pathname.includes('/site/')) local.push('../data
 const preference = new URLSearchParams(window.location.search).get('source');
 const liveFirst = preference === 'live' || (preference !== 'local' && onPages);
 const bases = liveFirst ? [live, ...local] : [...local, live];
-const tabs = ['termine', 'maengelmelder', 'ris', 'presse', 'roadmap'];
+const tabs = ['termine', 'maengelmelder', 'ris', 'presse', 'sdg', 'roadmap'];
 const tabButton = id => $((id === 'termine' || id === 'maengelmelder') ? id : 'tab-' + id);
-const sourcePrefix = {termine: '', maengelmelder: 'report-', ris: 'ris-', presse: 'presse-'};
-const tabDataDir = {termine: 'termine', maengelmelder: 'maengelmelder', ris: 'ris', presse: 'presse_kpi'};
+const sourcePrefix = {termine: '', maengelmelder: 'report-', ris: 'ris-', presse: 'presse-', sdg: 'sdg-'};
+const tabDataDir = {termine: 'termine', maengelmelder: 'maengelmelder', ris: 'ris', presse: 'presse_kpi', sdg: 'sdg'};
 
 function selectTab(selected, updateUrl) {
   for (const id of tabs) {
@@ -968,4 +968,246 @@ async function startPresse() {
 startPresse().catch(() => {
   sourceFailed('presse');
   $('presse-kpis').replaceChildren(el('p', 'Die Presseportal-Kennzahlen konnten nicht geladen werden. Bitte die Datenquelle prüfen oder die Seite erneut laden.', 'empty'));
+});
+
+function fmtVal(value, decimals = 1) {
+  return Number.isFinite(value)
+    ? value.toLocaleString('de-DE', {minimumFractionDigits: decimals, maximumFractionDigits: decimals}) : dash;
+}
+const sdgTrendLabels = new Map([
+  ['improved', ['Verbessert', 'ok']], ['worsened', ['Verschlechtert', 'no_slots']],
+  ['stable', ['Stabil', '']], ['neutral', ['Neutral', '']]
+]);
+const sdgHessenLabels = new Map([
+  ['better', ['Besser', 'ok']], ['worse', ['Schlechter', 'no_slots']],
+  ['equal', ['Gleichauf', '']], ['neutral', ['Neutral', '']]
+]);
+
+function parseSdg(text) {
+  const data = JSON.parse(text);
+  const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+  if (!isObject(data) || !isObject(data.overview) || !Array.isArray(data.by_sdg) ||
+      !Array.isArray(data.indicators) || !Array.isArray(data.type_ii_gaps)) {
+    throw new Error('Ungültiger SDG-Export');
+  }
+  return data;
+}
+
+function renderSdgCards(data) {
+  const o = data.overview ?? {};
+  renderCards($('sdg-kpis'), [
+    ['Typ-I-Indikatoren', num(o.indicator_count), num(o.sdgs_covered_count) + ' von 17 SDGs abgedeckt · aktuell bis ' + (o.darmstadt_latest_year ?? dash)],
+    ['5-Jahres-Trend', num(o.improved_5y_count) + ' verbessert', num(o.worsened_5y_count) + ' verschlechtert · ' + num(o.stable_5y_count) + ' stabil'],
+    ['Vergleich mit Hessen', num(o.better_than_hessen_count) + ' besser', num(o.worse_than_hessen_count) + ' schlechter als Landesschnitt'],
+    ['Hessische Großstädte (Top 2)', num(o.hessian_cities_top2_count) + ' / ' + num(o.hessian_cities_ranked_count), 'Darmstadt unter den besten 2 von 5 kreisfreien Städten'],
+    ['Lokale Typ-II-Lücken', num(o.type_ii_gap_count), 'Fehlende Kernindikatoren für Open Data / Anfragen']
+  ]);
+}
+
+function renderSdgDetail(ind) {
+  if (!ind) {
+    $('sdg-detail-title').textContent = 'Indikatordetails';
+    $('sdg-detail-desc').textContent = '';
+    $('sdg-detail').replaceChildren(el('p', 'Keine Indikatoren für diese Filterauswahl.', 'empty'));
+    return;
+  }
+  $('sdg-detail-title').textContent = 'SDG ' + ind.sdg + ': ' + ind.name + (ind.unit ? ' (' + ind.unit + ')' : '');
+  $('sdg-detail-desc').textContent = [ind.explanation, ind.source ? 'Quelle: ' + ind.source : ''].filter(Boolean).join(' · ');
+  const dec = Math.min(2, ind.decimal_places ?? 1);
+  const years = ind.series?.years ?? [];
+  const lines = [
+    ['darmstadt', 'Darmstadt', '#17695f'],
+    ['hessen', 'Hessen', '#b06318'],
+    ['deutschland', 'Deutschland', '#5267a0']
+  ];
+  const points = lines.flatMap(([k]) => (ind.series?.[k] ?? []).filter(Number.isFinite));
+  const box = $('sdg-detail');
+  const panels = [];
+
+  if (points.length) {
+    const min = Math.min(...points), max = Math.max(...points);
+    const spanY = max - min || 1;
+    const low = min > 0 && min < max * 0.3 ? 0 : min - spanY * 0.1;
+    const high = max + spanY * 0.1;
+    const wrap = el('section');
+    wrap.append(el('h3', 'Zeitverlauf ' + years[0] + '–' + years.at(-1)));
+    const plot = chart('Zeitverlauf ' + ind.name);
+    for (const [y, val] of [[22, high], [118, low]]) {
+      plot.append(svg('line', {x1: 48, x2: 524, y1: y, y2: y, stroke: '#d8e2de'}),
+        svg('text', {x: 42, y: y + 4, 'text-anchor': 'end'}, fmtVal(val, dec)));
+    }
+    const minYear = Math.min(...years), maxYear = Math.max(...years);
+    for (const [key, label, color] of lines) {
+      const vals = ind.series?.[key] ?? [];
+      let prev = null;
+      vals.forEach((v, i) => {
+        if (!Number.isFinite(v)) { prev = null; return; }
+        const x = 52 + 465 * (years[i] - minYear) / (maxYear - minYear || 1);
+        const y = 118 - 96 * ((v - low) / (high - low || 1));
+        if (prev) plot.append(svg('line', {x1: prev.x, y1: prev.y, x2: x, y2: y, stroke: color, 'stroke-width': key === 'darmstadt' ? 2.6 : 1.7}));
+        const dot = svg('circle', {cx: x, cy: y, r: key === 'darmstadt' ? 3 : 2, fill: color});
+        dot.append(svg('title', {}, label + ' ' + years[i] + ': ' + fmtVal(v, dec) + ' ' + (ind.unit ?? '')));
+        plot.append(dot);
+        prev = {x, y};
+      });
+    }
+    plot.append(svg('text', {x: 52, y: 140}, String(years[0])),
+      svg('text', {x: 517, y: 140, 'text-anchor': 'end'}, String(years.at(-1))));
+    const legend = el('p', undefined, 'legend');
+    for (const [, label, color] of lines) {
+      const item = el('span'), swatch = el('i');
+      swatch.style.backgroundColor = color;
+      item.append(swatch, label);
+      legend.append(item);
+    }
+    wrap.append(legend, plot);
+    panels.push(wrap);
+  }
+
+  const cities = Object.entries(ind.hessian_cities ?? {}).filter(([, v]) => Number.isFinite(v));
+  if (cities.length) {
+    cities.sort(([, a], [, b]) => ind.better === 'lower' ? a - b : b - a);
+    const wrap = el('section');
+    wrap.append(el('h3', 'Hessische Großstädte (' + (ind.latest_year ?? dash) + ')' +
+      (ind.hessian_rank ? ' · Rang ' + ind.hessian_rank + '/' + cities.length : '')));
+    const vals = cities.map(([, v]) => v);
+    const lo = Math.min(0, ...vals), hi = Math.max(0, ...vals);
+    const span = hi - lo || 1;
+    const zeroX = 175 + 230 * (0 - lo) / span;
+    const plot = svg('svg', {class: 'chart', viewBox: '0 0 540 ' + (22 + cities.length * 28), role: 'img', 'aria-label': 'Städtevergleich'});
+    if (lo < 0 && hi > 0) {
+      plot.append(svg('line', {x1: zeroX, x2: zeroX, y1: 6, y2: cities.length * 28, stroke: '#d8e2de'}));
+    }
+    cities.forEach(([city, v], i) => {
+      const y = 20 + i * 28;
+      const isDa = city === 'Darmstadt';
+      const valX = 175 + 230 * (v - lo) / span;
+      plot.append(svg('text', {x: 4, y: y + 4, 'font-weight': isDa ? 700 : 400}, city),
+        svg('rect', {x: Math.min(zeroX, valX), y: y - 8, width: Math.max(2, Math.abs(valX - zeroX)), height: 14, rx: 2, fill: isDa ? '#17695f' : '#85a39c'}),
+        svg('text', {x: 416, y: y + 4, 'font-weight': isDa ? 700 : 400}, fmtVal(v, dec) + (ind.unit === '%' ? ' %' : '')));
+    });
+    wrap.append(plot);
+    panels.push(wrap);
+  }
+  box.replaceChildren(...panels);
+}
+
+function initSdg(data) {
+  let activeId = (data.indicators.find(r => r.id === 96) ?? data.indicators[0])?.id;
+
+  function renderGrid() {
+    const nodes = data.by_sdg.map(s => {
+      const btn = el('button', undefined, 'sdg-tile');
+      btn.type = 'button';
+      btn.dataset.sdg = String(s.sdg);
+      btn.style.borderTop = '4px solid ' + s.color;
+      btn.append(el('strong', 'SDG ' + s.sdg), el('span', s.title),
+        el('small', s.type_i_count + ' Typ I' + (s.type_ii_gap_count ? ' · ' + s.type_ii_gap_count + ' Lücken' : '')));
+      btn.onclick = () => {
+        const filter = $('sdg-filter-sdg');
+        filter.value = filter.value === btn.dataset.sdg ? '' : btn.dataset.sdg;
+        renderTable();
+      };
+      return btn;
+    });
+    $('sdg-grid').replaceChildren(...nodes);
+  }
+
+  for (const s of data.by_sdg) option($('sdg-filter-sdg'), String(s.sdg), 'SDG ' + s.sdg + ' · ' + s.title);
+
+  const columns = [
+    ['sdg', 'SDG'], ['name', 'Indikator'], ['latest_year', 'Jahr'],
+    ['darmstadt_latest', 'Darmstadt'], ['trend_5y', '5J-Trend'],
+    ['hessen_latest', 'Hessen'], ['vs_hessen', 'Vs. Hessen'], ['hessian_rank', 'Rang (5 Städte)']
+  ];
+  let sortKey = 'sdg', order = 1;
+
+  function renderTable() {
+    const q = $('sdg-search').value.trim().toLocaleLowerCase('de');
+    const fSdg = $('sdg-filter-sdg').value;
+    const fTrend = $('sdg-filter-trend').value;
+    const fHessen = $('sdg-filter-hessen').value;
+    const rows = data.indicators.filter(r =>
+      (!fSdg || String(r.sdg) === fSdg) &&
+      (!fTrend || r.trend_5y === fTrend) &&
+      (!fHessen || r.vs_hessen === fHessen) &&
+      [r.name, r.sdg_title, r.source, 'sdg ' + r.sdg].some(v => String(v ?? '').toLocaleLowerCase('de').includes(q))
+    ).sort((a, b) => compareValues(a[sortKey], b[sortKey], order) || a.sdg - b.sdg || collator.compare(a.name, b.name));
+
+    for (const tile of $('sdg-grid').children) {
+      const active = tile.dataset.sdg === fSdg;
+      tile.classList.toggle('active', active);
+      tile.setAttribute('aria-pressed', String(active));
+    }
+    if (!rows.some(r => r.id === activeId)) {
+      activeId = rows[0]?.id;
+      renderSdgDetail(rows[0]);
+    }
+
+    const body = document.createDocumentFragment();
+    for (const r of rows) {
+      const dec = Math.min(2, r.decimal_places ?? 1);
+      const tr = el('tr');
+      if (r.id === activeId) tr.className = 'active-row';
+      tr.append(el('td', 'SDG ' + r.sdg));
+      const nameTd = el('td'), btn = el('button', r.name + (r.unit ? ' (' + r.unit + ')' : ''), 'office-link');
+      btn.type = 'button';
+      btn.onclick = () => {
+        activeId = r.id;
+        renderSdgDetail(r);
+        renderTable();
+        $('sdg-detail-panel').scrollIntoView();
+      };
+      nameTd.append(btn);
+      tr.append(nameTd, el('td', r.latest_year ? String(r.latest_year) : dash),
+        el('td', fmtVal(r.darmstadt_latest, dec)));
+      const tInfo = sdgTrendLabels.get(r.trend_5y) ?? [dash, ''];
+      const tTd = el('td');
+      tTd.append(el('span', tInfo[0] + (Number.isFinite(r.delta_5y) ? ' (' + (r.delta_5y > 0 ? '+' : '') + fmtVal(r.delta_5y, dec) + ')' : ''), 'badge ' + tInfo[1]));
+      const hInfo = sdgHessenLabels.get(r.vs_hessen) ?? [dash, ''];
+      const hTd = el('td');
+      hTd.append(el('span', hInfo[0], 'badge ' + hInfo[1]));
+      tr.append(tTd, el('td', fmtVal(r.hessen_latest, dec)), hTd,
+        el('td', r.hessian_rank ? r.hessian_rank + ' / ' + r.hessian_city_count : dash));
+      body.append(tr);
+    }
+    $('sdg-rows').replaceChildren(body);
+    $('sdg-count').textContent = num(rows.length) + ' von ' + num(data.indicators.length) + ' Indikatoren';
+    markSort($('sdg-columns'), columns, sortKey, order);
+  }
+
+  sortHeaders($('sdg-columns'), columns, field => {
+    order = sortKey === field ? -order : (['darmstadt_latest', 'hessen_latest', 'latest_year'].includes(field) ? -1 : 1);
+    sortKey = field;
+    renderTable();
+  });
+  $('sdg-filters').oninput = renderTable;
+  $('sdg-filters').onreset = () => setTimeout(renderTable, 0);
+  $('sdg-filters').onsubmit = event => event.preventDefault();
+
+  renderGrid();
+  renderSdgDetail(data.indicators.find(r => r.id === activeId));
+  renderTable();
+
+  const gapsBody = document.createDocumentFragment();
+  for (const g of data.type_ii_gaps) {
+    const tr = el('tr');
+    tr.append(el('td', 'SDG ' + g.sdg), el('td', g.name), el('td', g.note));
+    gapsBody.append(tr);
+  }
+  $('sdg-gaps').replaceChildren(gapsBody);
+}
+
+async function startSdg() {
+  const {base, data} = await load('sdg/kpi_summary.json', parseSdg);
+  $('sdg-run').textContent = date(data.last_run_local);
+  $('sdg-period').textContent = data.years?.length ? data.years[0] + '–' + data.years.at(-1) : dash;
+  $('sdg-export').textContent = date(data.generated_at_local);
+  renderSdgCards(data);
+  initSdg(data);
+  setSource('sdg', base, true);
+}
+startSdg().catch(() => {
+  sourceFailed('sdg');
+  $('sdg-kpis').replaceChildren(el('p', 'Die SDG-Kennzahlen konnten nicht geladen werden. Bitte die Datenquelle prüfen oder die Seite erneut laden.', 'empty'));
 });

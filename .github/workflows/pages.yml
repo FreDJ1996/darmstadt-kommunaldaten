@@ -10,6 +10,7 @@ name: Dashboard auf GitHub Pages bereitstellen
       - 'data/maengelmelder/kpi_summary.json'
       - 'data/ris/kpi_summary.json'
       - 'data/presse_kpi/kpi_summary.json'
+      - 'data/sdg/kpi_summary.json'
   workflow_run:
     branches: [main]
     workflows:
@@ -17,6 +18,7 @@ name: Dashboard auf GitHub Pages bereitstellen
       - 'Öffentlichen Mängelmelder aktualisieren'
       - 'Öffentliche RIS-KPIs aktualisieren'
       - 'Presseportal-KPIs aktualisieren'
+      - 'SDG-KPIs aktualisieren'
     types: [completed]
   workflow_dispatch:
 
@@ -55,6 +57,10 @@ jobs:
           if [ -f data/presse_kpi/kpi_summary.json ]; then
             mkdir -p _site/data/presse_kpi
             cp data/presse_kpi/kpi_summary.json _site/data/presse_kpi/
+          fi
+          if [ -f data/sdg/kpi_summary.json ]; then
+            mkdir -p _site/data/sdg
+            cp data/sdg/kpi_summary.json _site/data/sdg/
           fi
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3

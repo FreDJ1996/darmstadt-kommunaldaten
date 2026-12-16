@@ -17,6 +17,7 @@
     <button type="button" role="tab" id="maengelmelder" aria-selected="false" aria-controls="panel-maengelmelder" tabindex="-1">Mängelmelder („DA ist was!“)</button>
     <button type="button" role="tab" id="tab-ris" aria-selected="false" aria-controls="panel-ris" tabindex="-1">RIS / Stavo</button>
     <button type="button" role="tab" id="tab-presse" aria-selected="false" aria-controls="panel-presse" tabindex="-1">Presseportal</button>
+    <button type="button" role="tab" id="tab-sdg" aria-selected="false" aria-controls="panel-sdg" tabindex="-1">SDG &amp; Städtevergleich</button>
     <button type="button" role="tab" id="tab-roadmap" aria-selected="false" aria-controls="panel-roadmap" tabindex="-1">Roadmap &amp; Open Data</button>
   </div>
 </div></header>
@@ -124,6 +125,41 @@
       <p>Strikte Namens- und Titelprüfungen verhindern Verwechslungen (z. B. Stadtverordnetenvorsteher Yücel Akdeniz vs. Bürgermeisterin Barbara Akdeniz). Hinweis: Der behördeninterne Pressespiegel (Medienspiegel) ist nicht Teil dieses öffentlichen Feeds.</p>
     </footer>
   </section>
+  <section role="tabpanel" id="panel-sdg" aria-labelledby="tab-sdg" tabindex="0" hidden>
+    <div class="meta">
+      <span>Letzter Lauf <b id="sdg-run">–</b></span><span>Zeitraum <b id="sdg-period">–</b></span>
+      <span>Export <b id="sdg-export">–</b></span><span class="source">KPI-Quelle: <b id="sdg-source">Daten werden geladen</b></span>
+      <a id="sdg-switch" href="?source=live&amp;tab=sdg#sdg">Quelle wechseln</a><a id="sdg-raw" aria-disabled="true">KPI-JSON ↗</a>
+    </div>
+    <section><h2>SDG-Nachhaltigkeitsziele im Überblick</h2><div class="cards" id="sdg-kpis" aria-live="polite"></div></section>
+    <section class="panel"><h2>Die 17 UN-Nachhaltigkeitsziele (Klick filtert Indikatoren)</h2>
+      <div id="sdg-grid" class="sdg-grid"></div>
+    </section>
+    <section class="panel" id="sdg-detail-panel">
+      <h2 id="sdg-detail-title">Detailverlauf &amp; Städtevergleich</h2>
+      <p id="sdg-detail-desc">Klick auf eine Zeile in der Tabelle oder ein SDG oben wechselt die Detailansicht.</p>
+      <div class="charts" id="sdg-detail"></div>
+    </section>
+    <section class="panel"><h2>Alle 53 Typ-I-Indikatoren (Darmstadt vs. Hessen &amp; kreisfreie Städte)</h2>
+      <form id="sdg-filters">
+        <label>Suche<input id="sdg-search" type="search" placeholder="Indikator, SDG oder Quelle…"></label>
+        <label>SDG<select id="sdg-filter-sdg"><option value="">Alle SDGs</option></select></label>
+        <label>5-Jahres-Trend<select id="sdg-filter-trend"><option value="">Alle Trends</option><option value="improved">Verbessert</option><option value="worsened">Verschlechtert</option><option value="stable">Stabil</option></select></label>
+        <label>Vs. Hessen<select id="sdg-filter-hessen"><option value="">Alle</option><option value="better">Besser als Hessen</option><option value="worse">Schlechter als Hessen</option></select></label>
+        <button type="reset">Zurücksetzen</button>
+      </form>
+      <p id="sdg-count" aria-live="polite"></p>
+      <div class="scroll service-scroll" tabindex="0" aria-label="Sortierbare SDG-Indikatoren"><table><thead><tr id="sdg-columns"></tr></thead><tbody id="sdg-rows"></tbody></table></div>
+    </section>
+    <section class="panel"><h2>Lokale Typ-II-Lücken (Nicht zentral im Wegweiser Kommune erfasst)</h2>
+      <p>Kernindikatoren des Bertelsmann-/Difu-Katalogs, die mangels einheitlicher Bundes-/Landesstatistik lokal über Open Data oder parlamentarische Anfragen erhoben werden müssen (vgl. Tab „Roadmap &amp; Open Data“).</p>
+      <div class="scroll"><table><thead><tr><th>SDG</th><th>Indikator</th><th>Datenlücke / Bezug</th></tr></thead><tbody id="sdg-gaps"></tbody></table></div>
+    </section>
+    <footer><h2>Methodik &amp; Quellen</h2>
+      <p>Grundlage der 53 Typ-I-Indikatoren ist die offizielle Daten-API des <a href="https://www.wegweiser-kommune.de/kommunen/darmstadt">Wegweiser Kommune</a> der Bertelsmann Stiftung (Themenbereich „Nachhaltigkeit / SDGs“, 2006–2024) im Abgleich mit dem Katalog „SDG-Indikatoren für Kommunen“ (Bertelsmann Stiftung, BBSR, Difu, kommunale Spitzenverbände).</p>
+      <p>Der 5-Jahres-Trend vergleicht den jeweils jüngsten verfügbaren Darmstädter Wert mit dem Wert fünf Jahre zuvor (±1 Jahr Toleranz). Der Rang (1–5) ordnet Darmstadt unter allen fünf hessischen kreisfreien Städten (Darmstadt, Frankfurt am Main, Wiesbaden, Kassel, Offenbach am Main) nach der Wirkungsrichtung des Indikators.</p>
+    </footer>
+  </section>
   <section role="tabpanel" id="panel-roadmap" aria-labelledby="tab-roadmap" tabindex="0" hidden>
     <aside class="roadmap-lead">
       <strong>Leitbild: Nutzen statt Gängeln</strong>
@@ -142,7 +178,7 @@
           <tr><td><strong>OZG &amp; Digitales Rathaus</strong></td><td>Abdeckung vollständiger Online-Verfahren vs. PDF-/Terminpflicht je Lebenslage</td><td>digitales-rathaus.darmstadt.de</td><td>Wöchentlich</td><td><span class="badge">Geplant</span></td></tr>
           <tr><td><strong>Klima, Energie &amp; Mobilität</strong></td><td>Verkehrszählung, Luftqualität, PV-/Speicher-Zubau, Ladesäulen, Temperaturextreme</td><td>Open Data, BNetzA, UBA, DWD</td><td>Täglich / monatlich</td><td><span class="badge">Geplant</span></td></tr>
           <tr><td><strong>Stadtwirtschaft &amp; Finanzen</strong></td><td>Kernkennzahlen städtischer Beteiligungen, Haushalts- und Schuldenindikatoren pro EW</td><td>Beteiligungsbericht &amp; Haushaltsdaten</td><td>Jährlich</td><td><span class="badge">Geplant</span></td></tr>
-          <tr><td><strong>SDG &amp; Städtevergleich</strong></td><td>Interkommunales Benchmarking ausgewählter kommunal beeinflussbarer Indikatoren</td><td>INKAR / Wegweiser Kommune</td><td>Jährlich</td><td><span class="badge">Geplant</span></td></tr>
+          <tr><td><strong>SDG &amp; Städtevergleich</strong></td><td>Interkommunales Benchmarking ausgewählter kommunal beeinflussbarer Indikatoren (53 Typ-I-Indikatoren + Typ-II-Lücken)</td><td>Wegweiser Kommune / Bertelsmann</td><td>Monatlich</td><td><span class="badge ok">Live</span></td></tr>
         </tbody>
       </table></div>
     </section>

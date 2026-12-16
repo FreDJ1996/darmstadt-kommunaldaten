@@ -1,0 +1,43 @@
+name: SDG-KPIs aktualisieren
+'on':
+  schedule:
+    - cron: '25 5 1 * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: sdg-kpi-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install requests
+      - name: Offline-Tests
+        run: python scripts/test_sdg_kpi.py
+      - name: SDG-Daten von Wegweiser Kommune abrufen
+        run: python scripts/sync_sdg_kpi.py --snapshot --build-db --export-kpi
+      - name: SDG-Daten veröffentlichen
+        if: success()
+        run: |
+          git add -- data/sdg/raw_snapshot.json data/sdg/runs.jsonl data/sdg/kpi_summary.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+users.noreply.github.com'
+          git commit -m 'SDG-KPIs aktualisieren'
+          for attempt in 1 2 3; do
+            if ! git fetch origin "${GITHUB_REF_NAME}"; then continue; fi
+            if ! git rebase "origin/${GITHUB_REF_NAME}"; then
+              git rebase --abort || true
+              exit 1
+            fi
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then exit 0; fi
+          done
+          exit 1

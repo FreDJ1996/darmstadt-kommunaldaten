@@ -14,3 +14,5 @@ data/termine.sqlite*
 data/maengelmelder.sqlite*
 data/ris.sqlite*
 data/presse_kpi.sqlite*
+data/sdg.sqlite*
+SDG/
