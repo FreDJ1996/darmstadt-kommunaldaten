@@ -35,8 +35,8 @@ if (!onPages && window.location.pathname.includes('/site/')) local.push('../data
 const preference = new URLSearchParams(window.location.search).get('source');
 const liveFirst = preference === 'live' || (preference !== 'local' && onPages);
 const bases = liveFirst ? [live, ...local] : [...local, live];
-const tabs = ['termine', 'maengelmelder', 'ris', 'presse'];
-const tabButton = id => $((id === 'ris' || id === 'presse') ? 'tab-' + id : id);
+const tabs = ['termine', 'maengelmelder', 'ris', 'presse', 'roadmap'];
+const tabButton = id => $((id === 'termine' || id === 'maengelmelder') ? id : 'tab-' + id);
 const sourcePrefix = {termine: '', maengelmelder: 'report-', ris: 'ris-', presse: 'presse-'};
 const tabDataDir = {termine: 'termine', maengelmelder: 'maengelmelder', ris: 'ris', presse: 'presse_kpi'};
 
@@ -84,17 +84,19 @@ function sourceFailed(tab) {
   raw.setAttribute('aria-disabled', 'true');
 }
 for (const [index, id] of tabs.entries()) {
-  setSource(id, bases[0], false);
-  const sourceSwitch = $(sourcePrefix[id] + 'switch');
-  sourceSwitch.onclick = event => {
-    const target = new URL(sourceSwitch.href);
-    const current = window.location;
-    if (target.origin === current.origin && target.pathname === current.pathname && target.search === current.search) {
-      event.preventDefault();
-      window.history.replaceState(null, '', target);
-      current.reload();
-    }
-  };
+  if (Object.hasOwn(sourcePrefix, id)) {
+    setSource(id, bases[0], false);
+    const sourceSwitch = $(sourcePrefix[id] + 'switch');
+    sourceSwitch.onclick = event => {
+      const target = new URL(sourceSwitch.href);
+      const current = window.location;
+      if (target.origin === current.origin && target.pathname === current.pathname && target.search === current.search) {
+        event.preventDefault();
+        window.history.replaceState(null, '', target);
+        current.reload();
+      }
+    };
+  }
   tabButton(id).onclick = () => selectTab(id, true);
   tabButton(id).onkeydown = event => {
     const targets = {Home: 0, End: tabs.length - 1, ArrowLeft: (index + tabs.length - 1) % tabs.length,

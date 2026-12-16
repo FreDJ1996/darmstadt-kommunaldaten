@@ -17,6 +17,7 @@
     <button type="button" role="tab" id="maengelmelder" aria-selected="false" aria-controls="panel-maengelmelder" tabindex="-1">Mängelmelder („DA ist was!“)</button>
     <button type="button" role="tab" id="tab-ris" aria-selected="false" aria-controls="panel-ris" tabindex="-1">RIS / Stavo</button>
     <button type="button" role="tab" id="tab-presse" aria-selected="false" aria-controls="panel-presse" tabindex="-1">Presseportal</button>
+    <button type="button" role="tab" id="tab-roadmap" aria-selected="false" aria-controls="panel-roadmap" tabindex="-1">Roadmap &amp; Open Data</button>
   </div>
 </div></header>
 <main id="main" class="wrap">
@@ -121,6 +122,48 @@
       <p>Ausgewertet werden öffentliche Meldungen im Presseportal der Wissenschaftsstadt Darmstadt (<code>darmstadt.de/presseportal/pressemitteilungen</code>). Gezählt werden Namensnennungen (inkl. Amtstitel) sowie unmittelbar dem Zitat zugeordnete wörtliche Reden (<code>quoted</code>).</p>
       <p>Ein Artikel kann sowohl den Oberbürgermeister als auch weitere Dezernent:innen nennen (Schnittmenge). Der Datenbestand wird inkrementell bis mindestens <code>2023-01-01</code> zurück aufgebaut; die Laufzeitbegrenzung (<code>max_articles</code>) steuert den schrittweisen Backfill.</p>
       <p>Strikte Namens- und Titelprüfungen verhindern Verwechslungen (z. B. Stadtverordnetenvorsteher Yücel Akdeniz vs. Bürgermeisterin Barbara Akdeniz). Hinweis: Der behördeninterne Pressespiegel (Medienspiegel) ist nicht Teil dieses öffentlichen Feeds.</p>
+    </footer>
+  </section>
+  <section role="tabpanel" id="panel-roadmap" aria-labelledby="tab-roadmap" tabindex="0" hidden>
+    <aside class="roadmap-lead">
+      <strong>Leitbild: Nutzen statt Gängeln</strong>
+      <p>Dieses Dashboard dient einem konstruktiven Zweck: datenbasierte Steuerung, nachvollziehbare Kontrolle durch Stadtverordnetenversammlung und Öffentlichkeit sowie konkrete Verbesserungen für die Verwaltung selbst. Es geht ausdrücklich nicht um ein Gängeln der Ämter oder um „Datenfriedhöfe“, sondern um wenige aussagekräftige Qualitäts- und Wirkungskennzahlen im Zeitverlauf (orientiert an der Bertelsmann-/KGSt-Studie sowie dem Beschluss <strong>SV-2024/0014</strong>).</p>
+      <p><strong>Endziel Open Data:</strong> Langfristig soll ausschließlich <a href="https://opendata.darmstadt.de/">opendata.darmstadt.de</a> als Datenquelle dienen. Die unten genannte Pipeline für Kleine Anfragen (§ 23 GO Stavo) wird bewusst vorab veröffentlicht, damit Fachämter wissen, welche Kennzahlen angefragt werden – sobald ein Datensatz regelmäßig und maschinenlesbar (CSV/JSON) als Open Data erscheint, entfallen die entsprechenden Einzelanfragen sofort.</p>
+    </aside>
+    <section class="panel"><h2>Laufende Module &amp; geplante Open-Data-Ausbaustufen</h2>
+      <p>Öffentlich automatisierbare Auswertungen im Dashboard auf Basis offener Portale und Registerdaten.</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Modul / Ausbaustufe</th><th>Inhalt &amp; Kennzahlen</th><th>Quelle</th><th>Turnus</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Termin-Erreichbarkeit</strong></td><td>Wartezeiten (Median/P90) und 0-Termine-Quote über die städtischen Bürgerämter</td><td>Digitales Rathaus / TEVIS</td><td>Mo–Fr 4× täglich</td><td><span class="badge ok">Live</span></td></tr>
+          <tr><td><strong>Mängelmelder („DA ist was!“)</strong></td><td>Eingänge/1.000 EW, Lösungsquote, Rückstand &gt;30/90/180 Tage, Bearbeitungsdauer (311-Ziele)</td><td>da-bei.darmstadt.de</td><td>Täglich</td><td><span class="badge ok">Live</span></td></tr>
+          <tr><td><strong>RIS / Stavo</strong></td><td>Antwortzeiten bei Anfragen (§§ 21, 23 GO Stavo) und offene Anträge/Prüfaufträge</td><td>OParl / darmstadt.gremien.info</td><td>Täglich</td><td><span class="badge ok">Live</span></td></tr>
+          <tr><td><strong>Presseportal</strong></td><td>Sichtbarkeit und Zitate von Oberbürgermeister und Dezernent:innen im Zeitverlauf</td><td>darmstadt.de/presseportal</td><td>Täglich (Backfill ab 2023)</td><td><span class="badge ok">Live</span></td></tr>
+          <tr><td><strong>OZG &amp; Digitales Rathaus</strong></td><td>Abdeckung vollständiger Online-Verfahren vs. PDF-/Terminpflicht je Lebenslage</td><td>digitales-rathaus.darmstadt.de</td><td>Wöchentlich</td><td><span class="badge">Geplant</span></td></tr>
+          <tr><td><strong>Klima, Energie &amp; Mobilität</strong></td><td>Verkehrszählung, Luftqualität, PV-/Speicher-Zubau, Ladesäulen, Temperaturextreme</td><td>Open Data, BNetzA, UBA, DWD</td><td>Täglich / monatlich</td><td><span class="badge">Geplant</span></td></tr>
+          <tr><td><strong>Stadtwirtschaft &amp; Finanzen</strong></td><td>Kernkennzahlen städtischer Beteiligungen, Haushalts- und Schuldenindikatoren pro EW</td><td>Beteiligungsbericht &amp; Haushaltsdaten</td><td>Jährlich</td><td><span class="badge">Geplant</span></td></tr>
+          <tr><td><strong>SDG &amp; Städtevergleich</strong></td><td>Interkommunales Benchmarking ausgewählter kommunal beeinflussbarer Indikatoren</td><td>INKAR / Wegweiser Kommune</td><td>Jährlich</td><td><span class="badge">Geplant</span></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+    <section class="panel"><h2>Transparente Anfrage-Pipeline (Ziel: Ablösung durch Open Data)</h2>
+      <p>Geplante standardisierte Kleine Anfragen (§ 23 GO Stavo) für zentrale Steuerungskennzahlen, die bislang nicht öffentlich vorliegen.</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Prio</th><th>Themenfeld</th><th>Ziel-Kennzahlen</th><th>Geplanter Turnus</th><th>Status</th><th>Open-Data-Ablösung</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Prio 1</strong></td><td>Ausländerbehörde &amp; Bauaufsicht</td><td>Monatliche TEVIS-Auswertungen (Termine, Warte-/Bearbeitungszeit, Einbürgerung, E-Mail-Bestand) sowie Baugenehmigungs-Durchlaufzeiten (Median/Ø)</td><td>Quartalsweise / Halbjährlich</td><td><span class="badge error">In Vorbereitung</span></td><td>Aggregierte monatliche/quartalsweise CSV/JSON auf opendata.darmstadt.de</td></tr>
+          <tr><td><strong>Prio 1</strong></td><td>SV-2024/0014, OZG &amp; Datenplattform</td><td>Sachstand Kennzahlen-Prüfauftrag, OZG-Umsetzung inkl. Online-Nutzungsquoten der Top-10-Dienste, offene APIs für Datenplattform-Sensoren</td><td>Halbjährlich</td><td><span class="badge error">In Vorbereitung</span></td><td>Halbjährlicher OZG-Report &amp; offene API-/CSV-Exporte auf opendata.darmstadt.de</td></tr>
+          <tr><td><strong>Prio 1</strong></td><td>Personal-Frühwarnindikatoren</td><td>Vakanzquote (VZÄ), Überstundenanteil, Krankenstand und Fluktuation nach Dezernaten</td><td>Halbjährlich</td><td><span class="badge">Geplant</span></td><td>Halbjährliche Personalstatistik als CSV auf opendata.darmstadt.de</td></tr>
+          <tr><td><strong>Prio 1</strong></td><td>Unterjähriger Haushaltsvollzug</td><td>Plan-vs.-Ist im Ergebnishaushalt, Investitionsabflussquote, Kassenkredite &amp; Haushaltsreste je Dezernat</td><td>Quartalsweise</td><td><span class="badge">Geplant</span></td><td>Quartalsweiser Finanzvollzug-Datensatz auf opendata.darmstadt.de</td></tr>
+          <tr><td><strong>Prio 2</strong></td><td>Kita-Versorgung &amp; Kosten</td><td>Unversorgte Rechtsansprüche, Notbetreuungstage, Kosten pro Platz nach Trägertyp</td><td>Halbjährlich</td><td><span class="badge">Geplant</span></td><td>Halbjährliche Kita-Ausbau- und Bedarfszahlen als Open Data</td></tr>
+          <tr><td><strong>Prio 2</strong></td><td>Ordnungswesen &amp; Ruhender Verkehr</td><td>Feststellungen, Ahndungen, Abschleppfälle, Verjährungsquote &amp; Abhilfezeiten</td><td>Halbjährlich</td><td><span class="badge">Geplant</span></td><td>Halbjährliche aggregierte OWi-Statistik auf opendata.darmstadt.de</td></tr>
+          <tr><td><strong>Prio 2</strong></td><td>Grünflächen, Bäume &amp; Straßenunterhaltung</td><td>Erledigungsquote geplanter Pflegeaufträge, Netto-Baumbilanz (Fällungen vs. Pflanzungen), Schlagloch-Reparaturdauer</td><td>Halbjährlich</td><td><span class="badge">Geplant</span></td><td>Halbjährliche Baum- und Unterhaltungsbilanz als Open Data</td></tr>
+          <tr><td><strong>Prio 3</strong></td><td>Bibliothek, Bäder, Zufriedenheit, Schul-IT &amp; Fördermittel</td><td>Besuche/1.000 EW, Ausfalltage, Bürgerzufriedenheit, Endgeräte-/WLAN-Quote, Schulsanierungsstau, abgerufene Fördermittel</td><td>Jährlich</td><td><span class="badge">Geplant</span></td><td>Jährliche Kennzahlen-Übersicht auf opendata.darmstadt.de</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+    <footer><h2>Hinweise zur Zusammenarbeit</h2>
+      <p>Die Übersicht wird laufend aktualisiert. Sobald Kennzahlen direkt als offene Datensätze unter <code>opendata.darmstadt.de</code> oder im Parlamentsinformationssystem bereitstehen, werden die zugehörigen Anfragen beendet und die Visualisierung direkt auf Open Data umgestellt.</p>
     </footer>
   </section>
 </main></body></html>
