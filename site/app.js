@@ -206,7 +206,9 @@ function counts(rows) {
 function renderOverview(summary) {
   const o = summary.overview ?? {}, current = counts(services);
   const items = [
-    ['Median-Wartezeit', num(o.latest_median_days_until_next), 'Tage · historischer Median ' + num(o.all_ok_median_days_until_next)],
+    ['Median-Wartezeit', num(o.latest_median_days_until_next),
+      'Tage · historischer Median ' + num(o.all_ok_median_days_until_next),
+      targetBadge(o.latest_median_days_until_next, 14, 'Tage')],
     ['P90-Wartezeit', num(o.latest_p90_days_until_next), 'Tage bis zum nächsten Termin'],
     ['Erreichbare Dienste', current.ok + ' / ' + services.length, current.no_slots + ' ausdrücklich ausgebucht'],
     ['0-Termine-Quote¹', percent(o.zero_slots_rate), 'Über alle Messläufe'],
@@ -215,10 +217,20 @@ function renderOverview(summary) {
   ];
   renderCards($('kpis'), items);
 }
+function targetBadge(value, limit, unit, note = '') {
+  const suffix = note ? ' · ' + note : '';
+  if (!Number.isFinite(value)) return {text: 'Ziel ≤ ' + num(limit) + ' ' + unit + ' · offen' + suffix, state: ''};
+  const ok = value <= limit;
+  return {
+    text: 'Ziel ≤ ' + num(limit) + ' ' + unit + ' · ' + (ok ? 'im Ziel' : 'über Ziel') + suffix,
+    state: ok ? 'ok' : (value <= limit * 1.5 ? 'warn' : 'bad')
+  };
+}
 function renderCards(container, items) {
-  for (const [label, value, hint] of items) {
+  for (const [label, value, hint, badge] of items) {
     const card = el('article', undefined, 'card');
     card.append(el('h3', label), el('strong', value), el('small', hint));
+    if (badge) card.append(el('span', badge.text, 'badge target' + (badge.state ? ' ' + badge.state : '')));
     container.append(card);
   }
 }
@@ -424,6 +436,7 @@ function openCount(row) {
   return Number.isFinite(row.open_count) && Number.isFinite(row.in_progress_count)
     ? row.open_count + row.in_progress_count : null;
 }
+const DARMSTADT_POP = 169948;
 function reportOverview(summary) {
   const o = summary.overview ?? {};
   const status = [num(o.open_count) + ' ungeprüft', num(o.in_progress_count) + ' in Bearbeitung'];
@@ -434,12 +447,36 @@ function reportOverview(summary) {
   if (o.archived_count === 0) status.push('alle im Portal sichtbar');
   const sample = num(o.resolution_sample_count) + ' von ' + num(o.resolved_count) + ' gelösten Meldungen mit auswertbarer Dauer. '
     + num(o.details_fetched_count) + ' Meldungen mit Detaildaten, ' + num(o.resolved_undated_count) + ' gelöste Meldungen ohne Abschlussdatum im Backfill.';
+  const months = Object.entries(summary.by_month ?? {}).sort(([a], [b]) => collator.compare(a, b));
+  const maxDate = summary.date_range?.max_created_date ?? '';
+  const complete = months.length > 1 && maxDate.startsWith(months.at(-1)[0]) && Number(maxDate.slice(8, 10)) < 28
+    ? months.slice(0, -1) : months;
+  const latestMonth = complete.at(-1);
+  const per1000Latest = latestMonth ? latestMonth[1].created_count / (DARMSTADT_POP / 1000) : null;
+  const last12 = complete.slice(-12);
+  const per1000Avg = last12.length
+    ? last12.reduce((sum, [, r]) => sum + (r.created_count ?? 0), 0) / last12.length / (DARMSTADT_POP / 1000) : null;
+  const surfaceKeys = ['Gehwegschäden > Kleinere Gehwegschäden', 'Radverkehr > Oberflächenschäden'];
+  const cats = summary.by_category ?? {};
+  const surfaceRows = surfaceKeys.map(k => cats[k]).filter(Boolean);
+  const surfaceCount = surfaceRows.reduce((s, r) => s + (r.report_count ?? 0), 0);
+  const surfaceOpen = surfaceRows.reduce((s, r) => s + (openCount(r) ?? 0), 0);
+  const sampled = surfaceRows.filter(r => (r.resolution_sample_count ?? 0) > 0 && Number.isFinite(r.median_resolution_days));
+  const surfaceSample = sampled.reduce((s, r) => s + r.resolution_sample_count, 0);
+  const surfaceMedian = surfaceSample
+    ? sampled.reduce((s, r) => s + r.median_resolution_days * r.resolution_sample_count, 0) / surfaceSample : null;
   renderCards($('report-kpis'), [
     ['Meldungen gesamt', num(summary.report_count), num(o.resolved_count) + ' gelöst'],
     ['Lösungsquote', percent(o.resolution_rate), 'Anteil gelöster Meldungen am Gesamtbestand'],
     ['Zuletzt offen / in Bearbeitung', num(openCount(o)), status.join(' · ')],
     ['Aktiver Rückstand', num(o.open_gt_30d) + ' > 30 Tage', num(o.open_gt_90d) + ' > 90 Tage · ' + num(o.open_gt_180d) + ' > 180 Tage'],
-    ['Bearbeitungsdauer', decimal(o.median_resolution_days) + ' Tage', 'Median · P90 ' + decimal(o.p90_resolution_days) + ' Tage. ' + sample]
+    ['Bearbeitungsdauer', decimal(o.median_resolution_days) + ' Tage', 'Median · P90 ' + decimal(o.p90_resolution_days) + ' Tage. ' + sample,
+      targetBadge(o.median_resolution_days, 5, 'Tage')],
+    ['Meldungen / 1.000 EW (Monat)', decimal(per1000Latest),
+      (latestMonth ? latestMonth[0] + ' (' + num(latestMonth[1].created_count) + ' Eingänge) · Ø 12M: ' + decimal(per1000Avg) + ' · Basis ' + num(DARMSTADT_POP) + ' EW' : 'Keine Monatsdaten')],
+    ['Gehweg- & Radweg-Oberflächenschäden', Number.isFinite(surfaceMedian) ? decimal(surfaceMedian) + ' Tage' : dash,
+      num(surfaceCount) + ' Meldungen (' + num(surfaceOpen) + ' offen) · Stichprobe ' + num(surfaceSample),
+      targetBadge(surfaceMedian, 3, 'Tage', surfaceSample > 0 && surfaceSample < 10 ? 'kleine Stichprobe' : '')]
   ]);
 }
 
@@ -589,15 +626,16 @@ const motionStatuses = new Map(Object.entries({
 const motionTypes = new Map([['antrag', 'Antrag'], ['pruefauftrag', 'Prüfauftrag']]);
 
 function renderRisCards(inquiries, motions) {
-  function inquiryCard(label, row, showOpen) {
+  function inquiryCard(label, row, showOpen, limitDays) {
     return [label, num(row?.median_answer_days) + ' Tage',
       'Median · P90 ' + num(row?.p90_answer_days) + ' Tage · ' + percent(row?.on_time_rate) + ' fristgerecht · ' +
       num(row?.answered_count) + ' von ' + num(row?.total) + ' beantwortet · ' +
-      num(row?.overdue_open_count) + ' offen und überfällig' + (showOpen ? ' · ' + num(row?.open_count) + ' insgesamt offen' : '')];
+      num(row?.overdue_open_count) + ' offen und überfällig' + (showOpen ? ' · ' + num(row?.open_count) + ' insgesamt offen' : ''),
+      targetBadge(row?.median_answer_days, limitDays, 'Tage')];
   }
   renderCards($('ris-kpis'), [
-    inquiryCard('Kleine Anfragen · § 23 GO Stavo · 21 Tage', inquiries.kleine_anfragen, false),
-    inquiryCard('Große Anfragen · § 21 GO Stavo · 28 Tage', inquiries.grosse_anfragen, true),
+    inquiryCard('Kleine Anfragen · § 23 GO Stavo · 21 Tage', inquiries.kleine_anfragen, false, 21),
+    inquiryCard('Große Anfragen · § 21 GO Stavo · 28 Tage', inquiries.grosse_anfragen, true, 28),
     ['Anträge und Prüfaufträge', num(motions.total), num(motions.antraege_total) + ' Anträge · ' +
       num(motions.pruefauftraege_total) + ' Prüfaufträge · ' + num(motions.with_followup_report_count) +
       ' mit Folgebericht · ' + num(motions.by_motion_status?.withdrawn) + ' zurückgezogen'],

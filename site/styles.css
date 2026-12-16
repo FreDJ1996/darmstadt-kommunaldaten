@@ -436,3 +436,6 @@ footer p {
 #ris-kpis small {line-height:1.55;}
 #presse-kpis {grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));}
 #presse-kpis small {line-height:1.55;}
+.target {margin-top:auto;align-self:flex-start;}
+.target.warn {background:#ffedc7;color:#714500;}
+.target.bad {background:#f8dfdc;color:#80342c;}
