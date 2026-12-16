@@ -1,0 +1,87 @@
+name: Presseportal-KPIs aktualisieren
+'on':
+  schedule:
+    - cron: '15 6 * * *'
+  workflow_dispatch:
+    inputs:
+      since:
+        description: 'Frühestes Artikeldatum (JJJJ-MM-TT)'
+        required: false
+        default: '2023-01-01'
+      max_articles:
+        description: 'Maximale Artikelzahl (0 = unbegrenzt)'
+        required: false
+        default: '250'
+permissions:
+  contents: write
+concurrency:
+  group: presse-kpi-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install requests beautifulsoup4 lxml
+      - name: Offline-Tests
+        run: python scripts/test_presse_kpi.py
+      - name: Presseportal-Snapshot abrufen
+        env:
+          SINCE_INPUT: ${{ inputs.since }}
+          MAX_ARTICLES_INPUT: ${{ inputs.max_articles }}
+        run: |
+          SINCE="${SINCE_INPUT:-2023-01-01}"
+          MAX_ARTICLES="${MAX_ARTICLES_INPUT:-250}"
+          if ! [[ "$SINCE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
+            echo "since muss das Format JJJJ-MM-TT haben" >&2
+            exit 2
+          fi
+          if ! [[ "$MAX_ARTICLES" =~ ^[0-9]+$ ]]; then
+            echo "max_articles muss eine nichtnegative Ganzzahl sein" >&2
+            exit 2
+          fi
+          rc=0
+          python scripts/sync_presse_kpi.py --snapshot --since "$SINCE" --max-articles "$MAX_ARTICLES" || rc=$?
+          if [ "$rc" -ne 0 ]; then
+            printf 'snapshot_exit=%s\n' "$rc" > presse-kpi-diagnostic.txt
+            exit "$rc"
+          fi
+      - name: Datenbank und Kennzahlen aufbauen
+        if: success()
+        run: |
+          if [ -f data/presse_kpi/articles_current.json ]; then
+            python scripts/sync_presse_kpi.py --build-db --export-kpi
+          fi
+      - name: Presseportal-Daten veröffentlichen
+        if: success()
+        run: |
+          git add -- data/presse_kpi/articles_current.json data/presse_kpi/runs.jsonl data/presse_kpi/kpi_summary.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+users.noreply.github.com'
+          git commit -m 'Presseportal-KPIs aktualisieren'
+          for attempt in 1 2 3; do
+            if ! git fetch origin "${GITHUB_REF_NAME}"; then continue; fi
+            if ! git rebase "origin/${GITHUB_REF_NAME}"; then
+              git rebase --abort || true
+              exit 1
+            fi
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then exit 0; fi
+          done
+          exit 1
+      - name: Presseportal-Diagnose bei Fehler sichern
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: presse-kpi-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            data/presse_kpi/articles_current.json
+            data/presse_kpi/runs.jsonl
+            data/presse_kpi/kpi_summary.json
+            presse-kpi-diagnostic.txt
