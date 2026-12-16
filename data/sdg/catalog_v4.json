@@ -1,0 +1,3641 @@
+{
+  "meta": {
+    "source": "SDG/SDG-Indikatoren_f_Kommunen_4Auflage_2025-08-12.pdf",
+    "edition": "4. Auflage (Dezember 2024)",
+    "doi": "10.11586/2025065",
+    "total_indicators": 100,
+    "type_i_count": 62,
+    "type_ii_count": 38,
+    "bnk_core_count": 19,
+    "bnk_recommended_count": 41,
+    "deprecated_count": 20
+  },
+  "sdgs": [
+    {
+      "sdg": 1,
+      "title": "Keine Armut",
+      "color": "#e5243b",
+      "type_i_count": 5,
+      "type_ii_count": 0
+    },
+    {
+      "sdg": 2,
+      "title": "Kein Hunger",
+      "color": "#dda63a",
+      "type_i_count": 2,
+      "type_ii_count": 1
+    },
+    {
+      "sdg": 3,
+      "title": "Gesundheit & Wohlergehen",
+      "color": "#4c9f38",
+      "type_i_count": 7,
+      "type_ii_count": 1
+    },
+    {
+      "sdg": 4,
+      "title": "Hochwertige Bildung",
+      "color": "#c5192d",
+      "type_i_count": 5,
+      "type_ii_count": 2
+    },
+    {
+      "sdg": 5,
+      "title": "Geschlechtergleichheit",
+      "color": "#ff3a21",
+      "type_i_count": 2,
+      "type_ii_count": 1
+    },
+    {
+      "sdg": 6,
+      "title": "Sauberes Wasser & Sanitär",
+      "color": "#26bde2",
+      "type_i_count": 2,
+      "type_ii_count": 1
+    },
+    {
+      "sdg": 7,
+      "title": "Bezahlbare & saubere Energie",
+      "color": "#fcc30b",
+      "type_i_count": 2,
+      "type_ii_count": 1
+    },
+    {
+      "sdg": 8,
+      "title": "Menschenwürdige Arbeit & Wirtschaft",
+      "color": "#a21942",
+      "type_i_count": 5,
+      "type_ii_count": 0
+    },
+    {
+      "sdg": 9,
+      "title": "Industrie, Innovation & Infrastruktur",
+      "color": "#fd6925",
+      "type_i_count": 3,
+      "type_ii_count": 0
+    },
+    {
+      "sdg": 10,
+      "title": "Weniger Ungleichheiten",
+      "color": "#dd1367",
+      "type_i_count": 3,
+      "type_ii_count": 1
+    },
+    {
+      "sdg": 11,
+      "title": "Nachhaltige Städte & Gemeinden",
+      "color": "#fd9d24",
+      "type_i_count": 13,
+      "type_ii_count": 4
+    },
+    {
+      "sdg": 12,
+      "title": "Nachhaltiger Konsum & Produktion",
+      "color": "#bf8b2e",
+      "type_i_count": 3,
+      "type_ii_count": 6
+    },
+    {
+      "sdg": 13,
+      "title": "Maßnahmen zum Klimaschutz",
+      "color": "#3f7e44",
+      "type_i_count": 1,
+      "type_ii_count": 10
+    },
+    {
+      "sdg": 14,
+      "title": "Leben unter Wasser",
+      "color": "#0a97d9",
+      "type_i_count": 1,
+      "type_ii_count": 0
+    },
+    {
+      "sdg": 15,
+      "title": "Leben an Land",
+      "color": "#56c02b",
+      "type_i_count": 3,
+      "type_ii_count": 2
+    },
+    {
+      "sdg": 16,
+      "title": "Frieden, Gerechtigkeit & Institutionen",
+      "color": "#00689d",
+      "type_i_count": 5,
+      "type_ii_count": 5
+    },
+    {
+      "sdg": 17,
+      "title": "Partnerschaften für die Ziele",
+      "color": "#19486a",
+      "type_i_count": 0,
+      "type_ii_count": 3
+    }
+  ],
+  "indicators": [
+    {
+      "nr": 1,
+      "name": "SGB II-/SGB XII-Quote",
+      "definition": "Anteil der Leistungsberechtigten nach dem SGB II oder SGB XII an der Gesamtbevölkerung",
+      "typ": "I",
+      "sdg": 1,
+      "unterziel": "1.3.1",
+      "bnk_status": "kern",
+      "funktion": "OP/OC/IM",
+      "berechnung": "((Anzahl der Leistungsberechtigten nach SGB II) + (Anzahl der Leistungsberechtigten nach SGB XII)) / (Anzahl der Einwohner:innen) * 100",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "source_institution": "Bundesagentur für Arbeit; Statistisches Bundesamt; Statistische Ämter der Länder",
+      "source_period": "2006 - 2023",
+      "source_spatial_level": "Gemeinden, kreisangehörige und -freie Städte, Kreise",
+      "secondary_sdgs": [],
+      "wegweiser_id": 212,
+      "better": "lower"
+    },
+    {
+      "nr": 2,
+      "name": "Armut - Kinderarmut",
+      "definition": "Anteil der unter 15-Jährigen, die von Armut betroffen sind, an der Anzahl aller unter 15-Jährigen",
+      "typ": "I",
+      "sdg": 1,
+      "unterziel": "1.3.2",
+      "bnk_status": "none",
+      "funktion": "OP/OC/IM",
+      "berechnung": "((Anzahl der nicht-erwerbsfähigen Leistungsbezieher:innen unter 15 Jahren) + (Anzahl der Nicht-Leistungsberechtigten in Bedarfsgemeinschaften unter 15 Jahren)) / (Anzahl der Einwohner:innen im Alter von unter 15 Jahren) * 100",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "source_institution": "Bundesagentur für Arbeit; Statistische Ämter der Länder",
+      "source_period": "2006 - 2023",
+      "source_spatial_level": "Gemeinden, kreisangehörige und -freie Städte, Kreise",
+      "secondary_sdgs": [
+        {
+          "sdg": 10,
+          "unterziel": "10.2.2"
+        }
+      ],
+      "wegweiser_id": 96,
+      "better": "lower"
+    },
+    {
+      "nr": 3,
+      "name": "Armut - Jugendarmut",
+      "definition": "Anteil der 15- bis 17-Jährigen, die von Armut betroffen sind, an der Anzahl aller 15- bis 17-Jährigen",
+      "typ": "I",
+      "sdg": 1,
+      "unterziel": "1.3.2",
+      "bnk_status": "none",
+      "funktion": "OP/OC/IM",
+      "berechnung": "((Anzahl der Leistungsberechtigten im Alter von 15 bis 17 Jahren) + (Anzahl der Nicht-Leistungsberechtigten in Bedarfsgemeinschaften im Alter von 15 bis 17 Jahren)) / (Anzahl der Einwohner:innen im Alter von 15 bis 17 Jahren) * 100",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "source_institution": "Bundesagentur für Arbeit; Statistische Ämter der Länder",
+      "source_period": "2006 - 2023",
+      "source_spatial_level": "Gemeinden, kreisangehörige und -freie Städte, Kreise",
+      "secondary_sdgs": [
+        {
+          "sdg": 10,
+          "unterziel": "10.2.2"
+        }
+      ],
+      "wegweiser_id": 97,
+      "better": "lower"
+    },
+    {
+      "nr": 4,
+      "name": "Armut - Altersarmut",
+      "definition": "Anteil der über 65-Jährigen, die von Armut betroffen sind, an der Anzahl aller über 65-Jährigen",
+      "typ": "I",
+      "sdg": 1,
+      "unterziel": "1.3.2",
+      "bnk_status": "none",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Anzahl der Bezieher:innen von Grundsicherung im Alter ab 65 Jahren) / (Anzahl der Einwohner:innen im Alter von über 65 Jahren) * 100",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "source_institution": "Statistisches Bundesamt; Statistische Ämter der Länder",
+      "source_period": "2006 - 2023",
+      "source_spatial_level": "Gemeinden, kreisangehörige und -freie Städte, Kreise",
+      "secondary_sdgs": [
+        {
+          "sdg": 10,
+          "unterziel": "10.2.2"
+        }
+      ],
+      "wegweiser_id": 98,
+      "better": "lower"
+    },
+    {
+      "nr": 5,
+      "name": "Wohnungslosigkeit",
+      "definition": "Anteil der Einwohner:innen, die als untergebracht wohnungslos gelten, an der Gesamtbevölkerung",
+      "typ": "I",
+      "sdg": 1,
+      "unterziel": "1.3.2",
+      "bnk_status": "kern",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Anzahl der untergebrachten wohnungslosen Einwohner:innen) / (Anzahl der Einwohner:innen) * 100",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich, korrigierte Definition",
+      "source_institution": "Statistisches Bundesamt; Statistische Ämter der Länder",
+      "source_period": "2022 - 2023",
+      "source_spatial_level": "Kreisfreie Städte, Kreise",
+      "secondary_sdgs": [
+        {
+          "sdg": 10,
+          "unterziel": "10.2.2"
+        },
+        {
+          "sdg": 11,
+          "unterziel": "11.1.1"
+        },
+        {
+          "sdg": 11,
+          "unterziel": "11.3.1"
+        },
+        {
+          "sdg": 16,
+          "unterziel": "16.9"
+        }
+      ],
+      "wegweiser_id": 263,
+      "better": "lower"
+    },
+    {
+      "nr": 6,
+      "name": "Kinder mit Fehlernährung",
+      "definition": "Anteil der über- bzw. untergewichtigen Kinder an allen untersuchten Kindern im Schuleingangsjahr",
+      "typ": "II",
+      "sdg": 2,
+      "unterziel": "2.2.1",
+      "bnk_status": "none",
+      "funktion": "OP/OC/IM",
+      "berechnung": "((Anzahl der übergewichtigen Kinder im Schuleingangsjahr) + (Anzahl der untergewichtigen Kinder im Schuleingangsjahr)) / (Anzahl der Kinder im Schuleingangsjahr) * 100",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "secondary_sdgs": [
+        {
+          "sdg": 2,
+          "unterziel": "2.1.2"
+        },
+        {
+          "sdg": 2,
+          "unterziel": "2.2.3"
+        },
+        {
+          "sdg": 3,
+          "unterziel": "3.4.2"
+        }
+      ],
+      "wegweiser_id": null,
+      "better": null
+    },
+    {
+      "nr": 7,
+      "name": "Betriebe mit ökologischem Landbau",
+      "definition": "Anteil der ökologisch landwirtschaftenden Betriebe an allen landwirtschaftlichen Betrieben",
+      "typ": "I",
+      "sdg": 2,
+      "unterziel": "2.4.2",
+      "bnk_status": "none",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Anzahl der Betriebe mit ökologischem Landbau) / (Anzahl der landwirtschaftlichen Betriebe) * 100",
+      "v4_change": "aufstieg",
+      "v4_change_note": "geändert, andere Definition, mit Daten hinterlegt",
+      "source_institution": "Statistische Ämter der Länder",
+      "source_period": "2010 - 2020",
+      "source_spatial_level": "Kreisfreie Städte, Kreise",
+      "secondary_sdgs": [
+        {
+          "sdg": 2,
+          "unterziel": "2.1.2"
+        },
+        {
+          "sdg": 2,
+          "unterziel": "2.4.1"
+        },
+        {
+          "sdg": 6,
+          "unterziel": "6.3.1"
+        },
+        {
+          "sdg": 12,
+          "unterziel": "12.2"
+        },
+        {
+          "sdg": 14,
+          "unterziel": "14.1"
+        },
+        {
+          "sdg": 15,
+          "unterziel": "15.5.1"
+        }
+      ],
+      "wegweiser_id": null,
+      "better": null
+    },
+    {
+      "nr": 8,
+      "name": "Stickstoffüberschuss der Landwirtschaft",
+      "definition": "Gleitendes Drei-Jahres-Mittel des Stickstoffüberschusses in kg / ha in landwirtschaftlich genutzter Fläche",
+      "typ": "I",
+      "sdg": 2,
+      "unterziel": "2.4.2",
+      "bnk_status": "kern",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Stickstoffüberschuss im gleitenden Drei-Jahres-Mittel) / (Landwirtschaftlich genutzte Fläche) * 1.000",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "source_institution": "Umweltbundesamt; Statistisches Bundesamt, Statistische Ämter des Bundes und der Länder",
+      "source_period": "2006 - 2021",
+      "source_spatial_level": "Kreisfreie Städte, Kreise",
+      "secondary_sdgs": [
+        {
+          "sdg": 6,
+          "unterziel": "6.3.1"
+        },
+        {
+          "sdg": 12,
+          "unterziel": "12.2"
+        },
+        {
+          "sdg": 12,
+          "unterziel": "12.4"
+        },
+        {
+          "sdg": 14,
+          "unterziel": "14.1"
+        },
+        {
+          "sdg": 15,
+          "unterziel": "15.5.1"
+        }
+      ],
+      "wegweiser_id": 272,
+      "better": "lower"
+    },
+    {
+      "nr": 9,
+      "name": "Vorzeitige Sterblichkeit",
+      "definition": "Anteil der Todesfälle bei Einwohner:innen von unter 70 Jahren je 1.000 Einwohner:innen",
+      "typ": "I",
+      "sdg": 3,
+      "unterziel": "3.4.2",
+      "bnk_status": "kern",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Anzahl der Todesfälle bei Einwohner:innen im Alter von unter 70 Jahren) / (Anzahl der Einwohner:innen) * 1.000",
+      "v4_change": "angepasst",
+      "v4_change_note": "geändert, \"Vorzeitige Sterblichkeit - Frauen\" und \"Vorzeitige Sterblichkeit - Männer\" zusammengelegt",
+      "source_institution": "Statistische Ämter der Länder",
+      "source_period": "2006 - 2023",
+      "source_spatial_level": "Kreisfreie Städte, Kreise",
+      "secondary_sdgs": [
+        {
+          "sdg": 3,
+          "unterziel": "3.3.2"
+        },
+        {
+          "sdg": 3,
+          "unterziel": "3.6"
+        },
+        {
+          "sdg": 11,
+          "unterziel": "11.5"
+        }
+      ],
+      "wegweiser_id": 256,
+      "better": "lower"
+    },
+    {
+      "nr": 10,
+      "name": "Lärmbelastung",
+      "definition": "Anteil der Einwohner:innen in mit Verkehrslärm belasteten Wohngebieten an der Gesamtbevölkerung",
+      "typ": "II",
+      "sdg": 3,
+      "unterziel": "3.4.2",
+      "bnk_status": "empfohlen",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Anzahl der Betroffenen mit einer über 24 Stunden gemittelten Lärmbelastung von Lden > 65 dB(A)) / (Anzahl der Einwohner:innen) * 100 bzw. (Anzahl der Betroffenen mit einer nächtlichen Lärmbelastung von Lnight > 55 dB(A)) / (Anzahl der Einwohner:innen) * 100",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "secondary_sdgs": [
+        {
+          "sdg": 11,
+          "unterziel": "11.1.1"
+        },
+        {
+          "sdg": 15,
+          "unterziel": "15.5.1"
+        }
+      ],
+      "wegweiser_id": null,
+      "better": null
+    },
+    {
+      "nr": 11,
+      "name": "Wohnungsnahe Grundversorgung - Hausarzt",
+      "definition": "Einwohnergewichtete Luftliniendistanz zum nächsten Hausarzt",
+      "typ": "I",
+      "sdg": 3,
+      "unterziel": "3.8.2",
+      "bnk_status": "kern",
+      "funktion": "OP/OC/IM",
+      "berechnung": "Einwohnergewichtete Luftliniendistanz zum nächsten Hausarzt",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "source_institution": "Bundesinstitut für Bau-, Stadt- und Raumforschung; Statistische Ämter der Länder",
+      "source_period": "2021",
+      "source_spatial_level": "Gemeinden, kreisangehörige und -freie Städte, Kreise",
+      "secondary_sdgs": [
+        {
+          "sdg": 3,
+          "unterziel": "3.3.2"
+        },
+        {
+          "sdg": 11,
+          "unterziel": "11.1.1"
+        }
+      ],
+      "wegweiser_id": 297,
+      "better": "lower"
+    },
+    {
+      "nr": 12,
+      "name": "Wohnungsnahe Grundversorgung - Krankenhaus",
+      "definition": "Einwohnergewichtete PKW-Fahrzeit zum nächsten Krankenhaus der Grundversorgung",
+      "typ": "I",
+      "sdg": 3,
+      "unterziel": "3.8.2",
+      "bnk_status": "empfohlen",
+      "funktion": "OP/OC/IM",
+      "berechnung": "Einwohnergewichtete PKW-Fahrzeit zum nächsten Krankenhaus der Grundversorgung",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "source_institution": "Bundesinstitut für Bau-, Stadt- und Raumforschung; Statistische Ämter der Länder",
+      "source_period": "2020",
+      "source_spatial_level": "Gemeinden, kreisangehörige und -freie Städte, Kreise",
+      "secondary_sdgs": [
+        {
+          "sdg": 3,
+          "unterziel": "3.6"
+        },
+        {
+          "sdg": 11,
+          "unterziel": "11.1.1"
+        }
+      ],
+      "wegweiser_id": 305,
+      "better": "lower"
+    },
+    {
+      "nr": 13,
+      "name": "Wohnungsnahe Grundversorgung - Apotheke",
+      "definition": "Einwohnergewichtete Luftliniendistanz zur nächsten Apotheke",
+      "typ": "I",
+      "sdg": 3,
+      "unterziel": "3.8.2",
+      "bnk_status": "empfohlen",
+      "funktion": "OP/OC/IM",
+      "berechnung": "Einwohnergewichtete Luftliniendistanz zur nächsten Apotheke",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "source_institution": "Bundesinstitut für Bau-, Stadt- und Raumforschung; Statistische Ämter der Länder",
+      "source_period": "2021",
+      "source_spatial_level": "Gemeinden, kreisangehörige und -freie Städte, Kreise",
+      "secondary_sdgs": [
+        {
+          "sdg": 3,
+          "unterziel": "3.3.2"
+        },
+        {
+          "sdg": 11,
+          "unterziel": "11.1.1"
+        }
+      ],
+      "wegweiser_id": 295,
+      "better": "lower"
+    },
+    {
+      "nr": 14,
+      "name": "Personal in Pflegediensten",
+      "definition": "Personal in ambulanten Pflegediensten je Pflegebedürftigen",
+      "typ": "I",
+      "sdg": 3,
+      "unterziel": "3.8.2",
+      "bnk_status": "none",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Personal in ambulanten Pflegediensten) / ((Anzahl der ambulant Pflegebedürftigen) + (Anzahl der Pflegegeldempfänger:innen))",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "source_institution": "Statistische Ämter des Bundes und der Länder",
+      "source_period": "2006 - 2021",
+      "source_spatial_level": "Kreisfreie Städte, Kreise",
+      "secondary_sdgs": [
+        {
+          "sdg": 10,
+          "unterziel": "10.2.2"
+        }
+      ],
+      "wegweiser_id": 210,
+      "better": "higher"
+    },
+    {
+      "nr": 15,
+      "name": "Pflegeheimplätze",
+      "definition": "Anzahl der verfügbaren stationären Plätze in Pflegeheimen je 1.000 Einwohner:innen ab 65 Jahre",
+      "typ": "I",
+      "sdg": 3,
+      "unterziel": "3.8.2",
+      "bnk_status": "empfohlen",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Anzahl der verfügbaren voll- und teilstationären Plätze in Pflegeheimen) / (Anzahl der Einwohner:innen im Alter ab 65 Jahren) * 1.000",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "source_institution": "Statistische Ämter des Bundes und der Länder; Statistische Ämter der Länder",
+      "source_period": "2007 - 2021",
+      "source_spatial_level": "Kreisfreie Städte, Kreise",
+      "secondary_sdgs": [
+        {
+          "sdg": 10,
+          "unterziel": "10.2.2"
+        }
+      ],
+      "wegweiser_id": 201,
+      "better": "higher"
+    },
+    {
+      "nr": 16,
+      "name": "Luftschadstoffbelastung",
+      "definition": "Jahresmittelwert der Feinstaubbelastung (PM2,5)",
+      "typ": "I",
+      "sdg": 3,
+      "unterziel": "3.9.2",
+      "bnk_status": "kern",
+      "funktion": "OP/OC/IM",
+      "berechnung": "Jahresmittelwert Feinstaub (PM2,5) je Gebietseinheit",
+      "v4_change": "angepasst",
+      "v4_change_note": "geändert, andere Definition",
+      "source_institution": "Umweltbundesamt; Bundesamt für Kartographie und Geodäsie",
+      "source_period": "2006 - 2023",
+      "source_spatial_level": "Gemeinden, kreisangehörige und -freie Städte, Kreise",
+      "secondary_sdgs": [
+        {
+          "sdg": 11,
+          "unterziel": "11.6"
+        },
+        {
+          "sdg": 12,
+          "unterziel": "12.4"
+        },
+        {
+          "sdg": 15,
+          "unterziel": "15.5.1"
+        }
+      ],
+      "wegweiser_id": 259,
+      "better": "lower"
+    },
+    {
+      "nr": 17,
+      "name": "Wohnungsnahe Grundversorgung - Grundschule",
+      "definition": "Einwohnergewichtete Luftliniendistanz zur nächsten Grundschule",
+      "typ": "I",
+      "sdg": 4,
+      "unterziel": "4.1",
+      "bnk_status": "kern",
+      "funktion": "OP/OC/IM",
+      "berechnung": "Einwohnergewichtete Luftliniendistanz in m zur nächsten Grundschule",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "source_institution": "Bundesinstitut für Bau-, Stadt- und Raumforschung; Statistische Ämter der Länder",
+      "source_period": "2021",
+      "source_spatial_level": "Gemeinden, kreisangehörige und -freie Städte, Kreise",
+      "secondary_sdgs": [
+        {
+          "sdg": 4,
+          "unterziel": "4.5.2"
+        },
+        {
+          "sdg": 4,
+          "unterziel": "4.6"
+        },
+        {
+          "sdg": 11,
+          "unterziel": "11.1.1"
+        }
+      ],
+      "wegweiser_id": 296,
+      "better": "lower"
+    },
+    {
+      "nr": 18,
+      "name": "Schulabbrecherquote",
+      "definition": "Anteil der Schulabgänger:innen ohne Hauptschulabschluss an allen Schulabgänger:innen",
+      "typ": "I",
+      "sdg": 4,
+      "unterziel": "4.1",
+      "bnk_status": "empfohlen",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Anzahl der Schulabgänger:innen allgemeinbildender Schulen ohne Hauptschulabschluss) / (Anzahl der Schulabgänger:innen allgemeinbildender Schulen insgesamt) * 100",
+      "v4_change": "angepasst",
+      "v4_change_note": "geändert, andere Definition",
+      "source_institution": "Statistische Ämter der Länder",
+      "source_period": "2006 - 2023",
+      "source_spatial_level": "Kreisfreie Städte, Kreise",
+      "secondary_sdgs": [
+        {
+          "sdg": 4,
+          "unterziel": "4.6"
+        },
+        {
+          "sdg": 8,
+          "unterziel": "8.6"
+        }
+      ],
+      "wegweiser_id": 275,
+      "better": "lower"
+    },
+    {
+      "nr": 19,
+      "name": "Betreuung von Kindern (unter 3-Jährige)",
+      "definition": "Anteil der Kinder unter 3 Jahren, die in Kindertageseinrichtungen betreut werden, an der Anzahl aller Kinder unter 3 Jahren",
+      "typ": "I",
+      "sdg": 4,
+      "unterziel": "4.2",
+      "bnk_status": "kern",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Anzahl der Kinder im Alter von unter 3 Jahren in Tageseinrichtungen) / (Anzahl der Kinder im Alter von unter 3 Jahren) * 100",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "source_institution": "Statistische Ämter der Länder",
+      "source_period": "2006 - 2023",
+      "source_spatial_level": "Kreisfreie Städte, Kreise",
+      "secondary_sdgs": [
+        {
+          "sdg": 5,
+          "unterziel": "5.4"
+        },
+        {
+          "sdg": 11,
+          "unterziel": "11.1.1"
+        }
+      ],
+      "wegweiser_id": 233,
+      "better": "higher"
+    },
+    {
+      "nr": 20,
+      "name": "Personal zur Betreuung von Kindern",
+      "definition": "Anzahl der genehmigten Plätze in Kindertageseinrichtungen je pädagogisches Personal",
+      "typ": "I",
+      "sdg": 4,
+      "unterziel": "4.2",
+      "bnk_status": "none",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Genehmigte Plätze in Tageseinrichtungen für Kinder) / (Pädagogisches Personal (rechnerische VZÄ))",
+      "v4_change": "aufstieg",
+      "v4_change_note": "geändert, andere Definition, mit Daten hinterlegt",
+      "source_institution": "Statistische Ämter der Länder",
+      "source_period": "2007 - 2023",
+      "source_spatial_level": "Kreisfreie Städte, Kreise",
+      "secondary_sdgs": [
+        {
+          "sdg": 11,
+          "unterziel": "11.1.1"
+        }
+      ],
+      "wegweiser_id": null,
+      "better": null
+    },
+    {
+      "nr": 21,
+      "name": "Nachhaltige Schulen",
+      "definition": "Anteil der Schulen in der Kommune, die ein Nachhaltigkeitszertifikat erhalten haben, an allen Schulen in der Kommune",
+      "typ": "II",
+      "sdg": 4,
+      "unterziel": "4.7",
+      "bnk_status": "empfohlen",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Anzahl der Schulen mit Nachhaltigkeitszertifikat, z.B. Fairtrade-Schools) / (Anzahl der Schulen) * 100",
+      "v4_change": "angepasst",
+      "v4_change_note": "geändert, ergänzte Definition",
+      "secondary_sdgs": [
+        {
+          "sdg": 12,
+          "unterziel": "12.8"
+        }
+      ],
+      "wegweiser_id": null,
+      "better": null
+    },
+    {
+      "nr": 22,
+      "name": "Nachhaltige Kindertageseinrichtungen",
+      "definition": "Anteil der Kindertageseinrichtungen in der Kommune, die ein Nachhaltigkeitszertifikat erhalten haben, an allen Kindertageseinrichtungen in der Kommune",
+      "typ": "II",
+      "sdg": 4,
+      "unterziel": "4.7",
+      "bnk_status": "none",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Anzahl der Kindertageseinrichtungen mit Nachhaltigkeitszertifikat) / (Anzahl der Kindertageseinrichtungen) * 100",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "secondary_sdgs": [
+        {
+          "sdg": 12,
+          "unterziel": "12.8"
+        }
+      ],
+      "wegweiser_id": null,
+      "better": null
+    },
+    {
+      "nr": 23,
+      "name": "Integrative Kindertageseinrichtungen",
+      "definition": "Anteil der integrativen Kindertageseinrichtungen in der Kommune an allen Kindertageseinrichtungen in der Kommune",
+      "typ": "I",
+      "sdg": 4,
+      "unterziel": "4.a",
+      "bnk_status": "none",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Anzahl der integrativen Kindertageseinrichtungen) / (Anzahl der Kindertageseinrichtungen) * 100",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "source_institution": "Statistische Ämter der Länder",
+      "source_period": "2007 - 2019",
+      "source_spatial_level": "Kreisfreie Städte, Kreise",
+      "secondary_sdgs": [
+        {
+          "sdg": 5,
+          "unterziel": "5.1"
+        },
+        {
+          "sdg": 10,
+          "unterziel": "10.2.2"
+        }
+      ],
+      "wegweiser_id": 299,
+      "better": "higher"
+    },
+    {
+      "nr": 24,
+      "name": "Verhältnis der Beschäftigungsquoten von Frauen und Männern",
+      "definition": "Verhältnis der Beschäftigungsquote von Frauen zur Beschäftigungsquote von Männern",
+      "typ": "I",
+      "sdg": 5,
+      "unterziel": "5.1",
+      "bnk_status": "kern",
+      "funktion": "OP/OC/IM",
+      "berechnung": "((Anzahl der sozialversicherpflichtig beschäftigten Frauen am Wohnort im Alter von 15 bis 64 Jahren) / (Anzahl der Frauen im Alter von 15 bis 64 Jahren)) / ((Anzahl der sozialversicherungspflichtig Beschäftigten Männer am Wohnort im Alter von 15 bis 64 Jahren) / (Anzahl der Männer im Alter von 15 bis 64 Jahren)) * 100",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "source_institution": "Bundesagentur für Arbeit; Statistische Ämter der Länder",
+      "source_period": "2006 - 2023",
+      "source_spatial_level": "Gemeinden, kreisangehörige und -freie Städte, Kreise",
+      "secondary_sdgs": [
+        {
+          "sdg": 5,
+          "unterziel": "5.5"
+        },
+        {
+          "sdg": 8,
+          "unterziel": "8.5.2"
+        },
+        {
+          "sdg": 10,
+          "unterziel": "10.2.2"
+        }
+      ],
+      "wegweiser_id": 70,
+      "better": "higher"
+    },
+    {
+      "nr": 25,
+      "name": "Frauenanteil im Stadtrat, Gemeinderat bzw. Kreistag",
+      "definition": "Anteil der Mandate im Stadtrat, Gemeinderat bzw. Kreistag, die von Frauen besetzt sind, im Verhältnis zur Anzahl aller Mandate im Stadtrat",
+      "typ": "I",
+      "sdg": 5,
+      "unterziel": "5.5",
+      "bnk_status": "empfohlen",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Anzahl der Frauen mit Mandaten im Stadtrat, Gemeinderat bzw. Kreistag) / (Anzahl der Mandate im Stadtrat, Gemeinderat bzw. Kreistag) * 100",
+      "v4_change": "unveraendert",
+      "v4_change_note": "Keine Angabe in der Änderungsspalte.",
+      "source_institution": "Bundesinstitut für Bau-, Stadt- und Raumforschung; Statistische Ämter des Bundes und der Länder",
+      "source_period": "2013 - 2024",
+      "source_spatial_level": "Kreisfreie Städte, Kreise",
+      "secondary_sdgs": [
+        {
+          "sdg": 5,
+          "unterziel": "5.1"
+        },
+        {
+          "sdg": 16,
+          "unterziel": "16.7"
+        }
+      ],
+      "wegweiser_id": 258,
+      "better": "higher"
+    },
+    {
+      "nr": 26,
+      "name": "Frauenanteil in Führungspositionen der Stadt-, Gemeinde- bzw. Kreisverwaltung",
+      "definition": "Anteil der Frauen in Führungspositionen der Stadt-, Gemeinde- bzw. Kreisverwaltung im Verhältnis zu der Anzahl aller Führungskräfte der Stadt-, Gemeinde- bzw. Kreisverwaltung",
+      "typ": "II",
+      "sdg": 5,
+      "unterziel": "5.5",
+      "bnk_status": "none",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Anzahl der Frauen in Führungspositionen der Stadt-, Gemeinde- bzw. Kreisverwaltung) / (Anzahl der Führungskräfte der Stadt-, Gemeinde- bzw. Kreisverwaltung) * 100",
+      "v4_change": "unveraendert",
+      "v4_change_note": "Keine Angabe in der Änderungsspalte.",
+      "secondary_sdgs": [
+        {
+          "sdg": 5,
+          "unterziel": "5.1"
+        },
+        {
+          "sdg": 16,
+          "unterziel": "16.7"
+        }
+      ],
+      "wegweiser_id": null,
+      "better": null
+    },
+    {
+      "nr": 27,
+      "name": "Nitrat im Grundwasser",
+      "definition": "Jahresmittelwert der Nitratbelastung an Grundwassermessstellen",
+      "typ": "I",
+      "sdg": 6,
+      "unterziel": "6.3.1",
+      "bnk_status": "none",
+      "funktion": "OP/OC/IM",
+      "berechnung": "Jahresmittelwert Nitrat (mg / Liter) aller Messstellen des EUA- Grundwassermessnetzes je Gebietseinheit",
+      "v4_change": "aufstieg",
+      "v4_change_note": "geändert, andere Definition, mit Daten hinterlegt",
+      "source_institution": "Umweltbundesamt, Bund/Länderarbeitsgemeinschaft Wasser (LAWA)",
+      "source_period": "2012 - 2022",
+      "source_spatial_level": "Kreisfreie Städte, Kreise",
+      "secondary_sdgs": [
+        {
+          "sdg": 2,
+          "unterziel": "2.4.2"
+        },
+        {
+          "sdg": 3,
+          "unterziel": "3.9.2"
+        },
+        {
+          "sdg": 12,
+          "unterziel": "12.4"
+        },
+        {
+          "sdg": 14,
+          "unterziel": "14.1"
+        },
+        {
+          "sdg": 15,
+          "unterziel": "15.1"
+        }
+      ],
+      "wegweiser_id": null,
+      "better": null
+    },
+    {
+      "nr": 28,
+      "name": "Abwasserbehandlung",
+      "definition": "Anteil des Abwassers, der durch Denitrifikation und Phosphorelimination behandelt wird, am gesamten Abwasser",
+      "typ": "I",
+      "sdg": 6,
+      "unterziel": "6.3.3",
+      "bnk_status": "none",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Abwassermenge, die durch Denitrifikation und Phosphorelimination behandelt wird) / (Abwassermenge) * 100",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "source_institution": "Statistische Ämter der Länder",
+      "source_period": "2006 - 2022",
+      "source_spatial_level": "Kreisfreie Städte, Kreise",
+      "secondary_sdgs": [
+        {
+          "sdg": 6,
+          "unterziel": "6.3.1"
+        },
+        {
+          "sdg": 6,
+          "unterziel": "6.3.2"
+        },
+        {
+          "sdg": 9,
+          "unterziel": "9.4"
+        },
+        {
+          "sdg": 12,
+          "unterziel": "12.2"
+        },
+        {
+          "sdg": 12,
+          "unterziel": "12.4"
+        },
+        {
+          "sdg": 14,
+          "unterziel": "14.1"
+        },
+        {
+          "sdg": 15,
+          "unterziel": "15.1"
+        }
+      ],
+      "wegweiser_id": 203,
+      "better": "higher"
+    },
+    {
+      "nr": 29,
+      "name": "Abwasserbehandlung – Vierte Reinigungsstufe",
+      "definition": "Anteil des Abwassers, der durch Spurenstoffelimination behandelt wird, am gesamten Abwasser",
+      "typ": "II",
+      "sdg": 6,
+      "unterziel": "6.3.3",
+      "bnk_status": "none",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Abwassermenge, die durch Anlagen mit Spurenstoffelimination behandelt wird) / (Abwassermenge) * 100",
+      "v4_change": "neu",
+      "v4_change_note": "neu",
+      "secondary_sdgs": [
+        {
+          "sdg": 6,
+          "unterziel": "6.3.1"
+        },
+        {
+          "sdg": 6,
+          "unterziel": "6.3.2"
+        },
+        {
+          "sdg": 9,
+          "unterziel": "9.4"
+        },
+        {
+          "sdg": 12,
+          "unterziel": "12.2"
+        },
+        {
+          "sdg": 12,
+          "unterziel": "12.4"
+        },
+        {
+          "sdg": 14,
+          "unterziel": "14.1"
+        },
+        {
+          "sdg": 15,
+          "unterziel": "15.1"
+        }
+      ],
+      "wegweiser_id": null,
+      "better": null
+    },
+    {
+      "nr": 30,
+      "name": "Anteil erneuerbarer Energien am Bruttoendenergieverbrauch",
+      "definition": "Anteil erneuerbarer Energien am Bruttoendenergieverbrauch",
+      "typ": "II",
+      "sdg": 7,
+      "unterziel": "7.2",
+      "bnk_status": "none",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Energiebereitstellung durch erneuerbare Energien) / (Bruttoendenergieverbrauch) * 100",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich, korrigierte Definition",
+      "secondary_sdgs": [
+        {
+          "sdg": 12,
+          "unterziel": "12.2"
+        },
+        {
+          "sdg": 13,
+          "unterziel": "13.2"
+        }
+      ],
+      "wegweiser_id": null,
+      "better": null
+    },
+    {
+      "nr": 31,
+      "name": "Strom aus erneuerbaren Quellen",
+      "definition": "Installierte Nettonennleistung erneuerbaren Stroms aus Biomasse, solarer Strahlungsenergie, Wasser und Wind in kW je Einwohner:in",
+      "typ": "I",
+      "sdg": 7,
+      "unterziel": "7.2",
+      "bnk_status": "kern",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Installierte Nettonennleistung erneuerbaren Stroms aus Biomasse, solarer Strahlungsenergie, Wasser und Wind) / (Anzahl der Einwohner:innen)",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "source_institution": "Bundesnetzagentur; Statistische Ämter der Länder",
+      "source_period": "2011 - 2023",
+      "source_spatial_level": "Gemeinden, kreisangehörige und -freie Städte, Kreise",
+      "secondary_sdgs": [
+        {
+          "sdg": 12,
+          "unterziel": "12.2"
+        },
+        {
+          "sdg": 13,
+          "unterziel": "13.2"
+        }
+      ],
+      "wegweiser_id": 273,
+      "better": "higher"
+    },
+    {
+      "nr": 32,
+      "name": "Ladesäuleninfrastruktur",
+      "definition": "Anzahl der öffentlichen Normal- und Schnellladepunkte ab 3,7 kW je Einwohner:in",
+      "typ": "I",
+      "sdg": 7,
+      "unterziel": "7.a.2",
+      "bnk_status": "empfohlen",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Anzahl der öffentlich zugänglichen Normal- und Schnellladepunkte ab 3,7 kW) / (Anzahl der Einwohner:innen) * 1.000",
+      "v4_change": "angepasst",
+      "v4_change_note": "geändert, andere Definition",
+      "source_institution": "Bundesnetzagentur; Statistische Ämter der Länder",
+      "source_period": "2007 - 2023",
+      "source_spatial_level": "Gemeinden, kreisangehörige und -freie Städte, Kreise",
+      "secondary_sdgs": [
+        {
+          "sdg": 7,
+          "unterziel": "7.2"
+        },
+        {
+          "sdg": 9,
+          "unterziel": "9.1"
+        },
+        {
+          "sdg": 9,
+          "unterziel": "9.4"
+        },
+        {
+          "sdg": 11,
+          "unterziel": "11.2.2"
+        },
+        {
+          "sdg": 11,
+          "unterziel": "11.b.1"
+        },
+        {
+          "sdg": 12,
+          "unterziel": "12.2"
+        },
+        {
+          "sdg": 13,
+          "unterziel": "13.2"
+        }
+      ],
+      "wegweiser_id": 260,
+      "better": "higher"
+    },
+    {
+      "nr": 33,
+      "name": "Bruttoinlandsprodukt",
+      "definition": "Bruttoinlandsprodukt je Einwohner:in",
+      "typ": "I",
+      "sdg": 8,
+      "unterziel": "8.1.1",
+      "bnk_status": "none",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Bruttoinlandsprodukt) / (Anzahl der Einwohner:innen)",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "source_institution": "Statistische Ämter der Länder",
+      "source_period": "2006 - 2022",
+      "source_spatial_level": "Kreisfreie Städte, Kreise",
+      "secondary_sdgs": [],
+      "wegweiser_id": 302,
+      "better": "higher"
+    },
+    {
+      "nr": 34,
+      "name": "Langzeitarbeitslosenquote",
+      "definition": "Anteil der Langzeitarbeitslosen an allen sozialversicherungspflichtig Beschäftigten am Wohnort",
+      "typ": "I",
+      "sdg": 8,
+      "unterziel": "8.5.1",
+      "bnk_status": "empfohlen",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Anzahl der Arbeitslosen mit Dauer der Arbeitslosigkeit > 1 Jahr) / ((Anzahl der Arbeitslosen) + (Anzahl der sozialversicherungspflichtig Beschäftigten am Wohnort)) * 100",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "source_institution": "Statistische Ämter der Länder; Bundesagentur für Arbeit",
+      "source_period": "2006 - 2023",
+      "source_spatial_level": "Gemeinden, kreisangehörige und -freie Städte, Kreise",
+      "secondary_sdgs": [],
+      "wegweiser_id": 261,
+      "better": "lower"
+    },
+    {
+      "nr": 35,
+      "name": "Beschäftigungsquote - 15- bis 64-Jährige",
+      "definition": "Anteil der 15- bis 64-jährigen sozialversicherungspflichtig Beschäftigten am Wohnort an allen 15- bis 64-jährigen Einwohner:innen",
+      "typ": "I",
+      "sdg": 8,
+      "unterziel": "8.5.1",
+      "bnk_status": "kern",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Anzahl der sozialversicherungspflichtig Beschäftigten am Wohnort im Alter von 15 bis 64 Jahren) / (Anzahl der Einwohner:innen im Alter von 15 bis 64 Jahren) * 100",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "source_institution": "Bundesagentur für Arbeit; Statistische Ämter der Länder",
+      "source_period": "2006 - 2023",
+      "source_spatial_level": "Gemeinden, kreisangehörige und -freie Städte, Kreise",
+      "secondary_sdgs": [],
+      "wegweiser_id": 68,
+      "better": "higher"
+    },
+    {
+      "nr": 36,
+      "name": "Beschäftigungsquote - 55- bis 64-Jährige",
+      "definition": "Anteil der 55- bis 64-jährigen sozialversicherungspflichtig Beschäftigten am Wohnort an allen 55- bis 64-jährigen Einwohner:innen",
+      "typ": "I",
+      "sdg": 8,
+      "unterziel": "8.5.1",
+      "bnk_status": "empfohlen",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Anzahl der sozialversicherungspflichtig Beschäftigten am Wohnort im Alter von 55 bis 64 Jahren) / (Anzahl der Einwohner:innen im Alter von 55 bis 64 Jahren) * 100",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "source_institution": "Bundesagentur für Arbeit; Statistische Ämter der Länder",
+      "source_period": "2006 - 2023",
+      "source_spatial_level": "Gemeinden, kreisangehörige und -freie Städte, Kreise",
+      "secondary_sdgs": [],
+      "wegweiser_id": 62,
+      "better": "higher"
+    },
+    {
+      "nr": 37,
+      "name": "Erwerbstätige Aufstocker:innen",
+      "definition": "Anteil der erwerbstätigen Bürgergeld-Bezieher:innen an allen erwerbsfähigen Bürgergeld-Bezieher:innen",
+      "typ": "I",
+      "sdg": 8,
+      "unterziel": "8.5.2",
+      "bnk_status": "empfohlen",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Anzahl der erwerbstätigen Bürgergeld-Bezieher:innen) / (Anzahl der erwerbsfähigen Bürgergeld-Bezieher:innen) * 100",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich, aktualisierte Bezeichnung und Definition",
+      "source_institution": "Bundesagentur für Arbeit",
+      "source_period": "2006 - 2023",
+      "source_spatial_level": "Gemeinden, kreisangehörige und -freie Städte, Kreise",
+      "secondary_sdgs": [
+        {
+          "sdg": 10,
+          "unterziel": "10.4"
+        }
+      ],
+      "wegweiser_id": 31,
+      "better": "lower"
+    },
+    {
+      "nr": 38,
+      "name": "Existenzgründungen",
+      "definition": "Anzahl der neu errichteten Gewerbebetriebe je 1.000 Einwohner:innen",
+      "typ": "I",
+      "sdg": 9,
+      "unterziel": "9.5.3",
+      "bnk_status": "empfohlen",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Anzahl der Neuerrichtungen von Gewerbebetrieben) / (Anzahl der Einwohner:innen) * 1.000",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "source_institution": "Statistische Ämter der Länder",
+      "source_period": "2006 - 2023",
+      "source_spatial_level": "Gemeinden, kreisangehörige und -freie Städte, Kreise",
+      "secondary_sdgs": [
+        {
+          "sdg": 8,
+          "unterziel": "8.2"
+        }
+      ],
+      "wegweiser_id": 253,
+      "better": "higher"
+    },
+    {
+      "nr": 39,
+      "name": "Hochqualifizierte",
+      "definition": "Anteil der sozialversicherungspflichtig Beschäftigten mit akademischem Berufsabschluss an allen sozialversicherungspflichtig Beschäftigten am Arbeitsort",
+      "typ": "I",
+      "sdg": 9,
+      "unterziel": "9.5.3",
+      "bnk_status": "none",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Anzahl der sozialversicherungspflichtig Beschäftigten mit akademischen Berufsabschluss am Arbeitsort) / (Anzahl der sozialversicherungspflichtig Beschäftigten am Arbeitsort) * 100",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "source_institution": "Bundesagentur für Arbeit",
+      "source_period": "2008 - 2023",
+      "source_spatial_level": "Gemeinden, kreisangehörige und -freie Städte, Kreise",
+      "secondary_sdgs": [
+        {
+          "sdg": 4,
+          "unterziel": "4.3"
+        },
+        {
+          "sdg": 8,
+          "unterziel": "8.2"
+        },
+        {
+          "sdg": 9,
+          "unterziel": "9.5.4"
+        }
+      ],
+      "wegweiser_id": 67,
+      "better": "higher"
+    },
+    {
+      "nr": 40,
+      "name": "Breitbandversorgung - Private Haushalte",
+      "definition": "Anteil der Haushalte, die eine Bandbreite von mindestens 100 Mbit/s nutzen können, an der Anzahl aller Haushalte",
+      "typ": "I",
+      "sdg": 9,
+      "unterziel": "9.c.1",
+      "bnk_status": "empfohlen",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Anzahl der Haushalte mit Breitbandversorgung (≥ 100 Mbit/s)) / (Anzahl der Haushalte) * 100",
+      "v4_change": "angepasst",
+      "v4_change_note": "geändert, andere Definition",
+      "source_institution": "Bundesinstitut für Bau-, Stadt- und Raumforschung; Statistische Ämter der Länder",
+      "source_period": "2017 - 2022",
+      "source_spatial_level": "Gemeinden, kreisangehörige und -freie Städte, Kreise",
+      "secondary_sdgs": [
+        {
+          "sdg": 4,
+          "unterziel": "4.1"
+        },
+        {
+          "sdg": 8,
+          "unterziel": "8.2"
+        },
+        {
+          "sdg": 11,
+          "unterziel": "11.1.1"
+        }
+      ],
+      "wegweiser_id": 294,
+      "better": "higher"
+    },
+    {
+      "nr": 41,
+      "name": "Beschäftigungsquote - Ausländer:innen",
+      "definition": "Verhältnis der Beschäftigungsquote von Beschäftigten ohne deutsche Staatsbürgerschaft zur Gesamtbeschäftigungsquote",
+      "typ": "I",
+      "sdg": 10,
+      "unterziel": "10.2.2",
+      "bnk_status": "kern",
+      "funktion": "OP/OC/IM",
+      "berechnung": "((Anzahl der sozialversicherungspflichtig Beschäftigten ohne deutsche Staatsbürgerschaft am Wohnort im Alter von 15 bis 64 Jahren) / (Anzahl der Einwohner:innen ohne deutsche Staatsbürgerschaft im Alter von 15 bis 64 Jahren)) / ((Anzahl der sozialversicherungspflichtig Beschäftigten am Wohnort im Alter von 15 bis 64 Jahren) / (Anzahl der Einwohner:innen im Alter von 15 bis 64 Jahren)) * 100",
+      "v4_change": "angepasst",
+      "v4_change_note": "geändert, aktualisierte Bezeichnung",
+      "source_institution": "Bundesagentur für Arbeit; Statistische Ämter der Länder",
+      "source_period": "2006 - 2023",
+      "source_spatial_level": "Kreisfreie Städte, Kreise",
+      "secondary_sdgs": [
+        {
+          "sdg": 8,
+          "unterziel": "8.5.1"
+        }
+      ],
+      "wegweiser_id": 215,
+      "better": "higher"
+    },
+    {
+      "nr": 42,
+      "name": "Schulabbrecherquote - Ausländer:innen",
+      "definition": "Verhältnis der Schulabbrecherquote von Schüler:innen ohne deutsche Staatsbürgerschaft zur Gesamtschulabbrecher:innenquote",
+      "typ": "I",
+      "sdg": 10,
+      "unterziel": "10.2.2",
+      "bnk_status": "empfohlen",
+      "funktion": "OP/OC/IM",
+      "berechnung": "((Anzahl der Schulabgänger:innen ohne deutsche Staatsbürgerschaft und ohne Hauptschulabschluss) / (Anzahl Schulabgänger:innen ohne deutsche Staatsbürgerschaft insgesamt)) / ((Anzahl Schulabgänger:innen ohne Hauptschulabschluss insgesamt) / (Anzahl Schulabgänger:innen insgesamt)) * 100",
+      "v4_change": "angepasst",
+      "v4_change_note": "geändert, aktualisierte Bezeichnung",
+      "source_institution": "Statistische Ämter der Länder",
+      "source_period": "2006 - 2023",
+      "source_spatial_level": "Kreisfreie Städte, Kreise",
+      "secondary_sdgs": [
+        {
+          "sdg": 4,
+          "unterziel": "4.5.2"
+        },
+        {
+          "sdg": 8,
+          "unterziel": "8.6"
+        }
+      ],
+      "wegweiser_id": 293,
+      "better": "lower"
+    },
+    {
+      "nr": 43,
+      "name": "Migrantenanteil im Stadtrat, Gemeinderat bzw. Kreistag",
+      "definition": "Anteil der Mandate im Stadtrat, Gemeinderat bzw. Kreistag, die von Menschen mit Migrationshintergrund besetzt sind",
+      "typ": "II",
+      "sdg": 10,
+      "unterziel": "10.2.2",
+      "bnk_status": "none",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Anzahl der Menschen mit Migrationshintergrund mit Mandaten im Stadtrat, Gemeinderat bzw. Kreistag) / (Anzahl der Mandate im Stadtrat, Gemeinderat bzw. Kreistag) * 100",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "secondary_sdgs": [
+        {
+          "sdg": 4,
+          "unterziel": "4.7"
+        },
+        {
+          "sdg": 10,
+          "unterziel": "10.7"
+        },
+        {
+          "sdg": 16,
+          "unterziel": "16.7"
+        }
+      ],
+      "wegweiser_id": null,
+      "better": null
+    },
+    {
+      "nr": 44,
+      "name": "Einbürgerungen",
+      "definition": "Anzahl der in dem jeweiligen Jahr eingebürgerten Einwohner:innen an der Anzahl aller Einwohner:innen ohne deutsche Staatsbürgerschaft",
+      "typ": "I",
+      "sdg": 10,
+      "unterziel": "10.7",
+      "bnk_status": "empfohlen",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Anzahl der Einbürgerungen im jeweiligen Jahr) / (Anzahl der Einwohner:innen ohne deutsche Staatsbürgerschaft des Vorjahres) * 100",
+      "v4_change": "angepasst",
+      "v4_change_note": "geändert, andere Definition",
+      "source_institution": "Statistische Ämter der Länder",
+      "source_period": "2006 - 2023",
+      "source_spatial_level": "Kreisfreie Städte, Kreise",
+      "secondary_sdgs": [
+        {
+          "sdg": 10,
+          "unterziel": "10.2"
+        },
+        {
+          "sdg": 16,
+          "unterziel": "16.9"
+        }
+      ],
+      "wegweiser_id": 220,
+      "better": "higher"
+    },
+    {
+      "nr": 45,
+      "name": "Mietpreise",
+      "definition": "Durchschnittliche Nettokaltmiete je m²",
+      "typ": "I",
+      "sdg": 11,
+      "unterziel": "11.1.1",
+      "bnk_status": "empfohlen",
+      "funktion": "OP/OC/IM",
+      "berechnung": "Durchschnittliche nettokalte Angebotsmiete je m²",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "source_institution": "Bundesinstitut für Bau-, Stadt- und Raumforschung",
+      "source_period": "2010 - 2022",
+      "source_spatial_level": "Kreisfreie Städte, Kreise",
+      "secondary_sdgs": [
+        {
+          "sdg": 11,
+          "unterziel": "11.3.1"
+        }
+      ],
+      "wegweiser_id": 262,
+      "better": "lower"
+    },
+    {
+      "nr": 46,
+      "name": "Überlastung durch Wohnkosten",
+      "definition": "Anteil der reinen Wohngeldhaushalte an der Anzahl aller Haushalte",
+      "typ": "I",
+      "sdg": 11,
+      "unterziel": "11.1.1",
+      "bnk_status": "none",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Anzahl der reinen Wohngeldhaushalte mit Miet- oder Lastenzuschuss) / (Anzahl der Haushalte) * 100",
+      "v4_change": "aufstieg",
+      "v4_change_note": "geändert, andere Definition, mit Daten hinterlegt",
+      "source_institution": "Statistische Ämter der Länder",
+      "source_period": "2006 - 2023",
+      "source_spatial_level": "Kreisfreie Städte, Kreise",
+      "secondary_sdgs": [
+        {
+          "sdg": 10,
+          "unterziel": "10.2.2"
+        },
+        {
+          "sdg": 11,
+          "unterziel": "11.3.1"
+        }
+      ],
+      "wegweiser_id": null,
+      "better": null
+    },
+    {
+      "nr": 47,
+      "name": "Wohnfläche",
+      "definition": "Verfügbare Wohnfläche in m² je Einwohner:in",
+      "typ": "I",
+      "sdg": 11,
+      "unterziel": "11.1.1",
+      "bnk_status": "none",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Wohnfläche) / (Anzahl der Einwohner:innen)",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "source_institution": "Statistische Ämter der Länder",
+      "source_period": "2011 - 2023",
+      "source_spatial_level": "Gemeinden, kreisangehörige und -freie Städte, Kreise",
+      "secondary_sdgs": [
+        {
+          "sdg": 11,
+          "unterziel": "11.3.1"
+        },
+        {
+          "sdg": 15,
+          "unterziel": "15.3.2"
+        }
+      ],
+      "wegweiser_id": 230,
+      "better": "neutral"
+    },
+    {
+      "nr": 48,
+      "name": "Wohnungsnahe Grundversorgung – Supermarkt",
+      "definition": "Einwohnergewichtete Luftliniendistanz in m zum nächsten Supermarkt oder Discounter",
+      "typ": "I",
+      "sdg": 11,
+      "unterziel": "11.1.1",
+      "bnk_status": "empfohlen",
+      "funktion": "OP/OC/IM",
+      "berechnung": "Einwohnergewichtete Luftliniendistanz zum nächsten Supermarkt oder Discounter",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "source_institution": "Bundesinstitut für Bau-, Stadt- und Raumforschung; Statistische Ämter der Länder",
+      "source_period": "2021",
+      "source_spatial_level": "Gemeinden, kreisangehörige und -freie Städte, Kreise",
+      "secondary_sdgs": [
+        {
+          "sdg": 2,
+          "unterziel": "2.1.2"
+        },
+        {
+          "sdg": 11,
+          "unterziel": "11.6"
+        },
+        {
+          "sdg": 12,
+          "unterziel": "12.3.1"
+        }
+      ],
+      "wegweiser_id": 298,
+      "better": "lower"
+    },
+    {
+      "nr": 49,
+      "name": "Modal Split",
+      "definition": "Anteile des Fußverkehrs, Radverkehrs und ÖPNV am gesamten Verkehrsaufkommen",
+      "typ": "II",
+      "sdg": 11,
+      "unterziel": "11.2.1",
+      "bnk_status": "none",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Aufkommen Fußverkehr, Radverkehr und Öffentlicher Personennahverkehr) / (Verkehrsaufkommen insgesamt) * 100",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "secondary_sdgs": [
+        {
+          "sdg": 3,
+          "unterziel": "3.6"
+        },
+        {
+          "sdg": 11,
+          "unterziel": "11.2.2"
+        },
+        {
+          "sdg": 13,
+          "unterziel": "13.2"
+        }
+      ],
+      "wegweiser_id": null,
+      "better": null
+    },
+    {
+      "nr": 50,
+      "name": "PKW-Dichte",
+      "definition": "Anzahl der PKW je 1.000 Einwohner:innen",
+      "typ": "I",
+      "sdg": 11,
+      "unterziel": "11.2.1",
+      "bnk_status": "kern",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Anzahl der Personenkraftwagen) / (Anzahl der Einwohner:innen) * 1.000",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "source_institution": "Kraftfahrtbundesamt; Statistische Ämter der Länder",
+      "source_period": "2006 - 2023",
+      "source_spatial_level": "Kreisfreie Städte, Kreise",
+      "secondary_sdgs": [
+        {
+          "sdg": 11,
+          "unterziel": "11.3.1"
+        },
+        {
+          "sdg": 15,
+          "unterziel": "15.3.2"
+        }
+      ],
+      "wegweiser_id": 209,
+      "better": "lower"
+    },
+    {
+      "nr": 51,
+      "name": "PKW mit Elektroantrieb",
+      "definition": "Anteil der zugelassenen PKW mit Elektroantrieb an der Anzahl aller zugelassenen PKW",
+      "typ": "I",
+      "sdg": 11,
+      "unterziel": "11.2.1",
+      "bnk_status": "empfohlen",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Anzahl der zugelassenen Personenkraftwagen mit Elektroantrieb) / (Anzahl der zugelassenen Personenkraftwagen) * 100",
+      "v4_change": "angepasst",
+      "v4_change_note": "geändert, andere Definition",
+      "source_institution": "Kraftfahrtbundesamt",
+      "source_period": "2020 - 2023",
+      "source_spatial_level": "Kreisfreie Städte, Kreise",
+      "secondary_sdgs": [
+        {
+          "sdg": 7,
+          "unterziel": "7.3"
+        },
+        {
+          "sdg": 9,
+          "unterziel": "9.1"
+        },
+        {
+          "sdg": 11,
+          "unterziel": "11.6"
+        },
+        {
+          "sdg": 13,
+          "unterziel": "13.2"
+        }
+      ],
+      "wegweiser_id": 204,
+      "better": "higher"
+    },
+    {
+      "nr": 52,
+      "name": "Radwegenetz",
+      "definition": "Länge des Radwegenetzes je 1.000 Einwohner:innen",
+      "typ": "II",
+      "sdg": 11,
+      "unterziel": "11.2.1",
+      "bnk_status": "none",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Länge des gewidmeten Radwegenetzes) / (Anzahl der Einwohner:innen) * 1.000",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "secondary_sdgs": [
+        {
+          "sdg": 3,
+          "unterziel": "3.6"
+        },
+        {
+          "sdg": 9,
+          "unterziel": "9.1"
+        },
+        {
+          "sdg": 11,
+          "unterziel": "11.3.1"
+        },
+        {
+          "sdg": 13,
+          "unterziel": "13.2"
+        }
+      ],
+      "wegweiser_id": null,
+      "better": null
+    },
+    {
+      "nr": 53,
+      "name": "Wohnungsnahe Grundversorgung - Haltestellen",
+      "definition": "Einwohnergewichtete Luftliniendistanz zur nächsten Haltestelle des ÖV mit mind. 20 Abfahrten am Tag",
+      "typ": "I",
+      "sdg": 11,
+      "unterziel": "11.2.1",
+      "bnk_status": "empfohlen",
+      "funktion": "OP/OC/IM",
+      "berechnung": "Einwohnergewichtete Luftliniendistanz zur nächsten Haltestelle des ÖV mit mind. 20 Abfahrten am Tag",
+      "v4_change": "aufstieg",
+      "v4_change_note": "geändert, andere Bezeichnung, andere Definition, mit Daten hinterlegt",
+      "source_institution": "Bundesinstitut für Bau-, Stadt- und Raumforschung; Statistische Ämter der Länder",
+      "source_period": "2020",
+      "source_spatial_level": "Gemeinden, kreisangehörige und -freie Städte, Kreise",
+      "secondary_sdgs": [
+        {
+          "sdg": 10,
+          "unterziel": "10.2.2"
+        }
+      ],
+      "wegweiser_id": null,
+      "better": null
+    },
+    {
+      "nr": 54,
+      "name": "Verunglückte im Verkehr",
+      "definition": "Anzahl der verletzten oder getöteten Personen bei Verkehrsunfällen je 1.000 Einwohner:innen",
+      "typ": "I",
+      "sdg": 11,
+      "unterziel": "11.2.2",
+      "bnk_status": "kern",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Anzahl der verletzten oder getöteten Personen bei Verkehrsunfällen) / (Anzahl der Einwohner:innen) * 1.000",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "source_institution": "Statistische Ämter des Bundes und der Länder; Statistische Ämter der Länder",
+      "source_period": "2006 - 2022",
+      "source_spatial_level": "Gemeinden, kreisangehörige und -freie Städte, Kreise",
+      "secondary_sdgs": [
+        {
+          "sdg": 3,
+          "unterziel": "3.6"
+        }
+      ],
+      "wegweiser_id": 216,
+      "better": "lower"
+    },
+    {
+      "nr": 55,
+      "name": "Flächeninanspruchnahme",
+      "definition": "Anteil der Siedlungs- und Verkehrsfläche an der Gesamtfläche",
+      "typ": "I",
+      "sdg": 11,
+      "unterziel": "11.3.1",
+      "bnk_status": "empfohlen",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Siedlungs- und Verkehrsfläche) / (Gesamtfläche) * 100",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "source_institution": "Statistische Ämter des Bundes und der Länder",
+      "source_period": "2006 - 2023",
+      "source_spatial_level": "Gemeinden, kreisangehörige und -freie Städte, Kreise",
+      "secondary_sdgs": [
+        {
+          "sdg": 11,
+          "unterziel": "11.3.2"
+        },
+        {
+          "sdg": 15,
+          "unterziel": "15.3.2"
+        },
+        {
+          "sdg": 15,
+          "unterziel": "15.5.1"
+        }
+      ],
+      "wegweiser_id": 207,
+      "better": "lower"
+    },
+    {
+      "nr": 56,
+      "name": "Flächenneuinanspruchnahme",
+      "definition": "Änderung der Siedlungs- und Verkehrsfläche im Vergleich zum Vorjahr anhand der Gesamtfläche",
+      "typ": "I",
+      "sdg": 11,
+      "unterziel": "11.3.1",
+      "bnk_status": "kern",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Änderung der Siedlungs- und Verkehrsfläche im Vergleich zum Vorjahr) / (Gesamtfläche) * 100",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "source_institution": "Statistische Ämter der Länder; Statistische Ämter des Bundes und der Länder",
+      "source_period": "2006 - 2023",
+      "source_spatial_level": "Gemeinden, kreisangehörige und -freie Städte, Kreise",
+      "secondary_sdgs": [
+        {
+          "sdg": 11,
+          "unterziel": "11.6"
+        },
+        {
+          "sdg": 11,
+          "unterziel": "11.b.1"
+        },
+        {
+          "sdg": 13,
+          "unterziel": "13.1"
+        },
+        {
+          "sdg": 15,
+          "unterziel": "15.3.2"
+        },
+        {
+          "sdg": 15,
+          "unterziel": "15.5.1"
+        }
+      ],
+      "wegweiser_id": 205,
+      "better": "lower"
+    },
+    {
+      "nr": 57,
+      "name": "Flächennutzungsintensität",
+      "definition": "Siedlungs- und Verkehrsfläche je Einwohner:in",
+      "typ": "I",
+      "sdg": 11,
+      "unterziel": "11.3.1",
+      "bnk_status": "empfohlen",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Siedlungs- und Verkehrsfläche) / (Anzahl der Einwohner:innen)",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "source_institution": "Statistische Ämter der Länder",
+      "source_period": "2006 - 2023",
+      "source_spatial_level": "Gemeinden, kreisangehörige und -freie Städte, Kreise",
+      "secondary_sdgs": [
+        {
+          "sdg": 11,
+          "unterziel": "11.7"
+        }
+      ],
+      "wegweiser_id": 206,
+      "better": "lower"
+    },
+    {
+      "nr": 58,
+      "name": "Naherholungsflächen",
+      "definition": "Erholungsfläche je Einwohner:in",
+      "typ": "I",
+      "sdg": 11,
+      "unterziel": "11.7",
+      "bnk_status": "kern",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Erholungsfläche) / (Anzahl der Einwohner:innen)",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "source_institution": "Statistische Ämter der Länder",
+      "source_period": "2016 - 2022",
+      "source_spatial_level": "Gemeinden, kreisangehörige und -freie Städte, Kreise",
+      "secondary_sdgs": [
+        {
+          "sdg": 3,
+          "unterziel": "3.4.2"
+        },
+        {
+          "sdg": 11,
+          "unterziel": "11.3.1"
+        },
+        {
+          "sdg": 13,
+          "unterziel": "13.1"
+        },
+        {
+          "sdg": 15,
+          "unterziel": "15.1"
+        }
+      ],
+      "wegweiser_id": 208,
+      "better": "higher"
+    },
+    {
+      "nr": 59,
+      "name": "Index \"Mobilität im Stadt-Umland-Kontext\"",
+      "definition": "Summenindex aus dichotomen Variablen, basierend auf einem standardisierten Fragebogen zur Mobilität im Stadt- Umland-Kontext",
+      "typ": "II",
+      "sdg": 11,
+      "unterziel": "11.a",
+      "bnk_status": "empfohlen",
+      "funktion": "IP/OP",
+      "berechnung": "Summenindex aus dichotomen Variablen, basierend auf einem standardisierten Fragebogen zur Mobilität im Stadt-Umland-Kontext",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "secondary_sdgs": [
+        {
+          "sdg": 3,
+          "unterziel": "3.6"
+        },
+        {
+          "sdg": 9,
+          "unterziel": "9.1"
+        },
+        {
+          "sdg": 11,
+          "unterziel": "11.2.1"
+        },
+        {
+          "sdg": 11,
+          "unterziel": "11.3.1"
+        },
+        {
+          "sdg": 13,
+          "unterziel": "13.2"
+        }
+      ],
+      "wegweiser_id": null,
+      "better": null
+    },
+    {
+      "nr": 60,
+      "name": "Fertiggestellte Wohngebäude mit erneuerbarer Heizenergie",
+      "definition": "Anteil fertiggestellter Wohngebäude mit erneuerbarer Heizenergie an der Anzahl aller fertiggestellten Wohngebäude",
+      "typ": "I",
+      "sdg": 11,
+      "unterziel": "11.b.1",
+      "bnk_status": "empfohlen",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Anzahl der neu errichteten Wohngebäude mit erneuerbarer Heizenergie) / (Anzahl der neu errichteten Wohngebäude) * 100",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "source_institution": "Statistische Ämter der Länder",
+      "source_period": "2016 - 2022",
+      "source_spatial_level": "Kreisfreie Städte, Kreise",
+      "secondary_sdgs": [
+        {
+          "sdg": 7,
+          "unterziel": "7.2"
+        },
+        {
+          "sdg": 12,
+          "unterziel": "12.2"
+        },
+        {
+          "sdg": 13,
+          "unterziel": "13.2"
+        }
+      ],
+      "wegweiser_id": 255,
+      "better": "higher"
+    },
+    {
+      "nr": 61,
+      "name": "Rate der energetischen Sanierungen von Gebäuden",
+      "definition": "Anteil der energetisch sanierten Gebäude an der Anzahl aller Gebäude",
+      "typ": "II",
+      "sdg": 11,
+      "unterziel": "11.b.1",
+      "bnk_status": "empfohlen",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Anzahl der energetisch sanierten Gebäude in einem Jahr) / (Gesamtgebäudebestand) * 100",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "secondary_sdgs": [
+        {
+          "sdg": 7,
+          "unterziel": "7.3"
+        },
+        {
+          "sdg": 12,
+          "unterziel": "12.2"
+        }
+      ],
+      "wegweiser_id": null,
+      "better": null
+    },
+    {
+      "nr": 62,
+      "name": "Trinkwasserverbrauch – Private Haushalte",
+      "definition": "Trinkwasserverbrauch (Haushalte und Kleingewerbe) je Einwohner:in und Tag",
+      "typ": "I",
+      "sdg": 12,
+      "unterziel": "12.2",
+      "bnk_status": "none",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Jährlicher Trinkwasserverbrauch (Haushalte und Kleingewerbe)) / ((Anzahl der Einwohner:innen) * (Anzahl der Tage pro Jahr))",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "source_institution": "Statistische Ämter des Bundes und der Länder; Statistische Ämter der Länder",
+      "source_period": "2006 - 2019",
+      "source_spatial_level": "Kreisfreie Städte, Kreise",
+      "secondary_sdgs": [
+        {
+          "sdg": 6,
+          "unterziel": "6.4"
+        },
+        {
+          "sdg": 8,
+          "unterziel": "8.4.1"
+        }
+      ],
+      "wegweiser_id": 254,
+      "better": "lower"
+    },
+    {
+      "nr": 63,
+      "name": "Trinkwasserverbrauch – Industrie, Gewerbe, Handel und Dienstleistungen",
+      "definition": "Jährlicher Trinkwasserverbrauch von Industrie, Gewerbe, Handel und Dienstleistungen je Erwerbstätigem am Arbeitsort und Tag",
+      "typ": "II",
+      "sdg": 12,
+      "unterziel": "12.2",
+      "bnk_status": "none",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Jährlicher Trinkwasserverbrauch (Industrie, Gewerbe, Handel und Dienstleistungen)) / ((Anzahl der Erwerbstätigen am Arbeitsort) * (Anzahl der Tage pro Jahr))",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "secondary_sdgs": [
+        {
+          "sdg": 6,
+          "unterziel": "6.4"
+        }
+      ],
+      "wegweiser_id": null,
+      "better": null
+    },
+    {
+      "nr": 64,
+      "name": "Energieverbrauch – Private Haushalte",
+      "definition": "Direkter und indirekter Energieverbrauch privater Haushalte je Einwohner:in",
+      "typ": "II",
+      "sdg": 12,
+      "unterziel": "12.2",
+      "bnk_status": "none",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Direkter und indirekter Energieverbrauch der privaten Haushalte) / (Anzahl der Einwohner:innen)",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "secondary_sdgs": [
+        {
+          "sdg": 7,
+          "unterziel": "7.3"
+        }
+      ],
+      "wegweiser_id": null,
+      "better": null
+    },
+    {
+      "nr": 65,
+      "name": "Energieverbrauch – Verarbeitendes Gewerbe",
+      "definition": "Energieverbrauch einschließlich nichtenergetischem Verbrauch des verarbeitenden Gewerbes je Erwerbstätigem am Arbeitsort",
+      "typ": "I",
+      "sdg": 12,
+      "unterziel": "12.2",
+      "bnk_status": "none",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Energieverbrauch einschließlich nichtenergetischem Verbrauch des verarbeitenden Gewerbes)) / (Anzahl der Erwerbstätigen am Arbeitsort)",
+      "v4_change": "aufstieg",
+      "v4_change_note": "geändert, andere Definition, mit Daten hinterlegt",
+      "source_institution": "Statistische Ämter der Länder; Bundesagentur für Arbeit",
+      "source_period": "2006 - 2023",
+      "source_spatial_level": "Kreisfreie Städte, Kreise",
+      "secondary_sdgs": [
+        {
+          "sdg": 7,
+          "unterziel": "7.3"
+        }
+      ],
+      "wegweiser_id": null,
+      "better": null
+    },
+    {
+      "nr": 66,
+      "name": "Abfallmenge",
+      "definition": "Aufkommen an Haushaltsabfällen (ohne Elektroaltgeräte) je Einwohner:in",
+      "typ": "I",
+      "sdg": 12,
+      "unterziel": "12.5",
+      "bnk_status": "kern",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Aufkommen an Haushaltsabfällen (ohne Elektroaltgeräte)) / (Anzahl der Einwohner:innen)",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "source_institution": "Statistische Ämter der Länder",
+      "source_period": "2006 - 2022",
+      "source_spatial_level": "Kreisfreie Städte, Kreise",
+      "secondary_sdgs": [
+        {
+          "sdg": 8,
+          "unterziel": "8.4.1"
+        },
+        {
+          "sdg": 11,
+          "unterziel": "11.6"
+        },
+        {
+          "sdg": 12,
+          "unterziel": "12.2"
+        }
+      ],
+      "wegweiser_id": 271,
+      "better": "lower"
+    },
+    {
+      "nr": 67,
+      "name": "Recyclingquote",
+      "definition": "Anteil des stofflich recycelten Siedlungsabfallaufkommens am gesamten Siedlungsabfallaufkommen",
+      "typ": "II",
+      "sdg": 12,
+      "unterziel": "12.5",
+      "bnk_status": "empfohlen",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Stofflich verwertete Siedlungsabfälle) / (Siedlungsabfallaufkommen) * 100",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "secondary_sdgs": [
+        {
+          "sdg": 9,
+          "unterziel": "9.4"
+        },
+        {
+          "sdg": 11,
+          "unterziel": "11.6"
+        },
+        {
+          "sdg": 13,
+          "unterziel": "13.2"
+        },
+        {
+          "sdg": 15,
+          "unterziel": "15.3.2"
+        }
+      ],
+      "wegweiser_id": null,
+      "better": null
+    },
+    {
+      "nr": 68,
+      "name": "Betriebsstandorte mit Umwelt- oder Nachhaltigkeitszertifikaten",
+      "definition": "Anteil der Betriebsstandorte mit Umwelt- oder Nachhaltigkeitszertifikaten an allen Betriebsstandorten",
+      "typ": "II",
+      "sdg": 12,
+      "unterziel": "12.6",
+      "bnk_status": "empfohlen",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Anzahl der Betriebsstandorte mit EMAS-Zertifikat, ISO 14001-Zertifikat, ISO 50001-Zertifikat, DNK-Erklärung, Ökoprofit-Zertifikat, GRI-Bilanz oder Gemeinwohlbilanz) / (Anzahl der Betriebsstandorte insgesamt) * 100",
+      "v4_change": "angepasst",
+      "v4_change_note": "geändert, andere Definition",
+      "secondary_sdgs": [
+        {
+          "sdg": 6,
+          "unterziel": "6.4"
+        },
+        {
+          "sdg": 7,
+          "unterziel": "7.3"
+        },
+        {
+          "sdg": 8,
+          "unterziel": "8.4.1"
+        },
+        {
+          "sdg": 8,
+          "unterziel": "8.4.2"
+        },
+        {
+          "sdg": 9,
+          "unterziel": "9.4"
+        },
+        {
+          "sdg": 13,
+          "unterziel": "13.2"
+        }
+      ],
+      "wegweiser_id": null,
+      "better": null
+    },
+    {
+      "nr": 69,
+      "name": "Index \"Nachhaltige Beschaffung\"",
+      "definition": "Summenindex aus dichotomen Variablen, basierend auf einem standardisierten Fragebogen zum Beschaffungsprozess",
+      "typ": "II",
+      "sdg": 12,
+      "unterziel": "12.7",
+      "bnk_status": "none",
+      "funktion": "IP/OP",
+      "berechnung": "Summenindex aus dichotomen Variablen, basierend auf einem standardisierten Fragebogen zum Beschaffungsprozess",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "secondary_sdgs": [
+        {
+          "sdg": 8,
+          "unterziel": "8.4.1"
+        },
+        {
+          "sdg": 8,
+          "unterziel": "8.4.2"
+        },
+        {
+          "sdg": 12,
+          "unterziel": "12.1"
+        },
+        {
+          "sdg": 12,
+          "unterziel": "12.a"
+        },
+        {
+          "sdg": 17,
+          "unterziel": "17.16"
+        }
+      ],
+      "wegweiser_id": null,
+      "better": null
+    },
+    {
+      "nr": 70,
+      "name": "Nachhaltige Beschaffungsverfahren",
+      "definition": "Anteil der nachhaltigen Beschaffungsverfahren an der Anzahl aller Beschaffungsverfahren",
+      "typ": "II",
+      "sdg": 12,
+      "unterziel": "12.7",
+      "bnk_status": "empfohlen",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Anzahl der nachhaltigen Beschaffungsverfahren) / (Anzahl der Beschaffungsverfahren) * 100",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "secondary_sdgs": [
+        {
+          "sdg": 8,
+          "unterziel": "8.4.1"
+        },
+        {
+          "sdg": 8,
+          "unterziel": "8.4.2"
+        },
+        {
+          "sdg": 12,
+          "unterziel": "12.1"
+        },
+        {
+          "sdg": 12,
+          "unterziel": "12.a"
+        },
+        {
+          "sdg": 17,
+          "unterziel": "17.16"
+        }
+      ],
+      "wegweiser_id": null,
+      "better": null
+    },
+    {
+      "nr": 71,
+      "name": "Ökologischer Waldumbau",
+      "definition": "Anteil der ökologisch umgebauten Waldfläche an der gesamten Waldfläche",
+      "typ": "II",
+      "sdg": 13,
+      "unterziel": "13.1",
+      "bnk_status": "none",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Ökologisch umgebaute Waldfläche) / (Waldfläche) * 100",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "secondary_sdgs": [
+        {
+          "sdg": 13,
+          "unterziel": "13.2"
+        },
+        {
+          "sdg": 15,
+          "unterziel": "15.2.1"
+        },
+        {
+          "sdg": 15,
+          "unterziel": "15.5.2"
+        }
+      ],
+      "wegweiser_id": null,
+      "better": null
+    },
+    {
+      "nr": 72,
+      "name": "Urbane Baumflächen",
+      "definition": "Anteil der Baumreihen oder Baumgruppen mit einer Fläche von 500 m² oder mehr und einer Mindestbreite von 10 m auf \"künstlichen\" Oberflächen an der Gesamtfläche",
+      "typ": "II",
+      "sdg": 13,
+      "unterziel": "13.1",
+      "bnk_status": "empfohlen",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Baumreihen oder Baumgruppen mit einer Fläche von 500 m² oder mehr und einer Mindestbreite von 10 m auf \"künstlichen\" Oberflächen) / (Gesamtfläche) * 100",
+      "v4_change": "abstieg",
+      "v4_change_note": "geändert, Datenverfügbarkeit nicht ausreichend",
+      "secondary_sdgs": [
+        {
+          "sdg": 3,
+          "unterziel": "3.4.2"
+        },
+        {
+          "sdg": 15,
+          "unterziel": "15.3.2"
+        }
+      ],
+      "wegweiser_id": null,
+      "better": null
+    },
+    {
+      "nr": 73,
+      "name": "Siedlungslast im Überschwemmungsgebiet",
+      "definition": "Anteil der baulich geprägten Siedlungs- und Verkehrsfläche im amtlich festgesetzten Überschwemmungsgebiet an der Fläche des festgesetzten Überschwemmungsgebietes in der Gebietseinheit",
+      "typ": "I",
+      "sdg": 13,
+      "unterziel": "13.1",
+      "bnk_status": "empfohlen",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Baulich geprägte Siedlungs- und Verkehrsfläche im amtlich festgesetzten Überschwemmungsgebiet) / (Fläche des festgesetzten Überschwemmungsgebietes in der Gebietseinheit) * 100",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "source_institution": "Leibniz-Institut für Ökologische Raumentwicklung; Jeweils zuständige Landesbehörden",
+      "source_period": "2006 - 2023",
+      "source_spatial_level": "Gemeinden, kreisangehörige und -freie Städte, Kreise",
+      "secondary_sdgs": [
+        {
+          "sdg": 11,
+          "unterziel": "11.5"
+        },
+        {
+          "sdg": 11,
+          "unterziel": "11.b.1"
+        },
+        {
+          "sdg": 15,
+          "unterziel": "15.3.2"
+        }
+      ],
+      "wegweiser_id": 213,
+      "better": "lower"
+    },
+    {
+      "nr": 74,
+      "name": "Index \"Kommunale Klimaanpassung\"",
+      "definition": "Summenindex aus dichotomen Variablen, basierend auf einem standardisierten Fragebogen zu kommunaler Klimaanpassung",
+      "typ": "II",
+      "sdg": 13,
+      "unterziel": "13.1",
+      "bnk_status": "none",
+      "funktion": "IP/OP",
+      "berechnung": "Summenindex aus dichotomen Variablen, basierend auf einem standardisierten Fragebogen zu kommunaler Klimaanpassung",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "secondary_sdgs": [
+        {
+          "sdg": 1,
+          "unterziel": "1.5.2"
+        },
+        {
+          "sdg": 2,
+          "unterziel": "2.4.2"
+        },
+        {
+          "sdg": 11,
+          "unterziel": "11.3.1"
+        },
+        {
+          "sdg": 11,
+          "unterziel": "11.5"
+        },
+        {
+          "sdg": 11,
+          "unterziel": "11.b.1"
+        },
+        {
+          "sdg": 13,
+          "unterziel": "13.3"
+        },
+        {
+          "sdg": 15,
+          "unterziel": "15.5.1"
+        },
+        {
+          "sdg": 17,
+          "unterziel": "17.14"
+        }
+      ],
+      "wegweiser_id": null,
+      "better": null
+    },
+    {
+      "nr": 75,
+      "name": "Treibhausgasemissionen – gesamt",
+      "definition": "Treibhausgasemissionen aller gemessenen Sektoren in der Kommune je Einwohner:in",
+      "typ": "II",
+      "sdg": 13,
+      "unterziel": "13.2",
+      "bnk_status": "empfohlen",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Treibhausgasemissionen aller gemessenen Sektoren in der Kommune) / (Anzahl der Einwohner:innen)",
+      "v4_change": "neu",
+      "v4_change_note": "neu",
+      "secondary_sdgs": [
+        {
+          "sdg": 9,
+          "unterziel": "9.4"
+        }
+      ],
+      "wegweiser_id": null,
+      "better": null
+    },
+    {
+      "nr": 76,
+      "name": "Treibhausgasemissionen – Private Haushalte",
+      "definition": "Treibhausgasemissionen privater Haushalte je Einwohner:in",
+      "typ": "II",
+      "sdg": 13,
+      "unterziel": "13.2",
+      "bnk_status": "none",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Treibhausgasemissionen der privaten Haushalte) / (Anzahl der Einwohner:innen)",
+      "v4_change": "abstieg",
+      "v4_change_note": "geändert, Datenverfügbarkeit nicht ausreichend",
+      "secondary_sdgs": [],
+      "wegweiser_id": null,
+      "better": null
+    },
+    {
+      "nr": 77,
+      "name": "Treibhausgasemissionen – Industrie und verarbeitendes Gewerbe",
+      "definition": "Treibhausgasemissionen von Industrie und verarbeitendem Gewerbe je Einwohner:in",
+      "typ": "II",
+      "sdg": 13,
+      "unterziel": "13.2",
+      "bnk_status": "none",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Treibhausgasemissionen von Industrie und verarbeitendem Gewerbe) / (Anzahl der Einwohner:innen)",
+      "v4_change": "abstieg",
+      "v4_change_note": "geändert, Datenverfügbarkeit nicht ausreichend",
+      "secondary_sdgs": [
+        {
+          "sdg": 9,
+          "unterziel": "9.4"
+        }
+      ],
+      "wegweiser_id": null,
+      "better": null
+    },
+    {
+      "nr": 78,
+      "name": "Treibhausgasemissionen - Gewerbe, Handel, Dienstleistungen (GHD) und Sonstiges",
+      "definition": "Treibhausgasemissionen von Gewerbe-Handel- Dienstleistungen (GHD) und Sonstiges je Einwohner:in",
+      "typ": "II",
+      "sdg": 13,
+      "unterziel": "13.2",
+      "bnk_status": "none",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Treibhausgasemissionen von Gewerbe, Handel, Dienstleistungen (GHD) und Sonstiges) / (Anzahl der Einwohner:innen)",
+      "v4_change": "abstieg",
+      "v4_change_note": "geändert, Datenverfügbarkeit nicht ausreichend",
+      "secondary_sdgs": [
+        {
+          "sdg": 9,
+          "unterziel": "9.4"
+        }
+      ],
+      "wegweiser_id": null,
+      "better": null
+    },
+    {
+      "nr": 79,
+      "name": "Treibhausgasemissionen - Kommunale Einrichtungen",
+      "definition": "Treibhausgasemissionen kommunaler Einrichtungen je Einwohner:in",
+      "typ": "II",
+      "sdg": 13,
+      "unterziel": "13.2",
+      "bnk_status": "empfohlen",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Treibhausgasemissionen von kommunalen Einrichtungen) / (Anzahl der Einwohner:innen)",
+      "v4_change": "abstieg",
+      "v4_change_note": "geändert, Datenverfügbarkeit nicht ausreichend",
+      "secondary_sdgs": [
+        {
+          "sdg": 9,
+          "unterziel": "9.4"
+        }
+      ],
+      "wegweiser_id": null,
+      "better": null
+    },
+    {
+      "nr": 80,
+      "name": "Treibhausgasemissionen - Verkehr",
+      "definition": "Treibhausgasemissionen der motorisierten Verkehrsmittel im Binnen-, Quell- und Zielverkehr je Einwohner:in",
+      "typ": "II",
+      "sdg": 13,
+      "unterziel": "13.2",
+      "bnk_status": "none",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Treibhausgasemissionen der motorisierten Verkehrsmittel im Binnen-, Quell- und Zielverkehr) / (Anzahl der Einwohner:innen)",
+      "v4_change": "abstieg",
+      "v4_change_note": "geändert, Datenverfügbarkeit nicht ausreichend",
+      "secondary_sdgs": [],
+      "wegweiser_id": null,
+      "better": null
+    },
+    {
+      "nr": 81,
+      "name": "Index \"Kommunaler Klimaschutz\"",
+      "definition": "Summenindex aus dichotomen Variablen, basierend auf einem standardisierten Fragebogen zum kommunalen Klimaschutz",
+      "typ": "II",
+      "sdg": 13,
+      "unterziel": "13.2",
+      "bnk_status": "none",
+      "funktion": "IP/OP",
+      "berechnung": "Summenindex aus dichotomen Variablen, basierend auf einem standardisierten Fragebogen zum kommunalen Klimaschutz",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "secondary_sdgs": [
+        {
+          "sdg": 7,
+          "unterziel": "7.2"
+        },
+        {
+          "sdg": 7,
+          "unterziel": "7.3"
+        },
+        {
+          "sdg": 7,
+          "unterziel": "7.a.2"
+        },
+        {
+          "sdg": 11,
+          "unterziel": "11.b.1"
+        },
+        {
+          "sdg": 13,
+          "unterziel": "13.3"
+        },
+        {
+          "sdg": 13,
+          "unterziel": "13.b"
+        }
+      ],
+      "wegweiser_id": null,
+      "better": null
+    },
+    {
+      "nr": 82,
+      "name": "Fließgewässerqualität",
+      "definition": "Anteil der Fließgewässerlänge mit den ökologischen Zustandsbewertungen „sehr gut“ und „gut“ an der gesamten Fließgewässerlänge in der Gebietseinheit",
+      "typ": "I",
+      "sdg": 14,
+      "unterziel": "14.1",
+      "bnk_status": "empfohlen",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Länge der Fließgewässer mit einer ökologischen Zustandsbewertung „sehr gut“ oder „gut“) / (Länge der Fließgewässer in der Gebietseinheit) * 100",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "source_institution": "Bundesanstalt für Gewässerkunde; Bundesamt für Kartographie und Geodäsie",
+      "source_period": "2015 - 2021",
+      "source_spatial_level": "Gemeinden, kreisangehörige und -freie Städte, Kreise",
+      "secondary_sdgs": [
+        {
+          "sdg": 6,
+          "unterziel": "6.3.1"
+        },
+        {
+          "sdg": 6,
+          "unterziel": "6.6"
+        },
+        {
+          "sdg": 15,
+          "unterziel": "15.1"
+        },
+        {
+          "sdg": 15,
+          "unterziel": "15.5.2"
+        }
+      ],
+      "wegweiser_id": null,
+      "better": null
+    },
+    {
+      "nr": 83,
+      "name": "Nachhaltige Forstwirtschaft",
+      "definition": "Anteil der zertifizierten Waldfläche nach PEFC bzw. FSC an der gesamten Waldfläche",
+      "typ": "II",
+      "sdg": 15,
+      "unterziel": "15.2.1",
+      "bnk_status": "none",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Waldfläche mit PEFC- bzw. FSC-Zertifizierung) / (Waldfläche) * 100",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "secondary_sdgs": [
+        {
+          "sdg": 12,
+          "unterziel": "12.2"
+        },
+        {
+          "sdg": 13,
+          "unterziel": "13.1"
+        },
+        {
+          "sdg": 13,
+          "unterziel": "13.2"
+        }
+      ],
+      "wegweiser_id": null,
+      "better": null
+    },
+    {
+      "nr": 84,
+      "name": "Naturschutzflächen",
+      "definition": "Anteil der Naturschutzflächen mit hohem Schutzstatus (Natura 2000-Gebiete, Naturschutzgebiete und Nationalparks) an der Gesamtfläche",
+      "typ": "I",
+      "sdg": 15,
+      "unterziel": "15.5.1",
+      "bnk_status": "empfohlen",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Fläche der Natura 2000-Gebiete, Naturschutzgebiete und Nationalparke) / (Gesamtfläche) * 100",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "source_institution": "Leibniz-Institut für Ökologische Raumentwicklung; Bundesamt für Kartographie und Geodäsie",
+      "source_period": "2006 - 2022",
+      "source_spatial_level": "Gemeinden, kreisangehörige und -freie Städte, Kreise",
+      "secondary_sdgs": [
+        {
+          "sdg": 8,
+          "unterziel": "8.9"
+        },
+        {
+          "sdg": 15,
+          "unterziel": "15.1"
+        },
+        {
+          "sdg": 15,
+          "unterziel": "15.5.2"
+        }
+      ],
+      "wegweiser_id": 301,
+      "better": "higher"
+    },
+    {
+      "nr": 85,
+      "name": "Landschaftsqualität",
+      "definition": "Gesamtheit aller Eingriffe des Menschen in den Naturhaushalt (Hemerobieindex)",
+      "typ": "I",
+      "sdg": 15,
+      "unterziel": "15.5.1",
+      "bnk_status": "kern",
+      "funktion": "OP/OC/IM",
+      "berechnung": "Flächengewichteter Mittelwert der Hemerobiestufen 1 \"ahemerob\" (nicht kulturbeeinflusst) bis 7 \"metahemerob\" (übermäßig stark kulturbeeinflusst / Biozönose zerstört) je Gebietseinheit",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "source_institution": "Leibniz-Institut für ökologische Raumentwicklung; Bundesamt für Kartographie und Geodäsie",
+      "source_period": "2009 - 2021",
+      "source_spatial_level": "Gemeinden, kreisangehörige und -freie Städte, Kreise",
+      "secondary_sdgs": [
+        {
+          "sdg": 11,
+          "unterziel": "11.3.1"
+        },
+        {
+          "sdg": 13,
+          "unterziel": "13.1"
+        },
+        {
+          "sdg": 13,
+          "unterziel": "13.2"
+        },
+        {
+          "sdg": 15,
+          "unterziel": "15.2.2"
+        }
+      ],
+      "wegweiser_id": 304,
+      "better": "lower"
+    },
+    {
+      "nr": 86,
+      "name": "Unzerschnittene Freiraumflächen",
+      "definition": "Anteil unzerschnittener Freiraumflächen > 50 km², die nicht durch Trassen des überörtlichen Verkehrsnetzes zerschnitten sind, an der Gesamtfläche",
+      "typ": "I",
+      "sdg": 15,
+      "unterziel": "15.5.1",
+      "bnk_status": "none",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Freiraumflächen (außerhalb Ortslagen) > 50 km², die nicht durch Trassen des überörtlichen Verkehrsnetzes zerschnitten sind) / (Gesamtfläche) * 100",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "source_institution": "Leibniz-Institut für ökologische Raumentwicklung; Bundesamt für Kartographie und Geodäsie",
+      "source_period": "2008 - 2020",
+      "source_spatial_level": "Gemeinden, kreisangehörige und -freie Städte, Kreise",
+      "secondary_sdgs": [
+        {
+          "sdg": 9,
+          "unterziel": "9.1"
+        },
+        {
+          "sdg": 15,
+          "unterziel": "15.2.2"
+        }
+      ],
+      "wegweiser_id": null,
+      "better": null
+    },
+    {
+      "nr": 87,
+      "name": "Artenvielfalt bei Vögeln",
+      "definition": "Tatsächlicher Wert des Index für den Bestand an Vogelarten gemessen an dem Zielwert des Index für den Bestand an Vogelarten",
+      "typ": "II",
+      "sdg": 15,
+      "unterziel": "15.5.2",
+      "bnk_status": "empfohlen",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Tatsächlicher Wert des Index für den Bestand an Vogelarten) / (Zielwert des Index für Bestand an Vogelarten) * 100",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "secondary_sdgs": [
+        {
+          "sdg": 2,
+          "unterziel": "2.4.2"
+        }
+      ],
+      "wegweiser_id": null,
+      "better": null
+    },
+    {
+      "nr": 88,
+      "name": "Straftaten",
+      "definition": "Anzahl der registrierten Straftaten je 1.000 Einwohner:innen",
+      "typ": "I",
+      "sdg": 16,
+      "unterziel": "16.4.3",
+      "bnk_status": "none",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Anzahl der polizeilich bekanntgewordenen Straftaten) / (Anzahl der Einwohner:innen) * 1.000",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "source_institution": "Bundeskriminalamt; Statistische Ämter der Länder",
+      "source_period": "2012 - 2023",
+      "source_spatial_level": "Kreisfreie Städte, Kreise",
+      "secondary_sdgs": [
+        {
+          "sdg": 11,
+          "unterziel": "11.1.1"
+        },
+        {
+          "sdg": 11,
+          "unterziel": "11.7"
+        }
+      ],
+      "wegweiser_id": 214,
+      "better": "lower"
+    },
+    {
+      "nr": 89,
+      "name": "Index \"Korruptionsprävention\"",
+      "definition": "Summenindex aus dichotomen Variablen, basierend auf einem standardisierten Fragebogen zu kommunalen Maßnahmen der Korruptionsprävention",
+      "typ": "II",
+      "sdg": 16,
+      "unterziel": "16.5",
+      "bnk_status": "empfohlen",
+      "funktion": "IP/OP",
+      "berechnung": "Summenindex aus dichotomen Variablen, basierend auf einem standardisierten Fragebogen zu kommunalen Maßnahmen der Korruptionsprävention",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "secondary_sdgs": [
+        {
+          "sdg": 8,
+          "unterziel": "8.3.1"
+        },
+        {
+          "sdg": 16,
+          "unterziel": "16.6"
+        },
+        {
+          "sdg": 16,
+          "unterziel": "16.10.1"
+        }
+      ],
+      "wegweiser_id": null,
+      "better": null
+    },
+    {
+      "nr": 90,
+      "name": "Finanzmittelsaldo",
+      "definition": "Haushaltsüberschuss bzw. -defizit je Einwohner:in",
+      "typ": "I",
+      "sdg": 16,
+      "unterziel": "16.6",
+      "bnk_status": "empfohlen",
+      "funktion": "OP/OC/IM",
+      "berechnung": "((Primärsaldo) + (Finanzsaldo) + (Investitionssaldo)) / (Anzahl der Einwohner:innen)",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "source_institution": "Statistische Ämter der Länder",
+      "source_period": "2006 - 2023",
+      "source_spatial_level": "Gemeinden, kreisangehörige und -freie Städte, Kreise",
+      "secondary_sdgs": [],
+      "wegweiser_id": 316,
+      "better": "higher"
+    },
+    {
+      "nr": 91,
+      "name": "Steuereinnahmen",
+      "definition": "Vier-Jahres-Mittel der Steuereinnahmen je Einwohner:in",
+      "typ": "I",
+      "sdg": 16,
+      "unterziel": "16.6",
+      "bnk_status": "empfohlen",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Steuereinnahmen (= Grundsteuer A + Grundsteuer B + Gewerbesteuer + Gemeindeanteil an Einkommensteuer + Gemeindeanteil an Umsatzsteuer) gemittelt über die letzten 4 Jahre) / (Anzahl der Einwohner:innen gemittelt über die letzten 4 Jahre)",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "source_institution": "Statistische Ämter der Länder",
+      "source_period": "2006 - 2023",
+      "source_spatial_level": "Gemeinden, kreisangehörige und -freie Städte, Kreise",
+      "secondary_sdgs": [
+        {
+          "sdg": 8,
+          "unterziel": "8.1.1"
+        }
+      ],
+      "wegweiser_id": 232,
+      "better": "neutral"
+    },
+    {
+      "nr": 92,
+      "name": "Liquiditätskredite",
+      "definition": "Liquiditäts-/Kassenkredite im Kernhaushalt je Einwohner:in",
+      "typ": "I",
+      "sdg": 16,
+      "unterziel": "16.6",
+      "bnk_status": "empfohlen",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Liquiditäts-/Kassenkredite im Kernhaushalt) / (Anzahl der Einwohner:innen)",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "source_institution": "Statistische Ämter der Länder",
+      "source_period": "2006 - 2023",
+      "source_spatial_level": "Kreisfreie Städte, Kreise",
+      "secondary_sdgs": [],
+      "wegweiser_id": 318,
+      "better": "lower"
+    },
+    {
+      "nr": 93,
+      "name": "Kreditfinanzierungsquote",
+      "definition": "Schuldenaufnahme im Verhältnis zu den bereinigten Ausgaben der Kommune",
+      "typ": "II",
+      "sdg": 16,
+      "unterziel": "16.6",
+      "bnk_status": "none",
+      "funktion": "OP/OC/IM",
+      "berechnung": "((Schuldenaufnahme am Kreditmarkt) – (Schuldentilgung am Kreditmarkt)) / (bereinigte Ausgaben insgesamt (ohne besondere Finanzierungsvorgänge))",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "secondary_sdgs": [],
+      "wegweiser_id": null,
+      "better": null
+    },
+    {
+      "nr": 94,
+      "name": "Zins-Steuer-Quote",
+      "definition": "Zinsausgaben bzw. -aufwendungen im Verhältnis zu den Steuereinnahmen bzw. -erträgen der Kommune",
+      "typ": "II",
+      "sdg": 16,
+      "unterziel": "16.6",
+      "bnk_status": "none",
+      "funktion": "OP/OC/IM",
+      "berechnung": "((Zinsaufwendungen (-ausgaben)) / (Steuererträge (-einnahmen)) * 100",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "secondary_sdgs": [],
+      "wegweiser_id": null,
+      "better": null
+    },
+    {
+      "nr": 95,
+      "name": "Index \"Digitale Kommune\"",
+      "definition": "Summenindex aus dichotomen Variablen, basierend auf einem standardisierten Fragebogen zu Digitalisierungsprozessen in der Kommune",
+      "typ": "II",
+      "sdg": 16,
+      "unterziel": "16.6",
+      "bnk_status": "none",
+      "funktion": "IP/OP",
+      "berechnung": "Summenindex aus dichotomen Variablen, basierend auf einem standardisierten Fragebogen zu Digitalisierungsprozessen in der Kommune",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "secondary_sdgs": [
+        {
+          "sdg": 4,
+          "unterziel": "4.a"
+        },
+        {
+          "sdg": 5,
+          "unterziel": "5.b"
+        },
+        {
+          "sdg": 7,
+          "unterziel": "7.1"
+        },
+        {
+          "sdg": 7,
+          "unterziel": "7.2"
+        },
+        {
+          "sdg": 7,
+          "unterziel": "7.3"
+        },
+        {
+          "sdg": 8,
+          "unterziel": "8.2"
+        },
+        {
+          "sdg": 8,
+          "unterziel": "8.3"
+        },
+        {
+          "sdg": 9,
+          "unterziel": "9.1"
+        },
+        {
+          "sdg": 9,
+          "unterziel": "9.4"
+        },
+        {
+          "sdg": 9,
+          "unterziel": "9.5"
+        },
+        {
+          "sdg": 10,
+          "unterziel": "10.2"
+        },
+        {
+          "sdg": 11,
+          "unterziel": "11.3"
+        },
+        {
+          "sdg": 11,
+          "unterziel": "11.6"
+        },
+        {
+          "sdg": 16,
+          "unterziel": "16.7"
+        }
+      ],
+      "wegweiser_id": null,
+      "better": null
+    },
+    {
+      "nr": 96,
+      "name": "Beteiligung an Kommunalwahlen",
+      "definition": "Anteil der Wähler:innen an Wahlberechtigten einer Kommune",
+      "typ": "I",
+      "sdg": 16,
+      "unterziel": "16.7",
+      "bnk_status": "empfohlen",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Anzahl der Wähler:innen) / (Anzahl der Wahlberechtigten) * 100",
+      "v4_change": "aufstieg",
+      "v4_change_note": "geändert, mit Daten hinterlegt",
+      "source_institution": "Jeweils zuständige Landesbehörden",
+      "source_period": "2010 - 2024",
+      "source_spatial_level": "Gemeinden, kreisangehörige und -freie Städte, Kreise",
+      "secondary_sdgs": [
+        {
+          "sdg": 16,
+          "unterziel": "16.6"
+        }
+      ],
+      "wegweiser_id": null,
+      "better": null
+    },
+    {
+      "nr": 97,
+      "name": "Informelle Bürgerbeteiligung",
+      "definition": "Anzahl der informellen Beteiligungsverfahren je 1.000 Einwohner:innen",
+      "typ": "II",
+      "sdg": 16,
+      "unterziel": "16.7",
+      "bnk_status": "empfohlen",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Anzahl der informellen Beteiligungsverfahren) / (Anzahl der Einwohner:innen) * 1.000",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "secondary_sdgs": [
+        {
+          "sdg": 16,
+          "unterziel": "16.6"
+        }
+      ],
+      "wegweiser_id": null,
+      "better": null
+    },
+    {
+      "nr": 98,
+      "name": "Ausgaben für kommunale Entwicklungsleistungen",
+      "definition": "ODA-Ausgaben für kommunale Entwicklungsleistungen je 1.000 Einwohner:innen",
+      "typ": "II",
+      "sdg": 17,
+      "unterziel": "17.3",
+      "bnk_status": "none",
+      "funktion": "IP/OP",
+      "berechnung": "(Summe der Ausgaben für kommunale Entwicklungsleistung (ODA)) / (Anzahl der Einwohner:innen) * 1.000",
+      "v4_change": "angepasst",
+      "v4_change_note": "geändert, andere Definition",
+      "secondary_sdgs": [
+        {
+          "sdg": 1,
+          "unterziel": "1.a"
+        },
+        {
+          "sdg": 2,
+          "unterziel": "2.a"
+        },
+        {
+          "sdg": 3,
+          "unterziel": "3.c"
+        },
+        {
+          "sdg": 9,
+          "unterziel": "9.5.2"
+        },
+        {
+          "sdg": 9,
+          "unterziel": "9.5.5"
+        },
+        {
+          "sdg": 9,
+          "unterziel": "9.a"
+        },
+        {
+          "sdg": 10,
+          "unterziel": "10.b"
+        },
+        {
+          "sdg": 12,
+          "unterziel": "12.a"
+        },
+        {
+          "sdg": 13,
+          "unterziel": "13.b"
+        },
+        {
+          "sdg": 15,
+          "unterziel": "15.b.2"
+        },
+        {
+          "sdg": 17,
+          "unterziel": "17.16"
+        },
+        {
+          "sdg": 17,
+          "unterziel": "17.18"
+        }
+      ],
+      "wegweiser_id": null,
+      "better": null
+    },
+    {
+      "nr": 99,
+      "name": "Projekte mit Partnern in Ländern des globalen Südens",
+      "definition": "Anzahl der zeitlich und sachlich begrenzten Partnerschaftsprojekte mit Partnern in DAC-Ländern je 1.000 Einwohner:innen",
+      "typ": "II",
+      "sdg": 17,
+      "unterziel": "17.16",
+      "bnk_status": "kern",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Anzahl der zeitlich und sachlich begrenzten Partnerschaften mit Partnern in DAC-Ländern) / (Anzahl der Einwohner:innen) * 1.000",
+      "v4_change": "abstieg",
+      "v4_change_note": "geändert, andere Definition, Datenverfügbarkeit nicht ausreichend",
+      "secondary_sdgs": [
+        {
+          "sdg": 1,
+          "unterziel": "1.a"
+        },
+        {
+          "sdg": 6,
+          "unterziel": "6.a"
+        },
+        {
+          "sdg": 7,
+          "unterziel": "7.b"
+        },
+        {
+          "sdg": 9,
+          "unterziel": "9.5.2"
+        },
+        {
+          "sdg": 9,
+          "unterziel": "9.a"
+        },
+        {
+          "sdg": 9,
+          "unterziel": "9.c"
+        },
+        {
+          "sdg": 10,
+          "unterziel": "10.b"
+        },
+        {
+          "sdg": 12,
+          "unterziel": "12.a"
+        },
+        {
+          "sdg": 13,
+          "unterziel": "13.b"
+        },
+        {
+          "sdg": 15,
+          "unterziel": "15.b.2"
+        },
+        {
+          "sdg": 17,
+          "unterziel": "17.18"
+        },
+        {
+          "sdg": 17,
+          "unterziel": "17.19.2"
+        }
+      ],
+      "wegweiser_id": null,
+      "better": null
+    },
+    {
+      "nr": 100,
+      "name": "Entwicklungspolitische Projekte",
+      "definition": "Anzahl der entwicklungspolitischen Projekte, an denen die Kommune im Berichtsjahr beteiligt war, je 1.000 Einwohner:innen",
+      "typ": "II",
+      "sdg": 17,
+      "unterziel": "17.16",
+      "bnk_status": "empfohlen",
+      "funktion": "OP/OC/IM",
+      "berechnung": "(Anzahl der entwicklungspolitischen Projekte, die institutionell, finanziell oder beratend von der Kommune unterstützt werden) / (Anzahl der Einwohner:innen) * 1.000",
+      "v4_change": "angepasst",
+      "v4_change_note": "geändert, andere Definition",
+      "secondary_sdgs": [
+        {
+          "sdg": 1,
+          "unterziel": "1.a"
+        },
+        {
+          "sdg": 6,
+          "unterziel": "6.a"
+        },
+        {
+          "sdg": 7,
+          "unterziel": "7.b"
+        },
+        {
+          "sdg": 9,
+          "unterziel": "9.5.2"
+        },
+        {
+          "sdg": 9,
+          "unterziel": "9.a"
+        },
+        {
+          "sdg": 9,
+          "unterziel": "9.c"
+        },
+        {
+          "sdg": 10,
+          "unterziel": "10.b"
+        },
+        {
+          "sdg": 12,
+          "unterziel": "12.a"
+        },
+        {
+          "sdg": 13,
+          "unterziel": "13.b"
+        },
+        {
+          "sdg": 15,
+          "unterziel": "15.b.2"
+        },
+        {
+          "sdg": 17,
+          "unterziel": "17.18"
+        },
+        {
+          "sdg": 17,
+          "unterziel": "17.19.2"
+        }
+      ],
+      "wegweiser_id": null,
+      "better": null
+    }
+  ],
+  "deprecated": [
+    {
+      "sdg": 1,
+      "unterziel": "1.3.2",
+      "name": "Materielle Deprivation (Entbehrung)",
+      "previous_typ": "II",
+      "reason": "Gestrichen; Tabelle 9 nennt keinen Einzelgrund."
+    },
+    {
+      "sdg": 3,
+      "unterziel": "3.4.2",
+      "name": "Vorzeitige Sterblichkeit - Männer",
+      "previous_typ": "I",
+      "reason": "geändert, \"Vorzeitige Sterblichkeit - Frauen\" und \"Vorzeitige Sterblichkeit - Männer\" zusammengelegt"
+    },
+    {
+      "sdg": 3,
+      "unterziel": "3.8.2",
+      "name": "Personal in Pflegeheimen",
+      "previous_typ": "I",
+      "reason": "Gestrichen; Tabelle 9 nennt keinen Einzelgrund."
+    },
+    {
+      "sdg": 4,
+      "unterziel": "4.4",
+      "name": "30- bis 34-Jährige mit tertiärem oder postsekundarem nicht-tertiären Abschluss",
+      "previous_typ": "II",
+      "reason": "Gestrichen; Tabelle 9 nennt keinen Einzelgrund."
+    },
+    {
+      "sdg": 5,
+      "unterziel": "5.1",
+      "name": "Verhältnis der Medianeinkommen von Frauen und Männern",
+      "previous_typ": "I",
+      "reason": "Die Kommune kann den Verdienstabstand nur geringfügig steuern (S. 32)."
+    },
+    {
+      "sdg": 5,
+      "unterziel": "5.5",
+      "name": "Frauenanteil in Führungspositionen der kommunalen Unternehmen",
+      "previous_typ": "II",
+      "reason": "Gestrichen; Tabelle 9 nennt keinen Einzelgrund."
+    },
+    {
+      "sdg": 7,
+      "unterziel": "7.3",
+      "name": "Energieeffiziente Straßenbeleuchtung",
+      "previous_typ": "II",
+      "reason": "Gestrichen; Tabelle 9 nennt keinen Einzelgrund."
+    },
+    {
+      "sdg": 7,
+      "unterziel": "7.a.2",
+      "name": "Ausgaben für den kommunalen Ausbau erneuerbarer Energien",
+      "previous_typ": "II",
+      "reason": "Gestrichen; Tabelle 9 nennt keinen Einzelgrund."
+    },
+    {
+      "sdg": 9,
+      "unterziel": "9.c.1",
+      "name": "Breitbandversorgung - Unternehmen",
+      "previous_typ": "II",
+      "reason": "Gestrichen; Tabelle 9 nennt keinen Einzelgrund."
+    },
+    {
+      "sdg": 10,
+      "unterziel": "10.4",
+      "name": "Einkommensverteilung - Gini-Koeffizient",
+      "previous_typ": "II",
+      "reason": "Gestrichen; Tabelle 9 nennt keinen Einzelgrund."
+    },
+    {
+      "sdg": 10,
+      "unterziel": "10.7",
+      "name": "Projekte mit migrantischen Organisationen",
+      "previous_typ": "II",
+      "reason": "Gestrichen; Tabelle 9 nennt keinen Einzelgrund."
+    },
+    {
+      "sdg": 11,
+      "unterziel": "11.2.1",
+      "name": "ÖPNV - Erreichbarkeit von Mittel-/Oberzentren",
+      "previous_typ": "II",
+      "reason": "Gestrichen; Tabelle 9 nennt keinen Einzelgrund."
+    },
+    {
+      "sdg": 12,
+      "unterziel": "12.1",
+      "name": "Fairtrade-Town",
+      "previous_typ": "I",
+      "reason": "Gestrichen; Tabelle 9 nennt keinen Einzelgrund."
+    },
+    {
+      "sdg": 12,
+      "unterziel": "12.1",
+      "name": "Fairtrade-Schools",
+      "previous_typ": "I",
+      "reason": "Gestrichen; Tabelle 9 nennt keinen Einzelgrund."
+    },
+    {
+      "sdg": 12,
+      "unterziel": "12.1",
+      "name": "Ausgaben für fair gehandelte Produkte",
+      "previous_typ": "II",
+      "reason": "Gestrichen; Tabelle 9 nennt keinen Einzelgrund."
+    },
+    {
+      "sdg": 12,
+      "unterziel": "12.6",
+      "name": "EMAS-zertifizierte Betriebsstandorte",
+      "previous_typ": "II",
+      "reason": "Gestrichen; Tabelle 9 nennt keinen Einzelgrund."
+    },
+    {
+      "sdg": 13,
+      "unterziel": "13.2",
+      "name": "Treibhausgaseinsparungen durch Klimaschutzprojekte",
+      "previous_typ": "I",
+      "reason": "Gestrichen; Tabelle 9 nennt keinen Einzelgrund."
+    },
+    {
+      "sdg": 13,
+      "unterziel": "13.2",
+      "name": "Personal im kommunalen Klimaschutz",
+      "previous_typ": "II",
+      "reason": "Gestrichen; Tabelle 9 nennt keinen Einzelgrund."
+    },
+    {
+      "sdg": 14,
+      "unterziel": "14.1",
+      "name": "Nährstoffbelastung in Fließgewässern",
+      "previous_typ": "II",
+      "reason": "Gestrichen; Tabelle 9 nennt keinen Einzelgrund."
+    },
+    {
+      "sdg": 17,
+      "unterziel": "17.16",
+      "name": "Partnerschaften in Ländern des globalen Südens",
+      "previous_typ": "I",
+      "reason": "Gestrichen; Tabelle 9 nennt keinen Einzelgrund."
+    }
+  ],
+  "index_questionnaires": [
+    {
+      "nr": 59,
+      "sdg": 11,
+      "title": "Index \"Mobilität im Stadt-Umland-Kontext\"",
+      "bnk_status": "empfohlen",
+      "items": [
+        {
+          "item_nr": 1,
+          "text": "Gibt es einen gemeinsamen Verkehrsentwicklungsplan (VEP) oder Ähnliches der kommunalen Gebietskörperschaften im Stadt-Umland-Verflechtungsbereich?"
+        },
+        {
+          "item_nr": 2,
+          "text": "Gibt es einen gemeinsamen Nahverkehrsplan (NVP) der ÖPNV-Aufgabenträgerorganisationen im Stadt-Umland-Verflechtungsbereich?"
+        },
+        {
+          "item_nr": 3,
+          "text": "Gibt es ein Sozialticket mit Gültigkeit im Stadt-Umland-Raum?"
+        },
+        {
+          "item_nr": 4,
+          "text": "Kombinieren Sie in Ihrer kommunalen Verkehrspolitik Push- und Pull-Maßnahmen? (anders ausgedrückt: Setzen Sie allein auf Angebotsverbesserungen beim ÖPNV als Pull-Maßnahme um einen Modal Shift in Richtung Umweltverbund zu erreichen?)"
+        },
+        {
+          "item_nr": 5,
+          "text": "Gibt es eine mit den Gemeinden im Umland abgestimmte Strategie der Siedlungsentwicklung, die an den Achsen des schienengebundenen ÖPNV (S-Bahn, Regionalbahn, Stadtbahn) ausgerichtet ist?"
+        },
+        {
+          "item_nr": 6,
+          "text": "Verfolgen Sie zusammen mit den Kommunen im Umland eine abgestimmte Strategie zur Entwicklung des Radverkehrs? (bspw. ein interkommunales Netz von sog. Radschnellverbindungen/-wegen)"
+        },
+        {
+          "item_nr": 7,
+          "text": "Gibt es in den Stadt- und Umlandgemeinden eine Fußverkehrsstrategie, wodurch insbesondere auch die Erreichbarkeit von Bahnhöfen und Haltestellen zu Fuß verbessert wird? (Bspw. Schaffung von Abkürzungswegen, Ampelschaltungen, Entschärfung von Angsträumen?)"
+        },
+        {
+          "item_nr": 8,
+          "text": "Gibt es eine App, die Fahrmöglichkeiten mit verschiedenen Mobilitätsdiensten beauskunftet und eine Buchung/Bezahlung zulässt?"
+        },
+        {
+          "item_nr": 9,
+          "text": "Gibt es Schienenverkehrsvorhaben im Hinblick auf Stadt-Umland-Verflechtungen, die gegenwärtig umgesetzt werden oder mit deren Umsetzung innerhalb der kommenden fünf Jahre begonnen werden soll?"
+        },
+        {
+          "item_nr": 10,
+          "text": "Gibt es Vorhaben beim Busverkehr im Hinblick auf Stadt-Umland-Verflechtungen, die gegenwärtig umgesetzt werden oder mit deren Umsetzung innerhalb eines Jahres begonnen werden soll?"
+        },
+        {
+          "item_nr": 11,
+          "text": "Werden im Stadt-Umland-Bereich neue Mobilitätdienstleistungen umgesetzt oder gibt es konkrete Planungen hierzu? (gemeint sind insbesondere Car- und Bikesharing-Angebote, die auch in Umlandgemeinden angeboten werden)"
+        },
+        {
+          "item_nr": 12,
+          "text": "Werden im Wohnungsneubau in der Kernstadt und in Umlandgemeinden Mobilitätskonzepte umgesetzt, sodass Mieter:innen eine Alternative zum privaten Pkw geboten wird?"
+        },
+        {
+          "item_nr": 13,
+          "text": "Gibt es in der Kernstadt und in den Umlandgemeinen eine abgestimmte Strategie zur Umsetzung von Ladeinfrastruktur, sodass der Umstieg auf ein elektrisch angetriebenes Fahrzeug erleichtert wird?"
+        },
+        {
+          "item_nr": 14,
+          "text": "Gibt es Konzepte für den Wirtschaftsverkehr wie einen Masterplan?"
+        },
+        {
+          "item_nr": 15,
+          "text": "Wird City-Logistik umgesetzt?"
+        }
+      ],
+      "item_count": 15
+    },
+    {
+      "nr": 69,
+      "sdg": 12,
+      "title": "Index \"Nachhaltige Beschaffung\"",
+      "bnk_status": "none",
+      "items": [
+        {
+          "item_nr": 1,
+          "text": "Gibt es einen Ratsbeschluss zur nachhaltigen Ausrichtung der Beschaffung?"
+        },
+        {
+          "item_nr": 2,
+          "text": "Wird eine Richtlinie zur nachhaltigen Beschaffung angewendet (z. B. ISO 20400)?"
+        },
+        {
+          "item_nr": 3,
+          "text": "Wurden konkrete, nachhaltige Beschaffungsziele definiert?"
+        },
+        {
+          "item_nr": 4,
+          "text": "Wurden Qualitätsanforderungen an nachhaltige Produktionsweisen und Lieferketten aufgestellt?"
+        },
+        {
+          "item_nr": 5,
+          "text": "Existieren Maßnahmen, um Lieferanten/Auftragnehmer bei der Einhaltung der geforderten Standards zu unterstützen?"
+        },
+        {
+          "item_nr": 6,
+          "text": "Werden in letzter Konsequenz die Geschäftsbeziehungen mit Lieferanten beendet, wenn diese die geforderten Standards nicht einhalten?"
+        },
+        {
+          "item_nr": 7,
+          "text": "Analysiert Ihre Kommune die sozialen und ökologischen Risiken der zu beschaffenden Produkte?"
+        },
+        {
+          "item_nr": 8,
+          "text": "Gibt es definierte Geschäftsprozesse zur nachhaltigen Beschaffung?"
+        },
+        {
+          "item_nr": 9,
+          "text": "Kommuniziert Ihre Kommune Ziele, Aktivitäten und Resultate des nachhaltigen Beschaffungsmanagements nach außen?"
+        },
+        {
+          "item_nr": 10,
+          "text": "Gibt es eine verantwortliche Stelle für das nachhaltige Beschaffungsmanagement in der Kommune?"
+        }
+      ],
+      "item_count": 10
+    },
+    {
+      "nr": 74,
+      "sdg": 13,
+      "title": "Index \"Kommunale Klimaanpassung\"",
+      "bnk_status": "none",
+      "items": [
+        {
+          "item_nr": 1,
+          "text": "Sind eine Klimaanalyse und Klimagefahrenkarte für Ihre Kommune erstellt worden?"
+        },
+        {
+          "item_nr": 2,
+          "text": "Gibt es einen politischen Beschluss zur Klimaanpassung?"
+        },
+        {
+          "item_nr": 3,
+          "text": "Ist ein Konzept vorhanden, das sich mit den Auswirkungen des Klimawandels in der Kommune auseinandersetzt, dabei die spezifische kommunale Betroffenheit und Gefährdung betrachtet und daraus eine lokale Strategie mit geeigneten Anpassungsmaßnahmen entwickelt (Klimaanpassungskonzept)?"
+        },
+        {
+          "item_nr": 4,
+          "text": "Wurde dieses Klimaanpassungskonzept beschlossen?"
+        },
+        {
+          "item_nr": 5,
+          "text": "Findet die Anpassung an die Folgen des Klimawandels (Schutz vor Überflutung, Hitze, Trockenheit, Sturmschäden etc.) in der Stadtplanung und -entwicklung Beachtung?"
+        },
+        {
+          "item_nr": 6,
+          "text": "Wurden/Werden Maßnahmen zur Anpassung an die Folgen des Klimawandels bei öffentlichen Vorhaben/Gebäuden/Flächen (z. B. Dach- und Fassadengrün, Entsiegelungs- und Begrünungsmaßnahmen auf Plätzen, Retentionsflächen und vieles mehr) bereits umgesetzt?"
+        },
+        {
+          "item_nr": 7,
+          "text": "Ist eine fach-/ressortübergreifende Arbeitsgruppe „Klimaanpassung“ in Ihrer Kommune vorhanden?"
+        },
+        {
+          "item_nr": 8,
+          "text": "Ist ein kommunaler Hitzeaktionsplan oder ein ähnliches Instrument zur Hitzevorsorge vorhanden?"
+        },
+        {
+          "item_nr": 9,
+          "text": "Existieren Angebote zur Sensibilisierung und Information der Bürger:innen zu Klimawandel und -anpassung?"
+        },
+        {
+          "item_nr": 10,
+          "text": "Gibt es kommunale Förderprogramme für private Klimaanpassungsmaßnahmen und Eigenvorsorge für Akteur:innen in der Stadtgesellschaft?"
+        }
+      ],
+      "item_count": 10
+    },
+    {
+      "nr": 81,
+      "sdg": 13,
+      "title": "Index \"Kommunaler Klimaschutz\"",
+      "bnk_status": "none",
+      "items": [
+        {
+          "item_nr": 1,
+          "text": "Liegt ein politischer Beschluss zu kommunalen Klimaschutzzielen in Ihrer Kommune vor?"
+        },
+        {
+          "item_nr": 2,
+          "text": "Wurde in Ihrer Kommune ein Klimaschutzkonzept erstellt?"
+        },
+        {
+          "item_nr": 3,
+          "text": "Hat Ihre Kommune Personal, welches explizit für den Klimaschutz verantwortlich ist?"
+        },
+        {
+          "item_nr": 4,
+          "text": "Wurde eine Treibhausgas-/CO2-Bilanz erstellt und diese mindestens einmal fortgeschrieben?"
+        },
+        {
+          "item_nr": 5,
+          "text": "Gibt es eine regelmäßige oder institutionalisierte ressortübergreifende Zusammenarbeit innerhalb der Kommunalverwaltung zum Klimaschutz?"
+        },
+        {
+          "item_nr": 6,
+          "text": "Ist ausschließlich für Energiemanagement zuständiges Personal vorhanden?"
+        },
+        {
+          "item_nr": 7,
+          "text": "Hat Ihre Kommune einen Rad- oder Fußverkehrsbeauftragten?"
+        },
+        {
+          "item_nr": 8,
+          "text": "Werden erneuerbare Energien auf kommunalen Liegenschaften eingesetzt?"
+        },
+        {
+          "item_nr": 9,
+          "text": "Wurde in Ihrer Kommune eine systematische Untersuchung durchgeführt, welche der kommunalen Gebäude für den Einsatz von (bestimmten) erneuerbaren Energien infrage kommen?"
+        },
+        {
+          "item_nr": 10,
+          "text": "Gibt es für Ihre gesamte Kommune oder Region (über kommunale Liegenschaften hinaus) eine systematische Untersuchung für die Nutzung (bestimmter) erneuerbarer Energien?"
+        },
+        {
+          "item_nr": 11,
+          "text": "Bestehen konkrete Ausbauziele für den Einsatz erneuerbarer Energien in den eigenen Liegenschaften?"
+        },
+        {
+          "item_nr": 12,
+          "text": "Bestehen konkrete Ausbauziele für erneuerbare Energien für die gesamte Kommune?"
+        },
+        {
+          "item_nr": 13,
+          "text": "Ist klimaschonende Beschaffung in Ihrer Kommune die Regel?"
+        },
+        {
+          "item_nr": 14,
+          "text": "Nutzt Ihre Kommune vorhandene bauleitplanerische, stadtplanerische oder weitere Regulierungskompetenzen, um Regelungen oder Festsetzungen im Sinne des Klimaschutzes zu erwirken?"
+        },
+        {
+          "item_nr": 15,
+          "text": "Sind Angebote der Kommune zur Sensibilisierung und Information der Bürger:innen zu Klimaschutz und erneuerbaren Energien vorhanden?"
+        },
+        {
+          "item_nr": 16,
+          "text": "Bestehen ein oder mehrere aktuell laufende eigene kommunale Förderprogramme für Klimaschutz/Energie für Akteur:innen der lokalen Gesellschaft?"
+        },
+        {
+          "item_nr": 17,
+          "text": "Ist Ihre Kommune Mitglied im Klima-Bündnis, dem European Energy Award, dem „Konvent der Bürgermeister für Klima & Energie“, einem vergleichbaren Zusammenschluss oder ist sie „dena-Energieeffizienz-Kommune“? (dena: Deutsche Energie- Agentur)"
+        },
+        {
+          "item_nr": 18,
+          "text": "Hat Ihre Kommune in den letzten 10 Jahren eine Klimaschutzauszeichnung erhalten?"
+        },
+        {
+          "item_nr": 19,
+          "text": "Unterhält Ihre Kommune eine internationale kommunale Klimapartnerschaft?"
+        }
+      ],
+      "item_count": 19
+    },
+    {
+      "nr": 89,
+      "sdg": 16,
+      "title": "Index \"Korruptionsprävention\"",
+      "bnk_status": "empfohlen",
+      "items": [
+        {
+          "item_nr": 1,
+          "text": "Ist die oberste Zuständigkeit für Regelungen zur Korruptionsprävention klar geregelt und öffentlich zugänglich?"
+        },
+        {
+          "item_nr": 2,
+          "text": "Ist eine kommunale Transparenzsatzung vorhanden?"
+        },
+        {
+          "item_nr": 3,
+          "text": "Wird das ggf. vorhandene Landestransparenzgesetz – soweit relevant – auch auf die Kommune angewendet?"
+        },
+        {
+          "item_nr": 4,
+          "text": "Gibt es ein verpflichtendes, öffentlich zugängliches Interessenregister für alle hohen Beamt:innen und Amtsträger:innen?"
+        },
+        {
+          "item_nr": 5,
+          "text": "Gibt es einen verpflichtenden, öffentlich zugänglichen Verhaltenskodex für alle hohen Beamt:innen und Amtsträger:innen?"
+        },
+        {
+          "item_nr": 6,
+          "text": "Gibt es öffentlich bekanntgemachte Meldewege, über die öffentliche Bedienstete, Bürger:innen und Dritte Hinweise für rechtswidriges Verhalten (nicht nur Korruption) – auch ohne Preisgabe ihrer Identität – melden können?"
+        },
+        {
+          "item_nr": 7,
+          "text": "Ist eine öffentlich zugängliche Policy (Management-Richtlinie) für kommunale Unternehmen vorhanden?"
+        },
+        {
+          "item_nr": 8,
+          "text": "Sind Leitung und Mitarbeiter:innen der Rechnungsprüfung zur Neutralität und Objektivität verpflichtet und weisungsungebunden?"
+        },
+        {
+          "item_nr": 9,
+          "text": "Werden die Prüfberichte des kommunalen Jahresabschlusses, einzelner Organisationseinheiten und von Beschaffungs- und Vergabeprozessen veröffentlicht?"
+        },
+        {
+          "item_nr": 10,
+          "text": "Werden nichtbeamtete Personen, die mit Aufgaben im Zusammenhang mit Ausschreibungen, Vergabe, Überwachung und Abrechnung betraut werden, regelmäßig förmlich auf gewissenhafte Erfüllung im Hinblick auf Korruptionsstraftatbestände verpflichtet?"
+        },
+        {
+          "item_nr": 11,
+          "text": "Verfügt die Kommune über eine Risikoanalyse (nicht älter als 5 Jahre), die korruptionsgefährdete Bereiche identifiziert und entsprechende Präventionsmaßnahmen vorschreibt?"
+        }
+      ],
+      "item_count": 11
+    },
+    {
+      "nr": 95,
+      "sdg": 16,
+      "title": "Index \"Digitale Kommune\"",
+      "bnk_status": "none",
+      "items": [
+        {
+          "item_nr": 1,
+          "text": "Ist in der Kommune eine Digital-Agenda/Digitalstrategie vorhanden?"
+        },
+        {
+          "item_nr": 2,
+          "text": "Zielt die Digital-Agenda/Digitalstrategie grundsätzlich auf nachhaltige Stadtentwicklung ab und beinhaltet hierfür einzelne strategische Handlungsfelder? (z. B. höhere Effizienz der Verwaltung, mehr Transparenz und Partizipation, Erreichen konkreter Klimaziele, optimierte Mobilität und Verkehrsabläufe, regionale Innovations- und Wirtschaftsförderung)"
+        },
+        {
+          "item_nr": 3,
+          "text": "Besteht in der Kommune eine Steuerungseinheit, z. B. eine ständige Arbeitsgruppe/Stabsstelle oder ein Kompetenzzentrum, die sich mit den Themen Digitalisierung und Smart City befasst?"
+        },
+        {
+          "item_nr": 4,
+          "text": "Werden die Wirkungen und die Zielerreichung der Digital-Agenda/Digitalstrategie durch ein langfristig angelegtes Monitoring überprüft?"
+        },
+        {
+          "item_nr": 5,
+          "text": "Besitzen die Kommune oder kommunale Unternehmen die Hoheit über die Daten, die für ihre Aufgabenerfüllung relevant sind?"
+        },
+        {
+          "item_nr": 6,
+          "text": "Besteht in der Kommune eine langfristige Strategie für den Umgang mit großen Datenmengen? (Datenschutz und -sicherheit)"
+        },
+        {
+          "item_nr": 7,
+          "text": "Veröffentlicht die Kommune ihre Daten als Open Data?"
+        },
+        {
+          "item_nr": 8,
+          "text": "Verfolgt die Digital-Agenda/Digitalstrategie einen inklusiven und aktivierenden Ansatz, der die Teilhabe aller Bürger:innen sicherstellt und keine einzelnen Gruppen ausschließt (z. B. weiterhin alle kommunalen Angebote in analoger Form)?"
+        },
+        {
+          "item_nr": 9,
+          "text": "Bestehen vor Ort zielgruppenspezifische Bildungs- und Unterstützungsangebote für den Umgang mit Informations- und Kommunikationstechnologien oder Medienkompetenz?"
+        },
+        {
+          "item_nr": 10,
+          "text": "Unterstützt die Kommune die Bereitstellung von und den Zugang zu Geräten und Software?"
+        },
+        {
+          "item_nr": 11,
+          "text": "Werden in der Kommune digitale Plattformen genutzt, um Informationen vor Ort, die für demokratische Entscheidungen wichtig sind, besser verfügbar zu machen?"
+        },
+        {
+          "item_nr": 12,
+          "text": "Bestehen im Bereich der Digitalisierung Kooperationen mit Wirtschaft und Wissenschaft, um Innovation und Entwicklung vor Ort zu unterstützen?"
+        },
+        {
+          "item_nr": 13,
+          "text": "Werden in der digitalen Agenda die Verbesserung des Standortes und die Sicherung von Wissen und Wertschöpfung vor Ort berücksichtigt?"
+        },
+        {
+          "item_nr": 14,
+          "text": "Werden in der Kommune digitale Technologien verwendet, um die lokale Energiewende vor Ort zu unterstützen (z. B. Smart Grids, Smart Metering, Smart Lighting)?"
+        },
+        {
+          "item_nr": 15,
+          "text": "Beinhaltet die Digital-Agenda/Digitalstrategie lokale Sharing-Ansätze und nachhaltige Geschäftsmodelle, die eine ressourceneffizientere Wirtschaft bzw. Kreislaufwirtschaft fördern?"
+        },
+        {
+          "item_nr": 16,
+          "text": "Werden in der Digital-Agenda/Digitalstrategie mögliche räumliche Wirkungen wie Flächenverbrauch und Umbaupotenziale oder Verkehrsaufwände berücksichtigt?"
+        }
+      ],
+      "item_count": 16
+    }
+  ]
+}

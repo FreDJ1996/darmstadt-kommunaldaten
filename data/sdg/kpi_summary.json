@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-12-16T17:41:17.830674+00:00",
-  "generated_at_local": "2026-12-16T18:41:17.830674+01:00",
+  "generated_at_utc": "2026-12-16T20:05:24.751146+00:00",
+  "generated_at_local": "2026-12-16T21:05:24.751146+01:00",
   "source_url": "https://www.wegweiser-kommune.de/data-api/rest/export/nachhaltigkeit+darmstadt+wiesbaden+offenbach-am-main+kassel+frankfurt-am-main+hessen+deutschland+2006-2026+tabelle.json",
   "run_count": 2,
   "last_run_local": "2026-12-16T18:41:17.773871+01:00",
@@ -72,7 +72,15 @@
   "overview": {
     "indicator_count": 53,
     "sdgs_covered_count": 15,
-    "type_ii_gap_count": 12,
+    "catalog_edition": "4. Auflage (Dezember 2024)",
+    "catalog_total": 100,
+    "catalog_type_i_total": 62,
+    "catalog_type_i_live": 53,
+    "catalog_type_i_missing": 9,
+    "catalog_type_ii_total": 38,
+    "type_ii_gap_count": 38,
+    "bnk_core_live_count": 18,
+    "bnk_recommended_live_count": 24,
     "darmstadt_latest_year": 2024,
     "improved_5y_count": 25,
     "worsened_5y_count": 15,
@@ -88,6 +96,7 @@
       "title": "Keine Armut",
       "color": "#e5243b",
       "type_i_count": 5,
+      "type_i_missing_count": 0,
       "type_ii_gap_count": 0,
       "improved_count": 2,
       "worsened_count": 2,
@@ -98,7 +107,8 @@
       "title": "Kein Hunger",
       "color": "#dda63a",
       "type_i_count": 1,
-      "type_ii_gap_count": 2,
+      "type_i_missing_count": 1,
+      "type_ii_gap_count": 1,
       "improved_count": 1,
       "worsened_count": 0,
       "better_than_hessen_count": 0
@@ -108,7 +118,8 @@
       "title": "Gesundheit & Wohlergehen",
       "color": "#4c9f38",
       "type_i_count": 7,
-      "type_ii_gap_count": 0,
+      "type_i_missing_count": 0,
+      "type_ii_gap_count": 1,
       "improved_count": 2,
       "worsened_count": 2,
       "better_than_hessen_count": 2
@@ -118,7 +129,8 @@
       "title": "Hochwertige Bildung",
       "color": "#c5192d",
       "type_i_count": 4,
-      "type_ii_gap_count": 0,
+      "type_i_missing_count": 1,
+      "type_ii_gap_count": 2,
       "improved_count": 3,
       "worsened_count": 1,
       "better_than_hessen_count": 2
@@ -128,7 +140,8 @@
       "title": "Geschlechtergleichheit",
       "color": "#ff3a21",
       "type_i_count": 2,
-      "type_ii_gap_count": 0,
+      "type_i_missing_count": 0,
+      "type_ii_gap_count": 1,
       "improved_count": 0,
       "worsened_count": 1,
       "better_than_hessen_count": 1
@@ -138,6 +151,7 @@
       "title": "Sauberes Wasser & Sanitär",
       "color": "#26bde2",
       "type_i_count": 1,
+      "type_i_missing_count": 1,
       "type_ii_gap_count": 1,
       "improved_count": 0,
       "worsened_count": 0,
@@ -148,7 +162,8 @@
       "title": "Bezahlbare & saubere Energie",
       "color": "#fcc30b",
       "type_i_count": 2,
-      "type_ii_gap_count": 2,
+      "type_i_missing_count": 0,
+      "type_ii_gap_count": 1,
       "improved_count": 2,
       "worsened_count": 0,
       "better_than_hessen_count": 0
@@ -158,6 +173,7 @@
       "title": "Menschenwürdige Arbeit & Wirtschaft",
       "color": "#a21942",
       "type_i_count": 5,
+      "type_i_missing_count": 0,
       "type_ii_gap_count": 0,
       "improved_count": 4,
       "worsened_count": 1,
@@ -168,6 +184,7 @@
       "title": "Industrie, Innovation & Infrastruktur",
       "color": "#fd6925",
       "type_i_count": 3,
+      "type_i_missing_count": 0,
       "type_ii_gap_count": 0,
       "improved_count": 2,
       "worsened_count": 1,
@@ -178,7 +195,8 @@
       "title": "Weniger Ungleichheiten",
       "color": "#dd1367",
       "type_i_count": 3,
-      "type_ii_gap_count": 0,
+      "type_i_missing_count": 0,
+      "type_ii_gap_count": 1,
       "improved_count": 3,
       "worsened_count": 0,
       "better_than_hessen_count": 2
@@ -187,9 +205,10 @@
       "sdg": 11,
       "title": "Nachhaltige Städte & Gemeinden",
       "color": "#fd9d24",
-      "type_i_count": 10,
-      "type_ii_gap_count": 1,
-      "improved_count": 4,
+      "type_i_count": 11,
+      "type_i_missing_count": 2,
+      "type_ii_gap_count": 4,
+      "improved_count": 5,
       "worsened_count": 2,
       "better_than_hessen_count": 4
     },
@@ -197,9 +216,10 @@
       "sdg": 12,
       "title": "Nachhaltiger Konsum & Produktion",
       "color": "#bf8b2e",
-      "type_i_count": 3,
-      "type_ii_gap_count": 1,
-      "improved_count": 2,
+      "type_i_count": 2,
+      "type_i_missing_count": 1,
+      "type_ii_gap_count": 6,
+      "improved_count": 1,
       "worsened_count": 0,
       "better_than_hessen_count": 1
     },
@@ -208,7 +228,8 @@
       "title": "Maßnahmen zum Klimaschutz",
       "color": "#3f7e44",
       "type_i_count": 1,
-      "type_ii_gap_count": 1,
+      "type_i_missing_count": 0,
+      "type_ii_gap_count": 10,
       "improved_count": 0,
       "worsened_count": 1,
       "better_than_hessen_count": 0
@@ -218,7 +239,8 @@
       "title": "Leben unter Wasser",
       "color": "#0a97d9",
       "type_i_count": 0,
-      "type_ii_gap_count": 1,
+      "type_i_missing_count": 1,
+      "type_ii_gap_count": 0,
       "improved_count": 0,
       "worsened_count": 0,
       "better_than_hessen_count": 0
@@ -228,7 +250,8 @@
       "title": "Leben an Land",
       "color": "#56c02b",
       "type_i_count": 2,
-      "type_ii_gap_count": 1,
+      "type_i_missing_count": 1,
+      "type_ii_gap_count": 2,
       "improved_count": 0,
       "worsened_count": 1,
       "better_than_hessen_count": 1
@@ -238,7 +261,8 @@
       "title": "Frieden, Gerechtigkeit & Institutionen",
       "color": "#00689d",
       "type_i_count": 4,
-      "type_ii_gap_count": 1,
+      "type_i_missing_count": 1,
+      "type_ii_gap_count": 5,
       "improved_count": 0,
       "worsened_count": 3,
       "better_than_hessen_count": 0
@@ -248,7 +272,8 @@
       "title": "Partnerschaften für die Ziele",
       "color": "#19486a",
       "type_i_count": 0,
-      "type_ii_gap_count": 1,
+      "type_i_missing_count": 0,
+      "type_ii_gap_count": 3,
       "improved_count": 0,
       "worsened_count": 0,
       "better_than_hessen_count": 0
@@ -256,6 +281,10 @@
   ],
   "indicators": [
     {
+      "catalog_nr": 2,
+      "unterziel": "1.3.2",
+      "bnk_status": "none",
+      "v4_change": "unveraendert",
       "id": 96,
       "friendly_url": "kinderarmut",
       "name": "Kinderarmut",
@@ -373,6 +402,10 @@
       }
     },
     {
+      "catalog_nr": 3,
+      "unterziel": "1.3.2",
+      "bnk_status": "none",
+      "v4_change": "unveraendert",
       "id": 97,
       "friendly_url": "jugendarmut",
       "name": "Jugendarmut",
@@ -490,6 +523,10 @@
       }
     },
     {
+      "catalog_nr": 4,
+      "unterziel": "1.3.2",
+      "bnk_status": "none",
+      "v4_change": "unveraendert",
       "id": 98,
       "friendly_url": "altersarmut",
       "name": "Altersarmut",
@@ -607,6 +644,10 @@
       }
     },
     {
+      "catalog_nr": 1,
+      "unterziel": "1.3.1",
+      "bnk_status": "kern",
+      "v4_change": "unveraendert",
       "id": 212,
       "friendly_url": "sgb-ii-sgb-xii-quote",
       "name": "SGB II-/SGB XII-Quote",
@@ -724,6 +765,10 @@
       }
     },
     {
+      "catalog_nr": 5,
+      "unterziel": "1.3.2",
+      "bnk_status": "kern",
+      "v4_change": "unveraendert",
       "id": 263,
       "friendly_url": "wohnungslosigkeit",
       "name": "Wohnungslosigkeit",
@@ -841,6 +886,10 @@
       }
     },
     {
+      "catalog_nr": 8,
+      "unterziel": "2.4.2",
+      "bnk_status": "kern",
+      "v4_change": "unveraendert",
       "id": 272,
       "friendly_url": "stickstoffueberschuss-der-landwirtschaft",
       "name": "Stickstoffüberschuss der Landwirtschaft",
@@ -958,6 +1007,10 @@
       }
     },
     {
+      "catalog_nr": 15,
+      "unterziel": "3.8.2",
+      "bnk_status": "empfohlen",
+      "v4_change": "unveraendert",
       "id": 201,
       "friendly_url": "plaetze-in-pflegeheimen",
       "name": "Plätze in Pflegeheimen",
@@ -1075,6 +1128,10 @@
       }
     },
     {
+      "catalog_nr": 14,
+      "unterziel": "3.8.2",
+      "bnk_status": "none",
+      "v4_change": "unveraendert",
       "id": 210,
       "friendly_url": "personal-in-pflegediensten",
       "name": "Personal in Pflegediensten",
@@ -1192,6 +1249,10 @@
       }
     },
     {
+      "catalog_nr": 9,
+      "unterziel": "3.4.2",
+      "bnk_status": "kern",
+      "v4_change": "angepasst",
       "id": 256,
       "friendly_url": "vorzeitige-sterblichkeit-gesamt",
       "name": "Vorzeitige Sterblichkeit - Gesamt",
@@ -1309,6 +1370,10 @@
       }
     },
     {
+      "catalog_nr": 16,
+      "unterziel": "3.9.2",
+      "bnk_status": "kern",
+      "v4_change": "angepasst",
       "id": 259,
       "friendly_url": "luftschadstoffbelastung",
       "name": "Luftschadstoffbelastung",
@@ -1426,6 +1491,10 @@
       }
     },
     {
+      "catalog_nr": 13,
+      "unterziel": "3.8.2",
+      "bnk_status": "empfohlen",
+      "v4_change": "unveraendert",
       "id": 295,
       "friendly_url": "wohnungsnahe-grundversorgung-apotheke",
       "name": "Wohnungsnahe Grundversorgung - Apotheke",
@@ -1543,6 +1612,10 @@
       }
     },
     {
+      "catalog_nr": 11,
+      "unterziel": "3.8.2",
+      "bnk_status": "kern",
+      "v4_change": "unveraendert",
       "id": 297,
       "friendly_url": "wohnungsnahe-grundversorgung-hausarzt",
       "name": "Wohnungsnahe Grundversorgung - Hausarzt",
@@ -1660,6 +1733,10 @@
       }
     },
     {
+      "catalog_nr": 12,
+      "unterziel": "3.8.2",
+      "bnk_status": "empfohlen",
+      "v4_change": "unveraendert",
       "id": 305,
       "friendly_url": "wohnungsnahe-grundversorgung-krankenhaus",
       "name": "Wohnungsnahe Grundversorgung - Krankenhaus",
@@ -1777,6 +1854,10 @@
       }
     },
     {
+      "catalog_nr": 19,
+      "unterziel": "4.2",
+      "bnk_status": "kern",
+      "v4_change": "unveraendert",
       "id": 233,
       "friendly_url": "unter-3-jaehrige-in-tageseinrichtungen",
       "name": "Unter 3-Jährige in Tageseinrichtungen",
@@ -1894,6 +1975,10 @@
       }
     },
     {
+      "catalog_nr": 18,
+      "unterziel": "4.1",
+      "bnk_status": "empfohlen",
+      "v4_change": "angepasst",
       "id": 275,
       "friendly_url": "schulabgaenger-ohne-hauptschulabschluss-gesamt",
       "name": "Schulabgänger:innen allgmb. Schulen ohne Hauptschulabschluss - Gesamt",
@@ -2011,6 +2096,10 @@
       }
     },
     {
+      "catalog_nr": 17,
+      "unterziel": "4.1",
+      "bnk_status": "kern",
+      "v4_change": "unveraendert",
       "id": 296,
       "friendly_url": "wohnungsnahe-grundversorgung-grundschule",
       "name": "Wohnungsnahe Grundversorgung - Grundschule",
@@ -2128,6 +2217,10 @@
       }
     },
     {
+      "catalog_nr": 23,
+      "unterziel": "4.a",
+      "bnk_status": "none",
+      "v4_change": "unveraendert",
       "id": 299,
       "friendly_url": "integrative-kindertageseinrichtungen",
       "name": "Integrative Kindertageseinrichtungen",
@@ -2245,6 +2338,10 @@
       }
     },
     {
+      "catalog_nr": 24,
+      "unterziel": "5.1",
+      "bnk_status": "kern",
+      "v4_change": "unveraendert",
       "id": 70,
       "friendly_url": "verhaeltnis-der-beschaeftigungsquote-von-frauen-und-maennern",
       "name": "Verhältnis der Beschäftigungsquote von Frauen und Männern",
@@ -2362,6 +2459,10 @@
       }
     },
     {
+      "catalog_nr": 25,
+      "unterziel": "5.5",
+      "bnk_status": "empfohlen",
+      "v4_change": "unveraendert",
       "id": 258,
       "friendly_url": "frauenanteil-in-stadtrat-gemeinderat-bzw-kreistag",
       "name": "Frauenanteil in Stadtrat, Gemeinderat bzw. Kreistag",
@@ -2479,6 +2580,10 @@
       }
     },
     {
+      "catalog_nr": 28,
+      "unterziel": "6.3.3",
+      "bnk_status": "none",
+      "v4_change": "unveraendert",
       "id": 203,
       "friendly_url": "abwasserbehandlung",
       "name": "Abwasserbehandlung",
@@ -2595,6 +2700,10 @@
       }
     },
     {
+      "catalog_nr": 32,
+      "unterziel": "7.a.2",
+      "bnk_status": "empfohlen",
+      "v4_change": "angepasst",
       "id": 260,
       "friendly_url": "ladesaeuleninfrastruktur",
       "name": "Ladesäuleninfrastruktur",
@@ -2712,6 +2821,10 @@
       }
     },
     {
+      "catalog_nr": 31,
+      "unterziel": "7.2",
+      "bnk_status": "kern",
+      "v4_change": "unveraendert",
       "id": 273,
       "friendly_url": "strom-aus-erneuerbaren-quellen",
       "name": "Strom aus erneuerbaren Quellen",
@@ -2829,6 +2942,10 @@
       }
     },
     {
+      "catalog_nr": 37,
+      "unterziel": "8.5.2",
+      "bnk_status": "empfohlen",
+      "v4_change": "unveraendert",
       "id": 31,
       "friendly_url": "aufstocker-gesamt",
       "name": "Erwerbstätige Aufstocker:innen - Gesamt",
@@ -2946,6 +3063,10 @@
       }
     },
     {
+      "catalog_nr": 36,
+      "unterziel": "8.5.1",
+      "bnk_status": "empfohlen",
+      "v4_change": "unveraendert",
       "id": 62,
       "friendly_url": "beschaeftigungsquote-55-bis-64-jaehrige",
       "name": "Beschäftigungsquote 55- bis 64-Jährige",
@@ -3063,6 +3184,10 @@
       }
     },
     {
+      "catalog_nr": 35,
+      "unterziel": "8.5.1",
+      "bnk_status": "kern",
+      "v4_change": "unveraendert",
       "id": 68,
       "friendly_url": "beschaeftigungsquote",
       "name": "Beschäftigungsquote",
@@ -3180,6 +3305,10 @@
       }
     },
     {
+      "catalog_nr": 34,
+      "unterziel": "8.5.1",
+      "bnk_status": "empfohlen",
+      "v4_change": "unveraendert",
       "id": 261,
       "friendly_url": "langzeitarbeitslosenquote",
       "name": "Langzeitarbeitslosenquote",
@@ -3297,6 +3426,10 @@
       }
     },
     {
+      "catalog_nr": 33,
+      "unterziel": "8.1.1",
+      "bnk_status": "none",
+      "v4_change": "unveraendert",
       "id": 302,
       "friendly_url": "bruttoinlandsprodukt",
       "name": "Bruttoinlandsprodukt",
@@ -3414,6 +3547,10 @@
       }
     },
     {
+      "catalog_nr": 39,
+      "unterziel": "9.5.3",
+      "bnk_status": "none",
+      "v4_change": "unveraendert",
       "id": 67,
       "friendly_url": "hochqualifizierte-am-arbeitsort",
       "name": "Hochqualifizierte am Arbeitsort",
@@ -3531,6 +3668,10 @@
       }
     },
     {
+      "catalog_nr": 38,
+      "unterziel": "9.5.3",
+      "bnk_status": "empfohlen",
+      "v4_change": "unveraendert",
       "id": 253,
       "friendly_url": "existenzgruendungen",
       "name": "Existenzgründungen",
@@ -3648,6 +3789,10 @@
       }
     },
     {
+      "catalog_nr": 40,
+      "unterziel": "9.c.1",
+      "bnk_status": "empfohlen",
+      "v4_change": "angepasst",
       "id": 294,
       "friendly_url": "breitbandversorgung-private-haushalte",
       "name": "Breitbandversorgung - Private Haushalte",
@@ -3765,6 +3910,10 @@
       }
     },
     {
+      "catalog_nr": 41,
+      "unterziel": "10.2.2",
+      "bnk_status": "kern",
+      "v4_change": "angepasst",
       "id": 215,
       "friendly_url": "verhaltnis-beschaftigungsquote-von-auslandern-zur-beschaftigungsquote-gesamt",
       "name": "Verhältnis der Beschäftigungsquote von Ausländer:innen zur Beschäftigungsquote gesamt",
@@ -3882,6 +4031,10 @@
       }
     },
     {
+      "catalog_nr": 44,
+      "unterziel": "10.7",
+      "bnk_status": "empfohlen",
+      "v4_change": "angepasst",
       "id": 220,
       "friendly_url": "eingebuergerte-im-jahr",
       "name": "Eingebürgerte im Jahr",
@@ -3999,6 +4152,10 @@
       }
     },
     {
+      "catalog_nr": 42,
+      "unterziel": "10.2.2",
+      "bnk_status": "empfohlen",
+      "v4_change": "angepasst",
       "id": 293,
       "friendly_url": "verhaltnis-schulabbrecherquote-von-auslandern-zu-schulabbrecherquote-gesamt",
       "name": "Verhältnis der Schulabbrecher:innenquote von Ausländer:innen zur Schulabbrecher:innenquote gesamt",
@@ -4116,6 +4273,10 @@
       }
     },
     {
+      "catalog_nr": 51,
+      "unterziel": "11.2.1",
+      "bnk_status": "empfohlen",
+      "v4_change": "angepasst",
       "id": 204,
       "friendly_url": "pkw-mit-elektroantrieb",
       "name": "PKW mit Elektroantrieb",
@@ -4233,6 +4394,10 @@
       }
     },
     {
+      "catalog_nr": 56,
+      "unterziel": "11.3.1",
+      "bnk_status": "kern",
+      "v4_change": "unveraendert",
       "id": 205,
       "friendly_url": "flaechenneuinanspruchnahme",
       "name": "Flächenneuinanspruchnahme",
@@ -4350,6 +4515,10 @@
       }
     },
     {
+      "catalog_nr": 57,
+      "unterziel": "11.3.1",
+      "bnk_status": "empfohlen",
+      "v4_change": "unveraendert",
       "id": 206,
       "friendly_url": "flaechennutzungsintensitaet",
       "name": "Flächennutzungsintensität",
@@ -4467,6 +4636,10 @@
       }
     },
     {
+      "catalog_nr": 55,
+      "unterziel": "11.3.1",
+      "bnk_status": "empfohlen",
+      "v4_change": "unveraendert",
       "id": 207,
       "friendly_url": "flaecheninanspruchnahme",
       "name": "Flächeninanspruchnahme",
@@ -4584,6 +4757,10 @@
       }
     },
     {
+      "catalog_nr": 58,
+      "unterziel": "11.7",
+      "bnk_status": "kern",
+      "v4_change": "unveraendert",
       "id": 208,
       "friendly_url": "naherholungsflaechen",
       "name": "Naherholungsflächen",
@@ -4701,6 +4878,10 @@
       }
     },
     {
+      "catalog_nr": 50,
+      "unterziel": "11.2.1",
+      "bnk_status": "kern",
+      "v4_change": "unveraendert",
       "id": 209,
       "friendly_url": "pkw-dichte",
       "name": "PKW-Dichte",
@@ -4818,6 +4999,10 @@
       }
     },
     {
+      "catalog_nr": 54,
+      "unterziel": "11.2.2",
+      "bnk_status": "kern",
+      "v4_change": "unveraendert",
       "id": 216,
       "friendly_url": "verunglueckte-im-verkehr",
       "name": "Verunglückte im Verkehr",
@@ -4935,6 +5120,10 @@
       }
     },
     {
+      "catalog_nr": 47,
+      "unterziel": "11.1.1",
+      "bnk_status": "none",
+      "v4_change": "unveraendert",
       "id": 230,
       "friendly_url": "wohnflaeche-pro-person",
       "name": "Wohnfläche pro Person",
@@ -5052,6 +5241,10 @@
       }
     },
     {
+      "catalog_nr": 45,
+      "unterziel": "11.1.1",
+      "bnk_status": "empfohlen",
+      "v4_change": "unveraendert",
       "id": 262,
       "friendly_url": "mietpreise",
       "name": "Mietpreise",
@@ -5169,6 +5362,10 @@
       }
     },
     {
+      "catalog_nr": 48,
+      "unterziel": "11.1.1",
+      "bnk_status": "empfohlen",
+      "v4_change": "unveraendert",
       "id": 298,
       "friendly_url": "wohnungsnahe-grundversorgung-supermarkt",
       "name": "Wohnungsnahe Grundversorgung - Supermarkt",
@@ -5286,6 +5483,10 @@
       }
     },
     {
+      "catalog_nr": 62,
+      "unterziel": "12.2",
+      "bnk_status": "none",
+      "v4_change": "unveraendert",
       "id": 254,
       "friendly_url": "trinkwasserverbrauch",
       "name": "Trinkwasserverbrauch",
@@ -5403,11 +5604,15 @@
       }
     },
     {
+      "catalog_nr": 60,
+      "unterziel": "11.b.1",
+      "bnk_status": "empfohlen",
+      "v4_change": "unveraendert",
       "id": 255,
       "friendly_url": "fertiggestellte-wohngebaeude-mit-erneuerbarer-energie",
       "name": "Fertiggestellte Wohngebäude mit erneuerbarer Energie",
-      "sdg": 12,
-      "sdg_title": "Nachhaltiger Konsum & Produktion",
+      "sdg": 11,
+      "sdg_title": "Nachhaltige Städte & Gemeinden",
       "unit": "%",
       "decimal_places": 1,
       "better": "higher",
@@ -5520,6 +5725,10 @@
       }
     },
     {
+      "catalog_nr": 66,
+      "unterziel": "12.5",
+      "bnk_status": "kern",
+      "v4_change": "unveraendert",
       "id": 271,
       "friendly_url": "abfallmenge",
       "name": "Abfallmenge",
@@ -5637,6 +5846,10 @@
       }
     },
     {
+      "catalog_nr": 73,
+      "unterziel": "13.1",
+      "bnk_status": "empfohlen",
+      "v4_change": "unveraendert",
       "id": 213,
       "friendly_url": "siedlungslast-im-ueberschwemmungsgebiet",
       "name": "Siedlungslast im Überschwemmungsgebiet",
@@ -5754,6 +5967,10 @@
       }
     },
     {
+      "catalog_nr": 84,
+      "unterziel": "15.5.1",
+      "bnk_status": "empfohlen",
+      "v4_change": "unveraendert",
       "id": 301,
       "friendly_url": "naturschutzflaechen",
       "name": "Naturschutzflächen",
@@ -5871,6 +6088,10 @@
       }
     },
     {
+      "catalog_nr": 85,
+      "unterziel": "15.5.1",
+      "bnk_status": "kern",
+      "v4_change": "unveraendert",
       "id": 304,
       "friendly_url": "landschaftsqualitaet",
       "name": "Landschaftsqualität",
@@ -5988,6 +6209,10 @@
       }
     },
     {
+      "catalog_nr": 88,
+      "unterziel": "16.4.3",
+      "bnk_status": "none",
+      "v4_change": "unveraendert",
       "id": 214,
       "friendly_url": "straftaten",
       "name": "Straftaten",
@@ -6105,6 +6330,10 @@
       }
     },
     {
+      "catalog_nr": 91,
+      "unterziel": "16.6",
+      "bnk_status": "empfohlen",
+      "v4_change": "unveraendert",
       "id": 232,
       "friendly_url": "steuereinnahmen-pro-einwohner-in",
       "name": "Steuereinnahmen pro Einwohner:in",
@@ -6222,6 +6451,10 @@
       }
     },
     {
+      "catalog_nr": 90,
+      "unterziel": "16.6",
+      "bnk_status": "empfohlen",
+      "v4_change": "unveraendert",
       "id": 316,
       "friendly_url": "finanzmittelsaldo",
       "name": "Finanzmittelsaldo",
@@ -6339,6 +6572,10 @@
       }
     },
     {
+      "catalog_nr": 92,
+      "unterziel": "16.6",
+      "bnk_status": "empfohlen",
+      "v4_change": "unveraendert",
       "id": 318,
       "friendly_url": "liquiditaetskredite",
       "name": "Liquiditätskredite",
@@ -6456,66 +6693,976 @@
       }
     }
   ],
+  "missing_type_i": [
+    {
+      "nr": 7,
+      "sdg": 2,
+      "unterziel": "2.4.2",
+      "name": "Betriebe mit ökologischem Landbau",
+      "definition": "Anteil der ökologisch landwirtschaftenden Betriebe an allen landwirtschaftlichen Betrieben",
+      "bnk_status": "none",
+      "v4_change": "aufstieg",
+      "v4_change_note": "geändert, andere Definition, mit Daten hinterlegt",
+      "sdg_title": "Kein Hunger",
+      "source_institution": "Statistische Ämter der Länder",
+      "source_spatial_level": "Kreisfreie Städte, Kreise",
+      "source_period": "2010 - 2020"
+    },
+    {
+      "nr": 20,
+      "sdg": 4,
+      "unterziel": "4.2",
+      "name": "Personal zur Betreuung von Kindern",
+      "definition": "Anzahl der genehmigten Plätze in Kindertageseinrichtungen je pädagogisches Personal",
+      "bnk_status": "none",
+      "v4_change": "aufstieg",
+      "v4_change_note": "geändert, andere Definition, mit Daten hinterlegt",
+      "sdg_title": "Hochwertige Bildung",
+      "source_institution": "Statistische Ämter der Länder",
+      "source_spatial_level": "Kreisfreie Städte, Kreise",
+      "source_period": "2007 - 2023"
+    },
+    {
+      "nr": 27,
+      "sdg": 6,
+      "unterziel": "6.3.1",
+      "name": "Nitrat im Grundwasser",
+      "definition": "Jahresmittelwert der Nitratbelastung an Grundwassermessstellen",
+      "bnk_status": "none",
+      "v4_change": "aufstieg",
+      "v4_change_note": "geändert, andere Definition, mit Daten hinterlegt",
+      "sdg_title": "Sauberes Wasser & Sanitär",
+      "source_institution": "Umweltbundesamt, Bund/Länderarbeitsgemeinschaft Wasser (LAWA)",
+      "source_spatial_level": "Kreisfreie Städte, Kreise",
+      "source_period": "2012 - 2022"
+    },
+    {
+      "nr": 46,
+      "sdg": 11,
+      "unterziel": "11.1.1",
+      "name": "Überlastung durch Wohnkosten",
+      "definition": "Anteil der reinen Wohngeldhaushalte an der Anzahl aller Haushalte",
+      "bnk_status": "none",
+      "v4_change": "aufstieg",
+      "v4_change_note": "geändert, andere Definition, mit Daten hinterlegt",
+      "sdg_title": "Nachhaltige Städte & Gemeinden",
+      "source_institution": "Statistische Ämter der Länder",
+      "source_spatial_level": "Kreisfreie Städte, Kreise",
+      "source_period": "2006 - 2023"
+    },
+    {
+      "nr": 53,
+      "sdg": 11,
+      "unterziel": "11.2.1",
+      "name": "Wohnungsnahe Grundversorgung - Haltestellen",
+      "definition": "Einwohnergewichtete Luftliniendistanz zur nächsten Haltestelle des ÖV mit mind. 20 Abfahrten am Tag",
+      "bnk_status": "empfohlen",
+      "v4_change": "aufstieg",
+      "v4_change_note": "geändert, andere Bezeichnung, andere Definition, mit Daten hinterlegt",
+      "sdg_title": "Nachhaltige Städte & Gemeinden",
+      "source_institution": "Bundesinstitut für Bau-, Stadt- und Raumforschung; Statistische Ämter der Länder",
+      "source_spatial_level": "Gemeinden, kreisangehörige und -freie Städte, Kreise",
+      "source_period": "2020"
+    },
+    {
+      "nr": 65,
+      "sdg": 12,
+      "unterziel": "12.2",
+      "name": "Energieverbrauch – Verarbeitendes Gewerbe",
+      "definition": "Energieverbrauch einschließlich nichtenergetischem Verbrauch des verarbeitenden Gewerbes je Erwerbstätigem am Arbeitsort",
+      "bnk_status": "none",
+      "v4_change": "aufstieg",
+      "v4_change_note": "geändert, andere Definition, mit Daten hinterlegt",
+      "sdg_title": "Nachhaltiger Konsum & Produktion",
+      "source_institution": "Statistische Ämter der Länder; Bundesagentur für Arbeit",
+      "source_spatial_level": "Kreisfreie Städte, Kreise",
+      "source_period": "2006 - 2023"
+    },
+    {
+      "nr": 82,
+      "sdg": 14,
+      "unterziel": "14.1",
+      "name": "Fließgewässerqualität",
+      "definition": "Anteil der Fließgewässerlänge mit den ökologischen Zustandsbewertungen „sehr gut“ und „gut“ an der gesamten Fließgewässerlänge in der Gebietseinheit",
+      "bnk_status": "empfohlen",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "sdg_title": "Leben unter Wasser",
+      "source_institution": "Bundesanstalt für Gewässerkunde; Bundesamt für Kartographie und Geodäsie",
+      "source_spatial_level": "Gemeinden, kreisangehörige und -freie Städte, Kreise",
+      "source_period": "2015 - 2021"
+    },
+    {
+      "nr": 86,
+      "sdg": 15,
+      "unterziel": "15.5.1",
+      "name": "Unzerschnittene Freiraumflächen",
+      "definition": "Anteil unzerschnittener Freiraumflächen > 50 km², die nicht durch Trassen des überörtlichen Verkehrsnetzes zerschnitten sind, an der Gesamtfläche",
+      "bnk_status": "none",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "sdg_title": "Leben an Land",
+      "source_institution": "Leibniz-Institut für ökologische Raumentwicklung; Bundesamt für Kartographie und Geodäsie",
+      "source_spatial_level": "Gemeinden, kreisangehörige und -freie Städte, Kreise",
+      "source_period": "2008 - 2020"
+    },
+    {
+      "nr": 96,
+      "sdg": 16,
+      "unterziel": "16.7",
+      "name": "Beteiligung an Kommunalwahlen",
+      "definition": "Anteil der Wähler:innen an Wahlberechtigten einer Kommune",
+      "bnk_status": "empfohlen",
+      "v4_change": "aufstieg",
+      "v4_change_note": "geändert, mit Daten hinterlegt",
+      "sdg_title": "Frieden, Gerechtigkeit & Institutionen",
+      "source_institution": "Jeweils zuständige Landesbehörden",
+      "source_spatial_level": "Gemeinden, kreisangehörige und -freie Städte, Kreise",
+      "source_period": "2010 - 2024"
+    }
+  ],
   "type_ii_gaps": [
     {
+      "nr": 6,
       "sdg": 2,
-      "name": "Kinder mit Übergewicht (Schuleingang)",
-      "note": "Nur lokal/Gesundheitsamt (Typ II)"
+      "unterziel": "2.2.1",
+      "name": "Kinder mit Fehlernährung",
+      "definition": "Anteil der über- bzw. untergewichtigen Kinder an allen untersuchten Kindern im Schuleingangsjahr",
+      "bnk_status": "none",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "sdg_title": "Kein Hunger",
+      "is_index": false
     },
     {
-      "sdg": 2,
-      "name": "Anteil ökologischer Landwirtschaft",
-      "note": "Keine einheitliche Gemeindestatistik (Typ II)"
+      "nr": 10,
+      "sdg": 3,
+      "unterziel": "3.4.2",
+      "name": "Lärmbelastung",
+      "definition": "Anteil der Einwohner:innen in mit Verkehrslärm belasteten Wohngebieten an der Gesamtbevölkerung",
+      "bnk_status": "empfohlen",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "sdg_title": "Gesundheit & Wohlergehen",
+      "is_index": false
     },
     {
+      "nr": 21,
+      "sdg": 4,
+      "unterziel": "4.7",
+      "name": "Nachhaltige Schulen",
+      "definition": "Anteil der Schulen in der Kommune, die ein Nachhaltigkeitszertifikat erhalten haben, an allen Schulen in der Kommune",
+      "bnk_status": "empfohlen",
+      "v4_change": "angepasst",
+      "v4_change_note": "geändert, ergänzte Definition",
+      "sdg_title": "Hochwertige Bildung",
+      "is_index": false
+    },
+    {
+      "nr": 22,
+      "sdg": 4,
+      "unterziel": "4.7",
+      "name": "Nachhaltige Kindertageseinrichtungen",
+      "definition": "Anteil der Kindertageseinrichtungen in der Kommune, die ein Nachhaltigkeitszertifikat erhalten haben, an allen Kindertageseinrichtungen in der Kommune",
+      "bnk_status": "none",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "sdg_title": "Hochwertige Bildung",
+      "is_index": false
+    },
+    {
+      "nr": 26,
+      "sdg": 5,
+      "unterziel": "5.5",
+      "name": "Frauenanteil in Führungspositionen der Stadt-, Gemeinde- bzw. Kreisverwaltung",
+      "definition": "Anteil der Frauen in Führungspositionen der Stadt-, Gemeinde- bzw. Kreisverwaltung im Verhältnis zu der Anzahl aller Führungskräfte der Stadt-, Gemeinde- bzw. Kreisverwaltung",
+      "bnk_status": "none",
+      "v4_change": "unveraendert",
+      "v4_change_note": "Keine Angabe in der Änderungsspalte.",
+      "sdg_title": "Geschlechtergleichheit",
+      "is_index": false
+    },
+    {
+      "nr": 29,
       "sdg": 6,
-      "name": "Nitrat im Grundwasser",
-      "note": "Messnetzdaten Land/Wasserversorger (Typ II)"
+      "unterziel": "6.3.3",
+      "name": "Abwasserbehandlung – Vierte Reinigungsstufe",
+      "definition": "Anteil des Abwassers, der durch Spurenstoffelimination behandelt wird, am gesamten Abwasser",
+      "bnk_status": "none",
+      "v4_change": "neu",
+      "v4_change_note": "neu",
+      "sdg_title": "Sauberes Wasser & Sanitär",
+      "is_index": false
     },
     {
+      "nr": 30,
       "sdg": 7,
-      "name": "Anteil Erneuerbarer am Gesamtenergieverbrauch",
-      "note": "Kommunale Energie-/Wärmebilanz (Typ II)"
+      "unterziel": "7.2",
+      "name": "Anteil erneuerbarer Energien am Bruttoendenergieverbrauch",
+      "definition": "Anteil erneuerbarer Energien am Bruttoendenergieverbrauch",
+      "bnk_status": "none",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich, korrigierte Definition",
+      "sdg_title": "Bezahlbare & saubere Energie",
+      "is_index": false
     },
     {
-      "sdg": 7,
-      "name": "Kommunale Investitionen in Erneuerbare Energien",
-      "note": "Haushalt / Stadtwirtschaft ENTEGA (Typ II)"
+      "nr": 43,
+      "sdg": 10,
+      "unterziel": "10.2.2",
+      "name": "Migrantenanteil im Stadtrat, Gemeinderat bzw. Kreistag",
+      "definition": "Anteil der Mandate im Stadtrat, Gemeinderat bzw. Kreistag, die von Menschen mit Migrationshintergrund besetzt sind",
+      "bnk_status": "none",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "sdg_title": "Weniger Ungleichheiten",
+      "is_index": false
     },
     {
+      "nr": 49,
       "sdg": 11,
-      "name": "Modal Split (Wegeanteile ÖPNV/Rad/Fuß/MIV)",
-      "note": "Mobilitätsbefragung / Open Data (Typ II)"
+      "unterziel": "11.2.1",
+      "name": "Modal Split",
+      "definition": "Anteile des Fußverkehrs, Radverkehrs und ÖPNV am gesamten Verkehrsaufkommen",
+      "bnk_status": "none",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "sdg_title": "Nachhaltige Städte & Gemeinden",
+      "is_index": false
     },
     {
+      "nr": 52,
+      "sdg": 11,
+      "unterziel": "11.2.1",
+      "name": "Radwegenetz",
+      "definition": "Länge des Radwegenetzes je 1.000 Einwohner:innen",
+      "bnk_status": "none",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "sdg_title": "Nachhaltige Städte & Gemeinden",
+      "is_index": false
+    },
+    {
+      "nr": 59,
+      "sdg": 11,
+      "unterziel": "11.a",
+      "name": "Index \"Mobilität im Stadt-Umland-Kontext\"",
+      "definition": "Summenindex aus dichotomen Variablen, basierend auf einem standardisierten Fragebogen zur Mobilität im Stadt- Umland-Kontext",
+      "bnk_status": "empfohlen",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "sdg_title": "Nachhaltige Städte & Gemeinden",
+      "is_index": true
+    },
+    {
+      "nr": 61,
+      "sdg": 11,
+      "unterziel": "11.b.1",
+      "name": "Rate der energetischen Sanierungen von Gebäuden",
+      "definition": "Anteil der energetisch sanierten Gebäude an der Anzahl aller Gebäude",
+      "bnk_status": "empfohlen",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "sdg_title": "Nachhaltige Städte & Gemeinden",
+      "is_index": false
+    },
+    {
+      "nr": 63,
       "sdg": 12,
-      "name": "EMAS-zertifizierte Standorte",
-      "note": "Register / lokale Erhebung (Typ II)"
+      "unterziel": "12.2",
+      "name": "Trinkwasserverbrauch – Industrie, Gewerbe, Handel und Dienstleistungen",
+      "definition": "Jährlicher Trinkwasserverbrauch von Industrie, Gewerbe, Handel und Dienstleistungen je Erwerbstätigem am Arbeitsort und Tag",
+      "bnk_status": "none",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "sdg_title": "Nachhaltiger Konsum & Produktion",
+      "is_index": false
     },
     {
+      "nr": 64,
+      "sdg": 12,
+      "unterziel": "12.2",
+      "name": "Energieverbrauch – Private Haushalte",
+      "definition": "Direkter und indirekter Energieverbrauch privater Haushalte je Einwohner:in",
+      "bnk_status": "none",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "sdg_title": "Nachhaltiger Konsum & Produktion",
+      "is_index": false
+    },
+    {
+      "nr": 67,
+      "sdg": 12,
+      "unterziel": "12.5",
+      "name": "Recyclingquote",
+      "definition": "Anteil des stofflich recycelten Siedlungsabfallaufkommens am gesamten Siedlungsabfallaufkommen",
+      "bnk_status": "empfohlen",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "sdg_title": "Nachhaltiger Konsum & Produktion",
+      "is_index": false
+    },
+    {
+      "nr": 68,
+      "sdg": 12,
+      "unterziel": "12.6",
+      "name": "Betriebsstandorte mit Umwelt- oder Nachhaltigkeitszertifikaten",
+      "definition": "Anteil der Betriebsstandorte mit Umwelt- oder Nachhaltigkeitszertifikaten an allen Betriebsstandorten",
+      "bnk_status": "empfohlen",
+      "v4_change": "angepasst",
+      "v4_change_note": "geändert, andere Definition",
+      "sdg_title": "Nachhaltiger Konsum & Produktion",
+      "is_index": false
+    },
+    {
+      "nr": 69,
+      "sdg": 12,
+      "unterziel": "12.7",
+      "name": "Index \"Nachhaltige Beschaffung\"",
+      "definition": "Summenindex aus dichotomen Variablen, basierend auf einem standardisierten Fragebogen zum Beschaffungsprozess",
+      "bnk_status": "none",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "sdg_title": "Nachhaltiger Konsum & Produktion",
+      "is_index": true
+    },
+    {
+      "nr": 70,
+      "sdg": 12,
+      "unterziel": "12.7",
+      "name": "Nachhaltige Beschaffungsverfahren",
+      "definition": "Anteil der nachhaltigen Beschaffungsverfahren an der Anzahl aller Beschaffungsverfahren",
+      "bnk_status": "empfohlen",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "sdg_title": "Nachhaltiger Konsum & Produktion",
+      "is_index": false
+    },
+    {
+      "nr": 71,
       "sdg": 13,
-      "name": "CO₂-Ausstoß (Haushalte, Wirtschaft, Verkehr)",
-      "note": "Kommunale Treibhausgasbilanz (Typ II)"
+      "unterziel": "13.1",
+      "name": "Ökologischer Waldumbau",
+      "definition": "Anteil der ökologisch umgebauten Waldfläche an der gesamten Waldfläche",
+      "bnk_status": "none",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "sdg_title": "Maßnahmen zum Klimaschutz",
+      "is_index": false
     },
     {
-      "sdg": 14,
-      "name": "Fließgewässerqualität",
-      "note": "Gewässermonitoring (Typ II)"
+      "nr": 72,
+      "sdg": 13,
+      "unterziel": "13.1",
+      "name": "Urbane Baumflächen",
+      "definition": "Anteil der Baumreihen oder Baumgruppen mit einer Fläche von 500 m² oder mehr und einer Mindestbreite von 10 m auf \"künstlichen\" Oberflächen an der Gesamtfläche",
+      "bnk_status": "empfohlen",
+      "v4_change": "abstieg",
+      "v4_change_note": "geändert, Datenverfügbarkeit nicht ausreichend",
+      "sdg_title": "Maßnahmen zum Klimaschutz",
+      "is_index": false
     },
     {
+      "nr": 74,
+      "sdg": 13,
+      "unterziel": "13.1",
+      "name": "Index \"Kommunale Klimaanpassung\"",
+      "definition": "Summenindex aus dichotomen Variablen, basierend auf einem standardisierten Fragebogen zu kommunaler Klimaanpassung",
+      "bnk_status": "none",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "sdg_title": "Maßnahmen zum Klimaschutz",
+      "is_index": true
+    },
+    {
+      "nr": 75,
+      "sdg": 13,
+      "unterziel": "13.2",
+      "name": "Treibhausgasemissionen – gesamt",
+      "definition": "Treibhausgasemissionen aller gemessenen Sektoren in der Kommune je Einwohner:in",
+      "bnk_status": "empfohlen",
+      "v4_change": "neu",
+      "v4_change_note": "neu",
+      "sdg_title": "Maßnahmen zum Klimaschutz",
+      "is_index": false
+    },
+    {
+      "nr": 76,
+      "sdg": 13,
+      "unterziel": "13.2",
+      "name": "Treibhausgasemissionen – Private Haushalte",
+      "definition": "Treibhausgasemissionen privater Haushalte je Einwohner:in",
+      "bnk_status": "none",
+      "v4_change": "abstieg",
+      "v4_change_note": "geändert, Datenverfügbarkeit nicht ausreichend",
+      "sdg_title": "Maßnahmen zum Klimaschutz",
+      "is_index": false
+    },
+    {
+      "nr": 77,
+      "sdg": 13,
+      "unterziel": "13.2",
+      "name": "Treibhausgasemissionen – Industrie und verarbeitendes Gewerbe",
+      "definition": "Treibhausgasemissionen von Industrie und verarbeitendem Gewerbe je Einwohner:in",
+      "bnk_status": "none",
+      "v4_change": "abstieg",
+      "v4_change_note": "geändert, Datenverfügbarkeit nicht ausreichend",
+      "sdg_title": "Maßnahmen zum Klimaschutz",
+      "is_index": false
+    },
+    {
+      "nr": 78,
+      "sdg": 13,
+      "unterziel": "13.2",
+      "name": "Treibhausgasemissionen - Gewerbe, Handel, Dienstleistungen (GHD) und Sonstiges",
+      "definition": "Treibhausgasemissionen von Gewerbe-Handel- Dienstleistungen (GHD) und Sonstiges je Einwohner:in",
+      "bnk_status": "none",
+      "v4_change": "abstieg",
+      "v4_change_note": "geändert, Datenverfügbarkeit nicht ausreichend",
+      "sdg_title": "Maßnahmen zum Klimaschutz",
+      "is_index": false
+    },
+    {
+      "nr": 79,
+      "sdg": 13,
+      "unterziel": "13.2",
+      "name": "Treibhausgasemissionen - Kommunale Einrichtungen",
+      "definition": "Treibhausgasemissionen kommunaler Einrichtungen je Einwohner:in",
+      "bnk_status": "empfohlen",
+      "v4_change": "abstieg",
+      "v4_change_note": "geändert, Datenverfügbarkeit nicht ausreichend",
+      "sdg_title": "Maßnahmen zum Klimaschutz",
+      "is_index": false
+    },
+    {
+      "nr": 80,
+      "sdg": 13,
+      "unterziel": "13.2",
+      "name": "Treibhausgasemissionen - Verkehr",
+      "definition": "Treibhausgasemissionen der motorisierten Verkehrsmittel im Binnen-, Quell- und Zielverkehr je Einwohner:in",
+      "bnk_status": "none",
+      "v4_change": "abstieg",
+      "v4_change_note": "geändert, Datenverfügbarkeit nicht ausreichend",
+      "sdg_title": "Maßnahmen zum Klimaschutz",
+      "is_index": false
+    },
+    {
+      "nr": 81,
+      "sdg": 13,
+      "unterziel": "13.2",
+      "name": "Index \"Kommunaler Klimaschutz\"",
+      "definition": "Summenindex aus dichotomen Variablen, basierend auf einem standardisierten Fragebogen zum kommunalen Klimaschutz",
+      "bnk_status": "none",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "sdg_title": "Maßnahmen zum Klimaschutz",
+      "is_index": true
+    },
+    {
+      "nr": 83,
       "sdg": 15,
+      "unterziel": "15.2.1",
       "name": "Nachhaltige Forstwirtschaft",
-      "note": "Kommunale Forststatistik (Typ II)"
+      "definition": "Anteil der zertifizierten Waldfläche nach PEFC bzw. FSC an der gesamten Waldfläche",
+      "bnk_status": "none",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "sdg_title": "Leben an Land",
+      "is_index": false
     },
     {
+      "nr": 87,
+      "sdg": 15,
+      "unterziel": "15.5.2",
+      "name": "Artenvielfalt bei Vögeln",
+      "definition": "Tatsächlicher Wert des Index für den Bestand an Vogelarten gemessen an dem Zielwert des Index für den Bestand an Vogelarten",
+      "bnk_status": "empfohlen",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "sdg_title": "Leben an Land",
+      "is_index": false
+    },
+    {
+      "nr": 89,
       "sdg": 16,
-      "name": "Informelle Bürgerbeteiligung & OZG-Onlinequote",
-      "note": "Verwaltungscontrolling / Open Data (Typ II)"
+      "unterziel": "16.5",
+      "name": "Index \"Korruptionsprävention\"",
+      "definition": "Summenindex aus dichotomen Variablen, basierend auf einem standardisierten Fragebogen zu kommunalen Maßnahmen der Korruptionsprävention",
+      "bnk_status": "empfohlen",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "sdg_title": "Frieden, Gerechtigkeit & Institutionen",
+      "is_index": true
     },
     {
+      "nr": 93,
+      "sdg": 16,
+      "unterziel": "16.6",
+      "name": "Kreditfinanzierungsquote",
+      "definition": "Schuldenaufnahme im Verhältnis zu den bereinigten Ausgaben der Kommune",
+      "bnk_status": "none",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "sdg_title": "Frieden, Gerechtigkeit & Institutionen",
+      "is_index": false
+    },
+    {
+      "nr": 94,
+      "sdg": 16,
+      "unterziel": "16.6",
+      "name": "Zins-Steuer-Quote",
+      "definition": "Zinsausgaben bzw. -aufwendungen im Verhältnis zu den Steuereinnahmen bzw. -erträgen der Kommune",
+      "bnk_status": "none",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "sdg_title": "Frieden, Gerechtigkeit & Institutionen",
+      "is_index": false
+    },
+    {
+      "nr": 95,
+      "sdg": 16,
+      "unterziel": "16.6",
+      "name": "Index \"Digitale Kommune\"",
+      "definition": "Summenindex aus dichotomen Variablen, basierend auf einem standardisierten Fragebogen zu Digitalisierungsprozessen in der Kommune",
+      "bnk_status": "none",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "sdg_title": "Frieden, Gerechtigkeit & Institutionen",
+      "is_index": true
+    },
+    {
+      "nr": 97,
+      "sdg": 16,
+      "unterziel": "16.7",
+      "name": "Informelle Bürgerbeteiligung",
+      "definition": "Anzahl der informellen Beteiligungsverfahren je 1.000 Einwohner:innen",
+      "bnk_status": "empfohlen",
+      "v4_change": "unveraendert",
+      "v4_change_note": "gleich",
+      "sdg_title": "Frieden, Gerechtigkeit & Institutionen",
+      "is_index": false
+    },
+    {
+      "nr": 98,
       "sdg": 17,
-      "name": "Ausgaben für Entwicklungszusammenarbeit & Fair Trade",
-      "note": "Haushalts-/Beschaffungsdaten (Typ II)"
+      "unterziel": "17.3",
+      "name": "Ausgaben für kommunale Entwicklungsleistungen",
+      "definition": "ODA-Ausgaben für kommunale Entwicklungsleistungen je 1.000 Einwohner:innen",
+      "bnk_status": "none",
+      "v4_change": "angepasst",
+      "v4_change_note": "geändert, andere Definition",
+      "sdg_title": "Partnerschaften für die Ziele",
+      "is_index": false
+    },
+    {
+      "nr": 99,
+      "sdg": 17,
+      "unterziel": "17.16",
+      "name": "Projekte mit Partnern in Ländern des globalen Südens",
+      "definition": "Anzahl der zeitlich und sachlich begrenzten Partnerschaftsprojekte mit Partnern in DAC-Ländern je 1.000 Einwohner:innen",
+      "bnk_status": "kern",
+      "v4_change": "abstieg",
+      "v4_change_note": "geändert, andere Definition, Datenverfügbarkeit nicht ausreichend",
+      "sdg_title": "Partnerschaften für die Ziele",
+      "is_index": false
+    },
+    {
+      "nr": 100,
+      "sdg": 17,
+      "unterziel": "17.16",
+      "name": "Entwicklungspolitische Projekte",
+      "definition": "Anzahl der entwicklungspolitischen Projekte, an denen die Kommune im Berichtsjahr beteiligt war, je 1.000 Einwohner:innen",
+      "bnk_status": "empfohlen",
+      "v4_change": "angepasst",
+      "v4_change_note": "geändert, andere Definition",
+      "sdg_title": "Partnerschaften für die Ziele",
+      "is_index": false
+    }
+  ],
+  "index_questionnaires": [
+    {
+      "nr": 59,
+      "sdg": 11,
+      "title": "Index \"Mobilität im Stadt-Umland-Kontext\"",
+      "bnk_status": "empfohlen",
+      "items": [
+        {
+          "item_nr": 1,
+          "text": "Gibt es einen gemeinsamen Verkehrsentwicklungsplan (VEP) oder Ähnliches der kommunalen Gebietskörperschaften im Stadt-Umland-Verflechtungsbereich?"
+        },
+        {
+          "item_nr": 2,
+          "text": "Gibt es einen gemeinsamen Nahverkehrsplan (NVP) der ÖPNV-Aufgabenträgerorganisationen im Stadt-Umland-Verflechtungsbereich?"
+        },
+        {
+          "item_nr": 3,
+          "text": "Gibt es ein Sozialticket mit Gültigkeit im Stadt-Umland-Raum?"
+        },
+        {
+          "item_nr": 4,
+          "text": "Kombinieren Sie in Ihrer kommunalen Verkehrspolitik Push- und Pull-Maßnahmen? (anders ausgedrückt: Setzen Sie allein auf Angebotsverbesserungen beim ÖPNV als Pull-Maßnahme um einen Modal Shift in Richtung Umweltverbund zu erreichen?)"
+        },
+        {
+          "item_nr": 5,
+          "text": "Gibt es eine mit den Gemeinden im Umland abgestimmte Strategie der Siedlungsentwicklung, die an den Achsen des schienengebundenen ÖPNV (S-Bahn, Regionalbahn, Stadtbahn) ausgerichtet ist?"
+        },
+        {
+          "item_nr": 6,
+          "text": "Verfolgen Sie zusammen mit den Kommunen im Umland eine abgestimmte Strategie zur Entwicklung des Radverkehrs? (bspw. ein interkommunales Netz von sog. Radschnellverbindungen/-wegen)"
+        },
+        {
+          "item_nr": 7,
+          "text": "Gibt es in den Stadt- und Umlandgemeinden eine Fußverkehrsstrategie, wodurch insbesondere auch die Erreichbarkeit von Bahnhöfen und Haltestellen zu Fuß verbessert wird? (Bspw. Schaffung von Abkürzungswegen, Ampelschaltungen, Entschärfung von Angsträumen?)"
+        },
+        {
+          "item_nr": 8,
+          "text": "Gibt es eine App, die Fahrmöglichkeiten mit verschiedenen Mobilitätsdiensten beauskunftet und eine Buchung/Bezahlung zulässt?"
+        },
+        {
+          "item_nr": 9,
+          "text": "Gibt es Schienenverkehrsvorhaben im Hinblick auf Stadt-Umland-Verflechtungen, die gegenwärtig umgesetzt werden oder mit deren Umsetzung innerhalb der kommenden fünf Jahre begonnen werden soll?"
+        },
+        {
+          "item_nr": 10,
+          "text": "Gibt es Vorhaben beim Busverkehr im Hinblick auf Stadt-Umland-Verflechtungen, die gegenwärtig umgesetzt werden oder mit deren Umsetzung innerhalb eines Jahres begonnen werden soll?"
+        },
+        {
+          "item_nr": 11,
+          "text": "Werden im Stadt-Umland-Bereich neue Mobilitätdienstleistungen umgesetzt oder gibt es konkrete Planungen hierzu? (gemeint sind insbesondere Car- und Bikesharing-Angebote, die auch in Umlandgemeinden angeboten werden)"
+        },
+        {
+          "item_nr": 12,
+          "text": "Werden im Wohnungsneubau in der Kernstadt und in Umlandgemeinden Mobilitätskonzepte umgesetzt, sodass Mieter:innen eine Alternative zum privaten Pkw geboten wird?"
+        },
+        {
+          "item_nr": 13,
+          "text": "Gibt es in der Kernstadt und in den Umlandgemeinen eine abgestimmte Strategie zur Umsetzung von Ladeinfrastruktur, sodass der Umstieg auf ein elektrisch angetriebenes Fahrzeug erleichtert wird?"
+        },
+        {
+          "item_nr": 14,
+          "text": "Gibt es Konzepte für den Wirtschaftsverkehr wie einen Masterplan?"
+        },
+        {
+          "item_nr": 15,
+          "text": "Wird City-Logistik umgesetzt?"
+        }
+      ],
+      "item_count": 15,
+      "sdg_title": "Nachhaltige Städte & Gemeinden"
+    },
+    {
+      "nr": 69,
+      "sdg": 12,
+      "title": "Index \"Nachhaltige Beschaffung\"",
+      "bnk_status": "none",
+      "items": [
+        {
+          "item_nr": 1,
+          "text": "Gibt es einen Ratsbeschluss zur nachhaltigen Ausrichtung der Beschaffung?"
+        },
+        {
+          "item_nr": 2,
+          "text": "Wird eine Richtlinie zur nachhaltigen Beschaffung angewendet (z. B. ISO 20400)?"
+        },
+        {
+          "item_nr": 3,
+          "text": "Wurden konkrete, nachhaltige Beschaffungsziele definiert?"
+        },
+        {
+          "item_nr": 4,
+          "text": "Wurden Qualitätsanforderungen an nachhaltige Produktionsweisen und Lieferketten aufgestellt?"
+        },
+        {
+          "item_nr": 5,
+          "text": "Existieren Maßnahmen, um Lieferanten/Auftragnehmer bei der Einhaltung der geforderten Standards zu unterstützen?"
+        },
+        {
+          "item_nr": 6,
+          "text": "Werden in letzter Konsequenz die Geschäftsbeziehungen mit Lieferanten beendet, wenn diese die geforderten Standards nicht einhalten?"
+        },
+        {
+          "item_nr": 7,
+          "text": "Analysiert Ihre Kommune die sozialen und ökologischen Risiken der zu beschaffenden Produkte?"
+        },
+        {
+          "item_nr": 8,
+          "text": "Gibt es definierte Geschäftsprozesse zur nachhaltigen Beschaffung?"
+        },
+        {
+          "item_nr": 9,
+          "text": "Kommuniziert Ihre Kommune Ziele, Aktivitäten und Resultate des nachhaltigen Beschaffungsmanagements nach außen?"
+        },
+        {
+          "item_nr": 10,
+          "text": "Gibt es eine verantwortliche Stelle für das nachhaltige Beschaffungsmanagement in der Kommune?"
+        }
+      ],
+      "item_count": 10,
+      "sdg_title": "Nachhaltiger Konsum & Produktion"
+    },
+    {
+      "nr": 74,
+      "sdg": 13,
+      "title": "Index \"Kommunale Klimaanpassung\"",
+      "bnk_status": "none",
+      "items": [
+        {
+          "item_nr": 1,
+          "text": "Sind eine Klimaanalyse und Klimagefahrenkarte für Ihre Kommune erstellt worden?"
+        },
+        {
+          "item_nr": 2,
+          "text": "Gibt es einen politischen Beschluss zur Klimaanpassung?"
+        },
+        {
+          "item_nr": 3,
+          "text": "Ist ein Konzept vorhanden, das sich mit den Auswirkungen des Klimawandels in der Kommune auseinandersetzt, dabei die spezifische kommunale Betroffenheit und Gefährdung betrachtet und daraus eine lokale Strategie mit geeigneten Anpassungsmaßnahmen entwickelt (Klimaanpassungskonzept)?"
+        },
+        {
+          "item_nr": 4,
+          "text": "Wurde dieses Klimaanpassungskonzept beschlossen?"
+        },
+        {
+          "item_nr": 5,
+          "text": "Findet die Anpassung an die Folgen des Klimawandels (Schutz vor Überflutung, Hitze, Trockenheit, Sturmschäden etc.) in der Stadtplanung und -entwicklung Beachtung?"
+        },
+        {
+          "item_nr": 6,
+          "text": "Wurden/Werden Maßnahmen zur Anpassung an die Folgen des Klimawandels bei öffentlichen Vorhaben/Gebäuden/Flächen (z. B. Dach- und Fassadengrün, Entsiegelungs- und Begrünungsmaßnahmen auf Plätzen, Retentionsflächen und vieles mehr) bereits umgesetzt?"
+        },
+        {
+          "item_nr": 7,
+          "text": "Ist eine fach-/ressortübergreifende Arbeitsgruppe „Klimaanpassung“ in Ihrer Kommune vorhanden?"
+        },
+        {
+          "item_nr": 8,
+          "text": "Ist ein kommunaler Hitzeaktionsplan oder ein ähnliches Instrument zur Hitzevorsorge vorhanden?"
+        },
+        {
+          "item_nr": 9,
+          "text": "Existieren Angebote zur Sensibilisierung und Information der Bürger:innen zu Klimawandel und -anpassung?"
+        },
+        {
+          "item_nr": 10,
+          "text": "Gibt es kommunale Förderprogramme für private Klimaanpassungsmaßnahmen und Eigenvorsorge für Akteur:innen in der Stadtgesellschaft?"
+        }
+      ],
+      "item_count": 10,
+      "sdg_title": "Maßnahmen zum Klimaschutz"
+    },
+    {
+      "nr": 81,
+      "sdg": 13,
+      "title": "Index \"Kommunaler Klimaschutz\"",
+      "bnk_status": "none",
+      "items": [
+        {
+          "item_nr": 1,
+          "text": "Liegt ein politischer Beschluss zu kommunalen Klimaschutzzielen in Ihrer Kommune vor?"
+        },
+        {
+          "item_nr": 2,
+          "text": "Wurde in Ihrer Kommune ein Klimaschutzkonzept erstellt?"
+        },
+        {
+          "item_nr": 3,
+          "text": "Hat Ihre Kommune Personal, welches explizit für den Klimaschutz verantwortlich ist?"
+        },
+        {
+          "item_nr": 4,
+          "text": "Wurde eine Treibhausgas-/CO2-Bilanz erstellt und diese mindestens einmal fortgeschrieben?"
+        },
+        {
+          "item_nr": 5,
+          "text": "Gibt es eine regelmäßige oder institutionalisierte ressortübergreifende Zusammenarbeit innerhalb der Kommunalverwaltung zum Klimaschutz?"
+        },
+        {
+          "item_nr": 6,
+          "text": "Ist ausschließlich für Energiemanagement zuständiges Personal vorhanden?"
+        },
+        {
+          "item_nr": 7,
+          "text": "Hat Ihre Kommune einen Rad- oder Fußverkehrsbeauftragten?"
+        },
+        {
+          "item_nr": 8,
+          "text": "Werden erneuerbare Energien auf kommunalen Liegenschaften eingesetzt?"
+        },
+        {
+          "item_nr": 9,
+          "text": "Wurde in Ihrer Kommune eine systematische Untersuchung durchgeführt, welche der kommunalen Gebäude für den Einsatz von (bestimmten) erneuerbaren Energien infrage kommen?"
+        },
+        {
+          "item_nr": 10,
+          "text": "Gibt es für Ihre gesamte Kommune oder Region (über kommunale Liegenschaften hinaus) eine systematische Untersuchung für die Nutzung (bestimmter) erneuerbarer Energien?"
+        },
+        {
+          "item_nr": 11,
+          "text": "Bestehen konkrete Ausbauziele für den Einsatz erneuerbarer Energien in den eigenen Liegenschaften?"
+        },
+        {
+          "item_nr": 12,
+          "text": "Bestehen konkrete Ausbauziele für erneuerbare Energien für die gesamte Kommune?"
+        },
+        {
+          "item_nr": 13,
+          "text": "Ist klimaschonende Beschaffung in Ihrer Kommune die Regel?"
+        },
+        {
+          "item_nr": 14,
+          "text": "Nutzt Ihre Kommune vorhandene bauleitplanerische, stadtplanerische oder weitere Regulierungskompetenzen, um Regelungen oder Festsetzungen im Sinne des Klimaschutzes zu erwirken?"
+        },
+        {
+          "item_nr": 15,
+          "text": "Sind Angebote der Kommune zur Sensibilisierung und Information der Bürger:innen zu Klimaschutz und erneuerbaren Energien vorhanden?"
+        },
+        {
+          "item_nr": 16,
+          "text": "Bestehen ein oder mehrere aktuell laufende eigene kommunale Förderprogramme für Klimaschutz/Energie für Akteur:innen der lokalen Gesellschaft?"
+        },
+        {
+          "item_nr": 17,
+          "text": "Ist Ihre Kommune Mitglied im Klima-Bündnis, dem European Energy Award, dem „Konvent der Bürgermeister für Klima & Energie“, einem vergleichbaren Zusammenschluss oder ist sie „dena-Energieeffizienz-Kommune“? (dena: Deutsche Energie- Agentur)"
+        },
+        {
+          "item_nr": 18,
+          "text": "Hat Ihre Kommune in den letzten 10 Jahren eine Klimaschutzauszeichnung erhalten?"
+        },
+        {
+          "item_nr": 19,
+          "text": "Unterhält Ihre Kommune eine internationale kommunale Klimapartnerschaft?"
+        }
+      ],
+      "item_count": 19,
+      "sdg_title": "Maßnahmen zum Klimaschutz"
+    },
+    {
+      "nr": 89,
+      "sdg": 16,
+      "title": "Index \"Korruptionsprävention\"",
+      "bnk_status": "empfohlen",
+      "items": [
+        {
+          "item_nr": 1,
+          "text": "Ist die oberste Zuständigkeit für Regelungen zur Korruptionsprävention klar geregelt und öffentlich zugänglich?"
+        },
+        {
+          "item_nr": 2,
+          "text": "Ist eine kommunale Transparenzsatzung vorhanden?"
+        },
+        {
+          "item_nr": 3,
+          "text": "Wird das ggf. vorhandene Landestransparenzgesetz – soweit relevant – auch auf die Kommune angewendet?"
+        },
+        {
+          "item_nr": 4,
+          "text": "Gibt es ein verpflichtendes, öffentlich zugängliches Interessenregister für alle hohen Beamt:innen und Amtsträger:innen?"
+        },
+        {
+          "item_nr": 5,
+          "text": "Gibt es einen verpflichtenden, öffentlich zugänglichen Verhaltenskodex für alle hohen Beamt:innen und Amtsträger:innen?"
+        },
+        {
+          "item_nr": 6,
+          "text": "Gibt es öffentlich bekanntgemachte Meldewege, über die öffentliche Bedienstete, Bürger:innen und Dritte Hinweise für rechtswidriges Verhalten (nicht nur Korruption) – auch ohne Preisgabe ihrer Identität – melden können?"
+        },
+        {
+          "item_nr": 7,
+          "text": "Ist eine öffentlich zugängliche Policy (Management-Richtlinie) für kommunale Unternehmen vorhanden?"
+        },
+        {
+          "item_nr": 8,
+          "text": "Sind Leitung und Mitarbeiter:innen der Rechnungsprüfung zur Neutralität und Objektivität verpflichtet und weisungsungebunden?"
+        },
+        {
+          "item_nr": 9,
+          "text": "Werden die Prüfberichte des kommunalen Jahresabschlusses, einzelner Organisationseinheiten und von Beschaffungs- und Vergabeprozessen veröffentlicht?"
+        },
+        {
+          "item_nr": 10,
+          "text": "Werden nichtbeamtete Personen, die mit Aufgaben im Zusammenhang mit Ausschreibungen, Vergabe, Überwachung und Abrechnung betraut werden, regelmäßig förmlich auf gewissenhafte Erfüllung im Hinblick auf Korruptionsstraftatbestände verpflichtet?"
+        },
+        {
+          "item_nr": 11,
+          "text": "Verfügt die Kommune über eine Risikoanalyse (nicht älter als 5 Jahre), die korruptionsgefährdete Bereiche identifiziert und entsprechende Präventionsmaßnahmen vorschreibt?"
+        }
+      ],
+      "item_count": 11,
+      "sdg_title": "Frieden, Gerechtigkeit & Institutionen"
+    },
+    {
+      "nr": 95,
+      "sdg": 16,
+      "title": "Index \"Digitale Kommune\"",
+      "bnk_status": "none",
+      "items": [
+        {
+          "item_nr": 1,
+          "text": "Ist in der Kommune eine Digital-Agenda/Digitalstrategie vorhanden?"
+        },
+        {
+          "item_nr": 2,
+          "text": "Zielt die Digital-Agenda/Digitalstrategie grundsätzlich auf nachhaltige Stadtentwicklung ab und beinhaltet hierfür einzelne strategische Handlungsfelder? (z. B. höhere Effizienz der Verwaltung, mehr Transparenz und Partizipation, Erreichen konkreter Klimaziele, optimierte Mobilität und Verkehrsabläufe, regionale Innovations- und Wirtschaftsförderung)"
+        },
+        {
+          "item_nr": 3,
+          "text": "Besteht in der Kommune eine Steuerungseinheit, z. B. eine ständige Arbeitsgruppe/Stabsstelle oder ein Kompetenzzentrum, die sich mit den Themen Digitalisierung und Smart City befasst?"
+        },
+        {
+          "item_nr": 4,
+          "text": "Werden die Wirkungen und die Zielerreichung der Digital-Agenda/Digitalstrategie durch ein langfristig angelegtes Monitoring überprüft?"
+        },
+        {
+          "item_nr": 5,
+          "text": "Besitzen die Kommune oder kommunale Unternehmen die Hoheit über die Daten, die für ihre Aufgabenerfüllung relevant sind?"
+        },
+        {
+          "item_nr": 6,
+          "text": "Besteht in der Kommune eine langfristige Strategie für den Umgang mit großen Datenmengen? (Datenschutz und -sicherheit)"
+        },
+        {
+          "item_nr": 7,
+          "text": "Veröffentlicht die Kommune ihre Daten als Open Data?"
+        },
+        {
+          "item_nr": 8,
+          "text": "Verfolgt die Digital-Agenda/Digitalstrategie einen inklusiven und aktivierenden Ansatz, der die Teilhabe aller Bürger:innen sicherstellt und keine einzelnen Gruppen ausschließt (z. B. weiterhin alle kommunalen Angebote in analoger Form)?"
+        },
+        {
+          "item_nr": 9,
+          "text": "Bestehen vor Ort zielgruppenspezifische Bildungs- und Unterstützungsangebote für den Umgang mit Informations- und Kommunikationstechnologien oder Medienkompetenz?"
+        },
+        {
+          "item_nr": 10,
+          "text": "Unterstützt die Kommune die Bereitstellung von und den Zugang zu Geräten und Software?"
+        },
+        {
+          "item_nr": 11,
+          "text": "Werden in der Kommune digitale Plattformen genutzt, um Informationen vor Ort, die für demokratische Entscheidungen wichtig sind, besser verfügbar zu machen?"
+        },
+        {
+          "item_nr": 12,
+          "text": "Bestehen im Bereich der Digitalisierung Kooperationen mit Wirtschaft und Wissenschaft, um Innovation und Entwicklung vor Ort zu unterstützen?"
+        },
+        {
+          "item_nr": 13,
+          "text": "Werden in der digitalen Agenda die Verbesserung des Standortes und die Sicherung von Wissen und Wertschöpfung vor Ort berücksichtigt?"
+        },
+        {
+          "item_nr": 14,
+          "text": "Werden in der Kommune digitale Technologien verwendet, um die lokale Energiewende vor Ort zu unterstützen (z. B. Smart Grids, Smart Metering, Smart Lighting)?"
+        },
+        {
+          "item_nr": 15,
+          "text": "Beinhaltet die Digital-Agenda/Digitalstrategie lokale Sharing-Ansätze und nachhaltige Geschäftsmodelle, die eine ressourceneffizientere Wirtschaft bzw. Kreislaufwirtschaft fördern?"
+        },
+        {
+          "item_nr": 16,
+          "text": "Werden in der Digital-Agenda/Digitalstrategie mögliche räumliche Wirkungen wie Flächenverbrauch und Umbaupotenziale oder Verkehrsaufwände berücksichtigt?"
+        }
+      ],
+      "item_count": 16,
+      "sdg_title": "Frieden, Gerechtigkeit & Institutionen"
     }
   ]
 }

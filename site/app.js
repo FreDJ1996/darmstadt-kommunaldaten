@@ -79,9 +79,12 @@ function setSource(tab, base, loaded) {
 function sourceFailed(tab) {
   const prefix = sourcePrefix[tab];
   $(prefix + 'source').textContent = 'Daten nicht verfügbar';
-  const raw = $(prefix + 'raw');
-  raw.removeAttribute('href');
-  raw.setAttribute('aria-disabled', 'true');
+  const links = [$(prefix + 'raw')];
+  if (tab === 'sdg') links.push($('sdg-catalog'));
+  for (const link of links) {
+    link.removeAttribute('href');
+    link.setAttribute('aria-disabled', 'true');
+  }
 }
 for (const [index, id] of tabs.entries()) {
   if (Object.hasOwn(sourcePrefix, id)) {
@@ -1093,7 +1096,8 @@ function parseSdg(text) {
   const data = JSON.parse(text);
   const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value);
   if (!isObject(data) || !isObject(data.overview) || !Array.isArray(data.by_sdg) ||
-      !Array.isArray(data.indicators) || !Array.isArray(data.type_ii_gaps)) {
+      !Array.isArray(data.indicators) || !Array.isArray(data.type_ii_gaps) ||
+      ['missing_type_i', 'index_questionnaires'].some(key => key in data && !Array.isArray(data[key]))) {
     throw new Error('Ungültiger SDG-Export');
   }
   return data;
@@ -1102,12 +1106,26 @@ function parseSdg(text) {
 function renderSdgCards(data) {
   const o = data.overview ?? {};
   renderCards($('sdg-kpis'), [
-    ['Typ-I-Indikatoren', num(o.indicator_count), num(o.sdgs_covered_count) + ' von 17 SDGs abgedeckt · aktuell bis ' + (o.darmstadt_latest_year ?? dash)],
+    ['Katalogabdeckung', (o.catalog_type_i_total == null ? num(o.indicator_count) :
+      num(o.catalog_type_i_live) + ' / ' + num(o.catalog_type_i_total)) + ' Typ I live', num(o.sdgs_covered_count) + ' von 17 SDGs abgedeckt · aktuell bis ' + (o.darmstadt_latest_year ?? dash)],
     ['5-Jahres-Trend', num(o.improved_5y_count) + ' verbessert', num(o.worsened_5y_count) + ' verschlechtert · ' + num(o.stable_5y_count) + ' stabil'],
     ['Vergleich mit Hessen', num(o.better_than_hessen_count) + ' besser', num(o.worse_than_hessen_count) + ' schlechter als Landesschnitt'],
     ['Hessische Großstädte (Top 2)', num(o.hessian_cities_top2_count) + ' / ' + num(o.hessian_cities_ranked_count), 'Darmstadt unter den besten 2 von 5 kreisfreien Städten'],
-    ['Lokale Typ-II-Lücken', num(o.type_ii_gap_count), 'Fehlende Kernindikatoren für Open Data / Anfragen']
+    ['Datenlücken', (o.catalog_type_i_missing == null ? '' : num(o.catalog_type_i_missing) + ' Typ I offen · ') +
+      num(o.catalog_type_ii_total ?? o.type_ii_gap_count) + ' Typ II lokal', 'Lokale Erhebung über Open Data oder Kleine Anfrage'],
+    ...(o.bnk_core_live_count == null ? [] : [['BNK-Kern live', num(o.bnk_core_live_count),
+      num(o.bnk_recommended_live_count) + ' empfohlene BNK-Indikatoren live']])
   ]);
+}
+
+const bnkLabels = new Map([['kern', 'BNK-Kern'], ['empfohlen', 'BNK']]);
+
+function appendBnkBadge(node, status) {
+  if (bnkLabels.has(status)) {
+    const badge = el('span', bnkLabels.get(status), 'badge sdg-bnk');
+    badge.title = status === 'empfohlen' ? 'BNK-Empfohlen' : 'BNK-Kern';
+    node.append(badge);
+  }
 }
 
 function renderSdgDetail(ind) {
@@ -1118,7 +1136,8 @@ function renderSdgDetail(ind) {
     return;
   }
   $('sdg-detail-title').textContent = 'SDG ' + ind.sdg + ': ' + ind.name + (ind.unit ? ' (' + ind.unit + ')' : '');
-  $('sdg-detail-desc').textContent = [ind.explanation, ind.source ? 'Quelle: ' + ind.source : ''].filter(Boolean).join(' · ');
+  $('sdg-detail-desc').textContent = [ind.catalog_nr ? 'Katalog-Nr. ' + ind.catalog_nr : '',
+    ind.bnk_status === 'empfohlen' ? 'BNK-Empfohlen' : bnkLabels.get(ind.bnk_status), ind.explanation, ind.source ? 'Quelle: ' + ind.source : ''].filter(Boolean).join(' · ');
   const dec = Math.min(2, ind.decimal_places ?? 1);
   const years = ind.series?.years ?? [];
   const lines = [
@@ -1208,7 +1227,9 @@ function initSdg(data) {
       btn.dataset.sdg = String(s.sdg);
       btn.style.borderTop = '4px solid ' + s.color;
       btn.append(el('strong', 'SDG ' + s.sdg), el('span', s.title),
-        el('small', s.type_i_count + ' Typ I' + (s.type_ii_gap_count ? ' · ' + s.type_ii_gap_count + ' Lücken' : '')));
+        el('small', s.type_i_count + ' Typ I' +
+          (s.type_i_missing_count ? ' · ' + s.type_i_missing_count + ' Typ I offen' : '') +
+          (s.type_ii_gap_count ? ' · ' + s.type_ii_gap_count + ' Typ II' : '')));
       btn.onclick = () => {
         const filter = $('sdg-filter-sdg');
         filter.value = filter.value === btn.dataset.sdg ? '' : btn.dataset.sdg;
@@ -1233,11 +1254,18 @@ function initSdg(data) {
     const fSdg = $('sdg-filter-sdg').value;
     const fTrend = $('sdg-filter-trend').value;
     const fHessen = $('sdg-filter-hessen').value;
-    const rows = data.indicators.filter(r =>
-      (!fSdg || String(r.sdg) === fSdg) &&
-      (!fTrend || r.trend_5y === fTrend) &&
-      (!fHessen || r.vs_hessen === fHessen) &&
-      [r.name, r.sdg_title, r.source, 'sdg ' + r.sdg].some(v => String(v ?? '').toLocaleLowerCase('de').includes(q))
+    const bnk = $('sdg-filter-bnk').value;
+    function matchesCatalog(r) {
+      if (fSdg && String(r.sdg) !== fSdg) return false;
+      if (bnk && (bnk === 'any' ? !bnkLabels.has(r.bnk_status) : r.bnk_status !== bnk)) return false;
+      return [r.name, r.sdg_title, 'SDG ' + r.sdg, '#' + (r.catalog_nr ?? r.nr ?? ''),
+        r.source, r.source_institution, r.source_period, r.definition, r.note, r.v4_change_note]
+        .some(value => String(value ?? '').toLocaleLowerCase('de').includes(q));
+    }
+    renderGaps(data.missing_type_i ?? [], matchesCatalog, true);
+    renderGaps(data.type_ii_gaps, matchesCatalog, false);
+    const rows = data.indicators.filter(r => matchesCatalog(r) &&
+      (!fTrend || r.trend_5y === fTrend) && (!fHessen || r.vs_hessen === fHessen)
     ).sort((a, b) => compareValues(a[sortKey], b[sortKey], order) || a.sdg - b.sdg || collator.compare(a.name, b.name));
 
     for (const tile of $('sdg-grid').children) {
@@ -1265,6 +1293,8 @@ function initSdg(data) {
         $('sdg-detail-panel').scrollIntoView();
       };
       nameTd.append(btn);
+      if (r.catalog_nr != null) nameTd.append(el('small', '#' + r.catalog_nr, 'sdg-number'));
+      appendBnkBadge(nameTd, r.bnk_status);
       tr.append(nameTd, el('td', r.latest_year ? String(r.latest_year) : dash),
         el('td', fmtVal(r.darmstadt_latest, dec)));
       const tInfo = sdgTrendLabels.get(r.trend_5y) ?? [dash, ''];
@@ -1295,13 +1325,42 @@ function initSdg(data) {
   renderSdgDetail(data.indicators.find(r => r.id === activeId));
   renderTable();
 
-  const gapsBody = document.createDocumentFragment();
-  for (const g of data.type_ii_gaps) {
-    const tr = el('tr');
-    tr.append(el('td', 'SDG ' + g.sdg), el('td', g.name), el('td', g.note));
-    gapsBody.append(tr);
-  }
-  $('sdg-gaps').replaceChildren(gapsBody);
+  renderQuestionnaires(data.index_questionnaires ?? []);
+}
+
+function renderGaps(entries, matches, missingTypeI) {
+  const rows = entries.filter(matches).map(g => {
+    const tr = el('tr'), status = el('td');
+    appendBnkBadge(status, g.bnk_status);
+    if (g.v4_change_note) status.append(el('span', g.v4_change_note, 'sdg-change'));
+    const description = missingTypeI
+      ? [g.source_institution, g.source_spatial_level, g.source_period]
+      : [g.definition ?? g.note, g.is_index ? 'Index-Fragebogen' : 'Typ II'];
+    tr.append(el('td', 'SDG ' + g.sdg), el('td', g.nr ?? dash), el('td', g.name), status,
+      el('td', description.filter(Boolean).join(' · ')));
+    return tr;
+  });
+  $(missingTypeI ? 'sdg-missing-type-i' : 'sdg-gaps').replaceChildren(...rows);
+  $(missingTypeI ? 'sdg-missing-count' : 'sdg-gaps-count').textContent =
+    num(rows.length) + ' von ' + num(entries.length) + ' Indikatoren';
+}
+
+function renderQuestionnaires(entries) {
+  $('sdg-questionnaires-box').hidden = !entries.length;
+  $('sdg-questionnaires').replaceChildren(...entries.map(q => {
+    const details = el('details');
+    const summary = el('summary', 'SDG ' + q.sdg + ' · Nr. ' + q.nr + ' · ' + q.title);
+    appendBnkBadge(summary, q.bnk_status);
+    summary.append(' · ' + num(q.items.length) + ' Fragen');
+    const list = el('ol');
+    for (const item of q.items) {
+      const li = el('li', item.text);
+      li.value = item.item_nr;
+      list.append(li);
+    }
+    details.append(summary, list);
+    return details;
+  }));
 }
 
 async function startSdg() {
@@ -1312,6 +1371,8 @@ async function startSdg() {
   renderSdgCards(data);
   initSdg(data);
   setSource('sdg', base, true);
+  $('sdg-catalog').href = base + 'sdg/catalog_v4.json';
+  $('sdg-catalog').removeAttribute('aria-disabled');
 }
 startSdg().catch(() => {
   sourceFailed('sdg');

@@ -152,7 +152,7 @@
     <div class="meta">
       <span>Letzter Lauf <b id="sdg-run">–</b></span><span>Zeitraum <b id="sdg-period">–</b></span>
       <span>Export <b id="sdg-export">–</b></span><span class="source">KPI-Quelle: <b id="sdg-source">Daten werden geladen</b></span>
-      <a id="sdg-switch" href="?source=live&amp;tab=sdg#sdg">Quelle wechseln</a><a id="sdg-raw" aria-disabled="true">KPI-JSON ↗</a>
+      <a id="sdg-switch" href="?source=live&amp;tab=sdg#sdg">Quelle wechseln</a><a id="sdg-raw" aria-disabled="true">KPI-JSON ↗</a><a id="sdg-catalog" aria-disabled="true">Katalog 4. Aufl. (JSON) ↗</a>
     </div>
     <section><h2>SDG-Nachhaltigkeitsziele im Überblick</h2><div class="cards" id="sdg-kpis" aria-live="polite"></div></section>
     <section class="panel"><h2>Die 17 UN-Nachhaltigkeitsziele (Klick filtert Indikatoren)</h2>
@@ -163,23 +163,32 @@
       <p id="sdg-detail-desc">Klick auf eine Zeile in der Tabelle oder ein SDG oben wechselt die Detailansicht.</p>
       <div class="charts" id="sdg-detail"></div>
     </section>
-    <section class="panel"><h2>Alle 53 Typ-I-Indikatoren (Darmstadt vs. Hessen &amp; kreisfreie Städte)</h2>
+    <section class="panel"><h2>53 von 62 Typ-I-Indikatoren mit Daten (Darmstadt vs. Hessen &amp; kreisfreie Städte)</h2>
       <form id="sdg-filters">
         <label>Suche<input id="sdg-search" type="search" placeholder="Indikator, SDG oder Quelle…"></label>
         <label>SDG<select id="sdg-filter-sdg"><option value="">Alle SDGs</option></select></label>
         <label>5-Jahres-Trend<select id="sdg-filter-trend"><option value="">Alle Trends</option><option value="improved">Verbessert</option><option value="worsened">Verschlechtert</option><option value="stable">Stabil</option></select></label>
         <label>Vs. Hessen<select id="sdg-filter-hessen"><option value="">Alle</option><option value="better">Besser als Hessen</option><option value="worse">Schlechter als Hessen</option></select></label>
+        <label>BNK 2.0<select id="sdg-filter-bnk"><option value="">Alle</option><option value="kern">BNK-Kern (19)</option><option value="empfohlen">BNK-Empfohlen (41)</option><option value="any">Alle BNK (60)</option></select></label>
         <button type="reset">Zurücksetzen</button>
       </form>
       <p id="sdg-count" aria-live="polite"></p>
       <div class="scroll service-scroll" tabindex="0" aria-label="Sortierbare SDG-Indikatoren"><table><thead><tr id="sdg-columns"></tr></thead><tbody id="sdg-rows"></tbody></table></div>
     </section>
-    <section class="panel"><h2>Lokale Typ-II-Lücken (Nicht zentral im Wegweiser Kommune erfasst)</h2>
-      <p>Kernindikatoren des Bertelsmann-/Difu-Katalogs, die mangels einheitlicher Bundes-/Landesstatistik lokal über Open Data oder parlamentarische Anfragen erhoben werden müssen (vgl. Tab „Roadmap &amp; Open Data“).</p>
-      <div class="scroll"><table><thead><tr><th>SDG</th><th>Indikator</th><th>Datenlücke / Bezug</th></tr></thead><tbody id="sdg-gaps"></tbody></table></div>
+    <section class="panel"><h2>9 fehlende Typ-I-Indikatoren (4. Auflage, statistisch nachziehbar)</h2>
+      <p id="sdg-missing-count" aria-live="polite"></p>
+      <div class="scroll"><table><thead><tr><th>SDG</th><th>Nr.</th><th>Indikator</th><th>BNK / Änderung</th><th>Datenquelle &amp; Zeitraum</th></tr></thead><tbody id="sdg-missing-type-i"></tbody></table></div>
     </section>
+    <section class="panel"><h2>38 lokale Typ-II-Indikatoren (4. Auflage, Open Data / Kleine Anfrage)</h2>
+      <p id="sdg-gaps-count" aria-live="polite"></p>
+      <div class="scroll"><table><thead><tr><th>SDG</th><th>Nr.</th><th>Indikator</th><th>BNK / Änderung</th><th>Beschreibung / Typ</th></tr></thead><tbody id="sdg-gaps"></tbody></table></div>
+    </section>
+    <details class="panel" id="sdg-questionnaires-box">
+      <summary>6 standardisierte Typ-II-Index-Fragebögen (81 Fragen als Vorlage für Kleine Anfragen)</summary>
+      <div id="sdg-questionnaires"></div>
+    </details>
     <footer><h2>Methodik &amp; Quellen</h2>
-      <p>Grundlage der 53 Typ-I-Indikatoren ist die offizielle Daten-API des <a href="https://www.wegweiser-kommune.de/kommunen/darmstadt">Wegweiser Kommune</a> der Bertelsmann Stiftung (Themenbereich „Nachhaltigkeit / SDGs“, 2006–2024) im Abgleich mit dem Katalog „SDG-Indikatoren für Kommunen“ (Bertelsmann Stiftung, BBSR, Difu, kommunale Spitzenverbände).</p>
+      <p>Grundlage der 53 Typ-I-Indikatoren ist die offizielle Daten-API des <a href="https://www.wegweiser-kommune.de/kommunen/darmstadt">Wegweiser Kommune</a> der Bertelsmann Stiftung (Themenbereich „Nachhaltigkeit / SDGs“, 2006–2024) im Abgleich mit dem Katalog „SDG-Indikatoren für Kommunen“ (4. Auflage, Dezember 2024). Der Katalog umfasst 100 Indikatoren (62 Typ I und 38 Typ II) und weist die Zuordnung zum BNK 2.0 aus.</p>
       <p>Der 5-Jahres-Trend vergleicht den jeweils jüngsten verfügbaren Darmstädter Wert mit dem Wert fünf Jahre zuvor (±1 Jahr Toleranz). Der Rang (1–5) ordnet Darmstadt unter allen fünf hessischen kreisfreien Städten (Darmstadt, Frankfurt am Main, Wiesbaden, Kassel, Offenbach am Main) nach der Wirkungsrichtung des Indikators.</p>
     </footer>
   </section>

@@ -38,99 +38,14 @@ ACCESS = re.compile(r"captcha|challenge|login|sign.?in|access denied|zugriff ver
 HESSIAN_CITIES = ("darmstadt", "wiesbaden", "offenbach-am-main", "kassel", "frankfurt-am-main")
 OUTPUTS = ("raw_snapshot.json", "runs.jsonl")
 
-SDG_META = {
-    1: ("Keine Armut", "#e5243b"),
-    2: ("Kein Hunger", "#dda63a"),
-    3: ("Gesundheit & Wohlergehen", "#4c9f38"),
-    4: ("Hochwertige Bildung", "#c5192d"),
-    5: ("Geschlechtergleichheit", "#ff3a21"),
-    6: ("Sauberes Wasser & Sanitär", "#26bde2"),
-    7: ("Bezahlbare & saubere Energie", "#fcc30b"),
-    8: ("Menschenwürdige Arbeit & Wirtschaft", "#a21942"),
-    9: ("Industrie, Innovation & Infrastruktur", "#fd6925"),
-    10: ("Weniger Ungleichheiten", "#dd1367"),
-    11: ("Nachhaltige Städte & Gemeinden", "#fd9d24"),
-    12: ("Nachhaltiger Konsum & Produktion", "#bf8b2e"),
-    13: ("Maßnahmen zum Klimaschutz", "#3f7e44"),
-    14: ("Leben unter Wasser", "#0a97d9"),
-    15: ("Leben an Land", "#56c02b"),
-    16: ("Frieden, Gerechtigkeit & Institutionen", "#00689d"),
-    17: ("Partnerschaften für die Ziele", "#19486a"),
+CATALOG_PATH = OUT_DIR / "catalog_v4.json"
+CATALOG = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
+SDG_META = {s["sdg"]: (s["title"], s["color"]) for s in CATALOG["sdgs"]}
+CATALOG_BY_ID = {
+    ind["wegweiser_id"]: ind for ind in CATALOG["indicators"]
+    if ind["wegweiser_id"] is not None
 }
-
-# Vollständiges Mapping der 53 Wegweiser-Kommune-Indikatoren im Thema "Nachhaltigkeit / SDGs"
-INDICATOR_META = {
-    212: (1, "lower"),    # SGB II-/SGB XII-Quote (%)
-    96: (1, "lower"),     # Kinderarmut (%)
-    97: (1, "lower"),     # Jugendarmut (%)
-    98: (1, "lower"),     # Altersarmut (%)
-    263: (1, "lower"),    # Wohnungslosigkeit (%)
-    272: (2, "lower"),    # Stickstoffüberschuss der Landwirtschaft (kg/ha)
-    256: (3, "lower"),    # Vorzeitige Sterblichkeit
-    295: (3, "lower"),    # Wohnungsnahe Grundversorgung - Apotheke (m)
-    297: (3, "lower"),    # Wohnungsnahe Grundversorgung - Hausarzt (m)
-    305: (3, "lower"),    # Wohnungsnahe Grundversorgung - Krankenhaus (min)
-    210: (3, "higher"),   # Personal in Pflegediensten
-    201: (3, "higher"),   # Plätze in Pflegeheimen
-    259: (3, "lower"),    # Luftschadstoffbelastung (µg/m³)
-    296: (4, "lower"),    # Wohnungsnahe Grundversorgung - Grundschule (m)
-    275: (4, "lower"),    # Schulabgänger:innen ohne Hauptschulabschluss (%)
-    233: (4, "higher"),   # Unter 3-Jährige in Tageseinrichtungen (%)
-    299: (4, "higher"),   # Integrative Kindertageseinrichtungen (%)
-    70: (5, "higher"),    # Verhältnis Beschäftigungsquote Frauen/Männer (%)
-    258: (5, "higher"),   # Frauenanteil in Stadtrat/Gemeinderat (%)
-    203: (6, "higher"),   # Abwasserbehandlung (%)
-    273: (7, "higher"),   # Strom aus erneuerbaren Quellen (kW/EW)
-    260: (7, "higher"),   # Ladesäuleninfrastruktur (Ladepunkte je 1.000 EW)
-    302: (8, "higher"),   # Bruttoinlandsprodukt (EUR/EW)
-    261: (8, "lower"),    # Langzeitarbeitslosenquote (%)
-    68: (8, "higher"),    # Beschäftigungsquote (%)
-    62: (8, "higher"),    # Beschäftigungsquote 55-64 (%)
-    31: (8, "lower"),     # Erwerbstätige Aufstocker:innen (%)
-    253: (9, "higher"),   # Existenzgründungen (je 1.000 EW)
-    67: (9, "higher"),    # Hochqualifizierte am Arbeitsort (%)
-    294: (9, "higher"),   # Breitbandversorgung - Private Haushalte (%)
-    215: (10, "higher"),  # Verhältnis Beschäftigungsquote Ausländer:innen/gesamt (%)
-    293: (10, "lower"),   # Verhältnis Schulabbrecherquote Ausländer:innen/gesamt (%)
-    220: (10, "higher"),  # Eingebürgerte im Jahr (%)
-    262: (11, "lower"),   # Mietpreise (EUR/m²)
-    230: (11, "neutral"), # Wohnfläche pro Person (m²)
-    298: (11, "lower"),   # Wohnungsnahe Grundversorgung - Supermarkt (m)
-    209: (11, "lower"),   # PKW-Dichte (Pkw je 1.000 EW)
-    204: (11, "higher"),  # PKW mit Elektroantrieb (%)
-    216: (11, "lower"),   # Verunglückte im Verkehr (je 1.000 EW)
-    207: (11, "lower"),   # Flächeninanspruchnahme (%)
-    205: (11, "lower"),   # Flächenneuinanspruchnahme (%)
-    206: (11, "lower"),   # Flächennutzungsintensität (qm/EW)
-    208: (11, "higher"),  # Naherholungsflächen (m²/EW)
-    255: (12, "higher"),  # Fertiggestellte Wohngebäude mit erneuerbarer Energie (%)
-    254: (12, "lower"),   # Trinkwasserverbrauch (l/EW/Tag)
-    271: (12, "lower"),   # Abfallmenge (t/EW)
-    213: (13, "lower"),   # Siedlungslast im Überschwemmungsgebiet (%)
-    301: (15, "higher"),  # Naturschutzflächen (%)
-    304: (15, "lower"),   # Landschaftsqualität (Hemerobiewert, 1=naturnah bis 7=naturfern)
-    214: (16, "lower"),   # Straftaten (je 1.000 EW)
-    316: (16, "higher"),  # Finanzmittelsaldo (EUR/EW)
-    232: (16, "neutral"), # Steuereinnahmen pro EW (EUR/EW)
-    318: (16, "lower"),   # Liquiditätskredite (EUR/EW)
-}
-
-# Zentrale Typ-II-Lücken aus dem Bertelsmann/Difu-Kernkatalog (SDG/Datenerhebung_Kurzfassung.xlsx),
-# die nicht zentral über Bundes-/Landesstatistik vorliegen und lokal (Open Data / Anfrage) erhoben werden müssen.
-TYPE_II_GAPS = [
-    {"sdg": 2, "name": "Kinder mit Übergewicht (Schuleingang)", "note": "Nur lokal/Gesundheitsamt (Typ II)"},
-    {"sdg": 2, "name": "Anteil ökologischer Landwirtschaft", "note": "Keine einheitliche Gemeindestatistik (Typ II)"},
-    {"sdg": 6, "name": "Nitrat im Grundwasser", "note": "Messnetzdaten Land/Wasserversorger (Typ II)"},
-    {"sdg": 7, "name": "Anteil Erneuerbarer am Gesamtenergieverbrauch", "note": "Kommunale Energie-/Wärmebilanz (Typ II)"},
-    {"sdg": 7, "name": "Kommunale Investitionen in Erneuerbare Energien", "note": "Haushalt / Stadtwirtschaft ENTEGA (Typ II)"},
-    {"sdg": 11, "name": "Modal Split (Wegeanteile ÖPNV/Rad/Fuß/MIV)", "note": "Mobilitätsbefragung / Open Data (Typ II)"},
-    {"sdg": 12, "name": "EMAS-zertifizierte Standorte", "note": "Register / lokale Erhebung (Typ II)"},
-    {"sdg": 13, "name": "CO₂-Ausstoß (Haushalte, Wirtschaft, Verkehr)", "note": "Kommunale Treibhausgasbilanz (Typ II)"},
-    {"sdg": 14, "name": "Fließgewässerqualität", "note": "Gewässermonitoring (Typ II)"},
-    {"sdg": 15, "name": "Nachhaltige Forstwirtschaft", "note": "Kommunale Forststatistik (Typ II)"},
-    {"sdg": 16, "name": "Informelle Bürgerbeteiligung & OZG-Onlinequote", "note": "Verwaltungscontrolling / Open Data (Typ II)"},
-    {"sdg": 17, "name": "Ausgaben für Entwicklungszusammenarbeit & Fair Trade", "note": "Haushalts-/Beschaffungsdaten (Typ II)"},
-]
+INDICATOR_META = {wid: (ind["sdg"], ind["better"]) for wid, ind in CATALOG_BY_ID.items()}
 
 
 class Incomplete(RuntimeError):
@@ -312,7 +227,11 @@ def load_raw():
     path = OUT_DIR / OUTPUTS[0]
     if not path.exists():
         raise Incomplete(f"{path} fehlt; zuerst --snapshot ausführen")
-    return json.loads(path.read_text(encoding="utf-8"))
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    for ind in raw["indicators"]:
+        if ind["id"] in INDICATOR_META:
+            ind["sdg"], ind["better"] = INDICATOR_META[ind["id"]]
+    return raw
 
 
 def build_db():
@@ -425,12 +344,35 @@ def kpi_summary(db, raw):
     sdg_stats = {
         n: {
             "sdg": n, "title": SDG_META[n][0], "color": SDG_META[n][1],
-            "type_i_count": 0, "type_ii_gap_count": 0,
+            "type_i_count": 0, "type_i_missing_count": 0, "type_ii_gap_count": 0,
             "improved_count": 0, "worsened_count": 0, "better_than_hessen_count": 0,
         }
         for n in range(1, 18)
     }
-    for gap in TYPE_II_GAPS:
+    questionnaires = [
+        {**q, "sdg_title": SDG_META[q["sdg"]][0]} for q in CATALOG["index_questionnaires"]
+    ]
+    index_numbers = {q["nr"] for q in questionnaires}
+    gap_fields = ("nr", "sdg", "unterziel", "name", "definition", "bnk_status",
+                  "v4_change", "v4_change_note")
+    source_fields = ("source_institution", "source_spatial_level", "source_period")
+    missing_type_i = []
+    type_ii_gaps = []
+    for ind in CATALOG["indicators"]:
+        if ind["typ"] == "I" and ind["wegweiser_id"] is not None:
+            continue
+        gap = {field: ind[field] for field in gap_fields}
+        gap["sdg_title"] = SDG_META[ind["sdg"]][0]
+        if ind["typ"] == "I":
+            gap.update({field: ind[field] for field in source_fields})
+            missing_type_i.append(gap)
+        else:
+            gap["is_index"] = ind["nr"] in index_numbers
+            type_ii_gaps.append(gap)
+
+    for gap in missing_type_i:
+        sdg_stats[gap["sdg"]]["type_i_missing_count"] += 1
+    for gap in type_ii_gaps:
         sdg_stats[gap["sdg"]]["type_ii_gap_count"] += 1
 
     max_latest_year = None
@@ -482,7 +424,12 @@ def kpi_summary(db, raw):
         elif vs_hessen == "worse":
             counts["worse_hessen"] += 1
 
+        catalog_ind = CATALOG_BY_ID.get(ind["id"], {})
         entries.append({
+            "catalog_nr": catalog_ind.get("nr"),
+            "unterziel": catalog_ind.get("unterziel"),
+            "bnk_status": catalog_ind.get("bnk_status", "none"),
+            "v4_change": catalog_ind.get("v4_change"),
             "id": ind["id"],
             "friendly_url": ind["friendly_url"],
             "name": ind["name"],
@@ -526,7 +473,15 @@ def kpi_summary(db, raw):
         "overview": {
             "indicator_count": len(entries),
             "sdgs_covered_count": sum(1 for s in sdg_stats.values() if s["type_i_count"] > 0),
-            "type_ii_gap_count": len(TYPE_II_GAPS),
+            "catalog_edition": CATALOG["meta"]["edition"],
+            "catalog_total": CATALOG["meta"]["total_indicators"],
+            "catalog_type_i_total": CATALOG["meta"]["type_i_count"],
+            "catalog_type_i_live": len(entries),
+            "catalog_type_i_missing": len(missing_type_i),
+            "catalog_type_ii_total": len(type_ii_gaps),
+            "type_ii_gap_count": len(type_ii_gaps),
+            "bnk_core_live_count": sum(e["bnk_status"] == "kern" for e in entries),
+            "bnk_recommended_live_count": sum(e["bnk_status"] == "empfohlen" for e in entries),
             "darmstadt_latest_year": max_latest_year,
             "improved_5y_count": counts["improved"],
             "worsened_5y_count": counts["worsened"],
@@ -538,7 +493,9 @@ def kpi_summary(db, raw):
         },
         "by_sdg": [sdg_stats[n] for n in range(1, 18)],
         "indicators": entries,
-        "type_ii_gaps": TYPE_II_GAPS,
+        "missing_type_i": missing_type_i,
+        "type_ii_gaps": type_ii_gaps,
+        "index_questionnaires": questionnaires,
     }
 
 

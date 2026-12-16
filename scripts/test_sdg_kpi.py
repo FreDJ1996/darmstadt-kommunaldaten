@@ -67,6 +67,27 @@ class SdgKpiTests(unittest.TestCase):
                 self.assertEqual(summary["overview"]["hessian_cities_top2_count"], 1)
 
                 by_id = {row["id"]: row for row in summary["indicators"]}
+                overview = summary["overview"]
+                self.assertEqual(overview["catalog_type_i_missing"], 9)
+                self.assertEqual(overview["catalog_type_ii_total"], 38)
+                self.assertEqual(overview["catalog_type_i_live"], 3)
+                self.assertEqual(overview["bnk_core_live_count"], 0)
+                self.assertEqual(overview["bnk_recommended_live_count"], 1)
+                self.assertEqual(len(summary["missing_type_i"]), 9)
+                self.assertEqual(len(summary["type_ii_gaps"]), 38)
+                self.assertEqual(len(summary["index_questionnaires"]), 6)
+                self.assertEqual({g["nr"] for g in summary["type_ii_gaps"] if g["is_index"]},
+                                 {q["nr"] for q in summary["index_questionnaires"]})
+                for group in summary["by_sdg"]:
+                    for field, rows in (("type_i_missing_count", "missing_type_i"),
+                                        ("type_ii_gap_count", "type_ii_gaps")):
+                        self.assertEqual(group[field], sum(r["sdg"] == group["sdg"] for r in summary[rows]))
+                fields = ("catalog_nr", "unterziel", "bnk_status", "v4_change")
+                self.assertEqual({wid: tuple(row[f] for f in fields) for wid, row in by_id.items()}, {
+                    96: (2, "1.3.2", "none", "unveraendert"),
+                    260: (32, "7.a.2", "empfohlen", "angepasst"),
+                    230: (47, "11.1.1", "none", "unveraendert"),
+                })
                 self.assertEqual(by_id[96]["decimal_places"], 0)
                 self.assertEqual(by_id[96]["hessian_city_count"], 4)
                 # Kinderarmut: 20.4 -> 18.2 (lower is better => improved), Hessen 15.0 (worse), Rank 1 (lowest of 4 cities)
@@ -87,6 +108,9 @@ class SdgKpiTests(unittest.TestCase):
                 with sqlite3.connect(db) as conn:
                     obs_count = conn.execute("SELECT COUNT(*) FROM observations").fetchone()[0]
                     self.assertEqual(obs_count, 3 * 7 * 2 - 1)
+
+    def test_catalog_mapping(self):
+        self.assertEqual(mod.INDICATOR_META[255][0], 11)
 
     def test_partial_exports(self):
         payload = json.loads(FIXTURE.read_text())
