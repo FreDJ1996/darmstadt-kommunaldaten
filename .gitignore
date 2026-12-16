@@ -15,4 +15,5 @@ data/maengelmelder.sqlite*
 data/ris.sqlite*
 data/presse_kpi.sqlite*
 data/sdg.sqlite*
+data/pressespiegel_kpi.sqlite*
 SDG/

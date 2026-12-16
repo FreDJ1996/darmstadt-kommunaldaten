@@ -16,7 +16,7 @@
     <button type="button" role="tab" id="termine" aria-selected="true" aria-controls="panel-termine">Termin-Erreichbarkeit</button>
     <button type="button" role="tab" id="maengelmelder" aria-selected="false" aria-controls="panel-maengelmelder" tabindex="-1">Mängelmelder („DA ist was!“)</button>
     <button type="button" role="tab" id="tab-ris" aria-selected="false" aria-controls="panel-ris" tabindex="-1">RIS / Stavo</button>
-    <button type="button" role="tab" id="tab-presse" aria-selected="false" aria-controls="panel-presse" tabindex="-1">Presseportal</button>
+    <button type="button" role="tab" id="tab-presse" aria-selected="false" aria-controls="panel-presse" tabindex="-1">Presse &amp; Pressespiegel</button>
     <button type="button" role="tab" id="tab-sdg" aria-selected="false" aria-controls="panel-sdg" tabindex="-1">SDG &amp; Städtevergleich</button>
     <button type="button" role="tab" id="tab-roadmap" aria-selected="false" aria-controls="panel-roadmap" tabindex="-1">Roadmap &amp; Open Data</button>
   </div>
@@ -119,10 +119,33 @@
     <section class="panel"><h2>Alle erfassten Dezernent:innen &amp; OB</h2>
       <div class="scroll service-scroll" tabindex="0" aria-label="Sortierbare Personen-Tabelle"><table><thead><tr id="presse-columns"></tr></thead><tbody id="presse-persons"></tbody></table></div>
     </section>
+    <section class="pressespiegel">
+      <h2>Pressespiegel (Medienauswertung inkl. Volt-Zeitreihe)</h2>
+      <div class="meta">
+        <span>Auswertungsstand <b id="ps-export">–</b></span>
+        <span>Zeitraum <b id="ps-period">–</b></span>
+        <span>Ausgaben <b id="ps-issues">–</b></span>
+        <span class="source">Quelle: <b id="ps-source">Daten werden geladen</b></span>
+        <a id="ps-raw" aria-disabled="true">Pressespiegel-JSON ↗</a>
+      </div>
+      <section><h3>Pressespiegel im Überblick</h3><div class="cards" id="ps-kpis" aria-live="polite"></div></section>
+      <div class="charts">
+        <section class="panel"><h3>Volt-Fraktion in der Presse (Monatsverlauf)</h3><p>Artikel mit Volt-Nennung (gesamt vs. ohne Stadtrat Klötzner) sowie Anteil an allen Fraktionsartikeln.</p><div id="ps-volt-chart"></div></section>
+        <section class="panel"><h3>Stavo-Fraktionen im Pressespiegel</h3><p>Erwähnungen in Artikeln und Ausgaben (nur statistische Zählungen).</p><div id="ps-factions-chart"></div></section>
+      </div>
+      <div class="charts">
+        <section class="panel"><h3>OB vs. Dezernent:innen (Pressespiegel)</h3><p>Artikel mit Nennung und Exklusiv-Artikel im Pressespiegel.</p><div id="ps-persons-chart"></div></section>
+        <section class="panel"><h3>Monatsverlauf OB vs. übrige Dezernent:innen</h3><p>Artikel pro Monat mit OB-Nennung im Vergleich zu übrigen Dezernent:innen.</p><div id="ps-months-chart"></div></section>
+      </div>
+      <section class="panel"><h3>Personen-Details (Pressespiegel)</h3>
+        <div class="scroll service-scroll" tabindex="0" aria-label="Sortierbare Pressespiegel-Personen-Tabelle"><table><thead><tr id="ps-columns"></tr></thead><tbody id="ps-persons"></tbody></table></div>
+      </section>
+    </section>
     <footer><h2>Methodik &amp; Hinweise</h2>
       <p>Ausgewertet werden öffentliche Meldungen im Presseportal der Wissenschaftsstadt Darmstadt (<code>darmstadt.de/presseportal/pressemitteilungen</code>). Gezählt werden Namensnennungen (inkl. Amtstitel) sowie unmittelbar dem Zitat zugeordnete wörtliche Reden (<code>quoted</code>).</p>
       <p>Ein Artikel kann sowohl den Oberbürgermeister als auch weitere Dezernent:innen nennen (Schnittmenge). Der Datenbestand wird inkrementell bis mindestens <code>2023-01-01</code> zurück aufgebaut; die Laufzeitbegrenzung (<code>max_articles</code>) steuert den schrittweisen Backfill.</p>
-      <p>Strikte Namens- und Titelprüfungen verhindern Verwechslungen (z. B. Stadtverordnetenvorsteher Yücel Akdeniz vs. Bürgermeisterin Barbara Akdeniz). Hinweis: Der behördeninterne Pressespiegel (Medienspiegel) ist nicht Teil dieses öffentlichen Feeds.</p>
+      <p>Strikte Namens- und Titelprüfungen verhindern Verwechslungen (z. B. Stadtverordnetenvorsteher Yücel Akdeniz vs. Bürgermeisterin Barbara Akdeniz).</p>
+      <p>Der Pressespiegel ist eine rein statistische Auswertung lokaler Medienspiegel-PDFs. Artikeltexte und Überschriften werden nicht gespeichert. Wortgrenzen und zusätzliche Filter schließen Falschtreffer wie „Photovoltaik“ und „230 Volt“ aus.</p>
     </footer>
   </section>
   <section role="tabpanel" id="panel-sdg" aria-labelledby="tab-sdg" tabindex="0" hidden>

@@ -835,21 +835,20 @@ function renderPresseCards(summary) {
   ]);
 }
 
-function renderPressePersonsChart(byPerson) {
-  const rows = Object.values(byPerson).sort((a, b) =>
-    compareValues(a?.articles_mentioned, b?.articles_mentioned, -1) || collator.compare(a?.name ?? '', b?.name ?? ''));
+const pressePersonSeries = [
+  ['articles_mentioned', 'Nennungen', '#17695f'],
+  ['articles_quoted', 'Zitate', '#b06318'],
+  ['exclusive_articles', 'Exklusiv', '#5267a0']
+];
+
+function renderComparisonChart(id, caption, rows, series, headers, tableRow, annotation) {
   if (!rows.length) {
-    $('presse-persons-chart').replaceChildren(el('p', 'Keine Personendaten vorhanden.', 'empty'));
+    $(id).replaceChildren(el('p', 'Keine Daten vorhanden.', 'empty'));
     return;
   }
   const width = 560, height = 34 + rows.length * 34;
-  const {scroll, plot} = chartArea('Nennungen, Zitate und Exklusiv-Artikel nach Person', width, height);
-  const max = Math.max(1, ...rows.map(r => r?.articles_mentioned ?? 0));
-  const series = [
-    ['articles_mentioned', 'Nennungen', '#17695f'],
-    ['articles_quoted', 'Zitate', '#b06318'],
-    ['exclusive_articles', 'Exklusiv', '#5267a0']
-  ];
+  const {scroll, plot} = chartArea(caption, width, height);
+  const max = Math.max(1, ...rows.flatMap(row => series.map(([key]) => row[key] ?? 0)));
   const tableRows = rows.map((r, index) => {
     const y = 26 + index * 34;
     plot.append(svg('text', {x: 4, y: y + 4}, r.name ?? dash));
@@ -861,9 +860,13 @@ function renderPressePersonsChart(byPerson) {
       bar.append(svg('title', {}, (r.name ?? '') + ' · ' + label + ': ' + num(val)));
       plot.append(bar);
     });
-    plot.append(svg('text', {x: 455, y: y + 4}, num(r.articles_mentioned) + ' (' + percent(r.share_of_dezernent_articles) + ')'));
-    return [r.name ?? dash, r.role ?? dash, num(r.articles_mentioned), num(r.articles_quoted), num(r.exclusive_articles)];
+    plot.append(svg('text', {x: 455, y: y + 4}, annotation(r)));
+    return tableRow(r);
   });
+  $(id).replaceChildren(seriesLegend(series), scroll, valueTable(caption, headers, tableRows));
+}
+
+function seriesLegend(series) {
   const legend = el('p', undefined, 'legend');
   for (const [, label, color] of series) {
     const item = el('span'), swatch = el('i');
@@ -871,22 +874,22 @@ function renderPressePersonsChart(byPerson) {
     item.append(swatch, label);
     legend.append(item);
   }
-  $('presse-persons-chart').replaceChildren(legend, scroll,
-    valueTable('Personen im Vergleich', ['Name', 'Amt/Rolle', 'Artikel', 'Zitate', 'Exklusiv'], tableRows));
+  return legend;
 }
 
-function renderPresseMonthsChart(byMonth) {
+const obSeries = [
+  ['ob_articles', 'OB', '#17695f'],
+  ['non_ob_articles', 'Übrige Dezernent:innen', '#5267a0']
+];
+
+function renderMonthlyChart(id, caption, byMonth, series, shareHint, headers, tableRow) {
   const rows = Object.entries(byMonth).sort(([a], [b]) => collator.compare(a, b));
   if (!rows.length) {
-    $('presse-months-chart').replaceChildren(el('p', 'Keine Monatsdaten vorhanden.', 'empty'));
+    $(id).replaceChildren(el('p', 'Keine Monatsdaten vorhanden.', 'empty'));
     return;
   }
   const width = Math.max(360, 52 + rows.length * 52);
-  const {scroll, plot} = chartArea('Monatlicher Vergleich OB gegen übrige Dezernent:innen', width, 188);
-  const series = [
-    ['ob_articles', 'OB', '#17695f'],
-    ['non_ob_articles', 'Übrige Dezernent:innen', '#5267a0']
-  ];
+  const {scroll, plot} = chartArea(caption, width, 188);
   const max = Math.max(1, ...rows.flatMap(([, r]) => series.map(([k]) => r?.[k] ?? 0)));
   for (const [y, tick] of [[22, max], [150, 0]]) {
     plot.append(svg('line', {x1: 40, x2: width, y1: y, y2: y, stroke: '#c4d1cb'}),
@@ -899,34 +902,35 @@ function renderPresseMonthsChart(byMonth) {
       const height = 128 * val / max;
       const group = svg('g', {});
       group.append(svg('title', {}, month + ' · ' + label + ' · ' + num(val) +
-        (key === 'ob_articles' ? ' (OB-Anteil: ' + percent(row?.ob_share_of_dezernent_articles) + ')' : '')),
+        shareHint(key, row)),
         svg('rect', {x: x + i * 16, y: 22, width: 15, height: 128, fill: 'transparent'}),
         svg('rect', {x: x + i * 16, y: 150 - height, width: 14, height, fill: color}));
       plot.append(group);
     });
     plot.append(svg('text', {x: x + 15, y: 175, 'text-anchor': 'middle'}, month.slice(5) + '/' + month.slice(2, 4)));
   });
-  const legend = el('p', undefined, 'legend');
-  for (const [, label, color] of series) {
-    const item = el('span'), swatch = el('i');
-    swatch.style.backgroundColor = color;
-    item.append(swatch, label);
-    legend.append(item);
-  }
-  $('presse-months-chart').replaceChildren(legend, scroll, valueTable('Monatsverlauf',
-    ['Monat', 'Gesamt', 'Mit Dezernent:in', 'OB', 'Übrige', 'OB-Anteil (Dezernenten)'],
-    rows.map(([m, r]) => [m, num(r?.total_articles), num(r?.articles_with_any_dezernent),
-      num(r?.ob_articles), num(r?.non_ob_articles), percent(r?.ob_share_of_dezernent_articles)])));
+  $(id).replaceChildren(seriesLegend(series), scroll, valueTable(caption, headers,
+    rows.map(([month, row]) => [month, ...tableRow(row)])));
 }
 
-function initPressePersons(byPerson) {
-  const columns = [
+function renderObMonths(id, months, totalKey) {
+  renderMonthlyChart(id, 'Monatlicher Vergleich OB gegen übrige Dezernent:innen', months, obSeries,
+    keyAndShare, ['Monat', 'Gesamt', 'Mit Dezernent:in', 'OB', 'Übrige', 'OB-Anteil (Dezernenten)'],
+    r => [num(r[totalKey]), num(r.articles_with_any_dezernent), num(r.ob_articles),
+      num(r.non_ob_articles), percent(r.ob_share_of_dezernent_articles)]);
+  function keyAndShare(key, row) {
+    return key === 'ob_articles' ? ' (OB-Anteil: ' + percent(row.ob_share_of_dezernent_articles) + ')' : '';
+  }
+}
+
+const presseColumns = [
     ['name', 'Name'], ['role', 'Funktion'], ['party', 'Partei'],
     ['articles_mentioned', 'Artikel'], ['share_of_dezernent_articles', 'Anteil Dez.-Artikel'],
     ['articles_quoted', 'Zitiert'], ['articles_in_title', 'Im Titel/Teaser'],
     ['exclusive_articles', 'Exklusiv'], ['total_mentions', 'Nennungen gesamt']
   ];
-  const all = Object.values(byPerson);
+
+function initPressePersons(prefix, all, columns) {
   let key = 'articles_mentioned', order = -1;
   function render() {
     const rows = [...all].sort((a, b) => compareValues(a?.[key], b?.[key], order) || collator.compare(a?.name ?? '', b?.name ?? ''));
@@ -935,16 +939,16 @@ function initPressePersons(byPerson) {
       const tr = el('tr');
       for (const [col] of columns) {
         let val = row?.[col];
-        if (col === 'share_of_dezernent_articles') val = percent(val);
+        if (col.startsWith('share_of_')) val = percent(val);
         else if (typeof val === 'number') val = num(val);
         tr.append(el('td', val ?? dash));
       }
       body.append(tr);
     }
-    $('presse-persons').replaceChildren(body);
-    markSort($('presse-columns'), columns, key, order);
+    $(prefix + '-persons').replaceChildren(body);
+    markSort($(prefix + '-columns'), columns, key, order);
   }
-  sortHeaders($('presse-columns'), columns, field => {
+  sortHeaders($(prefix + '-columns'), columns, field => {
     order = key === field ? -order : (['name', 'role', 'party'].includes(field) ? 1 : -1);
     key = field;
     render();
@@ -960,14 +964,116 @@ async function startPresse() {
     ? date(range.min_date, fmtDate) + ' – ' + date(range.max_date, fmtDate) : dash;
   $('presse-export').textContent = date(data.generated_at_local);
   renderPresseCards(data);
-  renderPressePersonsChart(data.by_person);
-  renderPresseMonthsChart(data.by_month);
-  initPressePersons(data.by_person);
+  const people = Object.values(data.by_person).sort((a, b) =>
+    compareValues(a.articles_mentioned, b.articles_mentioned, -1) || collator.compare(a.name ?? '', b.name ?? ''));
+  renderComparisonChart('presse-persons-chart', 'Personen im Vergleich', people, pressePersonSeries,
+    ['Name', 'Amt/Rolle', 'Artikel', 'Zitate', 'Exklusiv'],
+    r => [r.name ?? dash, r.role ?? dash, num(r.articles_mentioned), num(r.articles_quoted), num(r.exclusive_articles)],
+    r => num(r.articles_mentioned) + ' (' + percent(r.share_of_dezernent_articles) + ')');
+  renderObMonths('presse-months-chart', data.by_month, 'total_articles');
+  initPressePersons('presse', people, presseColumns);
   setSource('presse', base, true);
 }
 startPresse().catch(() => {
   sourceFailed('presse');
   $('presse-kpis').replaceChildren(el('p', 'Die Presseportal-Kennzahlen konnten nicht geladen werden. Bitte die Datenquelle prüfen oder die Seite erneut laden.', 'empty'));
+});
+
+const factionNames = {
+  volt: 'Volt', cdu: 'CDU', spd: 'SPD', gruene: 'Grüne', uffbasse: 'UFFBASSE',
+  fdp: 'FDP', afd: 'AfD', linke: 'Die Linke', uwiga_wgd: 'UWIGA/WGD'
+};
+const personNames = {
+  hanno_benz: 'Hanno Benz', barbara_akdeniz: 'Barbara Akdeniz', andre_schellenberg: 'André Schellenberg',
+  michael_kolmer: 'Michael Kolmer', holger_kloetzner: 'Holger Klötzner',
+  paul_georg_wandrey: 'Paul Georg Wandrey', jochen_partsch: 'Jochen Partsch'
+};
+
+function parsePressespiegel(text) {
+  const data = JSON.parse(text);
+  const object = row => row !== null && typeof row === 'object' && !Array.isArray(row);
+  const counts = (row, keys) => object(row) && keys.every(k => Number.isSafeInteger(row[k]) && row[k] >= 0);
+  const ratio = (value, denominator) => denominator === 0 ? value === null :
+    Number.isFinite(value) && value >= 0 && value <= 1;
+  const totals = ['pdf_count', 'article_count', 'articles_with_any_dezernent', 'ob_articles', 'non_ob_articles',
+    'ob_exclusive_articles', 'non_ob_exclusive_articles', 'both_ob_and_non_ob_articles', 'articles_with_any_faction',
+    'volt_with_kloetzner_articles', 'volt_without_kloetzner_articles', 'volt_articles', 'volt_mentions', 'volt_issues'];
+  const overview = row => counts(row, totals) &&
+    ratio(row.volt_share_of_faction_articles, row.articles_with_any_faction) &&
+    ratio(row.ob_share_of_dezernent_articles, row.articles_with_any_dezernent) &&
+    ratio(row.ob_share_of_all_articles, row.article_count) && ratio(row.volt_share_of_all_articles, row.article_count);
+  function entities(groups, names, kind, period) {
+    return object(groups) && Object.keys(names).every(k => Object.hasOwn(groups, k)) &&
+      Object.values(groups).every(row => counts(row, ['articles_mentioned', 'issues_mentioned', 'exclusive_articles', 'total_mentions']) &&
+        ratio(row.share_of_all_articles, period.article_count) && ratio(row.share_of_issues, period.pdf_count) &&
+        ratio(row['share_of_' + kind + '_articles'], period['articles_with_any_' + kind]));
+  }
+  const validGroups = (container, period) => entities(container.by_person, personNames, 'dezernent', period) &&
+    entities(container.by_faction, factionNames, 'faction', period);
+  const periods = (group, pattern) => object(group) && Object.entries(group).every(([key, row]) =>
+    pattern.test(key) && overview(row) && validGroups(row, row));
+  const day = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(Date.parse(value));
+  if (!counts(data, ['pdf_count', 'article_count']) || typeof data.generated_at_local !== 'string' ||
+      !Number.isFinite(Date.parse(data.generated_at_local)) || !object(data.date_range) ||
+      !['min_date', 'max_date'].every(k => data.pdf_count ? day(data.date_range[k]) : data.date_range[k] === null) ||
+      !overview(data.overview) || !validGroups(data, data.overview) ||
+      !periods(data.by_month, /^\d{4}-(0[1-9]|1[0-2])$/) || !periods(data.by_year, /^\d{4}$/)) {
+    throw new Error('Ungültiger Pressespiegel-Export');
+  }
+  return data;
+}
+
+async function startPressespiegel() {
+  const file = 'presse_kpi/pressespiegel_summary.json';
+  const {base, data} = await load(file, parsePressespiegel);
+  const o = data.overview;
+  const namedRows = (group, labels) => Object.entries(group).map(([key, row]) =>
+    ({...row, name: Object.hasOwn(labels, key) ? labels[key] : key})).sort((a, b) =>
+    b.articles_mentioned - a.articles_mentioned || collator.compare(a.name, b.name));
+  const factions = namedRows(data.by_faction, factionNames);
+  const people = namedRows(data.by_person, personNames);
+  const leaders = factions.filter(r => r.articles_mentioned && r.articles_mentioned === factions[0].articles_mentioned);
+  $('ps-period').textContent = data.pdf_count
+    ? date(data.date_range.min_date, fmtDate) + ' – ' + date(data.date_range.max_date, fmtDate) : dash;
+  $('ps-issues').textContent = num(data.pdf_count);
+  $('ps-export').textContent = date(data.generated_at_local);
+  renderCards($('ps-kpis'), [
+    ['Ausgaben & Artikel', num(data.pdf_count) + ' Ausgaben', num(data.article_count) + ' Artikel im Zeitraum'],
+    ['Volt-Erwähnungen', num(o.volt_articles) + ' Artikel', num(o.volt_issues) + ' Ausgaben · ' +
+      num(o.volt_without_kloetzner_articles) + ' Artikel ohne Klötzner · ' + percent(o.volt_share_of_faction_articles) + ' aller Fraktionsartikel'],
+    ['OB-Anteil an Dezernenten-Artikeln', percent(o.ob_share_of_dezernent_articles),
+      num(o.ob_articles) + ' mit OB · ' + num(o.non_ob_articles) + ' mit übrigen Dezernent:innen'],
+    ['Stärkste Fraktion', leaders.map(r => r.name).join(' / ') || dash, num(factions[0].articles_mentioned) + ' Artikel mit Nennung'],
+    ['OB-Exklusiv-Artikel', num(o.ob_exclusive_articles), 'Artikel mit OB und ohne weitere Dezernent:innen']
+  ]);
+  renderMonthlyChart('ps-volt-chart', 'Volt-Fraktion im Monatsverlauf', data.by_month,
+    [['volt_articles', 'Volt gesamt', '#502379'], ['volt_without_kloetzner_articles', 'Ohne Klötzner', '#9c7ec7']],
+    (_, r) => ' · Volt-Anteil an Fraktionsartikeln: ' + percent(r.volt_share_of_faction_articles),
+    ['Monat', 'Ausgaben', 'Artikel', 'Volt gesamt', 'Ohne Klötzner', 'Anteil Fraktionsartikel', 'OB-Anteil'],
+    r => [num(r.pdf_count), num(r.article_count), num(r.volt_articles), num(r.volt_without_kloetzner_articles),
+      percent(r.volt_share_of_faction_articles), percent(r.ob_share_of_dezernent_articles)]);
+  renderComparisonChart('ps-factions-chart', 'Fraktionen im Vergleich', factions,
+    [['articles_mentioned', 'Artikel', '#502379'], ['issues_mentioned', 'Ausgaben', '#9c7ec7']],
+    ['Fraktion', 'Artikel', 'Ausgaben'], r => [r.name, num(r.articles_mentioned), num(r.issues_mentioned)],
+    r => num(r.articles_mentioned));
+  renderComparisonChart('ps-persons-chart', 'Personen im Pressespiegel', people,
+    [['articles_mentioned', 'Artikel', '#17695f'], ['exclusive_articles', 'Exklusiv', '#5267a0']],
+    ['Name', 'Artikel', 'Exklusiv'], r => [r.name, num(r.articles_mentioned), num(r.exclusive_articles)],
+    r => num(r.articles_mentioned));
+  renderObMonths('ps-months-chart', data.by_month, 'article_count');
+  initPressePersons('ps', people, [
+    ['name', 'Name'], ['articles_mentioned', 'Artikel'], ['issues_mentioned', 'Ausgaben'],
+    ['exclusive_articles', 'Exklusiv'], ['total_mentions', 'Nennungen gesamt'],
+    ['share_of_all_articles', 'Anteil aller Artikel'], ['share_of_dezernent_articles', 'Anteil Dez.-Artikel'],
+    ['share_of_issues', 'Anteil aller Ausgaben']
+  ]);
+  $('ps-source').textContent = base === live ? 'Live (GitHub main)' : 'Lokal';
+  $('ps-raw').href = base + file;
+  $('ps-raw').removeAttribute('aria-disabled');
+}
+startPressespiegel().catch(() => {
+  $('ps-source').textContent = 'Daten nicht verfügbar';
+  $('ps-kpis').replaceChildren(el('p', 'Die Pressespiegel-Kennzahlen konnten nicht geladen werden.', 'empty'));
 });
 
 function fmtVal(value, decimals = 1) {
