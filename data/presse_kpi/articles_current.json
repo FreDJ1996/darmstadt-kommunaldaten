@@ -1,12 +1,1166 @@
 [
   {
-    "slug": "gobiofair-1",
-    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/gobiofair-1",
-    "date": "2026-08-26",
-    "title": "Go.BioFair",
+    "slug": "baumarbeiten-am-wilhelminenplatz",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/baumarbeiten-am-wilhelminenplatz",
+    "date": "2026-05-07",
+    "title": "Baumarbeiten am Wilhelminenplatz",
+    "mentions": []
+  },
+  {
+    "slug": "darmstaedter-promenadenkonzerte-2026-starten",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/darmstaedter-promenadenkonzerte-2026-starten",
+    "date": "2026-05-08",
+    "title": "Darmstädter Promenadenkonzerte 2026 starten",
+    "mentions": [
+      {
+        "person_id": "hanno_benz",
+        "mention_count": 3,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "grenzgang-am-30-mai",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/grenzgang-am-30-mai",
+    "date": "2026-05-08",
+    "title": "Grenzgang am 30. Mai",
+    "mentions": [
+      {
+        "person_id": "hanno_benz",
+        "mention_count": 2,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "tag-der-kinderbetreuung-am-11-mai",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/tag-der-kinderbetreuung-am-11-mai",
+    "date": "2026-05-11",
+    "title": "Tag der Kinderbetreuung am 11. Mai",
     "mentions": [
       {
         "person_id": "barbara_akdeniz",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "36-jazzkonzert-der-darmstaedter-schulbands",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/36-jazzkonzert-der-darmstaedter-schulbands",
+    "date": "2026-05-12",
+    "title": "36. Jazzkonzert der Darmstädter Schulbands",
+    "mentions": [
+      {
+        "person_id": "hanno_benz",
+        "mention_count": 2,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "60-todestag",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/60-todestag",
+    "date": "2026-05-12",
+    "title": "60. Todestag Ludwig Meidner",
+    "mentions": [
+      {
+        "person_id": "hanno_benz",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "akademie-fuer-tonkunst-49062d56d79c169a2759b20898bf6255",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/akademie-fuer-tonkunst-49062d56d79c169a2759b20898bf6255",
+    "date": "2026-05-12",
+    "title": "Tag der offenen Tür bei der Akademie für Tonkunst",
+    "mentions": []
+  },
+  {
+    "slug": "bundesweiter-anti-catcalling-tag",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/bundesweiter-anti-catcalling-tag",
+    "date": "2026-05-12",
+    "title": "Anti-Catcalling-Tag am 14. Juni",
+    "mentions": [
+      {
+        "person_id": "barbara_akdeniz",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "internationaler-tag-gegen-homo-bi-inter-trans-und-queerfeindlichkeit-idahobita",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/internationaler-tag-gegen-homo-bi-inter-trans-und-queerfeindlichkeit-idahobita",
+    "date": "2026-05-12",
+    "title": "IDAHOBITA*",
+    "mentions": [
+      {
+        "person_id": "hanno_benz",
+        "mention_count": 2,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "schlossgrabenfest-2026-1",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/schlossgrabenfest-2026-1",
+    "date": "2026-05-12",
+    "title": "Jugendangebote beim Schlossgrabenfest 2026",
+    "mentions": [
+      {
+        "person_id": "barbara_akdeniz",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "schulranzen-aktion-1",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/schulranzen-aktion-1",
+    "date": "2026-05-12",
+    "title": "Kostenlose Schulranzen für 220 Kinder",
+    "mentions": [
+      {
+        "person_id": "barbara_akdeniz",
+        "mention_count": 2,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "wissenschaftsstadt-darmstadt-erhaelt-vier-gemaelde-von-klaus-feuchtinger-als-schenkung",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/wissenschaftsstadt-darmstadt-erhaelt-vier-gemaelde-von-klaus-feuchtinger-als-schenkung",
+    "date": "2026-05-12",
+    "title": "Gemäldeschenkung",
+    "mentions": [
+      {
+        "person_id": "hanno_benz",
+        "mention_count": 2,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "baustelle-10",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/baustelle-10",
+    "date": "2026-05-13",
+    "title": "Baustelle",
+    "mentions": [
+      {
+        "person_id": "paul_georg_wandrey",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "ob-vor-ort-9",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/ob-vor-ort-9",
+    "date": "2026-05-13",
+    "title": "„OB vor Ort“ in Arheilgen",
+    "mentions": [
+      {
+        "person_id": "hanno_benz",
+        "mention_count": 2,
+        "in_title": true,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "stadtteil-eberstadt-9",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/stadtteil-eberstadt-9",
+    "date": "2026-05-13",
+    "title": "Stadtteilbibliothek Eberstadt",
+    "mentions": []
+  },
+  {
+    "slug": "50-jahre-eisenbahnmuseum-darmstadt-kranichstein",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/50-jahre-eisenbahnmuseum-darmstadt-kranichstein",
+    "date": "2026-05-15",
+    "title": "Jubiläum: 50 Jahre Eisenbahnmuseum Kranichstein",
+    "mentions": [
+      {
+        "person_id": "hanno_benz",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      },
+      {
+        "person_id": "paul_georg_wandrey",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "kinder-und-jugendbeteiligung",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/kinder-und-jugendbeteiligung",
+    "date": "2026-05-15",
+    "title": "Mitreden in der Waldkolonie: Kinder- und Jugendbeteiligung",
+    "mentions": [
+      {
+        "person_id": "barbara_akdeniz",
+        "mention_count": 2,
+        "in_title": false,
+        "quoted": false
+      },
+      {
+        "person_id": "michael_kolmer",
+        "mention_count": 2,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "moderne-rosen-auf-der-rosenhoehe-1",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/moderne-rosen-auf-der-rosenhoehe-1",
+    "date": "2026-05-15",
+    "title": "Moderne Rosen auf der Rosenhöhe",
+    "mentions": []
+  },
+  {
+    "slug": "paulusviertel-1",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/paulusviertel-1",
+    "date": "2026-05-15",
+    "title": "Informationsveranstaltung im Paulusviertel",
+    "mentions": [
+      {
+        "person_id": "michael_kolmer",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "stauden-fuer-trockene-standorte-1",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/stauden-fuer-trockene-standorte-1",
+    "date": "2026-05-15",
+    "title": "Stauden für trockene Standorte",
+    "mentions": []
+  },
+  {
+    "slug": "abfallentsorgung-8",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/abfallentsorgung-8",
+    "date": "2026-05-18",
+    "title": "Abfallentsorgung",
+    "mentions": []
+  },
+  {
+    "slug": "lesefoerderung-fuer-kinder-1",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/lesefoerderung-fuer-kinder-1",
+    "date": "2026-05-18",
+    "title": "Leseförderung für Kinder",
+    "mentions": []
+  },
+  {
+    "slug": "programm-fuer-seniorinnen-und-senioren-im-juni-2026",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/programm-fuer-seniorinnen-und-senioren-im-juni-2026",
+    "date": "2026-05-18",
+    "title": "Programm für Seniorinnen und Senioren im Juni 2026",
+    "mentions": []
+  },
+  {
+    "slug": "silberne-verdienstplakette-der-wissenschaftsstadt-darmstadt-fuer-carmen-piazzini",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/silberne-verdienstplakette-der-wissenschaftsstadt-darmstadt-fuer-carmen-piazzini",
+    "date": "2026-05-18",
+    "title": "Silberne Verdienstplakette für Carmen Piazzini",
+    "mentions": [
+      {
+        "person_id": "hanno_benz",
+        "mention_count": 2,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "buecherbus-7",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/buecherbus-7",
+    "date": "2026-05-19",
+    "title": "Bücherbus",
+    "mentions": []
+  },
+  {
+    "slug": "und-was-willst-du-2",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/und-was-willst-du-2",
+    "date": "2026-05-19",
+    "title": "„Und was willst Du?“",
+    "mentions": [
+      {
+        "person_id": "barbara_akdeniz",
+        "mention_count": 2,
+        "in_title": true,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "europawochenende-vom-28-bis-31-mai",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/europawochenende-vom-28-bis-31-mai",
+    "date": "2026-05-20",
+    "title": "Europawochenende vom 28. bis 31. Mai",
+    "mentions": [
+      {
+        "person_id": "hanno_benz",
+        "mention_count": 3,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "indische-generalkonsulin-besucht-die-mathildenhoehe-darmstadt",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/indische-generalkonsulin-besucht-die-mathildenhoehe-darmstadt",
+    "date": "2026-05-20",
+    "title": "Indische Generalkonsulin besucht die Mathildenhöhe Darmstadt",
+    "mentions": [
+      {
+        "person_id": "hanno_benz",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "kompreno",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/kompreno",
+    "date": "2026-05-20",
+    "title": "„Kompreno\"",
+    "mentions": [
+      {
+        "person_id": "holger_kloetzner",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "kulturrausch-open-air",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/kulturrausch-open-air",
+    "date": "2026-05-20",
+    "title": "„KulturRausch Open Air“",
+    "mentions": [
+      {
+        "person_id": "barbara_akdeniz",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "mutwillige-baumbeschaedigungen",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/mutwillige-baumbeschaedigungen",
+    "date": "2026-05-20",
+    "title": "Mutwillige Baumbeschädigungen",
+    "mentions": [
+      {
+        "person_id": "michael_kolmer",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "strassenbausanierung",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/strassenbausanierung",
+    "date": "2026-05-20",
+    "title": "Straßenbausanierung",
+    "mentions": []
+  },
+  {
+    "slug": "viertes-fussball-fuer-alle",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/viertes-fussball-fuer-alle",
+    "date": "2026-05-20",
+    "title": "Viertes „Fußball für alle“",
+    "mentions": [
+      {
+        "person_id": "barbara_akdeniz",
+        "mention_count": 2,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "fertigstellung-der-biodiversitaetsflaeche-in-der-gundolfstrasse",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/fertigstellung-der-biodiversitaetsflaeche-in-der-gundolfstrasse",
+    "date": "2026-05-21",
+    "title": "Biodiversitätsfläche in der Gundolfstraße",
+    "mentions": [
+      {
+        "person_id": "michael_kolmer",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "im-rahmen-eines-parlamentarischen-abends",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/im-rahmen-eines-parlamentarischen-abends",
+    "date": "2026-05-21",
+    "title": "Iris Behr, Dr. Wolfgang Gehrke und Jürgen Barth zu Stadtältesten ernannt",
+    "mentions": [
+      {
+        "person_id": "hanno_benz",
+        "mention_count": 3,
+        "in_title": true,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "promenadenkonzerte-im-juni-2026",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/promenadenkonzerte-im-juni-2026",
+    "date": "2026-05-21",
+    "title": "Promenadenkonzerte im Juni",
+    "mentions": []
+  },
+  {
+    "slug": "wissenschaftsstadt-darmstadt-schliesst-ersten-teilabschnitt-der-neugestaltung-des-ernst-ludwigs-platzes-ab",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/wissenschaftsstadt-darmstadt-schliesst-ersten-teilabschnitt-der-neugestaltung-des-ernst-ludwigs-platzes-ab",
+    "date": "2026-05-21",
+    "title": "Erster Teilabschnitt der Neugestaltung des Ernst-Ludwigs-Platzes abgeschlossen",
+    "mentions": [
+      {
+        "person_id": "paul_georg_wandrey",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "bildungsdezernentin-fuer-einen-tag",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/bildungsdezernentin-fuer-einen-tag",
+    "date": "2026-05-22",
+    "title": "Bildungsdezernentin für einen Tag",
+    "mentions": [
+      {
+        "person_id": "holger_kloetzner",
+        "mention_count": 3,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "bundesweite-kampagne-deutschland-trennt",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/bundesweite-kampagne-deutschland-trennt",
+    "date": "2026-05-22",
+    "title": "Bundesweite Kampagne „Deutschland trennt“",
+    "mentions": [
+      {
+        "person_id": "andre_schellenberg",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "eroeffnung-des-sanierten-muehltalbads-auf-der-zielgeraden-fokus-auf-sicheren-badebetrieb",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/eroeffnung-des-sanierten-muehltalbads-auf-der-zielgeraden-fokus-auf-sicheren-badebetrieb",
+    "date": "2026-05-22",
+    "title": "Eröffnung des sanierten Mühltalbads auf der Zielgeraden",
+    "mentions": []
+  },
+  {
+    "slug": "kostenlose-lilien-dauerkarten-fuer-einkommensschwache-darmstaedterinnen-und-darmstaedter-1",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/kostenlose-lilien-dauerkarten-fuer-einkommensschwache-darmstaedterinnen-und-darmstaedter-1",
+    "date": "2026-05-22",
+    "title": "Kostenlose Lilien-Dauerkarten für Menschen mit geringem Einkommen",
+    "mentions": [
+      {
+        "person_id": "barbara_akdeniz",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "traditionelle-wanderung-zum-heinerfest",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/traditionelle-wanderung-zum-heinerfest",
+    "date": "2026-05-22",
+    "title": "Traditionelle Wanderung zum Heinerfest",
+    "mentions": [
+      {
+        "person_id": "barbara_akdeniz",
+        "mention_count": 2,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "zum-125-geburtstag",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/zum-125-geburtstag",
+    "date": "2026-05-22",
+    "title": "125. Geburtstag Arvid Harnack",
+    "mentions": [
+      {
+        "person_id": "hanno_benz",
+        "mention_count": 2,
+        "in_title": true,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "fuer-die-verbindung-zwischen-zwei-stadtvierteln",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/fuer-die-verbindung-zwischen-zwei-stadtvierteln",
+    "date": "2026-05-23",
+    "title": "Für die Verbindung zwischen zwei Stadtvierteln",
+    "mentions": [
+      {
+        "person_id": "hanno_benz",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "stadtteil-eberstadt-10",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/stadtteil-eberstadt-10",
+    "date": "2026-05-26",
+    "title": "Stadtteil Eberstadt",
+    "mentions": []
+  },
+  {
+    "slug": "bauaufsichtsgebuehrensatzung",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/bauaufsichtsgebuehrensatzung",
+    "date": "2026-05-27",
+    "title": "Bauaufsichtsgebührensatzung",
+    "mentions": [
+      {
+        "person_id": "andre_schellenberg",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      },
+      {
+        "person_id": "paul_georg_wandrey",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "bundesprogramm-demokratie-leben-3",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/bundesprogramm-demokratie-leben-3",
+    "date": "2026-05-27",
+    "title": "Bundesprogramm „Demokratie leben!“",
+    "mentions": [
+      {
+        "person_id": "hanno_benz",
+        "mention_count": 3,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "neuordnung-grafenstrasse",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/neuordnung-grafenstrasse",
+    "date": "2026-05-27",
+    "title": "Neuordnung Grafenstraße",
+    "mentions": [
+      {
+        "person_id": "paul_georg_wandrey",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "ob-vor-ort-in-kranichstein",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/ob-vor-ort-in-kranichstein",
+    "date": "2026-05-27",
+    "title": "„OB vor Ort“ in Kranichstein",
+    "mentions": [
+      {
+        "person_id": "hanno_benz",
+        "mention_count": 2,
+        "in_title": true,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "stadtteilschule-arheilgen-3",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/stadtteilschule-arheilgen-3",
+    "date": "2026-05-27",
+    "title": "Stadtteilschule Arheilgen",
+    "mentions": [
+      {
+        "person_id": "andre_schellenberg",
+        "mention_count": 2,
+        "in_title": false,
+        "quoted": true
+      },
+      {
+        "person_id": "holger_kloetzner",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "fussgaengerverkehr",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/fussgaengerverkehr",
+    "date": "2026-05-28",
+    "title": "Fußgängerverkehr",
+    "mentions": [
+      {
+        "person_id": "paul_georg_wandrey",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "gefahrenabwehrverordnung",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/gefahrenabwehrverordnung",
+    "date": "2026-05-28",
+    "title": "Gefahrenabwehrverordnung",
+    "mentions": [
+      {
+        "person_id": "paul_georg_wandrey",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "heinerliner-2",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/heinerliner-2",
+    "date": "2026-05-28",
+    "title": "HeinerLiner fährt weiter",
+    "mentions": [
+      {
+        "person_id": "paul_georg_wandrey",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "komponistenviertel",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/komponistenviertel",
+    "date": "2026-05-28",
+    "title": "Infrastrukturmaßnahme am Schwarzen Weg beschlossen",
+    "mentions": [
+      {
+        "person_id": "paul_georg_wandrey",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "zukunftmobil-1",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/zukunftmobil-1",
+    "date": "2026-05-28",
+    "title": "Zweite Beteiligungsphase für \"ZukunftMobil\" abgeschlossen",
+    "mentions": [
+      {
+        "person_id": "paul_georg_wandrey",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "bezirksverwaltung-wixhausen",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/bezirksverwaltung-wixhausen",
+    "date": "2026-05-29",
+    "title": "Kunst in der Bezirksverwaltung Wixhausen",
+    "mentions": []
+  },
+  {
+    "slug": "stadtteil-wixhausen-7",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/stadtteil-wixhausen-7",
+    "date": "2026-05-29",
+    "title": "Stadtteil Wixhausen",
+    "mentions": []
+  },
+  {
+    "slug": "x-8",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/x-8",
+    "date": "2026-05-29",
+    "title": "Welterbefest auf der Mathildenhöhe",
+    "mentions": [
+      {
+        "person_id": "hanno_benz",
+        "mention_count": 2,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "silberne-verdienstplakette-der-wissenschaftsstadt-darmstadt-fuer-wolfgang-seeliger",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/silberne-verdienstplakette-der-wissenschaftsstadt-darmstadt-fuer-wolfgang-seeliger",
+    "date": "2026-05-31",
+    "title": "Silberne Verdienstplakette der Wissenschaftsstadt Darmstadt für Wolfgang Seeliger",
+    "mentions": [
+      {
+        "person_id": "hanno_benz",
+        "mention_count": 3,
+        "in_title": true,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "badesaison-2026",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/badesaison-2026",
+    "date": "2026-06-01",
+    "title": "Badeaufsicht an der Grube Prinz von Hessen",
+    "mentions": []
+  },
+  {
+    "slug": "drei-neue-denkmaeler-in-darmstadt-und-fortschreibung-des-staedtischen-denkmalverzeichnisses",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/drei-neue-denkmaeler-in-darmstadt-und-fortschreibung-des-staedtischen-denkmalverzeichnisses",
+    "date": "2026-06-01",
+    "title": "Drei neue Denkmäler in Darmstadt",
+    "mentions": [
+      {
+        "person_id": "michael_kolmer",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "ein-vierteljahrhundert-im-dienst-der-wuerde-und-natur",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/ein-vierteljahrhundert-im-dienst-der-wuerde-und-natur",
+    "date": "2026-06-01",
+    "title": "Ein Vierteljahrhundert im Dienst der Würde und Natur",
+    "mentions": []
+  },
+  {
+    "slug": "familieninfotag-am-11-juni-mit-beratung-und-informationen-fuer-alle-familien-in-darmstadt",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/familieninfotag-am-11-juni-mit-beratung-und-informationen-fuer-alle-familien-in-darmstadt",
+    "date": "2026-06-01",
+    "title": "Familieninfotag bietet Hilfe aus einer Hand",
+    "mentions": [
+      {
+        "person_id": "barbara_akdeniz",
+        "mention_count": 2,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "programm-fuer-seniorinnen-und-senioren-im-juli-2026",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/programm-fuer-seniorinnen-und-senioren-im-juli-2026",
+    "date": "2026-06-01",
+    "title": "Programm für Seniorinnen und Senioren im Juli 2026",
+    "mentions": []
+  },
+  {
+    "slug": "schulneubau",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/schulneubau",
+    "date": "2026-06-02",
+    "title": "Schulneubau",
+    "mentions": [
+      {
+        "person_id": "andre_schellenberg",
+        "mention_count": 2,
+        "in_title": false,
+        "quoted": true
+      },
+      {
+        "person_id": "holger_kloetzner",
+        "mention_count": 2,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "a-step-ahead-125-jahre-mathildenhoehe-darmstadt",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/a-step-ahead-125-jahre-mathildenhoehe-darmstadt",
+    "date": "2026-06-03",
+    "title": "A Step Ahead – 125 Jahre Mathildenhöhe Darmstadt",
+    "mentions": [
+      {
+        "person_id": "hanno_benz",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "das-wilde-liebesleben-der-tiere-im-zoo-vivarium",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/das-wilde-liebesleben-der-tiere-im-zoo-vivarium",
+    "date": "2026-06-03",
+    "title": "„Das wilde Liebesleben der Tiere“ im Zoo Vivarium",
+    "mentions": []
+  },
+  {
+    "slug": "erneuerung-der-lichtsignalanlage-an-der-kreuzung-pallaswiesenstrasse-roesslerstrasse-ab-8-juni",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/erneuerung-der-lichtsignalanlage-an-der-kreuzung-pallaswiesenstrasse-roesslerstrasse-ab-8-juni",
+    "date": "2026-06-03",
+    "title": "Erneuerung der Lichtsignalanlage an der Kreuzung Pallaswiesenstraße/Rößlerstraße",
+    "mentions": [
+      {
+        "person_id": "paul_georg_wandrey",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "kulturdenkmal-waldfriedhof",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/kulturdenkmal-waldfriedhof",
+    "date": "2026-06-03",
+    "title": "Kulturdenkmal Waldfriedhof",
+    "mentions": [
+      {
+        "person_id": "michael_kolmer",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "naechste-sitzung-des-gestaltungsbeirats-der-wissenschaftsstadt-darmstadt-am-12-juni",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/naechste-sitzung-des-gestaltungsbeirats-der-wissenschaftsstadt-darmstadt-am-12-juni",
+    "date": "2026-06-03",
+    "title": "Nächste Sitzung des Gestaltungsbeirats der Wissenschaftsstadt Darmstadt am 12. Juni",
+    "mentions": [
+      {
+        "person_id": "michael_kolmer",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "schul-und-stadtradeln",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/schul-und-stadtradeln",
+    "date": "2026-06-03",
+    "title": "Schul- und STADTRADELN",
+    "mentions": [
+      {
+        "person_id": "michael_kolmer",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      },
+      {
+        "person_id": "holger_kloetzner",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      },
+      {
+        "person_id": "paul_georg_wandrey",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "suedhessen-kliniken-nehmen-weiter-form-an",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/suedhessen-kliniken-nehmen-weiter-form-an",
+    "date": "2026-06-03",
+    "title": "Südhessen Kliniken nehmen weiter Form an",
+    "mentions": [
+      {
+        "person_id": "andre_schellenberg",
+        "mention_count": 3,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "wissenschaftsstadt-darmstadt-setzt-sich-weiterhin-fuer-besseren-laermschutz-an-der-a5-ein",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/wissenschaftsstadt-darmstadt-setzt-sich-weiterhin-fuer-besseren-laermschutz-an-der-a5-ein",
+    "date": "2026-06-03",
+    "title": "Wissenschaftsstadt Darmstadt setzt sich weiterhin für besseren Lärmschutz an der A5 ein",
+    "mentions": [
+      {
+        "person_id": "michael_kolmer",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "kagel-erhaelt-3d-gedruckte-taschen-tausch-station",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/kagel-erhaelt-3d-gedruckte-taschen-tausch-station",
+    "date": "2026-06-05",
+    "title": "3D-gedruckte Taschen-Tausch-Station",
+    "mentions": [
+      {
+        "person_id": "andre_schellenberg",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "konzertevent-in-der-kunsthalle-darmstadt-am-11-juni",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/konzertevent-in-der-kunsthalle-darmstadt-am-11-juni",
+    "date": "2026-06-05",
+    "title": "Konzertevent in der Kunsthalle Darmstadt am 11. Juni",
+    "mentions": []
+  },
+  {
+    "slug": "eroeffnung-der-landschaftstreppe-west-im-ludwigshoehviertel",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/eroeffnung-der-landschaftstreppe-west-im-ludwigshoehviertel",
+    "date": "2026-06-08",
+    "title": "Eröffnung der Landschaftstreppe West im Ludwigshöhviertel",
+    "mentions": [
+      {
+        "person_id": "michael_kolmer",
+        "mention_count": 2,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "interaktiver-aktionsstand-zur-hitzevorsorge-auf-dem-ludwigsplatz-am-11-juni",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/interaktiver-aktionsstand-zur-hitzevorsorge-auf-dem-ludwigsplatz-am-11-juni",
+    "date": "2026-06-08",
+    "title": "Hitzeaktionstag am 11. Juni",
+    "mentions": [
+      {
+        "person_id": "barbara_akdeniz",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      },
+      {
+        "person_id": "michael_kolmer",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "verkuerzte-oeffnungszeiten-und-eingeschraenkte-erreichbarkeit-des-ead-am-19-juni",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/verkuerzte-oeffnungszeiten-und-eingeschraenkte-erreichbarkeit-des-ead-am-19-juni",
+    "date": "2026-06-08",
+    "title": "EAD-Einrichtungen schließen am 19. Juni früher",
+    "mentions": []
+  },
+  {
+    "slug": "73-jahrestag-des-arbeiter-und-volksaufstands-in-der-ddr",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/73-jahrestag-des-arbeiter-und-volksaufstands-in-der-ddr",
+    "date": "2026-06-09",
+    "title": "73. Jahrestag des Arbeiter- und Volksaufstands in der DDR",
+    "mentions": [
+      {
+        "person_id": "hanno_benz",
+        "mention_count": 3,
+        "in_title": true,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "ead-beteiligt-sich-am-tag-der-daseinsvorsorge-am-23-juni",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/ead-beteiligt-sich-am-tag-der-daseinsvorsorge-am-23-juni",
+    "date": "2026-06-09",
+    "title": "EAD beteiligt sich am Tag der Daseinsvorsorge am 23. Juni",
+    "mentions": [
+      {
+        "person_id": "andre_schellenberg",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "entega-abwasserreinigung",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/entega-abwasserreinigung",
+    "date": "2026-06-09",
+    "title": "ENTEGA Abwasserreinigung",
+    "mentions": []
+  },
+  {
+    "slug": "zoo-vivarium-75",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/zoo-vivarium-75",
+    "date": "2026-06-09",
+    "title": "Zoo Vivarium",
+    "mentions": [
+      {
+        "person_id": "andre_schellenberg",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "darmstaedter-sommerferienprogramm-2026-fuer-kinder-und-jugendliche",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/darmstaedter-sommerferienprogramm-2026-fuer-kinder-und-jugendliche",
+    "date": "2026-06-10",
+    "title": "Darmstädter Sommerferienprogramm 2026 für Kinder und Jugendliche",
+    "mentions": [
+      {
+        "person_id": "barbara_akdeniz",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "naechster-bauabschnitt-beim-ausbau-der-jaegertorstrasse-startet-mitte-juni",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/naechster-bauabschnitt-beim-ausbau-der-jaegertorstrasse-startet-mitte-juni",
+    "date": "2026-06-10",
+    "title": "Nächster Bauabschnitt beim Ausbau der Jägertorstraße startet Mitte Juni",
+    "mentions": [
+      {
+        "person_id": "paul_georg_wandrey",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "ob-live-am-22-juni",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/ob-live-am-22-juni",
+    "date": "2026-06-10",
+    "title": "OB-Live am 22. Juni",
+    "mentions": [
+      {
+        "person_id": "hanno_benz",
+        "mention_count": 2,
+        "in_title": true,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "sirenenprobe-2",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/sirenenprobe-2",
+    "date": "2026-06-10",
+    "title": "Sirenenprobe",
+    "mentions": []
+  },
+  {
+    "slug": "beste-teilnehmerinnen-und-teilnehmer-des-73-europaeischen-wettbewerbs-erhalten-siegerurkunden",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/beste-teilnehmerinnen-und-teilnehmer-des-73-europaeischen-wettbewerbs-erhalten-siegerurkunden",
+    "date": "2026-06-11",
+    "title": "„Dein Europa: Recht, Respekt, Realität?!“",
+    "mentions": [
+      {
+        "person_id": "hanno_benz",
+        "mention_count": 2,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "dritte-vollversammlung-des-darmstaedter-jugendplenums",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/dritte-vollversammlung-des-darmstaedter-jugendplenums",
+    "date": "2026-06-11",
+    "title": "Dritte Vollversammlung des Darmstädter Jugendplenums",
+    "mentions": [
+      {
+        "person_id": "barbara_akdeniz",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "magistrat-beschliesst-neuen-qualifizierten-mietspiegel-der-wissenschaftsstadt-darmstadt",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/magistrat-beschliesst-neuen-qualifizierten-mietspiegel-der-wissenschaftsstadt-darmstadt",
+    "date": "2026-06-11",
+    "title": "Qualifizierter Mietspiegel 2026",
+    "mentions": [
+      {
+        "person_id": "barbara_akdeniz",
+        "mention_count": 4,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "sperrung-des-citytunnels",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/sperrung-des-citytunnels",
+    "date": "2026-06-11",
+    "title": "Sperrung des Citytunnels",
+    "mentions": []
+  },
+  {
+    "slug": "verkehrsversuch-in-der-eschollbruecker-strasse",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/verkehrsversuch-in-der-eschollbruecker-strasse",
+    "date": "2026-06-11",
+    "title": "Eschollbrücker Straße",
+    "mentions": [
+      {
+        "person_id": "paul_georg_wandrey",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "bronzene-verdienstplakette-der-wissenschaftsstadt-darmstadt-fuer-dr-michael-horn",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/bronzene-verdienstplakette-der-wissenschaftsstadt-darmstadt-fuer-dr-michael-horn",
+    "date": "2026-06-12",
+    "title": "Verdienste für die Stadt und das Gemeinwohl",
+    "mentions": [
+      {
+        "person_id": "hanno_benz",
         "mention_count": 2,
         "in_title": false,
         "quoted": true
@@ -20,10 +1174,906 @@
     ]
   },
   {
-    "slug": "spende-an-die-darmstaedter-jugendverkehrsschule",
-    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/spende-an-die-darmstaedter-jugendverkehrsschule",
-    "date": "2026-08-26",
-    "title": "Spende an die Darmstädter Jugendverkehrsschule",
+    "slug": "heag-und-stadt-laden-zum-tag-der-stadtwirtschaft",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/heag-und-stadt-laden-zum-tag-der-stadtwirtschaft",
+    "date": "2026-06-12",
+    "title": "HEAG und Stadt laden zum „Tag der Stadtwirtschaft“",
+    "mentions": [
+      {
+        "person_id": "hanno_benz",
+        "mention_count": 2,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "jahresbericht-2025-der-feuerwehr-darmstadt",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/jahresbericht-2025-der-feuerwehr-darmstadt",
+    "date": "2026-06-12",
+    "title": "Jahresbericht 2025 der Feuerwehr Darmstadt",
+    "mentions": [
+      {
+        "person_id": "hanno_benz",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      },
+      {
+        "person_id": "paul_georg_wandrey",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "strassenverkehr-5",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/strassenverkehr-5",
+    "date": "2026-06-12",
+    "title": "Straßenverkehr",
+    "mentions": [
+      {
+        "person_id": "paul_georg_wandrey",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "freizeitpark-oberwaldhaus",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/freizeitpark-oberwaldhaus",
+    "date": "2026-06-15",
+    "title": "Freizeitpark Oberwaldhaus",
+    "mentions": [
+      {
+        "person_id": "michael_kolmer",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "mehr-sicherheit-und-bessere-sichtverhaeltnisse-durch-neuordnung-des-strassenraumes-in-der-heinrich-fuhr-strasse-ab-22-juni",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/mehr-sicherheit-und-bessere-sichtverhaeltnisse-durch-neuordnung-des-strassenraumes-in-der-heinrich-fuhr-strasse-ab-22-juni",
+    "date": "2026-06-15",
+    "title": "Heinrich-Fuhr-Straße",
+    "mentions": [
+      {
+        "person_id": "paul_georg_wandrey",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "stadtnatur-entdecken",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/stadtnatur-entdecken",
+    "date": "2026-06-15",
+    "title": "Stadtnatur entdecken",
+    "mentions": []
+  },
+  {
+    "slug": "strassensanierung-16",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/strassensanierung-16",
+    "date": "2026-06-15",
+    "title": "Straßensanierung",
+    "mentions": []
+  },
+  {
+    "slug": "verkehrssperrungen-und-umleitungen",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/verkehrssperrungen-und-umleitungen",
+    "date": "2026-06-15",
+    "title": "Verkehrssperrungen und Umleitungen",
+    "mentions": []
+  },
+  {
+    "slug": "arheilger-muehlchen-10",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/arheilger-muehlchen-10",
+    "date": "2026-06-16",
+    "title": "Arheilger Mühlchen",
+    "mentions": []
+  },
+  {
+    "slug": "jugendzentrum-city",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/jugendzentrum-city",
+    "date": "2026-06-16",
+    "title": "Jugendzentrum City",
+    "mentions": [
+      {
+        "person_id": "hanno_benz",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      },
+      {
+        "person_id": "barbara_akdeniz",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      },
+      {
+        "person_id": "andre_schellenberg",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "promenadenkonzerte-im-juli-2026",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/promenadenkonzerte-im-juli-2026",
+    "date": "2026-06-16",
+    "title": "Promenadenkonzerte im Juli",
+    "mentions": []
+  },
+  {
+    "slug": "zukunftmobil-2",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/zukunftmobil-2",
+    "date": "2026-06-16",
+    "title": "ZukunftMobil",
+    "mentions": [
+      {
+        "person_id": "paul_georg_wandrey",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "aktive-ferien-on-tour-2026",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/aktive-ferien-on-tour-2026",
+    "date": "2026-06-17",
+    "title": "Aktive Ferien On Tour 2026",
+    "mentions": [
+      {
+        "person_id": "barbara_akdeniz",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "ausstellungseroeffnung-3",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/ausstellungseroeffnung-3",
+    "date": "2026-06-17",
+    "title": "Ausstellungseröffnung",
+    "mentions": [
+      {
+        "person_id": "hanno_benz",
+        "mention_count": 2,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "fortfuehrung-des-kostenlosen-beratungsangebots-modernisierungskonvoi",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/fortfuehrung-des-kostenlosen-beratungsangebots-modernisierungskonvoi",
+    "date": "2026-06-17",
+    "title": "Modernisierungskonvoi fährt weiter",
+    "mentions": [
+      {
+        "person_id": "michael_kolmer",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "freiwillige-feuerwehr-darmstadt",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/freiwillige-feuerwehr-darmstadt",
+    "date": "2026-06-17",
+    "title": "Feuerwehr Darmstadt",
+    "mentions": [
+      {
+        "person_id": "hanno_benz",
+        "mention_count": 3,
+        "in_title": false,
+        "quoted": true
+      },
+      {
+        "person_id": "paul_georg_wandrey",
+        "mention_count": 3,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "herstellung-der-verkehrs-und-gruenflaeche-im-bereich-huegel-und-schuetzenstrasse-durch-die-sparkasse-darmstadt-und-dieburg",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/herstellung-der-verkehrs-und-gruenflaeche-im-bereich-huegel-und-schuetzenstrasse-durch-die-sparkasse-darmstadt-und-dieburg",
+    "date": "2026-06-17",
+    "title": "Mehr Grün und bessere Wege an Hügel- und Schützenstraße",
+    "mentions": [
+      {
+        "person_id": "michael_kolmer",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      },
+      {
+        "person_id": "paul_georg_wandrey",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "umgestaltung-des-quartiersplatzes-lincoln",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/umgestaltung-des-quartiersplatzes-lincoln",
+    "date": "2026-06-17",
+    "title": "Mehr Grün und Schatten für den Quartiersplatz Lincoln-Siedlung",
+    "mentions": [
+      {
+        "person_id": "barbara_akdeniz",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      },
+      {
+        "person_id": "michael_kolmer",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      },
+      {
+        "person_id": "paul_georg_wandrey",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "hitzewarnungen-des-deutschen-wetterdienstes",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/hitzewarnungen-des-deutschen-wetterdienstes",
+    "date": "2026-06-18",
+    "title": "Hitzewarnungen des Deutschen Wetterdienstes",
+    "mentions": [
+      {
+        "person_id": "michael_kolmer",
+        "mention_count": 2,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "lese-aktion-buchdurst",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/lese-aktion-buchdurst",
+    "date": "2026-06-18",
+    "title": "Lese-Aktion „Buchdurst“",
+    "mentions": [
+      {
+        "person_id": "holger_kloetzner",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "neue-ergebnisse-zum-monitoringverfahren-cindy-s-veroeffentlicht",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/neue-ergebnisse-zum-monitoringverfahren-cindy-s-veroeffentlicht",
+    "date": "2026-06-18",
+    "title": "Abflugroute Cindy S",
+    "mentions": [
+      {
+        "person_id": "michael_kolmer",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "stadtbibliothek-wegen-softwareumstieg-vom-20-bis-27-juli-geschlossen",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/stadtbibliothek-wegen-softwareumstieg-vom-20-bis-27-juli-geschlossen",
+    "date": "2026-06-18",
+    "title": "Neues Bibliothekssystem",
+    "mentions": [
+      {
+        "person_id": "holger_kloetzner",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "stadtteil-eberstadt-11",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/stadtteil-eberstadt-11",
+    "date": "2026-06-18",
+    "title": "Stadtteil Eberstadt",
+    "mentions": [
+      {
+        "person_id": "barbara_akdeniz",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "wissenschaftsstadt-darmstadt-und-landkreis-darmstadt-dieburg-starten-gemeinsamen-wachstumsplan-2035",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/wissenschaftsstadt-darmstadt-und-landkreis-darmstadt-dieburg-starten-gemeinsamen-wachstumsplan-2035",
+    "date": "2026-06-19",
+    "title": "Gemeinsamer Wachstumsplan 2035",
+    "mentions": [
+      {
+        "person_id": "hanno_benz",
+        "mention_count": 4,
+        "in_title": true,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "zum-aktionstag-kommunalfinanzen-des-deutschen-staedtetages-am-22-juni",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/zum-aktionstag-kommunalfinanzen-des-deutschen-staedtetages-am-22-juni",
+    "date": "2026-06-19",
+    "title": "Aktionstag \"Kommunen am Limit\" am 22. Juni",
+    "mentions": [
+      {
+        "person_id": "hanno_benz",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "kommunen-am-limit",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/kommunen-am-limit",
+    "date": "2026-06-22",
+    "title": "„Kommunen am Limit“",
+    "mentions": [
+      {
+        "person_id": "hanno_benz",
+        "mention_count": 2,
+        "in_title": false,
+        "quoted": false
+      },
+      {
+        "person_id": "andre_schellenberg",
+        "mention_count": 2,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "ab-23-juni-geaenderte-oeffnungszeiten-der-stadtbibliothek-und-keine-buecherbusfahrt",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/ab-23-juni-geaenderte-oeffnungszeiten-der-stadtbibliothek-und-keine-buecherbusfahrt",
+    "date": "2026-06-23",
+    "title": "Stadtbibliothek",
+    "mentions": []
+  },
+  {
+    "slug": "drei-neue-hochbeete-fuer-staedtische-kita-kindervilla-dank-einer-spende-der-rotary-ev-darmstadt",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/drei-neue-hochbeete-fuer-staedtische-kita-kindervilla-dank-einer-spende-der-rotary-ev-darmstadt",
+    "date": "2026-06-23",
+    "title": "Drei neue Hochbeete für die KinderVilla",
+    "mentions": [
+      {
+        "person_id": "barbara_akdeniz",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "erfolgreicher-start-des-schul-und-stadtradelns-2026",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/erfolgreicher-start-des-schul-und-stadtradelns-2026",
+    "date": "2026-06-23",
+    "title": "Schul- und Stadtradeln 2026",
+    "mentions": [
+      {
+        "person_id": "michael_kolmer",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "absage-des-darmstaedter-sport-spielfests-am-28-juni-aufgrund-der-hochsommerlichen-temperaturen",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/absage-des-darmstaedter-sport-spielfests-am-28-juni-aufgrund-der-hochsommerlichen-temperaturen",
+    "date": "2026-06-24",
+    "title": "Wegen Hitze abgesagt",
+    "mentions": []
+  },
+  {
+    "slug": "darmstadt-fuehrt-ganztaegig-tempo-30-in-der-heinrichstrasse-ein",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/darmstadt-fuehrt-ganztaegig-tempo-30-in-der-heinrichstrasse-ein",
+    "date": "2026-06-24",
+    "title": "Tempo 30 in der Heinrichstraße",
+    "mentions": [
+      {
+        "person_id": "michael_kolmer",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      },
+      {
+        "person_id": "paul_georg_wandrey",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "pallaswiesen-mornewegviertel-1",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/pallaswiesen-mornewegviertel-1",
+    "date": "2026-06-24",
+    "title": "Pallaswiesen-/Mornewegviertel",
+    "mentions": [
+      {
+        "person_id": "barbara_akdeniz",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      },
+      {
+        "person_id": "michael_kolmer",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "rueckkehr-der-christoph-graupner-schule-an-den-sanierten-standort-in-der-vogelsbergstrasse",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/rueckkehr-der-christoph-graupner-schule-an-den-sanierten-standort-in-der-vogelsbergstrasse",
+    "date": "2026-06-24",
+    "title": "Christoph-Graupner-Schule",
+    "mentions": [
+      {
+        "person_id": "holger_kloetzner",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      },
+      {
+        "person_id": "paul_georg_wandrey",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "sperrung-der-graefenhaeuser-strasse-am-tacke-knoten",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/sperrung-der-graefenhaeuser-strasse-am-tacke-knoten",
+    "date": "2026-06-24",
+    "title": "Sperrung der Gräfenhäuser Straße am Tacke-Knoten",
+    "mentions": []
+  },
+  {
+    "slug": "stille-gedenkfeier-zum-175-geburtstag-des-schriftstellers-gottfried-schwab",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/stille-gedenkfeier-zum-175-geburtstag-des-schriftstellers-gottfried-schwab",
+    "date": "2026-06-24",
+    "title": "175. Geburtstag des Schriftstellers Gottfried Schwab",
+    "mentions": []
+  },
+  {
+    "slug": "zoo-vivarium-76",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/zoo-vivarium-76",
+    "date": "2026-06-24",
+    "title": "Zoo Vivarium",
+    "mentions": []
+  },
+  {
+    "slug": "aufzeichnung-der-veranstaltung-zukunftssichere-waerme-fuer-das-paulusviertel-online-abrufbar",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/aufzeichnung-der-veranstaltung-zukunftssichere-waerme-fuer-das-paulusviertel-online-abrufbar",
+    "date": "2026-06-25",
+    "title": "Aufzeichnung der Veranstaltung „Zukunftssichere Wärme für das Paulusviertel“ online abrufbar",
+    "mentions": [
+      {
+        "person_id": "michael_kolmer",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "blaualgen-bis-auf-weiteres-kein-schwimmen-im-woog-moeglich",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/blaualgen-bis-auf-weiteres-kein-schwimmen-im-woog-moeglich",
+    "date": "2026-06-25",
+    "title": "Blaualgen: Bis auf Weiteres kein Schwimmen im Woog möglich",
+    "mentions": [
+      {
+        "person_id": "hanno_benz",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "einschraenkung-der-wasserentnahme-aus-oberflaechengewaesser",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/einschraenkung-der-wasserentnahme-aus-oberflaechengewaesser",
+    "date": "2026-06-25",
+    "title": "Einschränkung der Wasserentnahme aus Oberflächengewässer",
+    "mentions": [
+      {
+        "person_id": "michael_kolmer",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "ermaessigter-eintritt-im-nordbad-fuer-woog-saisonkarteninhaber",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/ermaessigter-eintritt-im-nordbad-fuer-woog-saisonkarteninhaber",
+    "date": "2026-06-25",
+    "title": "Woog",
+    "mentions": [
+      {
+        "person_id": "hanno_benz",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "heinerfest-seniorenwanderung-am-3-juli",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/heinerfest-seniorenwanderung-am-3-juli",
+    "date": "2026-06-25",
+    "title": "Heinerfest-Seniorenwanderung am 3. Juli",
+    "mentions": [
+      {
+        "person_id": "barbara_akdeniz",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "hitze-und-trockenheit",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/hitze-und-trockenheit",
+    "date": "2026-06-25",
+    "title": "Hitze und Trockenheit",
+    "mentions": [
+      {
+        "person_id": "michael_kolmer",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "zoo-vivarium-77",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/zoo-vivarium-77",
+    "date": "2026-06-25",
+    "title": "Sommerferienprogramm Vivarium",
+    "mentions": []
+  },
+  {
+    "slug": "halbzeitbilanz",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/halbzeitbilanz",
+    "date": "2026-06-26",
+    "title": "Halbzeitbilanz des Oberbürgermeisters Hanno Benz",
+    "mentions": [
+      {
+        "person_id": "hanno_benz",
+        "mention_count": 4,
+        "in_title": true,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "promenadenkonzert-am-28-juni-entfaellt",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/promenadenkonzert-am-28-juni-entfaellt",
+    "date": "2026-06-26",
+    "title": "Promenadenkonzert am 28. Juni entfällt",
+    "mentions": []
+  },
+  {
+    "slug": "woog",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/woog",
+    "date": "2026-06-26",
+    "title": "Großer Woog wieder geöffnet",
+    "mentions": []
+  },
+  {
+    "slug": "carsharing-angebot",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/carsharing-angebot",
+    "date": "2026-06-30",
+    "title": "Carsharing-Angebot",
+    "mentions": [
+      {
+        "person_id": "paul_georg_wandrey",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "jugendkulturarbeit",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/jugendkulturarbeit",
+    "date": "2026-06-30",
+    "title": "Jugendkulturarbeit",
+    "mentions": [
+      {
+        "person_id": "barbara_akdeniz",
+        "mention_count": 2,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "strassenbauarbeiten-in-der-vogelsbergstrasse-ab-13-juli",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/strassenbauarbeiten-in-der-vogelsbergstrasse-ab-13-juli",
+    "date": "2026-06-30",
+    "title": "Straßenbauarbeiten in der Vogelsbergstraße ab 13. Juli",
+    "mentions": []
+  },
+  {
+    "slug": "abflugroute-cindy-s-2",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/abflugroute-cindy-s-2",
+    "date": "2026-07-02",
+    "title": "Abflugroute Cindy S",
+    "mentions": [
+      {
+        "person_id": "hanno_benz",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      },
+      {
+        "person_id": "michael_kolmer",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "e-mail-system-der-stadtverwaltung-wieder-erreichbar",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/e-mail-system-der-stadtverwaltung-wieder-erreichbar",
+    "date": "2026-07-02",
+    "title": "E-Mail-System der Stadtverwaltung wieder erreichbar",
+    "mentions": [
+      {
+        "person_id": "hanno_benz",
+        "mention_count": 4,
+        "in_title": true,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "geaenderte-oeffnungszeiten-der-stadtbibliothek-in-den-sommerferien",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/geaenderte-oeffnungszeiten-der-stadtbibliothek-in-den-sommerferien",
+    "date": "2026-07-02",
+    "title": "Öffnungszeiten der Stadtbibliothek in den Sommerferien",
+    "mentions": []
+  },
+  {
+    "slug": "heinerfest-montag-1",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/heinerfest-montag-1",
+    "date": "2026-07-02",
+    "title": "Heinerfest-Montag",
+    "mentions": []
+  },
+  {
+    "slug": "jahresbericht-2025-der-servicestelle-soziales-und-beratung",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/jahresbericht-2025-der-servicestelle-soziales-und-beratung",
+    "date": "2026-07-02",
+    "title": "Servicestelle Soziales und Beratung",
+    "mentions": [
+      {
+        "person_id": "barbara_akdeniz",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "strassenbausanierungsprogramm-1",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/strassenbausanierungsprogramm-1",
+    "date": "2026-07-02",
+    "title": "Straßenbausanierung",
+    "mentions": []
+  },
+  {
+    "slug": "igel3-projekt",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/igel3-projekt",
+    "date": "2026-07-03",
+    "title": "IGEL3-Projekt",
+    "mentions": []
+  },
+  {
+    "slug": "internationale-jugendbegegnung-im-buergerpark",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/internationale-jugendbegegnung-im-buergerpark",
+    "date": "2026-07-03",
+    "title": "Internationale Jugendbegegnung im Bürgerpark",
+    "mentions": [
+      {
+        "person_id": "hanno_benz",
+        "mention_count": 2,
+        "in_title": true,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "mayors-for-peace-8",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/mayors-for-peace-8",
+    "date": "2026-07-03",
+    "title": "Mayors for Peace",
+    "mentions": [
+      {
+        "person_id": "hanno_benz",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "waermeversorgung",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/waermeversorgung",
+    "date": "2026-07-03",
+    "title": "Kommunale Wärmeplanung",
+    "mentions": [
+      {
+        "person_id": "hanno_benz",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      },
+      {
+        "person_id": "michael_kolmer",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "neue-inklusive-schwimmkurse-fuer-kinder-mit-behinderung-ab-mitte-august",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/neue-inklusive-schwimmkurse-fuer-kinder-mit-behinderung-ab-mitte-august",
+    "date": "2026-07-07",
+    "title": "Inklusive Schwimmkurse für Kinder mit Behinderung ab Mitte August",
+    "mentions": [
+      {
+        "person_id": "hanno_benz",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "foerderung-fuer-biwaq-projekt-nachhaltig-leben-und-arbeiten-verlaengert",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/foerderung-fuer-biwaq-projekt-nachhaltig-leben-und-arbeiten-verlaengert",
+    "date": "2026-07-08",
+    "title": "BIWAQ-Projekt „Nachhaltig Leben und Arbeiten“ wird verlängert",
+    "mentions": [
+      {
+        "person_id": "barbara_akdeniz",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "bezirksverwaltung-und-meldestelle-eberstadt-vom-20-bis-31-juli-geschlossen",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/bezirksverwaltung-und-meldestelle-eberstadt-vom-20-bis-31-juli-geschlossen",
+    "date": "2026-07-09",
+    "title": "Bezirksverwaltung und Meldestelle Eberstadt vom 20. bis 31. Juli geschlossen",
+    "mentions": []
+  },
+  {
+    "slug": "georg-buechner-preis-2026",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/georg-buechner-preis-2026",
+    "date": "2026-07-09",
+    "title": "Georg-Büchner-Preis 2026",
+    "mentions": []
+  },
+  {
+    "slug": "neubau-der-rheinstrassenbruecke-3",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/neubau-der-rheinstrassenbruecke-3",
+    "date": "2026-07-09",
+    "title": "Neubau der Rheinstraßenbrücke",
+    "mentions": [
+      {
+        "person_id": "hanno_benz",
+        "mention_count": 3,
+        "in_title": false,
+        "quoted": true
+      },
+      {
+        "person_id": "paul_georg_wandrey",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "parkplatz-am-marienplatz-ab-mitte-juli-nicht-mehr-nutzbar",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/parkplatz-am-marienplatz-ab-mitte-juli-nicht-mehr-nutzbar",
+    "date": "2026-07-09",
+    "title": "Parkplatz am Marienplatz ab Mitte Juli nicht mehr nutzbar",
+    "mentions": []
+  },
+  {
+    "slug": "gedenken-an-die-widerstandskaempferinnen-und-kaempfer-gegen-die-ns-diktatur",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/gedenken-an-die-widerstandskaempferinnen-und-kaempfer-gegen-die-ns-diktatur",
+    "date": "2026-07-10",
+    "title": "Gedenken am 20. Juli",
+    "mentions": [
+      {
+        "person_id": "hanno_benz",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "neuer-fussgaengerueberweg-an-der-edith-stein-schule",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/neuer-fussgaengerueberweg-an-der-edith-stein-schule",
+    "date": "2026-07-10",
+    "title": "Neuer Fußgängerüberweg an der Edith-Stein-Schule",
+    "mentions": [
+      {
+        "person_id": "paul_georg_wandrey",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "promenadenkonzerte-im-august-2026",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/promenadenkonzerte-im-august-2026",
+    "date": "2026-07-10",
+    "title": "Promenadenkonzerte im August 2026",
+    "mentions": []
+  },
+  {
+    "slug": "tag-der-schopfmakaken-am-18-juli-im-zoo-vivarium",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/tag-der-schopfmakaken-am-18-juli-im-zoo-vivarium",
+    "date": "2026-07-10",
+    "title": "Tag der Schopfmakaken am 18. Juli im Zoo Vivarium",
+    "mentions": [
+      {
+        "person_id": "andre_schellenberg",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "wissenschaftsstadt-darmstadt-ordnet-steuerung-zentraler-it-vorhaben-neu",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/wissenschaftsstadt-darmstadt-ordnet-steuerung-zentraler-it-vorhaben-neu",
+    "date": "2026-07-10",
+    "title": "Wissenschaftsstadt Darmstadt ordnet Steuerung zentraler IT-Vorhaben neu",
     "mentions": [
       {
         "person_id": "hanno_benz",
@@ -32,9 +2082,1132 @@
         "quoted": true
       },
       {
+        "person_id": "holger_kloetzner",
+        "mention_count": 4,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "tourist-und-stadtinformation-darmstadt-shop-im-rathausfoyer-erhaelt-i-marke",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/tourist-und-stadtinformation-darmstadt-shop-im-rathausfoyer-erhaelt-i-marke",
+    "date": "2026-07-13",
+    "title": "Tourist- und Stadtinformation Darmstadt Shop im Rathausfoyer erhält i-Marke",
+    "mentions": [
+      {
+        "person_id": "hanno_benz",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "aktueller-hitzesommer-sorgt-weiter-fuer-erhoehte-waldbrandgefahr-in-der-region",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/aktueller-hitzesommer-sorgt-weiter-fuer-erhoehte-waldbrandgefahr-in-der-region",
+    "date": "2026-07-14",
+    "title": "Aktueller Hitzesommer sorgt weiter für erhöhte Waldbrandgefahr in der Region",
+    "mentions": []
+  },
+  {
+    "slug": "offener-tanzworkshop-im-rahmen-des-projekts-rauschzeit-am-17-juli-auf-dem-luisenplatz",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/offener-tanzworkshop-im-rahmen-des-projekts-rauschzeit-am-17-juli-auf-dem-luisenplatz",
+    "date": "2026-07-14",
+    "title": "Offener Tanzworkshop am 17. Juli auf dem Luisenplatz",
+    "mentions": [
+      {
+        "person_id": "barbara_akdeniz",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "starke-frauen-starke-jobs",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/starke-frauen-starke-jobs",
+    "date": "2026-07-14",
+    "title": "„Starke Frauen. Starke Jobs“",
+    "mentions": [
+      {
+        "person_id": "andre_schellenberg",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "wissenschaftsstadt-darmstadt-und-juedische-gemeinde-darmstadt-eroeffnen-juedische-kulturwochen-2026-mit-einer-podiumsdiskussion-zwischen-michel-friedman-und-paul-ronzheimer-am-1-september",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/wissenschaftsstadt-darmstadt-und-juedische-gemeinde-darmstadt-eroeffnen-juedische-kulturwochen-2026-mit-einer-podiumsdiskussion-zwischen-michel-friedman-und-paul-ronzheimer-am-1-september",
+    "date": "2026-07-15",
+    "title": "Jüdische Kulturwochen 2026",
+    "mentions": [
+      {
+        "person_id": "hanno_benz",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "geaenderte-verkehrsfuehrung-in-der-strasse-auf-der-marienhoehe",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/geaenderte-verkehrsfuehrung-in-der-strasse-auf-der-marienhoehe",
+    "date": "2026-07-16",
+    "title": "Geänderte Verkehrsführung in der Straße „Auf der Marienhöhe“",
+    "mentions": []
+  },
+  {
+    "slug": "naturdenkmal-strohauer-teich",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/naturdenkmal-strohauer-teich",
+    "date": "2026-07-16",
+    "title": "Naturdenkmal Strohauer Teich",
+    "mentions": []
+  },
+  {
+    "slug": "wissenschaftsstadt-darmstadt-ueberlaesst-der-deutschen-akademie-fuer-sprache-und-dichtung-das-grosse-haus-glueckert-auf-der-mathildenhoehe",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/wissenschaftsstadt-darmstadt-ueberlaesst-der-deutschen-akademie-fuer-sprache-und-dichtung-das-grosse-haus-glueckert-auf-der-mathildenhoehe",
+    "date": "2026-07-17",
+    "title": "Vertragsunterzeichnung",
+    "mentions": [
+      {
+        "person_id": "hanno_benz",
+        "mention_count": 2,
+        "in_title": false,
+        "quoted": false
+      },
+      {
+        "person_id": "andre_schellenberg",
+        "mention_count": 2,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "14-auflage-der-freizeitkarte-darmstadt-dieburg-ab-sofort-erhaeltlich",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/14-auflage-der-freizeitkarte-darmstadt-dieburg-ab-sofort-erhaeltlich",
+    "date": "2026-07-22",
+    "title": "Freizeitkarte Darmstadt/Dieburg",
+    "mentions": []
+  },
+  {
+    "slug": "entsiegelungswettbewerb-abpflastern",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/entsiegelungswettbewerb-abpflastern",
+    "date": "2026-07-24",
+    "title": "Entsiegelungswettbewerb „abpflastern“",
+    "mentions": [
+      {
+        "person_id": "michael_kolmer",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "solidaritaet-mit-berlin",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/solidaritaet-mit-berlin",
+    "date": "2026-07-26",
+    "title": "Solidarität mit Berlin",
+    "mentions": [
+      {
+        "person_id": "hanno_benz",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "15-jahre-sozialdezernentin-5-jahre-buergermeisterin-barbara-akdeniz-zieht-bilanz",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/15-jahre-sozialdezernentin-5-jahre-buergermeisterin-barbara-akdeniz-zieht-bilanz",
+    "date": "2026-07-28",
+    "title": "15 Jahre Sozialdezernentin – 5 Jahre Bürgermeisterin",
+    "mentions": [
+      {
+        "person_id": "barbara_akdeniz",
+        "mention_count": 5,
+        "in_title": true,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "15-jahre-stadtkaemmerer-andre-schellenberg",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/15-jahre-stadtkaemmerer-andre-schellenberg",
+    "date": "2026-07-28",
+    "title": "15 Jahre Stadtkämmerer",
+    "mentions": [
+      {
+        "person_id": "hanno_benz",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      },
+      {
+        "person_id": "andre_schellenberg",
+        "mention_count": 3,
+        "in_title": true,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "team-darmstadt-startet-bei-den-international-childrens-games-in-taiwan",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/team-darmstadt-startet-bei-den-international-childrens-games-in-taiwan",
+    "date": "2026-07-28",
+    "title": "International Children‘s Games in Taiwan",
+    "mentions": [
+      {
+        "person_id": "hanno_benz",
+        "mention_count": 3,
+        "in_title": false,
+        "quoted": true
+      },
+      {
+        "person_id": "barbara_akdeniz",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "prof-dr-christian-koch-uebernimmt-leitung-der-klinik-fuer-anaesthesiologie-und-operative-intensivmedizin",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/prof-dr-christian-koch-uebernimmt-leitung-der-klinik-fuer-anaesthesiologie-und-operative-intensivmedizin",
+    "date": "2026-07-29",
+    "title": "Prof. Dr. Christian Koch übernimmt Leitung der Klinik für Anästhesiologie und operative Intensivmedizin",
+    "mentions": []
+  },
+  {
+    "slug": "spatenstich-fuer-die-neugestaltung-der-altstadtanlage-baubeginn-im-august-2026",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/spatenstich-fuer-die-neugestaltung-der-altstadtanlage-baubeginn-im-august-2026",
+    "date": "2026-07-29",
+    "title": "Spatenstich für die Neugestaltung der Altstadtanlage",
+    "mentions": [
+      {
+        "person_id": "michael_kolmer",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      },
+      {
+        "person_id": "paul_georg_wandrey",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "gemeinsam-fuer-den-erhalt-unserer-stadtnatur",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/gemeinsam-fuer-den-erhalt-unserer-stadtnatur",
+    "date": "2026-07-31",
+    "title": "Gemeinsam für den Erhalt der Stadtnatur",
+    "mentions": [
+      {
+        "person_id": "michael_kolmer",
+        "mention_count": 2,
+        "in_title": true,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "kirchweih-festumzug-in-eberstadt-am-9-august",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/kirchweih-festumzug-in-eberstadt-am-9-august",
+    "date": "2026-07-31",
+    "title": "Kirchweih-Festumzug in Eberstadt am 9. August",
+    "mentions": []
+  },
+  {
+    "slug": "grundwasserentnahme-auf-ehemaligem-gaswerksgelaende-in-der-frankfurter-strasse",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/grundwasserentnahme-auf-ehemaligem-gaswerksgelaende-in-der-frankfurter-strasse",
+    "date": "2026-08-03",
+    "title": "Grundwasserentnahme auf ehemaligem Gaswerksgelände in der Frankfurter Straße",
+    "mentions": []
+  },
+  {
+    "slug": "jaegertorstrasse",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/jaegertorstrasse",
+    "date": "2026-08-03",
+    "title": "Jägertorstraße",
+    "mentions": [
+      {
+        "person_id": "paul_georg_wandrey",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "modernisierung-der-ampelanlage-an-der-kreuzung-kasino-und-bismarckstrasse-ab-6-august",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/modernisierung-der-ampelanlage-an-der-kreuzung-kasino-und-bismarckstrasse-ab-6-august",
+    "date": "2026-08-04",
+    "title": "Modernisierung der Ampelanlage an der Kreuzung Kasino- und Bismarckstraße ab 6. August",
+    "mentions": [
+      {
         "person_id": "paul_georg_wandrey",
         "mention_count": 2,
         "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "jugendehrung-2026",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/jugendehrung-2026",
+    "date": "2026-08-05",
+    "title": "Jugendehrung 2026",
+    "mentions": [
+      {
+        "person_id": "barbara_akdeniz",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "markierungsarbeiten-an-radschutzstreifen-in-der-bismarckstrasse-ab-10-august",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/markierungsarbeiten-an-radschutzstreifen-in-der-bismarckstrasse-ab-10-august",
+    "date": "2026-08-05",
+    "title": "Radschutzstreifen in der Bismarckstraße",
+    "mentions": [
+      {
+        "person_id": "paul_georg_wandrey",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "schattenplatz",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/schattenplatz",
+    "date": "2026-08-05",
+    "title": "Schattenplatz",
+    "mentions": [
+      {
+        "person_id": "michael_kolmer",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "sehr-hohe-waldbrandgefahr",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/sehr-hohe-waldbrandgefahr",
+    "date": "2026-08-05",
+    "title": "Sehr hohe Waldbrandgefahr",
+    "mentions": [
+      {
+        "person_id": "michael_kolmer",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "stadtteil-wixhausen-8",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/stadtteil-wixhausen-8",
+    "date": "2026-08-05",
+    "title": "Stadtteil Wixhausen",
+    "mentions": []
+  },
+  {
+    "slug": "wildtiere-in-der-stadt",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/wildtiere-in-der-stadt",
+    "date": "2026-08-05",
+    "title": "Wildtiere in der Stadt",
+    "mentions": [
+      {
+        "person_id": "michael_kolmer",
+        "mention_count": 2,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "linie-2-faehrt-ab-13-dezember-wieder-direkt-zwischen-hauptbahnhof-und-kranichstein",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/linie-2-faehrt-ab-13-dezember-wieder-direkt-zwischen-hauptbahnhof-und-kranichstein",
+    "date": "2026-08-06",
+    "title": "Linie 2",
+    "mentions": [
+      {
+        "person_id": "paul_georg_wandrey",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "stadtarchiv",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/stadtarchiv",
+    "date": "2026-08-06",
+    "title": "Stadtarchiv",
+    "mentions": []
+  },
+  {
+    "slug": "zoo-vivarium-78",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/zoo-vivarium-78",
+    "date": "2026-08-06",
+    "title": "Zoo Vivarium",
+    "mentions": []
+  },
+  {
+    "slug": "175-geburtstag-1",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/175-geburtstag-1",
+    "date": "2026-08-07",
+    "title": "175. Geburtstag",
+    "mentions": []
+  },
+  {
+    "slug": "arheilger-aktive-ferien-on-tour-2026",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/arheilger-aktive-ferien-on-tour-2026",
+    "date": "2026-08-07",
+    "title": "Arheilger Aktive Ferien on Tour 2026",
+    "mentions": [
+      {
+        "person_id": "barbara_akdeniz",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "darmstaedter-promenadenkonzerte",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/darmstaedter-promenadenkonzerte",
+    "date": "2026-08-07",
+    "title": "Darmstädter Promenadenkonzerte",
+    "mentions": []
+  },
+  {
+    "slug": "erfolgreicher-abschluss-des-schul-und-stadtradelns-2026",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/erfolgreicher-abschluss-des-schul-und-stadtradelns-2026",
+    "date": "2026-08-07",
+    "title": "Erfolgreicher Abschluss des Schul- und Stadtradelns",
+    "mentions": [
+      {
+        "person_id": "michael_kolmer",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      },
+      {
+        "person_id": "holger_kloetzner",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      },
+      {
+        "person_id": "paul_georg_wandrey",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "kunst-ausdruck-und-verantwortung-im-oeffentlichen-raum",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/kunst-ausdruck-und-verantwortung-im-oeffentlichen-raum",
+    "date": "2026-08-07",
+    "title": "„Kunst, Ausdruck und Verantwortung im öffentlichen Raum“",
+    "mentions": [
+      {
+        "person_id": "barbara_akdeniz",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "notfalluebung-am-und-im-kunstdepot-darmstadt-am-12-august",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/notfalluebung-am-und-im-kunstdepot-darmstadt-am-12-august",
+    "date": "2026-08-07",
+    "title": "Notfallübung am und im Kunstdepot Darmstadt am 12. August",
+    "mentions": []
+  },
+  {
+    "slug": "programm-fuer-seniorinnen-und-senioren-im-september-2026",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/programm-fuer-seniorinnen-und-senioren-im-september-2026",
+    "date": "2026-08-07",
+    "title": "Programm für Seniorinnen und Senioren im September",
+    "mentions": []
+  },
+  {
+    "slug": "ausstellung-hinschauen-gemeinsam-gegen-patriarchale-gewalt",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/ausstellung-hinschauen-gemeinsam-gegen-patriarchale-gewalt",
+    "date": "2026-08-10",
+    "title": "Ausstellung „#Hinschauen: Gemeinsam gegen patriarchale Gewalt“",
+    "mentions": [
+      {
+        "person_id": "barbara_akdeniz",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "eberstadt-an-einem-tisch",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/eberstadt-an-einem-tisch",
+    "date": "2026-08-10",
+    "title": "„Eberstadt an einem Tisch“",
+    "mentions": [
+      {
+        "person_id": "hanno_benz",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "erfolgreicher-start-fuer-das-muehltalbad",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/erfolgreicher-start-fuer-das-muehltalbad",
+    "date": "2026-08-10",
+    "title": "Erfolgreicher Start für das Mühltalbad",
+    "mentions": [
+      {
+        "person_id": "hanno_benz",
+        "mention_count": 2,
+        "in_title": true,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "radweg-zwischen-darmstadt-und-rossdorf-kurz-vor-der-fertigstellung",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/radweg-zwischen-darmstadt-und-rossdorf-kurz-vor-der-fertigstellung",
+    "date": "2026-08-10",
+    "title": "Radweg zwischen Darmstadt und Roßdorf kurz vor der Fertigstellung",
+    "mentions": [
+      {
+        "person_id": "paul_georg_wandrey",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "wissen-fuer-alle",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/wissen-fuer-alle",
+    "date": "2026-08-11",
+    "title": "„Wissen für alle“",
+    "mentions": [
+      {
+        "person_id": "holger_kloetzner",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "buergerpark",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/buergerpark",
+    "date": "2026-08-12",
+    "title": "Bürgerpark",
+    "mentions": [
+      {
+        "person_id": "michael_kolmer",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "literaturhaus-11",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/literaturhaus-11",
+    "date": "2026-08-12",
+    "title": "Literaturhaus",
+    "mentions": []
+  },
+  {
+    "slug": "schutzmassnahmen-fuer-die-synagoge",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/schutzmassnahmen-fuer-die-synagoge",
+    "date": "2026-08-12",
+    "title": "Schutzmaßnahmen für die Synagoge",
+    "mentions": [
+      {
+        "person_id": "hanno_benz",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      },
+      {
+        "person_id": "paul_georg_wandrey",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "stadtbibliothek-12",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/stadtbibliothek-12",
+    "date": "2026-08-12",
+    "title": "Zugang zur Stadtbibliothek",
+    "mentions": []
+  },
+  {
+    "slug": "wanderausstellung-facettenreiche-insekten-vielfalt-gefaehrdung-schutz",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/wanderausstellung-facettenreiche-insekten-vielfalt-gefaehrdung-schutz",
+    "date": "2026-08-12",
+    "title": "Wanderausstellung „Facettenreiche Insekten – Vielfalt, Gefährdung, Schutz“",
+    "mentions": [
+      {
+        "person_id": "michael_kolmer",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "attraktives-cityprogramm-und-verkaufsoffener-sonntag-zum-darmstaedter-weinfest-vom-3-bis-6-september",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/attraktives-cityprogramm-und-verkaufsoffener-sonntag-zum-darmstaedter-weinfest-vom-3-bis-6-september",
+    "date": "2026-08-13",
+    "title": "Darmstädter Weinfest vom 3. bis 6. September",
+    "mentions": []
+  },
+  {
+    "slug": "christopher-street-day-2026",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/christopher-street-day-2026",
+    "date": "2026-08-13",
+    "title": "Christopher Street Day 2026",
+    "mentions": [
+      {
+        "person_id": "hanno_benz",
+        "mention_count": 3,
+        "in_title": false,
+        "quoted": true
+      },
+      {
+        "person_id": "paul_georg_wandrey",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "familieninfotag-am-22-august-im-zoo-vivarium",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/familieninfotag-am-22-august-im-zoo-vivarium",
+    "date": "2026-08-13",
+    "title": "Familieninfotag am 22. August im Zoo Vivarium",
+    "mentions": [
+      {
+        "person_id": "barbara_akdeniz",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      },
+      {
+        "person_id": "andre_schellenberg",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "ludwigshoehhalle-eroeffnet",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/ludwigshoehhalle-eroeffnet",
+    "date": "2026-08-13",
+    "title": "Ludwigshöhhalle eröffnet",
+    "mentions": [
+      {
+        "person_id": "hanno_benz",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "pallaswiesen-mornewegviertel-2",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/pallaswiesen-mornewegviertel-2",
+    "date": "2026-08-13",
+    "title": "Pallaswiesen-/Mornewegviertel",
+    "mentions": [
+      {
+        "person_id": "barbara_akdeniz",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "stadtbibliothek-passt-wegen-der-hitze-oeffnungszeiten-an",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/stadtbibliothek-passt-wegen-der-hitze-oeffnungszeiten-an",
+    "date": "2026-08-13",
+    "title": "Stadtbibliothek passt wegen der Hitze Öffnungszeiten an",
+    "mentions": []
+  },
+  {
+    "slug": "stadtpolizei-der-wissenschaftsstadt-darmstadt-setzt-auf-fahrradstreifen",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/stadtpolizei-der-wissenschaftsstadt-darmstadt-setzt-auf-fahrradstreifen",
+    "date": "2026-08-13",
+    "title": "Stadtpolizei der Wissenschaftsstadt Darmstadt setzt auf Fahrradstreifen",
+    "mentions": [
+      {
+        "person_id": "paul_georg_wandrey",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "und-was-willst-du-3",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/und-was-willst-du-3",
+    "date": "2026-08-13",
+    "title": "„Und was willst Du?“",
+    "mentions": [
+      {
+        "person_id": "barbara_akdeniz",
+        "mention_count": 3,
+        "in_title": true,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "girls-in-action",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/girls-in-action",
+    "date": "2026-08-14",
+    "title": "„Girls* in Action“",
+    "mentions": [
+      {
+        "person_id": "barbara_akdeniz",
+        "mention_count": 2,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "internationalen-jugendorchester",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/internationalen-jugendorchester",
+    "date": "2026-08-14",
+    "title": "Internationales Jugendorchester",
+    "mentions": []
+  },
+  {
+    "slug": "stadtteil-arheilgen-2",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/stadtteil-arheilgen-2",
+    "date": "2026-08-14",
+    "title": "Stadtteil Arheilgen",
+    "mentions": []
+  },
+  {
+    "slug": "wissenschaftsstadt-darmstadt-richtet-welterbe-vermittlung-auf-der-mathildenhoehe-neu-aus",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/wissenschaftsstadt-darmstadt-richtet-welterbe-vermittlung-auf-der-mathildenhoehe-neu-aus",
+    "date": "2026-08-17",
+    "title": "Wissenschaftsstadt Darmstadt richtet Welterbe-Vermittlung auf der Mathildenhöhe neu aus",
+    "mentions": [
+      {
+        "person_id": "hanno_benz",
+        "mention_count": 4,
+        "in_title": false,
+        "quoted": false
+      },
+      {
+        "person_id": "paul_georg_wandrey",
+        "mention_count": 3,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "kuehlere-schulen-und-kitas",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/kuehlere-schulen-und-kitas",
+    "date": "2026-08-18",
+    "title": "Kühlere Schulen und Kitas",
+    "mentions": [
+      {
+        "person_id": "barbara_akdeniz",
+        "mention_count": 3,
+        "in_title": true,
+        "quoted": false
+      },
+      {
+        "person_id": "andre_schellenberg",
+        "mention_count": 3,
+        "in_title": true,
+        "quoted": false
+      },
+      {
+        "person_id": "holger_kloetzner",
+        "mention_count": 4,
+        "in_title": true,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "strassenbausanierung-1",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/strassenbausanierung-1",
+    "date": "2026-08-18",
+    "title": "Magdalenenstraße wird saniert",
+    "mentions": [
+      {
+        "person_id": "paul_georg_wandrey",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "tag-des-offenen-denkmal",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/tag-des-offenen-denkmal",
+    "date": "2026-08-18",
+    "title": "Tag des offenen Denkmals",
+    "mentions": []
+  },
+  {
+    "slug": "zukunft-der-waldkolonie",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/zukunft-der-waldkolonie",
+    "date": "2026-08-18",
+    "title": "Zukunft der Waldkolonie",
+    "mentions": [
+      {
+        "person_id": "barbara_akdeniz",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      },
+      {
+        "person_id": "paul_georg_wandrey",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "gemeinsame-kraftanstrengung-fuer-darmstadts-stadtbaeume",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/gemeinsame-kraftanstrengung-fuer-darmstadts-stadtbaeume",
+    "date": "2026-08-19",
+    "title": "Gemeinsame Kraftanstrengung für Darmstadts Stadtbäume",
+    "mentions": [
+      {
+        "person_id": "michael_kolmer",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "optimierung-des-busliniennetzes-fuer-darmstadt-ab-13-dezember-2026",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/optimierung-des-busliniennetzes-fuer-darmstadt-ab-13-dezember-2026",
+    "date": "2026-08-19",
+    "title": "Optimierung des Busliniennetzes für Darmstadt ab 13. Dezember 2026",
+    "mentions": [
+      {
+        "person_id": "paul_georg_wandrey",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "strassenverkehr-6",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/strassenverkehr-6",
+    "date": "2026-08-19",
+    "title": "Straßensperrung in der Schlossgartenstraße",
+    "mentions": []
+  },
+  {
+    "slug": "wasser-im-ruthsenbach-frei-stroemen-lassen",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/wasser-im-ruthsenbach-frei-stroemen-lassen",
+    "date": "2026-08-19",
+    "title": "Wasser im Ruthsenbach frei strömen lassen",
+    "mentions": [
+      {
+        "person_id": "michael_kolmer",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "airfield-griesheim",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/airfield-griesheim",
+    "date": "2026-08-20",
+    "title": "Airfield Griesheim",
+    "mentions": [
+      {
+        "person_id": "paul_georg_wandrey",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "arheilger-muehlchen-11",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/arheilger-muehlchen-11",
+    "date": "2026-08-20",
+    "title": "Arheilger Mühlchen: Baden nicht möglich",
+    "mentions": []
+  },
+  {
+    "slug": "option-b",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/option-b",
+    "date": "2026-08-20",
+    "title": "„Option B“",
+    "mentions": [
+      {
+        "person_id": "barbara_akdeniz",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "15-fahrradaktionstag",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/15-fahrradaktionstag",
+    "date": "2026-08-21",
+    "title": "15. Fahrradaktionstag",
+    "mentions": [
+      {
+        "person_id": "michael_kolmer",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      },
+      {
+        "person_id": "paul_georg_wandrey",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "beschraenkung-bei-der-grundstueckszufahrt-und-einrichtung-von-verkehrsumleitungen",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/beschraenkung-bei-der-grundstueckszufahrt-und-einrichtung-von-verkehrsumleitungen",
+    "date": "2026-08-21",
+    "title": "Straßenbauarbeiten Hagenstraße",
+    "mentions": []
+  },
+  {
+    "slug": "stadtteil-eberstadt-12",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/stadtteil-eberstadt-12",
+    "date": "2026-08-21",
+    "title": "50-jähriges Jubiläum Jugendzentrum Go-In",
+    "mentions": [
+      {
+        "person_id": "barbara_akdeniz",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "staedtebaufoerderprogramm-sozialer-zusammenhalt",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/staedtebaufoerderprogramm-sozialer-zusammenhalt",
+    "date": "2026-08-21",
+    "title": "Städtebauförderprogramm „Sozialer Zusammenhalt“",
+    "mentions": []
+  },
+  {
+    "slug": "gobiofair",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/gobiofair",
+    "date": "2026-08-24",
+    "title": "Go.BioFair",
+    "mentions": [
+      {
+        "person_id": "michael_kolmer",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "scrollen-zocken-streamen-medienkonsumtrends-bei-jugendlichen",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/scrollen-zocken-streamen-medienkonsumtrends-bei-jugendlichen",
+    "date": "2026-08-24",
+    "title": "„Scrollen, Zocken, Streamen – Medienkonsumtrends bei Jugendlichen“",
+    "mentions": [
+      {
+        "person_id": "barbara_akdeniz",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "heag-behauptet-sich-in-anspruchsvollem-umfeld",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/heag-behauptet-sich-in-anspruchsvollem-umfeld",
+    "date": "2026-08-25",
+    "title": "HEAG behauptet sich in anspruchsvollem Umfeld",
+    "mentions": [
+      {
+        "person_id": "hanno_benz",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "stadtteil-eberstadt-13",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/stadtteil-eberstadt-13",
+    "date": "2026-08-25",
+    "title": "Stadtteil Eberstadt",
+    "mentions": []
+  },
+  {
+    "slug": "standort-der-offenen-kinder-und-jugendarbeit",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/standort-der-offenen-kinder-und-jugendarbeit",
+    "date": "2026-08-25",
+    "title": "Standort der offenen Kinder- und Jugendarbeit",
+    "mentions": [
+      {
+        "person_id": "barbara_akdeniz",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      },
+      {
+        "person_id": "andre_schellenberg",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "strassenbausanierung-2",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/strassenbausanierung-2",
+    "date": "2026-08-25",
+    "title": "Straßenbauarbeiten Beckstraße",
+    "mentions": []
+  },
+  {
+    "slug": "wiederaufnahme-des-strassenbahnbetriebs",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/wiederaufnahme-des-strassenbahnbetriebs",
+    "date": "2026-08-25",
+    "title": "Wiederaufnahme des Straßenbahnbetriebs",
+    "mentions": [
+      {
+        "person_id": "paul_georg_wandrey",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "afrikanische-schweinepest",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/afrikanische-schweinepest",
+    "date": "2026-08-26",
+    "title": "Afrikanische Schweinepest",
+    "mentions": [
+      {
+        "person_id": "paul_georg_wandrey",
+        "mention_count": 1,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "citytunnel-5",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/citytunnel-5",
+    "date": "2026-08-26",
+    "title": "Sperrung Citytunnel",
+    "mentions": []
+  },
+  {
+    "slug": "fuer-mehr-energie-und-konzentration-1",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/fuer-mehr-energie-und-konzentration-1",
+    "date": "2026-08-26",
+    "title": "Für mehr Energie und Konzentration",
+    "mentions": [
+      {
+        "person_id": "andre_schellenberg",
+        "mention_count": 2,
+        "in_title": false,
+        "quoted": false
+      },
+      {
+        "person_id": "holger_kloetzner",
+        "mention_count": 3,
+        "in_title": false,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "gobiofair-1",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/gobiofair-1",
+    "date": "2026-08-26",
+    "title": "Go.BioFair",
+    "mentions": [
+      {
+        "person_id": "barbara_akdeniz",
+        "in_title": false,
+        "mention_count": 2,
+        "quoted": true
+      },
+      {
+        "person_id": "paul_georg_wandrey",
+        "in_title": false,
+        "mention_count": 1,
+        "quoted": false
+      }
+    ]
+  },
+  {
+    "slug": "neue-termine-fuer-den-jugendclub-im-zoo-vivarium",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/neue-termine-fuer-den-jugendclub-im-zoo-vivarium",
+    "date": "2026-08-26",
+    "title": "Neue Termine für den Jugendclub im Zoo Vivarium",
+    "mentions": []
+  },
+  {
+    "slug": "spende-an-die-darmstaedter-jugendverkehrsschule",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/spende-an-die-darmstaedter-jugendverkehrsschule",
+    "date": "2026-08-26",
+    "title": "Spende an die Darmstädter Jugendverkehrsschule",
+    "mentions": [
+      {
+        "person_id": "hanno_benz",
+        "in_title": true,
+        "mention_count": 3,
+        "quoted": true
+      },
+      {
+        "person_id": "paul_georg_wandrey",
+        "in_title": false,
+        "mention_count": 2,
         "quoted": false
       }
     ]
@@ -47,8 +3220,8 @@
     "mentions": [
       {
         "person_id": "paul_georg_wandrey",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       }
     ]
@@ -61,8 +3234,8 @@
     "mentions": [
       {
         "person_id": "paul_georg_wandrey",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       }
     ]
@@ -75,8 +3248,8 @@
     "mentions": [
       {
         "person_id": "hanno_benz",
-        "mention_count": 3,
         "in_title": true,
+        "mention_count": 3,
         "quoted": false
       }
     ]
@@ -89,8 +3262,8 @@
     "mentions": [
       {
         "person_id": "barbara_akdeniz",
-        "mention_count": 2,
         "in_title": false,
+        "mention_count": 2,
         "quoted": true
       }
     ]
@@ -103,8 +3276,8 @@
     "mentions": [
       {
         "person_id": "hanno_benz",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       }
     ]
@@ -117,8 +3290,8 @@
     "mentions": [
       {
         "person_id": "paul_georg_wandrey",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       }
     ]
@@ -131,14 +3304,14 @@
     "mentions": [
       {
         "person_id": "andre_schellenberg",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       },
       {
         "person_id": "michael_kolmer",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       }
     ]
@@ -151,8 +3324,8 @@
     "mentions": [
       {
         "person_id": "barbara_akdeniz",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       }
     ]
@@ -165,8 +3338,8 @@
     "mentions": [
       {
         "person_id": "paul_georg_wandrey",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       }
     ]
@@ -179,14 +3352,14 @@
     "mentions": [
       {
         "person_id": "barbara_akdeniz",
-        "mention_count": 2,
         "in_title": true,
+        "mention_count": 2,
         "quoted": false
       },
       {
         "person_id": "michael_kolmer",
-        "mention_count": 2,
         "in_title": false,
+        "mention_count": 2,
         "quoted": false
       }
     ]
@@ -199,8 +3372,8 @@
     "mentions": [
       {
         "person_id": "hanno_benz",
-        "mention_count": 3,
         "in_title": true,
+        "mention_count": 3,
         "quoted": true
       }
     ]
@@ -213,8 +3386,8 @@
     "mentions": [
       {
         "person_id": "paul_georg_wandrey",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       }
     ]
@@ -241,8 +3414,8 @@
     "mentions": [
       {
         "person_id": "barbara_akdeniz",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       }
     ]
@@ -255,14 +3428,14 @@
     "mentions": [
       {
         "person_id": "hanno_benz",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       },
       {
         "person_id": "michael_kolmer",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       }
     ]
@@ -289,8 +3462,8 @@
     "mentions": [
       {
         "person_id": "paul_georg_wandrey",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       }
     ]
@@ -303,14 +3476,14 @@
     "mentions": [
       {
         "person_id": "hanno_benz",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       },
       {
         "person_id": "barbara_akdeniz",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       }
     ]
@@ -323,8 +3496,8 @@
     "mentions": [
       {
         "person_id": "hanno_benz",
-        "mention_count": 7,
         "in_title": false,
+        "mention_count": 7,
         "quoted": true
       }
     ]
@@ -344,8 +3517,8 @@
     "mentions": [
       {
         "person_id": "hanno_benz",
-        "mention_count": 2,
         "in_title": true,
+        "mention_count": 2,
         "quoted": false
       }
     ]
@@ -358,8 +3531,8 @@
     "mentions": [
       {
         "person_id": "paul_georg_wandrey",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       }
     ]
@@ -372,8 +3545,8 @@
     "mentions": [
       {
         "person_id": "michael_kolmer",
-        "mention_count": 2,
         "in_title": false,
+        "mention_count": 2,
         "quoted": true
       }
     ]
@@ -386,8 +3559,8 @@
     "mentions": [
       {
         "person_id": "hanno_benz",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       }
     ]
@@ -421,8 +3594,8 @@
     "mentions": [
       {
         "person_id": "hanno_benz",
-        "mention_count": 3,
         "in_title": true,
+        "mention_count": 3,
         "quoted": false
       }
     ]
@@ -435,8 +3608,8 @@
     "mentions": [
       {
         "person_id": "paul_georg_wandrey",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       }
     ]
@@ -449,8 +3622,8 @@
     "mentions": [
       {
         "person_id": "andre_schellenberg",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       }
     ]
@@ -470,8 +3643,8 @@
     "mentions": [
       {
         "person_id": "paul_georg_wandrey",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       }
     ]
@@ -484,8 +3657,8 @@
     "mentions": [
       {
         "person_id": "michael_kolmer",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       }
     ]
@@ -498,8 +3671,8 @@
     "mentions": [
       {
         "person_id": "barbara_akdeniz",
-        "mention_count": 2,
         "in_title": false,
+        "mention_count": 2,
         "quoted": false
       }
     ]
@@ -512,8 +3685,8 @@
     "mentions": [
       {
         "person_id": "michael_kolmer",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       }
     ]
@@ -526,8 +3699,8 @@
     "mentions": [
       {
         "person_id": "paul_georg_wandrey",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       }
     ]
@@ -547,8 +3720,8 @@
     "mentions": [
       {
         "person_id": "michael_kolmer",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       }
     ]
@@ -568,8 +3741,8 @@
     "mentions": [
       {
         "person_id": "hanno_benz",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       }
     ]
@@ -582,8 +3755,8 @@
     "mentions": [
       {
         "person_id": "paul_georg_wandrey",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       }
     ]
@@ -596,14 +3769,14 @@
     "mentions": [
       {
         "person_id": "barbara_akdeniz",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       },
       {
         "person_id": "holger_kloetzner",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       }
     ]
@@ -616,8 +3789,8 @@
     "mentions": [
       {
         "person_id": "michael_kolmer",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       }
     ]
@@ -637,8 +3810,8 @@
     "mentions": [
       {
         "person_id": "michael_kolmer",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       }
     ]
@@ -651,14 +3824,14 @@
     "mentions": [
       {
         "person_id": "barbara_akdeniz",
-        "mention_count": 2,
         "in_title": false,
+        "mention_count": 2,
         "quoted": true
       },
       {
         "person_id": "michael_kolmer",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       }
     ]
@@ -671,8 +3844,8 @@
     "mentions": [
       {
         "person_id": "hanno_benz",
-        "mention_count": 2,
         "in_title": false,
+        "mention_count": 2,
         "quoted": false
       }
     ]
@@ -685,14 +3858,14 @@
     "mentions": [
       {
         "person_id": "barbara_akdeniz",
-        "mention_count": 3,
         "in_title": false,
+        "mention_count": 3,
         "quoted": true
       },
       {
         "person_id": "andre_schellenberg",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       }
     ]
@@ -705,14 +3878,14 @@
     "mentions": [
       {
         "person_id": "hanno_benz",
-        "mention_count": 5,
         "in_title": false,
+        "mention_count": 5,
         "quoted": true
       },
       {
         "person_id": "andre_schellenberg",
-        "mention_count": 6,
         "in_title": false,
+        "mention_count": 6,
         "quoted": true
       }
     ]
@@ -725,8 +3898,8 @@
     "mentions": [
       {
         "person_id": "hanno_benz",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       }
     ]
@@ -739,8 +3912,8 @@
     "mentions": [
       {
         "person_id": "hanno_benz",
-        "mention_count": 2,
         "in_title": false,
+        "mention_count": 2,
         "quoted": false
       }
     ]
@@ -753,8 +3926,8 @@
     "mentions": [
       {
         "person_id": "hanno_benz",
-        "mention_count": 2,
         "in_title": false,
+        "mention_count": 2,
         "quoted": false
       }
     ]
@@ -774,8 +3947,8 @@
     "mentions": [
       {
         "person_id": "hanno_benz",
-        "mention_count": 3,
         "in_title": false,
+        "mention_count": 3,
         "quoted": false
       }
     ]
@@ -788,8 +3961,8 @@
     "mentions": [
       {
         "person_id": "hanno_benz",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       }
     ]
@@ -809,20 +3982,20 @@
     "mentions": [
       {
         "person_id": "hanno_benz",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       },
       {
         "person_id": "barbara_akdeniz",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       },
       {
         "person_id": "andre_schellenberg",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       }
     ]
@@ -835,8 +4008,8 @@
     "mentions": [
       {
         "person_id": "barbara_akdeniz",
-        "mention_count": 2,
         "in_title": false,
+        "mention_count": 2,
         "quoted": true
       }
     ]
@@ -849,8 +4022,8 @@
     "mentions": [
       {
         "person_id": "barbara_akdeniz",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       }
     ]
@@ -863,8 +4036,8 @@
     "mentions": [
       {
         "person_id": "paul_georg_wandrey",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       }
     ]
@@ -912,8 +4085,8 @@
     "mentions": [
       {
         "person_id": "barbara_akdeniz",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       }
     ]
@@ -926,8 +4099,8 @@
     "mentions": [
       {
         "person_id": "barbara_akdeniz",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       }
     ]
@@ -947,8 +4120,8 @@
     "mentions": [
       {
         "person_id": "michael_kolmer",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       }
     ]
@@ -961,14 +4134,14 @@
     "mentions": [
       {
         "person_id": "hanno_benz",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       },
       {
         "person_id": "andre_schellenberg",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       }
     ]
@@ -981,8 +4154,8 @@
     "mentions": [
       {
         "person_id": "barbara_akdeniz",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       }
     ]
@@ -1016,8 +4189,8 @@
     "mentions": [
       {
         "person_id": "paul_georg_wandrey",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       }
     ]
@@ -1030,8 +4203,8 @@
     "mentions": [
       {
         "person_id": "paul_georg_wandrey",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       }
     ]
@@ -1044,8 +4217,8 @@
     "mentions": [
       {
         "person_id": "michael_kolmer",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       }
     ]
@@ -1058,8 +4231,8 @@
     "mentions": [
       {
         "person_id": "barbara_akdeniz",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       }
     ]
@@ -1079,8 +4252,8 @@
     "mentions": [
       {
         "person_id": "hanno_benz",
-        "mention_count": 4,
         "in_title": true,
+        "mention_count": 4,
         "quoted": false
       }
     ]
@@ -1093,8 +4266,8 @@
     "mentions": [
       {
         "person_id": "hanno_benz",
-        "mention_count": 2,
         "in_title": false,
+        "mention_count": 2,
         "quoted": true
       }
     ]
@@ -1107,8 +4280,8 @@
     "mentions": [
       {
         "person_id": "paul_georg_wandrey",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       }
     ]
@@ -1121,14 +4294,14 @@
     "mentions": [
       {
         "person_id": "hanno_benz",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       },
       {
         "person_id": "paul_georg_wandrey",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       }
     ]
@@ -1148,8 +4321,8 @@
     "mentions": [
       {
         "person_id": "paul_georg_wandrey",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       }
     ]
@@ -1162,8 +4335,8 @@
     "mentions": [
       {
         "person_id": "michael_kolmer",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       }
     ]
@@ -1176,14 +4349,14 @@
     "mentions": [
       {
         "person_id": "hanno_benz",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       },
       {
         "person_id": "barbara_akdeniz",
-        "mention_count": 3,
         "in_title": false,
+        "mention_count": 3,
         "quoted": true
       }
     ]
@@ -1203,8 +4376,8 @@
     "mentions": [
       {
         "person_id": "barbara_akdeniz",
-        "mention_count": 2,
         "in_title": false,
+        "mention_count": 2,
         "quoted": false
       }
     ]
@@ -1217,8 +4390,8 @@
     "mentions": [
       {
         "person_id": "barbara_akdeniz",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       }
     ]
@@ -1231,14 +4404,14 @@
     "mentions": [
       {
         "person_id": "hanno_benz",
-        "mention_count": 5,
         "in_title": false,
+        "mention_count": 5,
         "quoted": true
       },
       {
         "person_id": "andre_schellenberg",
-        "mention_count": 2,
         "in_title": false,
+        "mention_count": 2,
         "quoted": true
       }
     ]
@@ -1251,8 +4424,8 @@
     "mentions": [
       {
         "person_id": "barbara_akdeniz",
-        "mention_count": 2,
         "in_title": false,
+        "mention_count": 2,
         "quoted": false
       }
     ]
@@ -1265,8 +4438,8 @@
     "mentions": [
       {
         "person_id": "hanno_benz",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       }
     ]
@@ -1279,8 +4452,8 @@
     "mentions": [
       {
         "person_id": "barbara_akdeniz",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       }
     ]
@@ -1293,8 +4466,8 @@
     "mentions": [
       {
         "person_id": "barbara_akdeniz",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       }
     ]
@@ -1307,8 +4480,8 @@
     "mentions": [
       {
         "person_id": "paul_georg_wandrey",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       }
     ]
@@ -1321,8 +4494,8 @@
     "mentions": [
       {
         "person_id": "paul_georg_wandrey",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       }
     ]
@@ -1384,8 +4557,8 @@
     "mentions": [
       {
         "person_id": "andre_schellenberg",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       }
     ]
@@ -1440,14 +4613,14 @@
     "mentions": [
       {
         "person_id": "hanno_benz",
-        "mention_count": 2,
         "in_title": false,
+        "mention_count": 2,
         "quoted": true
       },
       {
         "person_id": "michael_kolmer",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       }
     ]
@@ -1460,20 +4633,20 @@
     "mentions": [
       {
         "person_id": "andre_schellenberg",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       },
       {
         "person_id": "michael_kolmer",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       },
       {
         "person_id": "holger_kloetzner",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       }
     ]
@@ -1493,8 +4666,8 @@
     "mentions": [
       {
         "person_id": "michael_kolmer",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       }
     ]
@@ -1507,8 +4680,8 @@
     "mentions": [
       {
         "person_id": "hanno_benz",
-        "mention_count": 4,
         "in_title": true,
+        "mention_count": 4,
         "quoted": true
       }
     ]
@@ -1521,32 +4694,32 @@
     "mentions": [
       {
         "person_id": "hanno_benz",
-        "mention_count": 3,
         "in_title": false,
+        "mention_count": 3,
         "quoted": true
       },
       {
         "person_id": "andre_schellenberg",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       },
       {
         "person_id": "michael_kolmer",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       },
       {
         "person_id": "holger_kloetzner",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       },
       {
         "person_id": "paul_georg_wandrey",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       }
     ]
@@ -1559,14 +4732,14 @@
     "mentions": [
       {
         "person_id": "holger_kloetzner",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       },
       {
         "person_id": "paul_georg_wandrey",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       }
     ]
@@ -1579,8 +4752,8 @@
     "mentions": [
       {
         "person_id": "hanno_benz",
-        "mention_count": 2,
         "in_title": false,
+        "mention_count": 2,
         "quoted": true
       }
     ]
@@ -1593,8 +4766,8 @@
     "mentions": [
       {
         "person_id": "hanno_benz",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       }
     ]
@@ -1614,8 +4787,8 @@
     "mentions": [
       {
         "person_id": "paul_georg_wandrey",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       }
     ]
@@ -1628,14 +4801,14 @@
     "mentions": [
       {
         "person_id": "hanno_benz",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       },
       {
         "person_id": "holger_kloetzner",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       }
     ]
@@ -1648,20 +4821,20 @@
     "mentions": [
       {
         "person_id": "hanno_benz",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       },
       {
         "person_id": "andre_schellenberg",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       },
       {
         "person_id": "paul_georg_wandrey",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       }
     ]
@@ -1674,8 +4847,8 @@
     "mentions": [
       {
         "person_id": "paul_georg_wandrey",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       }
     ]
@@ -1688,14 +4861,14 @@
     "mentions": [
       {
         "person_id": "andre_schellenberg",
-        "mention_count": 2,
         "in_title": false,
+        "mention_count": 2,
         "quoted": true
       },
       {
         "person_id": "holger_kloetzner",
-        "mention_count": 2,
         "in_title": false,
+        "mention_count": 2,
         "quoted": true
       }
     ]
@@ -1722,20 +4895,20 @@
     "mentions": [
       {
         "person_id": "barbara_akdeniz",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       },
       {
         "person_id": "michael_kolmer",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       },
       {
         "person_id": "paul_georg_wandrey",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       }
     ]
@@ -1769,8 +4942,8 @@
     "mentions": [
       {
         "person_id": "hanno_benz",
-        "mention_count": 2,
         "in_title": false,
+        "mention_count": 2,
         "quoted": true
       }
     ]
@@ -1783,8 +4956,8 @@
     "mentions": [
       {
         "person_id": "hanno_benz",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       }
     ]
@@ -1797,8 +4970,8 @@
     "mentions": [
       {
         "person_id": "barbara_akdeniz",
-        "mention_count": 3,
         "in_title": false,
+        "mention_count": 3,
         "quoted": true
       }
     ]
@@ -1811,8 +4984,8 @@
     "mentions": [
       {
         "person_id": "barbara_akdeniz",
-        "mention_count": 2,
         "in_title": false,
+        "mention_count": 2,
         "quoted": true
       }
     ]
@@ -1832,14 +5005,14 @@
     "mentions": [
       {
         "person_id": "andre_schellenberg",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       },
       {
         "person_id": "holger_kloetzner",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       }
     ]
@@ -1859,8 +5032,8 @@
     "mentions": [
       {
         "person_id": "michael_kolmer",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       }
     ]
@@ -1873,8 +5046,8 @@
     "mentions": [
       {
         "person_id": "barbara_akdeniz",
-        "mention_count": 3,
         "in_title": true,
+        "mention_count": 3,
         "quoted": false
       }
     ]
@@ -1887,14 +5060,14 @@
     "mentions": [
       {
         "person_id": "hanno_benz",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       },
       {
         "person_id": "michael_kolmer",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       }
     ]
@@ -1907,8 +5080,8 @@
     "mentions": [
       {
         "person_id": "hanno_benz",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       }
     ]
@@ -1921,8 +5094,8 @@
     "mentions": [
       {
         "person_id": "paul_georg_wandrey",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       }
     ]
@@ -1935,8 +5108,8 @@
     "mentions": [
       {
         "person_id": "hanno_benz",
-        "mention_count": 2,
         "in_title": false,
+        "mention_count": 2,
         "quoted": false
       }
     ]
@@ -1949,8 +5122,8 @@
     "mentions": [
       {
         "person_id": "paul_georg_wandrey",
-        "mention_count": 2,
         "in_title": false,
+        "mention_count": 2,
         "quoted": true
       }
     ]
@@ -1963,8 +5136,8 @@
     "mentions": [
       {
         "person_id": "paul_georg_wandrey",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       }
     ]
@@ -1977,8 +5150,8 @@
     "mentions": [
       {
         "person_id": "paul_georg_wandrey",
-        "mention_count": 2,
         "in_title": false,
+        "mention_count": 2,
         "quoted": true
       }
     ]
@@ -1998,14 +5171,14 @@
     "mentions": [
       {
         "person_id": "hanno_benz",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       },
       {
         "person_id": "andre_schellenberg",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       }
     ]
@@ -2018,14 +5191,14 @@
     "mentions": [
       {
         "person_id": "michael_kolmer",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       },
       {
         "person_id": "holger_kloetzner",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       }
     ]
@@ -2038,8 +5211,8 @@
     "mentions": [
       {
         "person_id": "michael_kolmer",
-        "mention_count": 2,
         "in_title": false,
+        "mention_count": 2,
         "quoted": true
       }
     ]
@@ -2059,8 +5232,8 @@
     "mentions": [
       {
         "person_id": "hanno_benz",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       }
     ]
@@ -2080,20 +5253,20 @@
     "mentions": [
       {
         "person_id": "hanno_benz",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       },
       {
         "person_id": "andre_schellenberg",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       },
       {
         "person_id": "paul_georg_wandrey",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       }
     ]
@@ -2106,14 +5279,14 @@
     "mentions": [
       {
         "person_id": "hanno_benz",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       },
       {
         "person_id": "michael_kolmer",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       }
     ]
@@ -2140,8 +5313,8 @@
     "mentions": [
       {
         "person_id": "michael_kolmer",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       }
     ]
@@ -2154,8 +5327,8 @@
     "mentions": [
       {
         "person_id": "michael_kolmer",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       }
     ]
@@ -2168,8 +5341,8 @@
     "mentions": [
       {
         "person_id": "andre_schellenberg",
-        "mention_count": 2,
         "in_title": false,
+        "mention_count": 2,
         "quoted": true
       }
     ]
@@ -2182,14 +5355,14 @@
     "mentions": [
       {
         "person_id": "hanno_benz",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       },
       {
         "person_id": "paul_georg_wandrey",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       }
     ]
@@ -2209,8 +5382,8 @@
     "mentions": [
       {
         "person_id": "michael_kolmer",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       }
     ]
@@ -2223,14 +5396,14 @@
     "mentions": [
       {
         "person_id": "hanno_benz",
-        "mention_count": 3,
         "in_title": false,
+        "mention_count": 3,
         "quoted": false
       },
       {
         "person_id": "andre_schellenberg",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       }
     ]
@@ -2250,14 +5423,14 @@
     "mentions": [
       {
         "person_id": "hanno_benz",
-        "mention_count": 2,
         "in_title": false,
+        "mention_count": 2,
         "quoted": false
       },
       {
         "person_id": "jochen_partsch",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       }
     ]
@@ -2270,8 +5443,8 @@
     "mentions": [
       {
         "person_id": "hanno_benz",
-        "mention_count": 3,
         "in_title": true,
+        "mention_count": 3,
         "quoted": true
       }
     ]
@@ -2291,14 +5464,14 @@
     "mentions": [
       {
         "person_id": "holger_kloetzner",
-        "mention_count": 2,
         "in_title": false,
+        "mention_count": 2,
         "quoted": false
       },
       {
         "person_id": "paul_georg_wandrey",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       }
     ]
@@ -2318,8 +5491,8 @@
     "mentions": [
       {
         "person_id": "hanno_benz",
-        "mention_count": 3,
         "in_title": false,
+        "mention_count": 3,
         "quoted": true
       }
     ]
@@ -2332,8 +5505,8 @@
     "mentions": [
       {
         "person_id": "michael_kolmer",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       }
     ]
@@ -2346,20 +5519,20 @@
     "mentions": [
       {
         "person_id": "barbara_akdeniz",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       },
       {
         "person_id": "michael_kolmer",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       },
       {
         "person_id": "paul_georg_wandrey",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       }
     ]
@@ -2372,8 +5545,8 @@
     "mentions": [
       {
         "person_id": "hanno_benz",
-        "mention_count": 2,
         "in_title": true,
+        "mention_count": 2,
         "quoted": false
       }
     ]
@@ -2386,32 +5559,32 @@
     "mentions": [
       {
         "person_id": "hanno_benz",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       },
       {
         "person_id": "barbara_akdeniz",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       },
       {
         "person_id": "michael_kolmer",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       },
       {
         "person_id": "holger_kloetzner",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       },
       {
         "person_id": "paul_georg_wandrey",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       }
     ]
@@ -2431,8 +5604,8 @@
     "mentions": [
       {
         "person_id": "michael_kolmer",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       }
     ]
@@ -2445,8 +5618,8 @@
     "mentions": [
       {
         "person_id": "hanno_benz",
-        "mention_count": 4,
         "in_title": true,
+        "mention_count": 4,
         "quoted": true
       }
     ]
@@ -2459,20 +5632,20 @@
     "mentions": [
       {
         "person_id": "barbara_akdeniz",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       },
       {
         "person_id": "andre_schellenberg",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       },
       {
         "person_id": "paul_georg_wandrey",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       }
     ]
@@ -2485,8 +5658,8 @@
     "mentions": [
       {
         "person_id": "hanno_benz",
-        "mention_count": 2,
         "in_title": true,
+        "mention_count": 2,
         "quoted": true
       }
     ]
@@ -2506,8 +5679,8 @@
     "mentions": [
       {
         "person_id": "hanno_benz",
-        "mention_count": 2,
         "in_title": false,
+        "mention_count": 2,
         "quoted": false
       }
     ]
@@ -2527,8 +5700,8 @@
     "mentions": [
       {
         "person_id": "barbara_akdeniz",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       }
     ]
@@ -2541,8 +5714,8 @@
     "mentions": [
       {
         "person_id": "barbara_akdeniz",
-        "mention_count": 2,
         "in_title": false,
+        "mention_count": 2,
         "quoted": true
       }
     ]
@@ -2555,8 +5728,8 @@
     "mentions": [
       {
         "person_id": "hanno_benz",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       }
     ]
@@ -2576,8 +5749,8 @@
     "mentions": [
       {
         "person_id": "barbara_akdeniz",
-        "mention_count": 2,
         "in_title": false,
+        "mention_count": 2,
         "quoted": true
       }
     ]
@@ -2590,8 +5763,8 @@
     "mentions": [
       {
         "person_id": "barbara_akdeniz",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       }
     ]
@@ -2604,8 +5777,8 @@
     "mentions": [
       {
         "person_id": "barbara_akdeniz",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       }
     ]
@@ -2618,14 +5791,14 @@
     "mentions": [
       {
         "person_id": "andre_schellenberg",
-        "mention_count": 2,
         "in_title": false,
+        "mention_count": 2,
         "quoted": true
       },
       {
         "person_id": "holger_kloetzner",
-        "mention_count": 2,
         "in_title": false,
+        "mention_count": 2,
         "quoted": true
       }
     ]
@@ -2645,8 +5818,8 @@
     "mentions": [
       {
         "person_id": "hanno_benz",
-        "mention_count": 3,
         "in_title": false,
+        "mention_count": 3,
         "quoted": true
       }
     ]
@@ -2659,14 +5832,14 @@
     "mentions": [
       {
         "person_id": "hanno_benz",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       },
       {
         "person_id": "andre_schellenberg",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       }
     ]
@@ -2686,8 +5859,8 @@
     "mentions": [
       {
         "person_id": "andre_schellenberg",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       }
     ]
@@ -2700,14 +5873,14 @@
     "mentions": [
       {
         "person_id": "andre_schellenberg",
-        "mention_count": 2,
         "in_title": false,
+        "mention_count": 2,
         "quoted": true
       },
       {
         "person_id": "holger_kloetzner",
-        "mention_count": 2,
         "in_title": false,
+        "mention_count": 2,
         "quoted": false
       }
     ]
@@ -2720,8 +5893,8 @@
     "mentions": [
       {
         "person_id": "hanno_benz",
-        "mention_count": 3,
         "in_title": false,
+        "mention_count": 3,
         "quoted": true
       }
     ]
@@ -2741,8 +5914,8 @@
     "mentions": [
       {
         "person_id": "michael_kolmer",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       }
     ]
@@ -2762,8 +5935,8 @@
     "mentions": [
       {
         "person_id": "barbara_akdeniz",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       }
     ]
@@ -2783,14 +5956,14 @@
     "mentions": [
       {
         "person_id": "andre_schellenberg",
-        "mention_count": 4,
         "in_title": false,
+        "mention_count": 4,
         "quoted": false
       },
       {
         "person_id": "holger_kloetzner",
-        "mention_count": 3,
         "in_title": false,
+        "mention_count": 3,
         "quoted": false
       }
     ]
@@ -2803,14 +5976,14 @@
     "mentions": [
       {
         "person_id": "hanno_benz",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       },
       {
         "person_id": "paul_georg_wandrey",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       }
     ]
@@ -2823,8 +5996,8 @@
     "mentions": [
       {
         "person_id": "andre_schellenberg",
-        "mention_count": 2,
         "in_title": false,
+        "mention_count": 2,
         "quoted": true
       }
     ]
@@ -2837,8 +6010,8 @@
     "mentions": [
       {
         "person_id": "michael_kolmer",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       }
     ]
@@ -2851,8 +6024,8 @@
     "mentions": [
       {
         "person_id": "barbara_akdeniz",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       }
     ]
@@ -2865,8 +6038,8 @@
     "mentions": [
       {
         "person_id": "andre_schellenberg",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       }
     ]
@@ -2879,14 +6052,14 @@
     "mentions": [
       {
         "person_id": "barbara_akdeniz",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       },
       {
         "person_id": "andre_schellenberg",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       }
     ]
@@ -2906,8 +6079,8 @@
     "mentions": [
       {
         "person_id": "paul_georg_wandrey",
-        "mention_count": 2,
         "in_title": false,
+        "mention_count": 2,
         "quoted": true
       }
     ]
@@ -2920,8 +6093,8 @@
     "mentions": [
       {
         "person_id": "barbara_akdeniz",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       }
     ]
@@ -2934,8 +6107,8 @@
     "mentions": [
       {
         "person_id": "barbara_akdeniz",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       }
     ]
@@ -2948,8 +6121,8 @@
     "mentions": [
       {
         "person_id": "barbara_akdeniz",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       }
     ]
@@ -2962,8 +6135,8 @@
     "mentions": [
       {
         "person_id": "barbara_akdeniz",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       }
     ]
@@ -2983,8 +6156,8 @@
     "mentions": [
       {
         "person_id": "paul_georg_wandrey",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       }
     ]
@@ -2997,8 +6170,8 @@
     "mentions": [
       {
         "person_id": "michael_kolmer",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       }
     ]
@@ -3011,8 +6184,8 @@
     "mentions": [
       {
         "person_id": "hanno_benz",
-        "mention_count": 2,
         "in_title": false,
+        "mention_count": 2,
         "quoted": false
       }
     ]
@@ -3025,14 +6198,14 @@
     "mentions": [
       {
         "person_id": "hanno_benz",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       },
       {
         "person_id": "michael_kolmer",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       }
     ]
@@ -3045,8 +6218,8 @@
     "mentions": [
       {
         "person_id": "paul_georg_wandrey",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       }
     ]
@@ -3059,8 +6232,8 @@
     "mentions": [
       {
         "person_id": "barbara_akdeniz",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       }
     ]
@@ -3073,8 +6246,8 @@
     "mentions": [
       {
         "person_id": "paul_georg_wandrey",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       }
     ]
@@ -3087,8 +6260,8 @@
     "mentions": [
       {
         "person_id": "barbara_akdeniz",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       }
     ]
@@ -3101,8 +6274,8 @@
     "mentions": [
       {
         "person_id": "hanno_benz",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       }
     ]
@@ -3115,14 +6288,14 @@
     "mentions": [
       {
         "person_id": "hanno_benz",
-        "mention_count": 2,
         "in_title": false,
+        "mention_count": 2,
         "quoted": false
       },
       {
         "person_id": "barbara_akdeniz",
-        "mention_count": 2,
         "in_title": false,
+        "mention_count": 2,
         "quoted": true
       }
     ]
@@ -3135,8 +6308,8 @@
     "mentions": [
       {
         "person_id": "paul_georg_wandrey",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": true
       }
     ]
@@ -3149,8 +6322,8 @@
     "mentions": [
       {
         "person_id": "hanno_benz",
-        "mention_count": 4,
         "in_title": true,
+        "mention_count": 4,
         "quoted": false
       }
     ]
@@ -3184,8 +6357,8 @@
     "mentions": [
       {
         "person_id": "michael_kolmer",
-        "mention_count": 2,
         "in_title": true,
+        "mention_count": 2,
         "quoted": true
       }
     ]
@@ -3198,14 +6371,14 @@
     "mentions": [
       {
         "person_id": "hanno_benz",
-        "mention_count": 10,
         "in_title": true,
+        "mention_count": 10,
         "quoted": true
       },
       {
         "person_id": "andre_schellenberg",
-        "mention_count": 7,
         "in_title": true,
+        "mention_count": 7,
         "quoted": true
       }
     ]
@@ -3225,8 +6398,8 @@
     "mentions": [
       {
         "person_id": "michael_kolmer",
-        "mention_count": 2,
         "in_title": true,
+        "mention_count": 2,
         "quoted": true
       }
     ]
@@ -3253,8 +6426,8 @@
     "mentions": [
       {
         "person_id": "paul_georg_wandrey",
-        "mention_count": 2,
         "in_title": true,
+        "mention_count": 2,
         "quoted": true
       }
     ]
@@ -3267,8 +6440,8 @@
     "mentions": [
       {
         "person_id": "paul_georg_wandrey",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       }
     ]
@@ -3288,8 +6461,8 @@
     "mentions": [
       {
         "person_id": "barbara_akdeniz",
-        "mention_count": 1,
         "in_title": false,
+        "mention_count": 1,
         "quoted": false
       }
     ]
@@ -3302,8 +6475,8 @@
     "mentions": [
       {
         "person_id": "hanno_benz",
-        "mention_count": 2,
         "in_title": false,
+        "mention_count": 2,
         "quoted": true
       }
     ]
@@ -3316,10 +6489,38 @@
     "mentions": [
       {
         "person_id": "hanno_benz",
+        "in_title": false,
         "mention_count": 1,
+        "quoted": true
+      }
+    ]
+  },
+  {
+    "slug": "bezirksverwaltungen-und-meldestellen-arheilgen-und-wixhausen",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/bezirksverwaltungen-und-meldestellen-arheilgen-und-wixhausen",
+    "date": "2026-12-16",
+    "title": "Bezirksverwaltungen und Meldestellen Arheilgen und Wixhausen",
+    "mentions": []
+  },
+  {
+    "slug": "kinderbetreuung-in-eberstadt",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/kinderbetreuung-in-eberstadt",
+    "date": "2026-12-16",
+    "title": "Kinderbetreuung in Eberstadt",
+    "mentions": [
+      {
+        "person_id": "barbara_akdeniz",
+        "mention_count": 2,
         "in_title": false,
         "quoted": true
       }
     ]
+  },
+  {
+    "slug": "zoo-vivarium-80",
+    "url": "https://www.darmstadt.de/presseportal/pressemitteilungen/einzelansicht/zoo-vivarium-80",
+    "date": "2026-12-16",
+    "title": "Zoo Vivarium",
+    "mentions": []
   }
 ]
