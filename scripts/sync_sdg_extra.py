@@ -301,6 +301,44 @@ def fetch(nr, session, regionalkey="06411,06412,06413,06414,06611,06,DG"):
     return response.content
 
 
+def debug_genesis_preview(nr, raw):
+    """Log unzipped GENESIS CSV header and sample Darmstadt rows safely to stderr."""
+    def iter_lines():
+        if raw.startswith(b"PK"):
+            with ZipFile(io.BytesIO(raw)) as archive:
+                csv_name = next((p for p in archive.namelist() if p.lower().endswith(".csv")), None)
+                if not csv_name:
+                    print(f"DEBUG Nr. {nr} header: <ZIP without CSV: {archive.namelist()[:5]}>", file=sys.stderr)
+                    return
+                encoding = zip_csv_encoding(archive, csv_name)
+                with archive.open(csv_name) as member:
+                    for line in io.TextIOWrapper(member, encoding=encoding, errors="replace"):
+                        yield line.rstrip("\r\n")
+        else:
+            for line in raw.decode("utf-8-sig", errors="replace").splitlines():
+                yield line
+
+    lines = iter_lines()
+    header = next(lines, "")
+    print(f"DEBUG Nr. {nr} header: {header[:500]}", file=sys.stderr)
+    total = 0
+    da_count = 0
+    matches = []
+    fallback = []
+    for line in lines:
+        total += 1
+        if len(fallback) < 3:
+            fallback.append(line)
+        low = line.lower()
+        if "06411" in low or "darmstadt" in low:
+            da_count += 1
+            if len(matches) < 3:
+                matches.append(line)
+    for row in (matches or fallback):
+        print(f"DEBUG Nr. {nr} row: {row[:400]}", file=sys.stderr)
+    print(f"DEBUG Nr. {nr} stats: total_lines={total} da_matches={da_count}", file=sys.stderr)
+
+
 def sync(import_dir, overrides, dry_run):
     now = datetime.now(timezone.utc)
     result = {"generated_at_utc": now.isoformat(), "generated_at_local": now.astimezone(BERLIN).isoformat(),
@@ -344,8 +382,7 @@ def sync(import_dir, overrides, dry_run):
                     years, values = parse(nr, fetch(nr, session))
             except (requests.RequestException, ValueError, OSError, KeyError) as exc:
                 if nr in TABLES and raw is not None:
-                    preview = raw[:300].decode("utf-8-sig", errors="replace").replace("\r", " ").replace("\n", " | ")
-                    print(f"DEBUG Nr. {nr} preview: {preview}", file=sys.stderr)
+                    debug_genesis_preview(nr, raw)
                 # Request exceptions may include the WFS key in the URL.
                 reason = type(exc).__name__ if isinstance(exc, requests.RequestException) else str(exc)
                 connector.update(status="import_available", hint=f"{reason}. {hint}")
