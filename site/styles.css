@@ -478,3 +478,7 @@ footer p {
 #sdg-questionnaires-box summary {cursor:pointer;font-weight:600;}
 #sdg-questionnaires details {border-top:1px solid var(--line);margin-top:.75rem;padding-top:.75rem;}
 #sdg-questionnaires li {margin-block:.45em;}
+.sdg-local {margin:.2em;white-space:normal;}
+.num {text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
+#haushalt-charts > section {min-width:0;}
+#haushalt-kpis {grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));}

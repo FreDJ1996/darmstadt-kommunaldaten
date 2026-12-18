@@ -11,6 +11,7 @@ name: Dashboard auf GitHub Pages bereitstellen
       - 'data/ris/kpi_summary.json'
       - 'data/presse_kpi/kpi_summary.json'
       - 'data/presse_kpi/pressespiegel_summary.json'
+      - 'data/haushalt/kpi_summary.json'
       - 'data/sdg/kpi_summary.json'
       - 'data/sdg/catalog_v4.json'
       - 'data/sdg/extra_type_i.json'
@@ -72,6 +73,10 @@ jobs:
           if [ -f data/sdg/extra_type_i.json ]; then
             mkdir -p _site/data/sdg
             cp data/sdg/extra_type_i.json _site/data/sdg/
+          fi
+          if [ -f data/haushalt/kpi_summary.json ]; then
+            mkdir -p _site/data/haushalt
+            cp data/haushalt/kpi_summary.json _site/data/haushalt/
           fi
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3

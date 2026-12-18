@@ -388,7 +388,19 @@ def kpi_summary(db, raw, extra=None):
 
     for gap in missing_type_i:
         sdg_stats[gap["sdg"]]["type_i_missing_count"] += 1
+    haushalt_path = OUT_DIR.parent / "haushalt" / "kpi_summary.json"
+    local_indicators = {}
+    if haushalt_path.exists():
+        household = json.loads(haushalt_path.read_text(encoding="utf-8"))
+        local_indicators = {item["nr"]: item for item in household["sdg16_type_ii"]
+                            if item["nr"] in (93, 94)}
     for gap in type_ii_gaps:
+        local = local_indicators.get(gap["nr"])
+        if local:
+            gap.update(local_value=local["latest_ist_value"], local_year=local["latest_ist_year"],
+                       local_stage=local["latest_ist_stage"], local_unit=local["unit"],
+                       local_source=local["source"], local_note=local["method_note"],
+                       local_series=local["series"])
         sdg_stats[gap["sdg"]]["type_ii_gap_count"] += 1
 
     max_latest_year = None
@@ -498,6 +510,7 @@ def kpi_summary(db, raw, extra=None):
             "catalog_type_i_extra_live": len(extra["indicators"]),
             "catalog_type_i_live": len(entries),
             "catalog_type_i_missing": len(missing_type_i),
+            "type_ii_local_filled_count": sum(g.get("local_value") is not None for g in type_ii_gaps),
             "catalog_type_ii_total": len(type_ii_gaps),
             "type_ii_gap_count": len(type_ii_gaps),
             "bnk_core_live_count": sum(e["bnk_status"] == "kern" for e in entries),

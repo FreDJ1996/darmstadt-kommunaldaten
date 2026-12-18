@@ -35,10 +35,10 @@ if (!onPages && window.location.pathname.includes('/site/')) local.push('../data
 const preference = new URLSearchParams(window.location.search).get('source');
 const liveFirst = preference === 'live' || (preference !== 'local' && onPages);
 const bases = liveFirst ? [live, ...local] : [...local, live];
-const tabs = ['termine', 'maengelmelder', 'ris', 'presse', 'sdg', 'roadmap'];
+const tabs = ['termine', 'maengelmelder', 'ris', 'presse', 'sdg', 'haushalt', 'roadmap'];
 const tabButton = id => $((id === 'termine' || id === 'maengelmelder') ? id : 'tab-' + id);
-const sourcePrefix = {termine: '', maengelmelder: 'report-', ris: 'ris-', presse: 'presse-', sdg: 'sdg-'};
-const tabDataDir = {termine: 'termine', maengelmelder: 'maengelmelder', ris: 'ris', presse: 'presse_kpi', sdg: 'sdg'};
+const sourcePrefix = {termine: '', maengelmelder: 'report-', ris: 'ris-', presse: 'presse-', sdg: 'sdg-', haushalt: 'haushalt-'};
+const tabDataDir = {termine: 'termine', maengelmelder: 'maengelmelder', ris: 'ris', presse: 'presse_kpi', sdg: 'sdg', haushalt: 'haushalt'};
 
 function selectTab(selected, updateUrl) {
   for (const id of tabs) {
@@ -1112,7 +1112,8 @@ function renderSdgCards(data) {
     ['Vergleich mit Hessen', num(o.better_than_hessen_count) + ' besser', num(o.worse_than_hessen_count) + ' schlechter als Landesschnitt'],
     ['Hessische Großstädte (Top 2)', num(o.hessian_cities_top2_count) + ' / ' + num(o.hessian_cities_ranked_count), 'Darmstadt unter den besten 2 von 5 kreisfreien Städten'],
     ['Datenlücken', (o.catalog_type_i_missing == null ? '' : num(o.catalog_type_i_missing) + ' Typ I offen · ') +
-      num(o.catalog_type_ii_total ?? o.type_ii_gap_count) + ' Typ II lokal', 'Lokale Erhebung über Open Data oder Kleine Anfrage'],
+      num(o.catalog_type_ii_total ?? o.type_ii_gap_count) + ' Typ II lokal', 'Lokale Erhebung über Open Data oder Kleine Anfrage' +
+      (o.type_ii_local_filled_count == null ? '' : ' · ' + num(o.type_ii_local_filled_count) + ' Typ II lokal befüllt')],
     ...(o.bnk_core_live_count == null ? [] : [['BNK-Kern live', num(o.bnk_core_live_count),
       num(o.bnk_recommended_live_count) + ' empfohlene BNK-Indikatoren live']])
   ]);
@@ -1343,6 +1344,11 @@ function renderGaps(entries, matches, missingTypeI) {
     const description = missingTypeI
       ? [g.source_institution, g.source_spatial_level, g.source_period]
       : [g.definition ?? g.note, g.is_index ? 'Index-Fragebogen' : 'Typ II'];
+    if (!missingTypeI && g.local_value != null) {
+      status.append(el('span', 'Lokal: ' + fmtVal(g.local_value, 2) + ' ' + (g.local_unit ?? '%') +
+        ' (' + g.local_year + ' ' + (g.local_stage ?? '') + ')', 'badge ok sdg-local'));
+      description.push(g.local_note, g.local_source);
+    }
     if (missingTypeI && g.connector_hint && !description.join(' · ').includes(g.connector_hint)) {
       description.push(g.connector_hint);
     }
@@ -1387,4 +1393,151 @@ async function startSdg() {
 startSdg().catch(() => {
   sourceFailed('sdg');
   $('sdg-kpis').replaceChildren(el('p', 'Die SDG-Kennzahlen konnten nicht geladen werden. Bitte die Datenquelle prüfen oder die Seite erneut laden.', 'empty'));
+});
+
+function parseHaushalt(text) {
+  const data = JSON.parse(text);
+  if (!data?.overview || !data.series ||
+      !['produktbereiche', 'plan_vs_ist', 'investitionen'].every(key => Array.isArray(data[key])) ||
+      !['ordentliches_ergebnis_ist', 'ordentliches_ergebnis_plan', 'zinsen', 'finanzierungssaldo',
+        'kreditfinanzierungsquote', 'zins_steuer_quote', 'investitionsquote'].every(key => Array.isArray(data.series[key]))) {
+    throw new Error('Ungültiger Haushaltsexport');
+  }
+  return data;
+}
+
+function renderHaushaltCards(o) {
+  const mio = value => Number.isFinite(value) ? fmtVal(value / 1e6, 2) + ' Mio. €' : dash;
+  const pct = value => fmtVal(value, 2) + ' %';
+  renderCards($('haushalt-kpis'), [
+    ['Ordentliches Ergebnis · Ist ' + o.latest_ist_year, mio(o.latest_ist_ordentliches_ergebnis),
+      'Ist ' + o.prev_ist_year + ' ' + mio(o.prev_ist_ordentliches_ergebnis) + ' · Ansatz ' + o.latest_ansatz_year + ' ' + mio(o.ansatz_ordentliches_ergebnis)],
+    ['Laufender Zahlungssaldo · vorl. Ist 2023', mio(o.laufender_zahlungssaldo_2023_vorl),
+      'Ansatz 2026 ' + mio(o.laufender_zahlungssaldo_2026_ansatz)],
+    ['Zinsaufwendungen · vorl. Ist 2023', mio(o.zinsen_2023_vorl),
+      'Ansatz 2026 ' + mio(o.zinsen_2026_ansatz) + ' · Planung 2029 ' + mio(o.zinsen_2029_plan)],
+    ['Investitionsauszahlungen · vorl. Ist 2023', mio(o.investitionsauszahlungen_2023_vorl),
+      'Investitionsquote ' + pct(o.investitionsquote_2023_vorl) + ' · Ansatz 2026 ' + mio(o.investitionsauszahlungen_2026_ansatz) + ' (' + pct(o.investitionsquote_2026_ansatz) + ')'],
+    ['Personalaufwandsquote · Controlling 2024', pct(o.personalaufwandsquote_2024_controlling),
+      'Aufwandsdeckungsgrad ' + pct(o.aufwanddeckungsgrad_2024_controlling)],
+    ['SDG 16 · vorl. Ist 2023', pct(o.kreditfinanzierungsquote_2023_vorl),
+      'Nr. 93 Kreditfinanzierungsquote · Nr. 94 Zins-Steuer-Quote ' + pct(o.zins_steuer_quote_2023_vorl)]
+  ]);
+}
+
+function renderHaushaltCharts(series) {
+  const stages = ['Ist', 'vorläufiges Ist', 'Planvorlage', 'Ansatz', 'Finanzplanung'];
+  const results = [...series.ordentliches_ergebnis_ist, ...series.ordentliches_ergebnis_plan];
+  const charts = [
+    ['Ordentliches Ergebnis', 'Mio. €', stages.map(stage => [stage, results.filter(p => p.stage === stage)])],
+    ['Zinsen & Finanzierungssaldo', 'Mio. €', [['Zinsaufwendungen', series.zinsen], ['Finanzierungssaldo', series.finanzierungssaldo]]],
+    ['Finanzquoten', '%', [['SDG 16 Nr. 93 Kreditfinanzierungsquote', series.kreditfinanzierungsquote],
+      ['SDG 16 Nr. 94 Zins-Steuer-Quote', series.zins_steuer_quote], ['Investitionsquote', series.investitionsquote]]]
+  ];
+  const colors = ['#17695f', '#a84a1a', '#536ca4', '#784784', '#735a1b'];
+  for (const [name, unit, groups] of charts) {
+    const title = name + ' (' + unit + ')';
+    const panel = el('section', undefined, 'panel');
+    panel.append(el('h3', title));
+    const {scroll, plot} = chartArea(title, 560, 220);
+    const points = groups.flatMap(([, rows]) => rows).filter(p => Number.isFinite(p.value));
+    if (!points.length) {
+      panel.append(el('p', 'Keine Daten vorhanden.'));
+      $('haushalt-charts').append(panel);
+      continue;
+    }
+    const years = [...new Set(points.map(p => p.year))].sort((a, b) => a - b);
+    const min = Math.min(0, ...points.map(p => p.value));
+    const max = Math.max(0, ...points.map(p => p.value));
+    const x = year => 54 + 486 * (year - years[0]) / (years.at(-1) - years[0] || 1);
+    const y = value => 183 - 165 * (value - min) / (max - min || 1);
+    const format = value => fmtVal(value / (unit === '%' ? 1 : 1e6), 2);
+    for (const tick of new Set([min, 0, max])) {
+      plot.append(svg('line', {x1: 50, x2: 540, y1: y(tick), y2: y(tick), stroke: '#c4ceca'}),
+        svg('text', {x: 46, y: y(tick) + 4, 'text-anchor': 'end'}, format(tick)));
+    }
+    for (const year of years.filter(year => years.length <= 9 || year % 3 === 0 || year === years[0])) {
+      plot.append(svg('text', {x: x(year), y: 207, 'text-anchor': 'middle'}, year));
+    }
+    const tableRows = [];
+    groups.forEach(([label, rows], index) => {
+      let prev;
+      for (const p of rows) {
+        if (!Number.isFinite(p.value)) continue;
+        if (prev && p.year === prev.year + 1) {
+          plot.append(svg('line', {x1: x(prev.year), y1: y(prev.value), x2: x(p.year), y2: y(p.value), stroke: colors[index], 'stroke-width': 2}));
+        }
+        const dot = svg('circle', {cx: x(p.year), cy: y(p.value), r: 3.5, fill: colors[index]});
+        dot.append(svg('title', {}, [label, p.year, p.stage, format(p.value) + ' ' + unit].join(' · ')));
+        plot.append(dot);
+        tableRows.push([p.year, label, p.stage, format(p.value)]);
+        prev = p;
+      }
+    });
+    panel.append(seriesLegend(groups.map(([label], i) => [i, label, colors[i]])), scroll,
+      valueTable(title, ['Jahr', 'Reihe', 'Stand', unit], tableRows));
+    $('haushalt-charts').append(panel);
+  }
+}
+
+function initHaushalt(data) {
+  const amount = value => el('td', fmtVal(value, 2), 'num');
+  for (const r of data.plan_vs_ist) {
+    const tr = el('tr'), refs = el('td');
+    for (const key of ['plan', 'ist']) {
+      const link = el('a', r[key + '_version']);
+      if (/^https?:\/\//i.test(r[key + '_source'])) link.href = r[key + '_source'];
+      if (key === 'ist') refs.append(' / ');
+      refs.append(link);
+    }
+    tr.append(el('td', r.year), amount(r.plan_value), amount(r.ist_value), amount(r.diff_eur), refs);
+    $('haushalt-plan-ist').append(tr);
+  }
+  const fields = [['code', 'Code'], ['title', 'Bezeichnung'], ['ertraege_2023_vorl', 'Erträge 2023 vorl. Ist'],
+    ['aufwendungen_2023_vorl', 'Aufwendungen 2023 vorl. Ist'], ['ergebnis_2023_vorl', 'Ergebnis 2023 vorl. Ist'],
+    ['ergebnis_2026_ansatz', 'Ergebnis 2026 Ansatz'], ['ergebnis_2029_plan', 'Ergebnis 2029 Planung'],
+    ['invest_2026_ansatz', 'Investitionen 2026 Ansatz']];
+  const header = $('haushalt-bereiche-columns');
+  let sort = 'code', order = 1;
+  function showAreas() {
+    const rows = [...data.produktbereiche].sort((a, b) => compareValues(a[sort], b[sort], order));
+    $('haushalt-bereiche').replaceChildren(...rows.map(r => {
+      const tr = el('tr');
+      for (const [key] of fields) tr.append(key === 'code' || key === 'title' ? el('td', r[key]) : amount(r[key]));
+      return tr;
+    }));
+    markSort(header, fields, sort, order);
+  }
+  sortHeaders(header, fields, key => {
+    order = key === sort ? -order : 1;
+    sort = key;
+    showAreas();
+  });
+  showAreas();
+  const search = $('haushalt-invest-search');
+  function showProjects() {
+    const query = search.value.trim().toLocaleLowerCase('de');
+    const rows = data.investitionen.filter(r => r.name.toLocaleLowerCase('de').includes(query));
+    $('haushalt-investitionen').replaceChildren(...rows.map(r => {
+      const tr = el('tr');
+      tr.append(el('td', r.name), ...[r.y2026, r.y2027, r.y2028, r.y2029, r.sum_2026_2029].map(amount));
+      return tr;
+    }));
+    $('haushalt-invest-count').textContent = rows.length + ' von ' + data.investitionen.length + ' Maßnahmen';
+  }
+  search.oninput = showProjects;
+  showProjects();
+}
+
+async function startHaushalt() {
+  const {base, data} = await load('haushalt/kpi_summary.json', parseHaushalt);
+  renderHaushaltCards(data.overview);
+  renderHaushaltCharts(data.series);
+  initHaushalt(data);
+  $('haushalt-export').textContent = date(data.generated_at_local);
+  setSource('haushalt', base, true);
+}
+startHaushalt().catch(() => {
+  sourceFailed('haushalt');
+  $('haushalt-kpis').replaceChildren(el('p', 'Die Haushaltskennzahlen konnten nicht geladen werden.', 'empty'));
 });

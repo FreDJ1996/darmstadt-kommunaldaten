@@ -18,6 +18,7 @@
     <button type="button" role="tab" id="tab-ris" aria-selected="false" aria-controls="panel-ris" tabindex="-1">RIS / Stavo</button>
     <button type="button" role="tab" id="tab-presse" aria-selected="false" aria-controls="panel-presse" tabindex="-1">Presse &amp; Pressespiegel</button>
     <button type="button" role="tab" id="tab-sdg" aria-selected="false" aria-controls="panel-sdg" tabindex="-1">SDG &amp; Städtevergleich</button>
+    <button type="button" role="tab" id="tab-haushalt" aria-selected="false" aria-controls="panel-haushalt" tabindex="-1">Haushalt &amp; Finanzen</button>
     <button type="button" role="tab" id="tab-roadmap" aria-selected="false" aria-controls="panel-roadmap" tabindex="-1">Roadmap &amp; Open Data</button>
   </div>
 </div></header>
@@ -192,6 +193,21 @@
       <p>Der 5-Jahres-Trend vergleicht den jeweils jüngsten verfügbaren Darmstädter Wert mit dem Wert fünf Jahre zuvor (±1 Jahr Toleranz). Der Rang (1–5) ordnet Darmstadt unter allen fünf hessischen kreisfreien Städten (Darmstadt, Frankfurt am Main, Wiesbaden, Kassel, Offenbach am Main) nach der Wirkungsrichtung des Indikators.</p>
     </footer>
   </section>
+  <section role="tabpanel" id="panel-haushalt" aria-labelledby="tab-haushalt" tabindex="0" hidden>
+    <div class="meta"><span>Export <b id="haushalt-export">–</b></span><span>KPI-Quelle: <b id="haushalt-source">Daten werden geladen</b></span>
+      <a id="haushalt-switch" href="?source=live&amp;tab=haushalt#haushalt">Quelle wechseln</a><a id="haushalt-raw" aria-disabled="true">KPI-JSON ↗</a></div>
+    <section><h2>Kernhaushalt Darmstadt</h2><div class="cards" id="haushalt-kpis" aria-live="polite"></div></section>
+    <section><h2>Finanzen im Zeitverlauf</h2><div class="charts" id="haushalt-charts"></div></section>
+    <section class="panel"><h2>Ordentliches Ergebnis im Plan-Ist-Abgleich (€)</h2>
+      <div class="scroll"><table><thead><tr><th>Jahr</th><th>Planvorlage</th><th>Ist</th><th>Abweichung (Ist − Plan)</th><th>Planquelle / Ist-Abschluss</th></tr></thead><tbody id="haushalt-plan-ist"></tbody></table></div></section>
+    <section class="panel"><h2>Produktbereiche (€)</h2><div class="scroll service-scroll"><table><thead><tr id="haushalt-bereiche-columns"></tr></thead><tbody id="haushalt-bereiche"></tbody></table></div></section>
+    <section class="panel"><h2>Investitionsmaßnahmen (€)</h2>
+      <label>Maßnahme suchen<input type="search" id="haushalt-invest-search" placeholder="Bezeichnung oder Nummer"></label>
+      <p id="haushalt-invest-count" aria-live="polite"></p>
+      <div class="scroll service-scroll"><table><thead><tr><th>Maßnahme</th><th>2026</th><th>2027</th><th>2028</th><th>2029</th><th>Summe 2026–2029</th></tr></thead><tbody id="haushalt-investitionen"></tbody></table></div></section>
+    <footer><h2>Methodik &amp; Quellen</h2><p>Das Ist stammt aus dem Jahresabschluss. Das vorläufige Ist gibt den Berichtsstand vor Abschluss wieder. Die Planvorlage zeigt den eingebrachten Entwurf, der Ansatz den Haushaltsplan und die Finanzplanung die erwarteten Beträge der Folgejahre. Negative Maßnahmenbeträge kennzeichnen Auszahlungen.</p>
+      <p>IKVS 2025/2026 liefert Ansätze, Finanzplanung und vorläufiges Ist. Die Datei mandari_zeitreihen.csv dokumentiert die Vorlagen und Abschlüsse aus OParl/Mandari. Für SDG 16 setzt Nr. 93 den Finanzierungssaldo zu den laufenden Auszahlungen und Investitionsauszahlungen ins Verhältnis. Nr. 94 misst die Zinsaufwendungen im Verhältnis zu den Steuererträgen.</p></footer>
+  </section>
   <section role="tabpanel" id="panel-roadmap" aria-labelledby="tab-roadmap" tabindex="0" hidden>
     <aside class="roadmap-lead">
       <strong>Leitbild: Nutzen statt Gängeln</strong>
@@ -209,7 +225,7 @@
           <tr><td><strong>Presseportal</strong></td><td>Sichtbarkeit und Zitate von Oberbürgermeister und Dezernent:innen im Zeitverlauf</td><td>darmstadt.de/presseportal</td><td>Täglich (Backfill ab 2023)</td><td><span class="badge ok">Live</span></td></tr>
           <tr><td><strong>OZG &amp; Digitales Rathaus</strong></td><td>Abdeckung vollständiger Online-Verfahren vs. PDF-/Terminpflicht je Lebenslage</td><td>digitales-rathaus.darmstadt.de</td><td>Wöchentlich</td><td><span class="badge">Geplant</span></td></tr>
           <tr><td><strong>Klima, Energie &amp; Mobilität</strong></td><td>Verkehrszählung, Luftqualität, PV-/Speicher-Zubau, Ladesäulen, Temperaturextreme</td><td>Open Data, BNetzA, UBA, DWD</td><td>Täglich / monatlich</td><td><span class="badge">Geplant</span></td></tr>
-          <tr><td><strong>Stadtwirtschaft &amp; Finanzen</strong></td><td>Kernkennzahlen städtischer Beteiligungen, Haushalts- und Schuldenindikatoren pro EW</td><td>Beteiligungsbericht &amp; Haushaltsdaten</td><td>Jährlich</td><td><span class="badge">Geplant</span></td></tr>
+          <tr><td><strong>Stadtwirtschaft &amp; Finanzen</strong></td><td>Kernhaushalt mit Plan-Ist-Abgleich und Investitionen. Beteiligungen siehe Beteiligungsbericht.</td><td>IKVS 2025/2026 &amp; OParl/Mandari</td><td>Jährlich</td><td><span class="badge ok">Live (Kernhaushalt)</span></td></tr>
           <tr><td><strong>SDG &amp; Städtevergleich</strong></td><td>Interkommunales Benchmarking ausgewählter kommunal beeinflussbarer Indikatoren (Typ-I-Indikatoren und Typ-II-Lücken)</td><td>Wegweiser Kommune und Open-Data-Zusatzquellen</td><td>Monatlich</td><td><span class="badge ok">Live</span></td></tr>
         </tbody>
       </table></div>

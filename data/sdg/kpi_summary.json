@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-12-18T06:35:39.040019+00:00",
-  "generated_at_local": "2026-12-18T07:35:39.040019+01:00",
+  "generated_at_utc": "2026-12-18T06:56:18.536868+00:00",
+  "generated_at_local": "2026-12-18T07:56:18.536868+01:00",
   "source_url": "https://www.wegweiser-kommune.de/data-api/rest/export/nachhaltigkeit+darmstadt+wiesbaden+offenbach-am-main+kassel+frankfurt-am-main+hessen+deutschland+2006-2026+tabelle.json",
   "run_count": 2,
   "last_run_local": "2026-12-16T18:41:17.773871+01:00",
@@ -79,6 +79,7 @@
     "catalog_type_i_extra_live": 1,
     "catalog_type_i_live": 54,
     "catalog_type_i_missing": 8,
+    "type_ii_local_filled_count": 2,
     "catalog_type_ii_total": 38,
     "type_ii_gap_count": 38,
     "bnk_core_live_count": 18,
@@ -7335,7 +7336,162 @@
       "v4_change": "unveraendert",
       "v4_change_note": "gleich",
       "sdg_title": "Frieden, Gerechtigkeit & Institutionen",
-      "is_index": false
+      "is_index": false,
+      "local_value": 8.94,
+      "local_year": 2023,
+      "local_stage": "vorläufiges Ist",
+      "local_unit": "%",
+      "local_source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+      "local_note": "Saldo aus Finanzierungstätigkeit / (laufende Verwaltungsauszahlungen + Investitionsauszahlungen) × 100.",
+      "local_series": [
+        {
+          "year": 2023,
+          "stage": "vorläufiges Ist",
+          "value": 8.94,
+          "version": "IKVS 2025/2026",
+          "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+          "location": [
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+              "location": 10
+            },
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+              "location": 3
+            },
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+              "location": 6
+            }
+          ]
+        },
+        {
+          "year": 2024,
+          "stage": "Ansatz",
+          "value": 12.39,
+          "version": "IKVS 2025/2026",
+          "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+          "location": [
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+              "location": 10
+            },
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+              "location": 3
+            },
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+              "location": 6
+            }
+          ]
+        },
+        {
+          "year": 2025,
+          "stage": "Ansatz",
+          "value": 4.26,
+          "version": "IKVS 2025/2026",
+          "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+          "location": [
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+              "location": 10
+            },
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+              "location": 3
+            },
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+              "location": 6
+            }
+          ]
+        },
+        {
+          "year": 2026,
+          "stage": "Ansatz",
+          "value": 3.61,
+          "version": "IKVS 2025/2026",
+          "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+          "location": [
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+              "location": 10
+            },
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+              "location": 3
+            },
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+              "location": 6
+            }
+          ]
+        },
+        {
+          "year": 2027,
+          "stage": "Finanzplanung",
+          "value": 12.4,
+          "version": "IKVS 2025/2026",
+          "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+          "location": [
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+              "location": 10
+            },
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+              "location": 3
+            },
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+              "location": 6
+            }
+          ]
+        },
+        {
+          "year": 2028,
+          "stage": "Finanzplanung",
+          "value": 10.49,
+          "version": "IKVS 2025/2026",
+          "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+          "location": [
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+              "location": 10
+            },
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+              "location": 3
+            },
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+              "location": 6
+            }
+          ]
+        },
+        {
+          "year": 2029,
+          "stage": "Finanzplanung",
+          "value": 5.66,
+          "version": "IKVS 2025/2026",
+          "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+          "location": [
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+              "location": 10
+            },
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+              "location": 3
+            },
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+              "location": 6
+            }
+          ]
+        }
+      ]
     },
     {
       "nr": 94,
@@ -7347,7 +7503,147 @@
       "v4_change": "unveraendert",
       "v4_change_note": "gleich",
       "sdg_title": "Frieden, Gerechtigkeit & Institutionen",
-      "is_index": false
+      "is_index": false,
+      "local_value": 4.69,
+      "local_year": 2023,
+      "local_stage": "vorläufiges Ist",
+      "local_unit": "%",
+      "local_source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv + https://mandari.de/insight/dokumente/13e7322e-5686-5a57-9631-5b233eb47df7/preview/?download=1",
+      "local_note": "Zinsen und ähnliche Aufwendungen / (Ordentliche Erträge × Steuerquote / 100) × 100. Für 2023 und 2024 stammt die Steuerertragsquote aus dem Jahrescontrolling, ab 2026 die Steuerquote aus IKVS. Für 2025 fehlt die Steuerquote.",
+      "local_series": [
+        {
+          "year": 2023,
+          "stage": "vorläufiges Ist",
+          "value": 4.69,
+          "version": "IKVS 2025/2026 + 2024/0155",
+          "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv + https://mandari.de/insight/dokumente/13e7322e-5686-5a57-9631-5b233eb47df7/preview/?download=1",
+          "location": [
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv",
+              "location": 6
+            },
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv",
+              "location": 2
+            },
+            {
+              "source": "https://mandari.de/insight/dokumente/13e7322e-5686-5a57-9631-5b233eb47df7/preview/?download=1",
+              "location": 12
+            }
+          ],
+          "method_note": "Zinsen und ähnliche Aufwendungen / (Ordentliche Erträge × Steuerquote / 100) × 100. Für 2023 und 2024 stammt die Steuerertragsquote aus dem Jahrescontrolling, ab 2026 die Steuerquote aus IKVS. Für 2025 fehlt die Steuerquote."
+        },
+        {
+          "year": 2024,
+          "stage": "Ansatz",
+          "value": 4.86,
+          "version": "IKVS 2025/2026 + 2025/0107",
+          "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv + https://mandari.de/insight/dokumente/f0d5ca7a-67ea-5f37-af92-f3741c5e3fd4/preview/?download=1",
+          "location": [
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv",
+              "location": 6
+            },
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv",
+              "location": 2
+            },
+            {
+              "source": "https://mandari.de/insight/dokumente/f0d5ca7a-67ea-5f37-af92-f3741c5e3fd4/preview/?download=1",
+              "location": 12
+            }
+          ],
+          "method_note": "Zinsen und ähnliche Aufwendungen / (Ordentliche Erträge × Steuerquote / 100) × 100. Für 2023 und 2024 stammt die Steuerertragsquote aus dem Jahrescontrolling, ab 2026 die Steuerquote aus IKVS. Für 2025 fehlt die Steuerquote."
+        },
+        {
+          "year": 2026,
+          "stage": "Ansatz",
+          "value": 5.67,
+          "version": "IKVS 2025/2026",
+          "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv + data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_kennzahlen.csv",
+          "location": [
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv",
+              "location": 6
+            },
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv",
+              "location": 2
+            },
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_kennzahlen.csv",
+              "location": 3
+            }
+          ],
+          "method_note": "Zinsen und ähnliche Aufwendungen / (Ordentliche Erträge × Steuerquote / 100) × 100. Für 2023 und 2024 stammt die Steuerertragsquote aus dem Jahrescontrolling, ab 2026 die Steuerquote aus IKVS. Für 2025 fehlt die Steuerquote."
+        },
+        {
+          "year": 2027,
+          "stage": "Finanzplanung",
+          "value": 6.06,
+          "version": "IKVS 2025/2026",
+          "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv + data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_kennzahlen.csv",
+          "location": [
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv",
+              "location": 6
+            },
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv",
+              "location": 2
+            },
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_kennzahlen.csv",
+              "location": 3
+            }
+          ],
+          "method_note": "Zinsen und ähnliche Aufwendungen / (Ordentliche Erträge × Steuerquote / 100) × 100. Für 2023 und 2024 stammt die Steuerertragsquote aus dem Jahrescontrolling, ab 2026 die Steuerquote aus IKVS. Für 2025 fehlt die Steuerquote."
+        },
+        {
+          "year": 2028,
+          "stage": "Finanzplanung",
+          "value": 6.38,
+          "version": "IKVS 2025/2026",
+          "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv + data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_kennzahlen.csv",
+          "location": [
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv",
+              "location": 6
+            },
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv",
+              "location": 2
+            },
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_kennzahlen.csv",
+              "location": 3
+            }
+          ],
+          "method_note": "Zinsen und ähnliche Aufwendungen / (Ordentliche Erträge × Steuerquote / 100) × 100. Für 2023 und 2024 stammt die Steuerertragsquote aus dem Jahrescontrolling, ab 2026 die Steuerquote aus IKVS. Für 2025 fehlt die Steuerquote."
+        },
+        {
+          "year": 2029,
+          "stage": "Finanzplanung",
+          "value": 6.38,
+          "version": "IKVS 2025/2026",
+          "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv + data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_kennzahlen.csv",
+          "location": [
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv",
+              "location": 6
+            },
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv",
+              "location": 2
+            },
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_kennzahlen.csv",
+              "location": 3
+            }
+          ],
+          "method_note": "Zinsen und ähnliche Aufwendungen / (Ordentliche Erträge × Steuerquote / 100) × 100. Für 2023 und 2024 stammt die Steuerertragsquote aus dem Jahrescontrolling, ab 2026 die Steuerquote aus IKVS. Für 2025 fehlt die Steuerquote."
+        }
+      ]
     },
     {
       "nr": 95,

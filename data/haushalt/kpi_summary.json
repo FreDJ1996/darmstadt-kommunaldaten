@@ -1,0 +1,5542 @@
+{
+  "generated_at_utc": "2026-12-18T06:56:18.369760+00:00",
+  "generated_at_local": "2026-12-18T07:56:18.369760+01:00",
+  "source_summary": {
+    "messwerte_total": 4530,
+    "messwerte_nonnull": 3334,
+    "quellen": [
+      "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv",
+      "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+      "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_kennzahlen.csv",
+      "data/statistik/haushalt/ikvs_2025_2026_produktbereiche_teilergebnis.csv",
+      "data/statistik/haushalt/ikvs_2025_2026_produktbereiche_teilfinanz.csv",
+      "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "https://mandari.de/insight/dokumente/065ad123-e102-5517-9a66-a6981fc22796/preview/?download=1",
+      "https://mandari.de/insight/dokumente/0d6cbcd4-1385-5eed-b677-c38d8c8b9d6d/preview/?download=1",
+      "https://mandari.de/insight/dokumente/13e7322e-5686-5a57-9631-5b233eb47df7/preview/?download=1",
+      "https://mandari.de/insight/dokumente/285e1860-ae5f-5f7a-a288-6e894f0353e6/preview/?download=1",
+      "https://mandari.de/insight/dokumente/3b5c59fa-fd32-555a-ab24-d9299913fc1d/preview/?download=1",
+      "https://mandari.de/insight/dokumente/4617aa6a-b470-5c37-b5f6-f41d156c7cc5/preview/?download=1",
+      "https://mandari.de/insight/dokumente/4b387553-2e6c-52cd-8d2f-e3137448a296/preview/?download=1",
+      "https://mandari.de/insight/dokumente/4e479c2e-f829-5596-a88c-696a7ab70bad/preview/?download=1",
+      "https://mandari.de/insight/dokumente/5c542305-01bb-521e-b241-e01b69dc1006/preview/?download=1",
+      "https://mandari.de/insight/dokumente/6026bd58-7e37-5e15-8629-8998dfa23ae5/preview/?download=1",
+      "https://mandari.de/insight/dokumente/61a05061-5e1a-5a05-ad12-a0d264e0259c/preview/?download=1",
+      "https://mandari.de/insight/dokumente/8353ab72-5714-5100-8462-44683a8c042f/preview/?download=1",
+      "https://mandari.de/insight/dokumente/9a72d9bc-6546-5250-97a1-9c7036eee57c/preview/?download=1",
+      "https://mandari.de/insight/dokumente/a5ce9f20-baae-5a68-b96c-269ca42db0ce/preview/?download=1",
+      "https://mandari.de/insight/dokumente/b17d8f59-3aa6-5c73-aaa0-17f7da4a0fdf/preview/?download=1",
+      "https://mandari.de/insight/dokumente/c4dc1bb2-1275-55a2-bbb9-54c98266982c/preview/?download=1",
+      "https://mandari.de/insight/dokumente/ce344e12-bef3-592d-82a7-a59a3631968c/preview/?download=1",
+      "https://mandari.de/insight/dokumente/cfaefd7c-d21b-5c6f-aec3-ed2d49a8508e/preview/?download=1",
+      "https://mandari.de/insight/dokumente/d1cf8125-4abb-5a23-bfb6-88466166ae40/preview/?download=1",
+      "https://mandari.de/insight/dokumente/e4ff4240-57bc-5a2f-9aa7-7e0cfe9a890c/preview/?download=1",
+      "https://mandari.de/insight/dokumente/f0d5ca7a-67ea-5f37-af92-f3741c5e3fd4/preview/?download=1",
+      "https://mandari.de/insight/dokumente/f3e6d483-3a30-5fc9-ac82-1b6479762a08/preview/?download=1",
+      "https://mandari.de/insight/dokumente/f65f99b6-ec09-5500-ad92-9b6870710014/preview/?download=1"
+    ],
+    "vorgaenge_count": 273,
+    "dokumente_count": 1255
+  },
+  "overview": {
+    "latest_ist_year": 2023,
+    "latest_ist_ordentliches_ergebnis": -67836476.38,
+    "prev_ist_year": 2022,
+    "prev_ist_ordentliches_ergebnis": 9687985.16,
+    "latest_ansatz_year": 2026,
+    "ansatz_ordentliches_ergebnis": -30801503.0,
+    "ansatz_ordentliche_ertraege": 990614716.0,
+    "ansatz_ordentliche_aufwendungen": 1021416219.0,
+    "laufender_zahlungssaldo_2023_vorl": -36023034.0,
+    "laufender_zahlungssaldo_2026_ansatz": 11151563.0,
+    "laufender_zahlungssaldo_2029_plan": 59466217.0,
+    "zinsen_2023_vorl": 16258841.0,
+    "zinsen_2026_ansatz": 27331985.0,
+    "zinsen_2029_plan": 35593000.0,
+    "investitionsauszahlungen_2023_vorl": 119026066.0,
+    "investitionsauszahlungen_2026_ansatz": 111279746.0,
+    "investitionsquote_2023_vorl": 12.93,
+    "investitionsquote_2026_ansatz": 10.27,
+    "kreditfinanzierungsquote_2023_vorl": 8.94,
+    "kreditfinanzierungsquote_2026_ansatz": 3.61,
+    "zins_steuer_quote_2023_vorl": 4.69,
+    "zins_steuer_quote_2026_ansatz": 5.67,
+    "gesamtsaldo_investitionen_2026_ansatz": -77176890.0,
+    "personalaufwandsquote_2024_controlling": 19.91,
+    "aufwanddeckungsgrad_2024_controlling": 94.53,
+    "aufwanddeckungsgrad_2026_ansatz": 96.83
+  },
+  "series": {
+    "ordentliche_ertraege": [
+      {
+        "year": 2010,
+        "stage": "Planvorlage",
+        "value": 391872660.0,
+        "version": "2010/0095",
+        "source": "https://mandari.de/insight/dokumente/e4ff4240-57bc-5a2f-9aa7-7e0cfe9a890c/preview/?download=1",
+        "location": 1
+      },
+      {
+        "year": 2013,
+        "stage": "Planvorlage",
+        "value": 439341714.0,
+        "version": "2012/0296",
+        "source": "https://mandari.de/insight/dokumente/4e479c2e-f829-5596-a88c-696a7ab70bad/preview/?download=1",
+        "location": 1
+      },
+      {
+        "year": 2014,
+        "stage": "Planvorlage",
+        "value": 478810213.0,
+        "version": "2013/0255",
+        "source": "https://mandari.de/insight/dokumente/9a72d9bc-6546-5250-97a1-9c7036eee57c/preview/?download=1",
+        "location": 1
+      },
+      {
+        "year": 2015,
+        "stage": "Planvorlage",
+        "value": 522385963.0,
+        "version": "2014/0313",
+        "source": "https://mandari.de/insight/dokumente/3b5c59fa-fd32-555a-ab24-d9299913fc1d/preview/?download=1",
+        "location": 1
+      },
+      {
+        "year": 2016,
+        "stage": "Planvorlage",
+        "value": 572684404.0,
+        "version": "2015/0356",
+        "source": "https://mandari.de/insight/dokumente/ce344e12-bef3-592d-82a7-a59a3631968c/preview/?download=1",
+        "location": 1
+      },
+      {
+        "year": 2017,
+        "stage": "Planvorlage",
+        "value": 658191304.0,
+        "version": "2016/0352",
+        "source": "https://mandari.de/insight/dokumente/f3e6d483-3a30-5fc9-ac82-1b6479762a08/preview/?download=1",
+        "location": 1
+      },
+      {
+        "year": 2018,
+        "stage": "Planvorlage",
+        "value": 626532588.0,
+        "version": "2017/0227",
+        "source": "https://mandari.de/insight/dokumente/065ad123-e102-5517-9a66-a6981fc22796/preview/?download=1",
+        "location": 1
+      },
+      {
+        "year": 2019,
+        "stage": "Planvorlage",
+        "value": 694155373.0,
+        "version": "2018/0221",
+        "source": "https://mandari.de/insight/dokumente/0d6cbcd4-1385-5eed-b677-c38d8c8b9d6d/preview/?download=1",
+        "location": 1
+      },
+      {
+        "year": 2020,
+        "stage": "Planvorlage",
+        "value": 738430553.0,
+        "version": "2019/0239",
+        "source": "https://mandari.de/insight/dokumente/b17d8f59-3aa6-5c73-aaa0-17f7da4a0fdf/preview/?download=1",
+        "location": 1
+      },
+      {
+        "year": 2021,
+        "stage": "Planvorlage",
+        "value": 700647310.0,
+        "version": "2020/0299",
+        "source": "https://mandari.de/insight/dokumente/4617aa6a-b470-5c37-b5f6-f41d156c7cc5/preview/?download=1",
+        "location": 2
+      },
+      {
+        "year": 2022,
+        "stage": "Planvorlage",
+        "value": 769827736.0,
+        "version": "2021/0253",
+        "source": "https://mandari.de/insight/dokumente/4b387553-2e6c-52cd-8d2f-e3137448a296/preview/?download=1",
+        "location": 2
+      },
+      {
+        "year": 2023,
+        "stage": "Planvorlage",
+        "value": 826675946.0,
+        "version": "2022/0256",
+        "source": "https://mandari.de/insight/dokumente/d1cf8125-4abb-5a23-bfb6-88466166ae40/preview/?download=1",
+        "location": 2
+      },
+      {
+        "year": 2023,
+        "stage": "vorläufiges Ist",
+        "value": 783266442.0,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv",
+        "location": 8
+      },
+      {
+        "year": 2024,
+        "stage": "Ansatz",
+        "value": 887220231.0,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv",
+        "location": 8
+      },
+      {
+        "year": 2024,
+        "stage": "Planvorlage",
+        "value": 886701836.0,
+        "version": "2024/0015",
+        "source": "https://mandari.de/insight/dokumente/6026bd58-7e37-5e15-8629-8998dfa23ae5/preview/?download=1",
+        "location": 2
+      },
+      {
+        "year": 2025,
+        "stage": "Ansatz",
+        "value": 954433688.0,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv",
+        "location": 8
+      },
+      {
+        "year": 2025,
+        "stage": "Planvorlage",
+        "value": 954433688.0,
+        "version": "2026/0036",
+        "source": "https://mandari.de/insight/dokumente/cfaefd7c-d21b-5c6f-aec3-ed2d49a8508e/preview/?download=1",
+        "location": 4
+      },
+      {
+        "year": 2026,
+        "stage": "Ansatz",
+        "value": 990614716.0,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv",
+        "location": 8
+      },
+      {
+        "year": 2026,
+        "stage": "Planvorlage",
+        "value": 990614716.0,
+        "version": "2026/0036",
+        "source": "https://mandari.de/insight/dokumente/cfaefd7c-d21b-5c6f-aec3-ed2d49a8508e/preview/?download=1",
+        "location": 4
+      },
+      {
+        "year": 2027,
+        "stage": "Finanzplanung",
+        "value": 1023181067.0,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv",
+        "location": 8
+      },
+      {
+        "year": 2028,
+        "stage": "Finanzplanung",
+        "value": 1060464664.0,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv",
+        "location": 8
+      },
+      {
+        "year": 2029,
+        "stage": "Finanzplanung",
+        "value": 1102863021.0,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv",
+        "location": 8
+      }
+    ],
+    "ordentliche_aufwendungen": [
+      {
+        "year": 2010,
+        "stage": "Planvorlage",
+        "value": 464971730.0,
+        "version": "2010/0095",
+        "source": "https://mandari.de/insight/dokumente/e4ff4240-57bc-5a2f-9aa7-7e0cfe9a890c/preview/?download=1",
+        "location": 1
+      },
+      {
+        "year": 2013,
+        "stage": "Planvorlage",
+        "value": 473331804.0,
+        "version": "2012/0296",
+        "source": "https://mandari.de/insight/dokumente/4e479c2e-f829-5596-a88c-696a7ab70bad/preview/?download=1",
+        "location": 1
+      },
+      {
+        "year": 2014,
+        "stage": "Planvorlage",
+        "value": 503760952.0,
+        "version": "2013/0255",
+        "source": "https://mandari.de/insight/dokumente/9a72d9bc-6546-5250-97a1-9c7036eee57c/preview/?download=1",
+        "location": 1
+      },
+      {
+        "year": 2015,
+        "stage": "Planvorlage",
+        "value": 532069938.0,
+        "version": "2014/0313",
+        "source": "https://mandari.de/insight/dokumente/3b5c59fa-fd32-555a-ab24-d9299913fc1d/preview/?download=1",
+        "location": 1
+      },
+      {
+        "year": 2016,
+        "stage": "Planvorlage",
+        "value": 571248491.0,
+        "version": "2015/0356",
+        "source": "https://mandari.de/insight/dokumente/ce344e12-bef3-592d-82a7-a59a3631968c/preview/?download=1",
+        "location": 1
+      },
+      {
+        "year": 2017,
+        "stage": "Planvorlage",
+        "value": 657980609.0,
+        "version": "2016/0352",
+        "source": "https://mandari.de/insight/dokumente/f3e6d483-3a30-5fc9-ac82-1b6479762a08/preview/?download=1",
+        "location": 1
+      },
+      {
+        "year": 2018,
+        "stage": "Planvorlage",
+        "value": 666072811.0,
+        "version": "2017/0227",
+        "source": "https://mandari.de/insight/dokumente/065ad123-e102-5517-9a66-a6981fc22796/preview/?download=1",
+        "location": 1
+      },
+      {
+        "year": 2019,
+        "stage": "Planvorlage",
+        "value": 685168025.0,
+        "version": "2018/0221",
+        "source": "https://mandari.de/insight/dokumente/0d6cbcd4-1385-5eed-b677-c38d8c8b9d6d/preview/?download=1",
+        "location": 1
+      },
+      {
+        "year": 2020,
+        "stage": "Planvorlage",
+        "value": 719428733.0,
+        "version": "2019/0239",
+        "source": "https://mandari.de/insight/dokumente/b17d8f59-3aa6-5c73-aaa0-17f7da4a0fdf/preview/?download=1",
+        "location": 1
+      },
+      {
+        "year": 2021,
+        "stage": "Planvorlage",
+        "value": 769721414.0,
+        "version": "2020/0299",
+        "source": "https://mandari.de/insight/dokumente/4617aa6a-b470-5c37-b5f6-f41d156c7cc5/preview/?download=1",
+        "location": 2
+      },
+      {
+        "year": 2022,
+        "stage": "Planvorlage",
+        "value": 779663280.0,
+        "version": "2021/0253",
+        "source": "https://mandari.de/insight/dokumente/4b387553-2e6c-52cd-8d2f-e3137448a296/preview/?download=1",
+        "location": 2
+      },
+      {
+        "year": 2023,
+        "stage": "Planvorlage",
+        "value": 841556846.0,
+        "version": "2022/0256",
+        "source": "https://mandari.de/insight/dokumente/d1cf8125-4abb-5a23-bfb6-88466166ae40/preview/?download=1",
+        "location": 2
+      },
+      {
+        "year": 2023,
+        "stage": "vorläufiges Ist",
+        "value": 851102919.0,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv",
+        "location": 9
+      },
+      {
+        "year": 2024,
+        "stage": "Ansatz",
+        "value": 916732064.0,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv",
+        "location": 9
+      },
+      {
+        "year": 2024,
+        "stage": "Planvorlage",
+        "value": 916213669.0,
+        "version": "2024/0015",
+        "source": "https://mandari.de/insight/dokumente/6026bd58-7e37-5e15-8629-8998dfa23ae5/preview/?download=1",
+        "location": 2
+      },
+      {
+        "year": 2025,
+        "stage": "Ansatz",
+        "value": 990514217.0,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv",
+        "location": 9
+      },
+      {
+        "year": 2025,
+        "stage": "Planvorlage",
+        "value": 990514217.0,
+        "version": "2026/0036",
+        "source": "https://mandari.de/insight/dokumente/cfaefd7c-d21b-5c6f-aec3-ed2d49a8508e/preview/?download=1",
+        "location": 4
+      },
+      {
+        "year": 2026,
+        "stage": "Ansatz",
+        "value": 1021416219.0,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv",
+        "location": 9
+      },
+      {
+        "year": 2026,
+        "stage": "Planvorlage",
+        "value": 1021416566.0,
+        "version": "2026/0036",
+        "source": "https://mandari.de/insight/dokumente/cfaefd7c-d21b-5c6f-aec3-ed2d49a8508e/preview/?download=1",
+        "location": 4
+      },
+      {
+        "year": 2027,
+        "stage": "Finanzplanung",
+        "value": 1045027349.0,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv",
+        "location": 9
+      },
+      {
+        "year": 2028,
+        "stage": "Finanzplanung",
+        "value": 1075367530.0,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv",
+        "location": 9
+      },
+      {
+        "year": 2029,
+        "stage": "Finanzplanung",
+        "value": 1098371429.0,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv",
+        "location": 9
+      }
+    ],
+    "laufender_zahlungssaldo": [
+      {
+        "year": 2023,
+        "stage": "vorläufiges Ist",
+        "value": -36023034.0,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+        "location": 4
+      },
+      {
+        "year": 2024,
+        "stage": "Ansatz",
+        "value": -4983144.0,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+        "location": 4
+      },
+      {
+        "year": 2025,
+        "stage": "Ansatz",
+        "value": -2993659.0,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+        "location": 4
+      },
+      {
+        "year": 2026,
+        "stage": "Ansatz",
+        "value": 11151563.0,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+        "location": 4
+      },
+      {
+        "year": 2027,
+        "stage": "Finanzplanung",
+        "value": 26162796.0,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+        "location": 4
+      },
+      {
+        "year": 2028,
+        "stage": "Finanzplanung",
+        "value": 37024643.0,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+        "location": 4
+      },
+      {
+        "year": 2029,
+        "stage": "Finanzplanung",
+        "value": 59466217.0,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+        "location": 4
+      }
+    ],
+    "investitionsauszahlungen": [
+      {
+        "year": 2023,
+        "stage": "vorläufiges Ist",
+        "value": 119026066.0,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+        "location": 6
+      },
+      {
+        "year": 2024,
+        "stage": "Ansatz",
+        "value": 184878224.0,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+        "location": 6
+      },
+      {
+        "year": 2025,
+        "stage": "Ansatz",
+        "value": 95654812.0,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+        "location": 6
+      },
+      {
+        "year": 2026,
+        "stage": "Ansatz",
+        "value": 111279746.0,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+        "location": 6
+      },
+      {
+        "year": 2027,
+        "stage": "Finanzplanung",
+        "value": 211250953.0,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+        "location": 6
+      },
+      {
+        "year": 2028,
+        "stage": "Finanzplanung",
+        "value": 181879862.0,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+        "location": 6
+      },
+      {
+        "year": 2029,
+        "stage": "Finanzplanung",
+        "value": 122008450.0,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+        "location": 6
+      }
+    ],
+    "zinsen": [
+      {
+        "year": 2023,
+        "stage": "vorläufiges Ist",
+        "value": 16258841.0,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv",
+        "location": 6
+      },
+      {
+        "year": 2024,
+        "stage": "Ansatz",
+        "value": 19648880.0,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv",
+        "location": 6
+      },
+      {
+        "year": 2025,
+        "stage": "Ansatz",
+        "value": 22280730.0,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv",
+        "location": 6
+      },
+      {
+        "year": 2026,
+        "stage": "Ansatz",
+        "value": 27331985.0,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv",
+        "location": 6
+      },
+      {
+        "year": 2027,
+        "stage": "Finanzplanung",
+        "value": 30727490.0,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv",
+        "location": 6
+      },
+      {
+        "year": 2028,
+        "stage": "Finanzplanung",
+        "value": 34141980.0,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv",
+        "location": 6
+      },
+      {
+        "year": 2029,
+        "stage": "Finanzplanung",
+        "value": 35593000.0,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv",
+        "location": 6
+      }
+    ],
+    "finanzierungssaldo": [
+      {
+        "year": 2023,
+        "stage": "vorläufiges Ist",
+        "value": 82309347.0,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+        "location": 10
+      },
+      {
+        "year": 2024,
+        "stage": "Ansatz",
+        "value": 132586506.0,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+        "location": 10
+      },
+      {
+        "year": 2025,
+        "stage": "Ansatz",
+        "value": 44522701.0,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+        "location": 10
+      },
+      {
+        "year": 2026,
+        "stage": "Ansatz",
+        "value": 39102412.0,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+        "location": 10
+      },
+      {
+        "year": 2027,
+        "stage": "Finanzplanung",
+        "value": 148938963.0,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+        "location": 10
+      },
+      {
+        "year": 2028,
+        "stage": "Finanzplanung",
+        "value": 125684783.0,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+        "location": 10
+      },
+      {
+        "year": 2029,
+        "stage": "Finanzplanung",
+        "value": 65598705.0,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+        "location": 10
+      }
+    ],
+    "personalaufwandsquote": [
+      {
+        "year": 2019,
+        "stage": "Jahrescontrolling",
+        "value": 19.68,
+        "version": "2020/0081",
+        "source": "https://mandari.de/insight/dokumente/f65f99b6-ec09-5500-ad92-9b6870710014/preview/?download=1",
+        "location": 13
+      },
+      {
+        "year": 2020,
+        "stage": "Jahrescontrolling",
+        "value": 19.16,
+        "version": "2021/0165",
+        "source": "https://mandari.de/insight/dokumente/61a05061-5e1a-5a05-ad12-a0d264e0259c/preview/?download=1",
+        "location": 13
+      },
+      {
+        "year": 2021,
+        "stage": "Jahrescontrolling",
+        "value": 18.46,
+        "version": "2022/0087",
+        "source": "https://mandari.de/insight/dokumente/285e1860-ae5f-5f7a-a288-6e894f0353e6/preview/?download=1",
+        "location": 13
+      },
+      {
+        "year": 2023,
+        "stage": "Jahrescontrolling",
+        "value": 18.89,
+        "version": "2024/0155",
+        "source": "https://mandari.de/insight/dokumente/13e7322e-5686-5a57-9631-5b233eb47df7/preview/?download=1",
+        "location": 13
+      },
+      {
+        "year": 2024,
+        "stage": "Jahrescontrolling",
+        "value": 19.91,
+        "version": "2025/0107",
+        "source": "https://mandari.de/insight/dokumente/f0d5ca7a-67ea-5f37-af92-f3741c5e3fd4/preview/?download=1",
+        "location": 13
+      }
+    ],
+    "aufwandsdeckungsgrad_controlling": [
+      {
+        "year": 2019,
+        "stage": "Jahrescontrolling",
+        "value": 113.71,
+        "version": "2020/0081",
+        "source": "https://mandari.de/insight/dokumente/f65f99b6-ec09-5500-ad92-9b6870710014/preview/?download=1",
+        "location": 12
+      },
+      {
+        "year": 2020,
+        "stage": "Jahrescontrolling",
+        "value": 111.55,
+        "version": "2021/0165",
+        "source": "https://mandari.de/insight/dokumente/61a05061-5e1a-5a05-ad12-a0d264e0259c/preview/?download=1",
+        "location": 12
+      },
+      {
+        "year": 2021,
+        "stage": "Jahrescontrolling",
+        "value": 101.8,
+        "version": "2022/0087",
+        "source": "https://mandari.de/insight/dokumente/285e1860-ae5f-5f7a-a288-6e894f0353e6/preview/?download=1",
+        "location": 12
+      },
+      {
+        "year": 2023,
+        "stage": "Jahrescontrolling",
+        "value": 92.82,
+        "version": "2024/0155",
+        "source": "https://mandari.de/insight/dokumente/13e7322e-5686-5a57-9631-5b233eb47df7/preview/?download=1",
+        "location": 12
+      },
+      {
+        "year": 2024,
+        "stage": "Jahrescontrolling",
+        "value": 94.53,
+        "version": "2025/0107",
+        "source": "https://mandari.de/insight/dokumente/f0d5ca7a-67ea-5f37-af92-f3741c5e3fd4/preview/?download=1",
+        "location": 12
+      }
+    ],
+    "aufwandsdeckungsgrad_ikvs": [
+      {
+        "year": 2023,
+        "stage": "vorläufiges Ist",
+        "value": null,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_kennzahlen.csv",
+        "location": 2
+      },
+      {
+        "year": 2024,
+        "stage": "Ansatz",
+        "value": null,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_kennzahlen.csv",
+        "location": 2
+      },
+      {
+        "year": 2025,
+        "stage": "Ansatz",
+        "value": null,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_kennzahlen.csv",
+        "location": 2
+      },
+      {
+        "year": 2026,
+        "stage": "Ansatz",
+        "value": 96.83,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_kennzahlen.csv",
+        "location": 2
+      },
+      {
+        "year": 2027,
+        "stage": "Finanzplanung",
+        "value": 97.76,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_kennzahlen.csv",
+        "location": 2
+      },
+      {
+        "year": 2028,
+        "stage": "Finanzplanung",
+        "value": 98.47,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_kennzahlen.csv",
+        "location": 2
+      },
+      {
+        "year": 2029,
+        "stage": "Finanzplanung",
+        "value": 100.26,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_kennzahlen.csv",
+        "location": 2
+      }
+    ],
+    "transferaufwandsquote_controlling": [
+      {
+        "year": 2019,
+        "stage": "Jahrescontrolling",
+        "value": 24.92,
+        "version": "2020/0081",
+        "source": "https://mandari.de/insight/dokumente/f65f99b6-ec09-5500-ad92-9b6870710014/preview/?download=1",
+        "location": 14
+      },
+      {
+        "year": 2020,
+        "stage": "Jahrescontrolling",
+        "value": 23.64,
+        "version": "2021/0165",
+        "source": "https://mandari.de/insight/dokumente/61a05061-5e1a-5a05-ad12-a0d264e0259c/preview/?download=1",
+        "location": 14
+      },
+      {
+        "year": 2021,
+        "stage": "Jahrescontrolling",
+        "value": 23.28,
+        "version": "2022/0087",
+        "source": "https://mandari.de/insight/dokumente/285e1860-ae5f-5f7a-a288-6e894f0353e6/preview/?download=1",
+        "location": 14
+      },
+      {
+        "year": 2023,
+        "stage": "Jahrescontrolling",
+        "value": 23.85,
+        "version": "2024/0155",
+        "source": "https://mandari.de/insight/dokumente/13e7322e-5686-5a57-9631-5b233eb47df7/preview/?download=1",
+        "location": 14
+      },
+      {
+        "year": 2024,
+        "stage": "Jahrescontrolling",
+        "value": 24.66,
+        "version": "2025/0107",
+        "source": "https://mandari.de/insight/dokumente/f0d5ca7a-67ea-5f37-af92-f3741c5e3fd4/preview/?download=1",
+        "location": 14
+      }
+    ],
+    "transferaufwandsquote_ikvs": [
+      {
+        "year": 2023,
+        "stage": "vorläufiges Ist",
+        "value": null,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_kennzahlen.csv",
+        "location": 5
+      },
+      {
+        "year": 2024,
+        "stage": "Ansatz",
+        "value": null,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_kennzahlen.csv",
+        "location": 5
+      },
+      {
+        "year": 2025,
+        "stage": "Ansatz",
+        "value": null,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_kennzahlen.csv",
+        "location": 5
+      },
+      {
+        "year": 2026,
+        "stage": "Ansatz",
+        "value": 45.63,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_kennzahlen.csv",
+        "location": 5
+      },
+      {
+        "year": 2027,
+        "stage": "Finanzplanung",
+        "value": 46.56,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_kennzahlen.csv",
+        "location": 5
+      },
+      {
+        "year": 2028,
+        "stage": "Finanzplanung",
+        "value": 47.26,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_kennzahlen.csv",
+        "location": 5
+      },
+      {
+        "year": 2029,
+        "stage": "Finanzplanung",
+        "value": 47.49,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_kennzahlen.csv",
+        "location": 5
+      }
+    ],
+    "steuerertragsquote_controlling": [
+      {
+        "year": 2019,
+        "stage": "Jahrescontrolling",
+        "value": 53.58,
+        "version": "2020/0081",
+        "source": "https://mandari.de/insight/dokumente/f65f99b6-ec09-5500-ad92-9b6870710014/preview/?download=1",
+        "location": 12
+      },
+      {
+        "year": 2020,
+        "stage": "Jahrescontrolling",
+        "value": 41.13,
+        "version": "2021/0165",
+        "source": "https://mandari.de/insight/dokumente/61a05061-5e1a-5a05-ad12-a0d264e0259c/preview/?download=1",
+        "location": 12
+      },
+      {
+        "year": 2021,
+        "stage": "Jahrescontrolling",
+        "value": 49.51,
+        "version": "2022/0087",
+        "source": "https://mandari.de/insight/dokumente/285e1860-ae5f-5f7a-a288-6e894f0353e6/preview/?download=1",
+        "location": 12
+      },
+      {
+        "year": 2023,
+        "stage": "Jahrescontrolling",
+        "value": 44.94,
+        "version": "2024/0155",
+        "source": "https://mandari.de/insight/dokumente/13e7322e-5686-5a57-9631-5b233eb47df7/preview/?download=1",
+        "location": 12
+      },
+      {
+        "year": 2024,
+        "stage": "Jahrescontrolling",
+        "value": 47.1,
+        "version": "2025/0107",
+        "source": "https://mandari.de/insight/dokumente/f0d5ca7a-67ea-5f37-af92-f3741c5e3fd4/preview/?download=1",
+        "location": 12
+      }
+    ],
+    "steuerquote_ikvs": [
+      {
+        "year": 2023,
+        "stage": "vorläufiges Ist",
+        "value": null,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_kennzahlen.csv",
+        "location": 3
+      },
+      {
+        "year": 2024,
+        "stage": "Ansatz",
+        "value": null,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_kennzahlen.csv",
+        "location": 3
+      },
+      {
+        "year": 2025,
+        "stage": "Ansatz",
+        "value": null,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_kennzahlen.csv",
+        "location": 3
+      },
+      {
+        "year": 2026,
+        "stage": "Ansatz",
+        "value": 49.83,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_kennzahlen.csv",
+        "location": 3
+      },
+      {
+        "year": 2027,
+        "stage": "Finanzplanung",
+        "value": 50.42,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_kennzahlen.csv",
+        "location": 3
+      },
+      {
+        "year": 2028,
+        "stage": "Finanzplanung",
+        "value": 51.35,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_kennzahlen.csv",
+        "location": 3
+      },
+      {
+        "year": 2029,
+        "stage": "Finanzplanung",
+        "value": 51.41,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_kennzahlen.csv",
+        "location": 3
+      }
+    ],
+    "zinslastintensitaet": [
+      {
+        "year": 2019,
+        "stage": "Jahrescontrolling",
+        "value": 2.1,
+        "version": "2020/0081",
+        "source": "https://mandari.de/insight/dokumente/f65f99b6-ec09-5500-ad92-9b6870710014/preview/?download=1",
+        "location": 15
+      },
+      {
+        "year": 2020,
+        "stage": "Jahrescontrolling",
+        "value": 1.62,
+        "version": "2021/0165",
+        "source": "https://mandari.de/insight/dokumente/61a05061-5e1a-5a05-ad12-a0d264e0259c/preview/?download=1",
+        "location": 15
+      },
+      {
+        "year": 2021,
+        "stage": "Jahrescontrolling",
+        "value": 1.79,
+        "version": "2022/0087",
+        "source": "https://mandari.de/insight/dokumente/285e1860-ae5f-5f7a-a288-6e894f0353e6/preview/?download=1",
+        "location": 15
+      },
+      {
+        "year": 2023,
+        "stage": "Jahrescontrolling",
+        "value": 1.84,
+        "version": "2024/0155",
+        "source": "https://mandari.de/insight/dokumente/13e7322e-5686-5a57-9631-5b233eb47df7/preview/?download=1",
+        "location": 15
+      },
+      {
+        "year": 2024,
+        "stage": "Jahrescontrolling",
+        "value": 2.08,
+        "version": "2025/0107",
+        "source": "https://mandari.de/insight/dokumente/f0d5ca7a-67ea-5f37-af92-f3741c5e3fd4/preview/?download=1",
+        "location": 15
+      }
+    ],
+    "sach_dienstleistungsintensitaet": [
+      {
+        "year": 2023,
+        "stage": "vorläufiges Ist",
+        "value": null,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_kennzahlen.csv",
+        "location": 6
+      },
+      {
+        "year": 2024,
+        "stage": "Ansatz",
+        "value": null,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_kennzahlen.csv",
+        "location": 6
+      },
+      {
+        "year": 2025,
+        "stage": "Ansatz",
+        "value": null,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_kennzahlen.csv",
+        "location": 6
+      },
+      {
+        "year": 2026,
+        "stage": "Ansatz",
+        "value": 19.23,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_kennzahlen.csv",
+        "location": 6
+      },
+      {
+        "year": 2027,
+        "stage": "Finanzplanung",
+        "value": 18.27,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_kennzahlen.csv",
+        "location": 6
+      },
+      {
+        "year": 2028,
+        "stage": "Finanzplanung",
+        "value": 17.89,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_kennzahlen.csv",
+        "location": 6
+      },
+      {
+        "year": 2029,
+        "stage": "Finanzplanung",
+        "value": 17.78,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_kennzahlen.csv",
+        "location": 6
+      }
+    ],
+    "ordentliches_ergebnis_ist": [
+      {
+        "year": 2019,
+        "stage": "Ist",
+        "value": 23721610.38,
+        "version": "2023/0028",
+        "source": "https://mandari.de/insight/dokumente/8353ab72-5714-5100-8462-44683a8c042f/preview/?download=1",
+        "location": 15
+      },
+      {
+        "year": 2020,
+        "stage": "Ist",
+        "value": 56022436.79,
+        "version": "2023/0028",
+        "source": "https://mandari.de/insight/dokumente/8353ab72-5714-5100-8462-44683a8c042f/preview/?download=1",
+        "location": 15
+      },
+      {
+        "year": 2021,
+        "stage": "Ist",
+        "value": 4202402.23,
+        "version": "2025/0260",
+        "source": "https://mandari.de/insight/dokumente/c4dc1bb2-1275-55a2-bbb9-54c98266982c/preview/?download=1",
+        "location": 12
+      },
+      {
+        "year": 2022,
+        "stage": "Ist",
+        "value": 9687985.16,
+        "version": "2026/0267",
+        "source": "https://mandari.de/insight/dokumente/a5ce9f20-baae-5a68-b96c-269ca42db0ce/preview/?download=1",
+        "location": 12
+      },
+      {
+        "year": 2023,
+        "stage": "Ist",
+        "value": -67836476.38,
+        "version": "2026/0267",
+        "source": "https://mandari.de/insight/dokumente/a5ce9f20-baae-5a68-b96c-269ca42db0ce/preview/?download=1",
+        "location": 12
+      },
+      {
+        "year": 2023,
+        "stage": "vorläufiges Ist",
+        "value": -67836476.0,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv",
+        "location": 10
+      }
+    ],
+    "ordentliches_ergebnis_plan": [
+      {
+        "year": 2010,
+        "stage": "Planvorlage",
+        "value": -73099070.0,
+        "version": "2010/0095",
+        "source": "https://mandari.de/insight/dokumente/e4ff4240-57bc-5a2f-9aa7-7e0cfe9a890c/preview/?download=1",
+        "location": 1
+      },
+      {
+        "year": 2013,
+        "stage": "Planvorlage",
+        "value": -33990090.0,
+        "version": "2012/0296",
+        "source": "https://mandari.de/insight/dokumente/4e479c2e-f829-5596-a88c-696a7ab70bad/preview/?download=1",
+        "location": 1
+      },
+      {
+        "year": 2014,
+        "stage": "Planvorlage",
+        "value": -24950739.0,
+        "version": "2013/0255",
+        "source": "https://mandari.de/insight/dokumente/9a72d9bc-6546-5250-97a1-9c7036eee57c/preview/?download=1",
+        "location": 1
+      },
+      {
+        "year": 2015,
+        "stage": "Planvorlage",
+        "value": -9683975.0,
+        "version": "2014/0313",
+        "source": "https://mandari.de/insight/dokumente/3b5c59fa-fd32-555a-ab24-d9299913fc1d/preview/?download=1",
+        "location": 1
+      },
+      {
+        "year": 2016,
+        "stage": "Planvorlage",
+        "value": 1435913.0,
+        "version": "2015/0356",
+        "source": "https://mandari.de/insight/dokumente/ce344e12-bef3-592d-82a7-a59a3631968c/preview/?download=1",
+        "location": 1
+      },
+      {
+        "year": 2017,
+        "stage": "Planvorlage",
+        "value": 210695.0,
+        "version": "2016/0352",
+        "source": "https://mandari.de/insight/dokumente/f3e6d483-3a30-5fc9-ac82-1b6479762a08/preview/?download=1",
+        "location": 1
+      },
+      {
+        "year": 2018,
+        "stage": "Planvorlage",
+        "value": -39540223.0,
+        "version": "2017/0227",
+        "source": "https://mandari.de/insight/dokumente/065ad123-e102-5517-9a66-a6981fc22796/preview/?download=1",
+        "location": 1
+      },
+      {
+        "year": 2019,
+        "stage": "Planvorlage",
+        "value": 8987347.0,
+        "version": "2018/0221",
+        "source": "https://mandari.de/insight/dokumente/0d6cbcd4-1385-5eed-b677-c38d8c8b9d6d/preview/?download=1",
+        "location": 1
+      },
+      {
+        "year": 2020,
+        "stage": "Planvorlage",
+        "value": 19001820.0,
+        "version": "2019/0239",
+        "source": "https://mandari.de/insight/dokumente/b17d8f59-3aa6-5c73-aaa0-17f7da4a0fdf/preview/?download=1",
+        "location": 1
+      },
+      {
+        "year": 2021,
+        "stage": "Planvorlage",
+        "value": -69074104.0,
+        "version": "2020/0299",
+        "source": "https://mandari.de/insight/dokumente/4617aa6a-b470-5c37-b5f6-f41d156c7cc5/preview/?download=1",
+        "location": 2
+      },
+      {
+        "year": 2022,
+        "stage": "Planvorlage",
+        "value": -9835543.0,
+        "version": "2021/0253",
+        "source": "https://mandari.de/insight/dokumente/4b387553-2e6c-52cd-8d2f-e3137448a296/preview/?download=1",
+        "location": 2
+      },
+      {
+        "year": 2023,
+        "stage": "Planvorlage",
+        "value": -14880900.0,
+        "version": "2022/0256",
+        "source": "https://mandari.de/insight/dokumente/d1cf8125-4abb-5a23-bfb6-88466166ae40/preview/?download=1",
+        "location": 2
+      },
+      {
+        "year": 2024,
+        "stage": "Ansatz",
+        "value": -29511833.0,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv",
+        "location": 10
+      },
+      {
+        "year": 2024,
+        "stage": "Planvorlage",
+        "value": -29511833.0,
+        "version": "2024/0015",
+        "source": "https://mandari.de/insight/dokumente/6026bd58-7e37-5e15-8629-8998dfa23ae5/preview/?download=1",
+        "location": 2
+      },
+      {
+        "year": 2025,
+        "stage": "Ansatz",
+        "value": -36080529.0,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv",
+        "location": 10
+      },
+      {
+        "year": 2025,
+        "stage": "Planvorlage",
+        "value": -36080529.0,
+        "version": "2026/0036",
+        "source": "https://mandari.de/insight/dokumente/cfaefd7c-d21b-5c6f-aec3-ed2d49a8508e/preview/?download=1",
+        "location": 4
+      },
+      {
+        "year": 2026,
+        "stage": "Ansatz",
+        "value": -30801503.0,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv",
+        "location": 10
+      },
+      {
+        "year": 2026,
+        "stage": "Planvorlage",
+        "value": -30801850.0,
+        "version": "2026/0036",
+        "source": "https://mandari.de/insight/dokumente/cfaefd7c-d21b-5c6f-aec3-ed2d49a8508e/preview/?download=1",
+        "location": 4
+      },
+      {
+        "year": 2027,
+        "stage": "Finanzplanung",
+        "value": -21846282.0,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv",
+        "location": 10
+      },
+      {
+        "year": 2028,
+        "stage": "Finanzplanung",
+        "value": -14902866.0,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv",
+        "location": 10
+      },
+      {
+        "year": 2029,
+        "stage": "Finanzplanung",
+        "value": 4491592.0,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv",
+        "location": 10
+      }
+    ],
+    "investitionsquote": [
+      {
+        "year": 2023,
+        "stage": "vorläufiges Ist",
+        "value": 12.93,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+        "location": [
+          {
+            "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+            "location": 6
+          },
+          {
+            "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+            "location": 3
+          }
+        ]
+      },
+      {
+        "year": 2024,
+        "stage": "Ansatz",
+        "value": 17.28,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+        "location": [
+          {
+            "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+            "location": 6
+          },
+          {
+            "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+            "location": 3
+          }
+        ]
+      },
+      {
+        "year": 2025,
+        "stage": "Ansatz",
+        "value": 9.15,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+        "location": [
+          {
+            "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+            "location": 6
+          },
+          {
+            "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+            "location": 3
+          }
+        ]
+      },
+      {
+        "year": 2026,
+        "stage": "Ansatz",
+        "value": 10.27,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+        "location": [
+          {
+            "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+            "location": 6
+          },
+          {
+            "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+            "location": 3
+          }
+        ]
+      },
+      {
+        "year": 2027,
+        "stage": "Finanzplanung",
+        "value": 17.59,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+        "location": [
+          {
+            "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+            "location": 6
+          },
+          {
+            "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+            "location": 3
+          }
+        ]
+      },
+      {
+        "year": 2028,
+        "stage": "Finanzplanung",
+        "value": 15.18,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+        "location": [
+          {
+            "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+            "location": 6
+          },
+          {
+            "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+            "location": 3
+          }
+        ]
+      },
+      {
+        "year": 2029,
+        "stage": "Finanzplanung",
+        "value": 10.53,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+        "location": [
+          {
+            "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+            "location": 6
+          },
+          {
+            "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+            "location": 3
+          }
+        ]
+      }
+    ],
+    "kreditfinanzierungsquote": [
+      {
+        "year": 2023,
+        "stage": "vorläufiges Ist",
+        "value": 8.94,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+        "location": [
+          {
+            "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+            "location": 10
+          },
+          {
+            "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+            "location": 3
+          },
+          {
+            "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+            "location": 6
+          }
+        ]
+      },
+      {
+        "year": 2024,
+        "stage": "Ansatz",
+        "value": 12.39,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+        "location": [
+          {
+            "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+            "location": 10
+          },
+          {
+            "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+            "location": 3
+          },
+          {
+            "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+            "location": 6
+          }
+        ]
+      },
+      {
+        "year": 2025,
+        "stage": "Ansatz",
+        "value": 4.26,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+        "location": [
+          {
+            "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+            "location": 10
+          },
+          {
+            "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+            "location": 3
+          },
+          {
+            "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+            "location": 6
+          }
+        ]
+      },
+      {
+        "year": 2026,
+        "stage": "Ansatz",
+        "value": 3.61,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+        "location": [
+          {
+            "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+            "location": 10
+          },
+          {
+            "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+            "location": 3
+          },
+          {
+            "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+            "location": 6
+          }
+        ]
+      },
+      {
+        "year": 2027,
+        "stage": "Finanzplanung",
+        "value": 12.4,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+        "location": [
+          {
+            "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+            "location": 10
+          },
+          {
+            "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+            "location": 3
+          },
+          {
+            "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+            "location": 6
+          }
+        ]
+      },
+      {
+        "year": 2028,
+        "stage": "Finanzplanung",
+        "value": 10.49,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+        "location": [
+          {
+            "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+            "location": 10
+          },
+          {
+            "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+            "location": 3
+          },
+          {
+            "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+            "location": 6
+          }
+        ]
+      },
+      {
+        "year": 2029,
+        "stage": "Finanzplanung",
+        "value": 5.66,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+        "location": [
+          {
+            "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+            "location": 10
+          },
+          {
+            "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+            "location": 3
+          },
+          {
+            "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+            "location": 6
+          }
+        ]
+      }
+    ],
+    "zins_steuer_quote": [
+      {
+        "year": 2023,
+        "stage": "vorläufiges Ist",
+        "value": 4.69,
+        "version": "IKVS 2025/2026 + 2024/0155",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv + https://mandari.de/insight/dokumente/13e7322e-5686-5a57-9631-5b233eb47df7/preview/?download=1",
+        "location": [
+          {
+            "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv",
+            "location": 6
+          },
+          {
+            "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv",
+            "location": 2
+          },
+          {
+            "source": "https://mandari.de/insight/dokumente/13e7322e-5686-5a57-9631-5b233eb47df7/preview/?download=1",
+            "location": 12
+          }
+        ],
+        "method_note": "Zinsen und ähnliche Aufwendungen / (Ordentliche Erträge × Steuerquote / 100) × 100. Für 2023 und 2024 stammt die Steuerertragsquote aus dem Jahrescontrolling, ab 2026 die Steuerquote aus IKVS. Für 2025 fehlt die Steuerquote."
+      },
+      {
+        "year": 2024,
+        "stage": "Ansatz",
+        "value": 4.86,
+        "version": "IKVS 2025/2026 + 2025/0107",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv + https://mandari.de/insight/dokumente/f0d5ca7a-67ea-5f37-af92-f3741c5e3fd4/preview/?download=1",
+        "location": [
+          {
+            "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv",
+            "location": 6
+          },
+          {
+            "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv",
+            "location": 2
+          },
+          {
+            "source": "https://mandari.de/insight/dokumente/f0d5ca7a-67ea-5f37-af92-f3741c5e3fd4/preview/?download=1",
+            "location": 12
+          }
+        ],
+        "method_note": "Zinsen und ähnliche Aufwendungen / (Ordentliche Erträge × Steuerquote / 100) × 100. Für 2023 und 2024 stammt die Steuerertragsquote aus dem Jahrescontrolling, ab 2026 die Steuerquote aus IKVS. Für 2025 fehlt die Steuerquote."
+      },
+      {
+        "year": 2026,
+        "stage": "Ansatz",
+        "value": 5.67,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv + data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_kennzahlen.csv",
+        "location": [
+          {
+            "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv",
+            "location": 6
+          },
+          {
+            "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv",
+            "location": 2
+          },
+          {
+            "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_kennzahlen.csv",
+            "location": 3
+          }
+        ],
+        "method_note": "Zinsen und ähnliche Aufwendungen / (Ordentliche Erträge × Steuerquote / 100) × 100. Für 2023 und 2024 stammt die Steuerertragsquote aus dem Jahrescontrolling, ab 2026 die Steuerquote aus IKVS. Für 2025 fehlt die Steuerquote."
+      },
+      {
+        "year": 2027,
+        "stage": "Finanzplanung",
+        "value": 6.06,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv + data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_kennzahlen.csv",
+        "location": [
+          {
+            "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv",
+            "location": 6
+          },
+          {
+            "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv",
+            "location": 2
+          },
+          {
+            "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_kennzahlen.csv",
+            "location": 3
+          }
+        ],
+        "method_note": "Zinsen und ähnliche Aufwendungen / (Ordentliche Erträge × Steuerquote / 100) × 100. Für 2023 und 2024 stammt die Steuerertragsquote aus dem Jahrescontrolling, ab 2026 die Steuerquote aus IKVS. Für 2025 fehlt die Steuerquote."
+      },
+      {
+        "year": 2028,
+        "stage": "Finanzplanung",
+        "value": 6.38,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv + data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_kennzahlen.csv",
+        "location": [
+          {
+            "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv",
+            "location": 6
+          },
+          {
+            "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv",
+            "location": 2
+          },
+          {
+            "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_kennzahlen.csv",
+            "location": 3
+          }
+        ],
+        "method_note": "Zinsen und ähnliche Aufwendungen / (Ordentliche Erträge × Steuerquote / 100) × 100. Für 2023 und 2024 stammt die Steuerertragsquote aus dem Jahrescontrolling, ab 2026 die Steuerquote aus IKVS. Für 2025 fehlt die Steuerquote."
+      },
+      {
+        "year": 2029,
+        "stage": "Finanzplanung",
+        "value": 6.38,
+        "version": "IKVS 2025/2026",
+        "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv + data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_kennzahlen.csv",
+        "location": [
+          {
+            "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv",
+            "location": 6
+          },
+          {
+            "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv",
+            "location": 2
+          },
+          {
+            "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_kennzahlen.csv",
+            "location": 3
+          }
+        ],
+        "method_note": "Zinsen und ähnliche Aufwendungen / (Ordentliche Erträge × Steuerquote / 100) × 100. Für 2023 und 2024 stammt die Steuerertragsquote aus dem Jahrescontrolling, ab 2026 die Steuerquote aus IKVS. Für 2025 fehlt die Steuerquote."
+      }
+    ]
+  },
+  "plan_vs_ist": [
+    {
+      "year": 2019,
+      "plan_value": 8987347.0,
+      "plan_version": "2018/0221",
+      "plan_source": "https://mandari.de/insight/dokumente/0d6cbcd4-1385-5eed-b677-c38d8c8b9d6d/preview/?download=1",
+      "ordentliche_ertraege_plan": 694155373.0,
+      "ordentliche_aufwendungen_plan": 685168025.0,
+      "ist_value": 23721610.38,
+      "ist_version": "2023/0028",
+      "ist_source": "https://mandari.de/insight/dokumente/8353ab72-5714-5100-8462-44683a8c042f/preview/?download=1",
+      "diff_eur": 14734263.38
+    },
+    {
+      "year": 2020,
+      "plan_value": 19001820.0,
+      "plan_version": "2019/0239",
+      "plan_source": "https://mandari.de/insight/dokumente/b17d8f59-3aa6-5c73-aaa0-17f7da4a0fdf/preview/?download=1",
+      "ordentliche_ertraege_plan": 738430553.0,
+      "ordentliche_aufwendungen_plan": 719428733.0,
+      "ist_value": 56022436.79,
+      "ist_version": "2023/0028",
+      "ist_source": "https://mandari.de/insight/dokumente/8353ab72-5714-5100-8462-44683a8c042f/preview/?download=1",
+      "diff_eur": 37020616.79
+    },
+    {
+      "year": 2021,
+      "plan_value": -69074104.0,
+      "plan_version": "2020/0299",
+      "plan_source": "https://mandari.de/insight/dokumente/4617aa6a-b470-5c37-b5f6-f41d156c7cc5/preview/?download=1",
+      "ordentliche_ertraege_plan": 700647310.0,
+      "ordentliche_aufwendungen_plan": 769721414.0,
+      "ist_value": 4202402.23,
+      "ist_version": "2025/0260",
+      "ist_source": "https://mandari.de/insight/dokumente/c4dc1bb2-1275-55a2-bbb9-54c98266982c/preview/?download=1",
+      "diff_eur": 73276506.23
+    },
+    {
+      "year": 2022,
+      "plan_value": -9835543.0,
+      "plan_version": "2021/0253",
+      "plan_source": "https://mandari.de/insight/dokumente/4b387553-2e6c-52cd-8d2f-e3137448a296/preview/?download=1",
+      "ordentliche_ertraege_plan": 769827736.0,
+      "ordentliche_aufwendungen_plan": 779663280.0,
+      "ist_value": 9687985.16,
+      "ist_version": "2026/0267",
+      "ist_source": "https://mandari.de/insight/dokumente/a5ce9f20-baae-5a68-b96c-269ca42db0ce/preview/?download=1",
+      "diff_eur": 19523528.16
+    },
+    {
+      "year": 2023,
+      "plan_value": -14880900.0,
+      "plan_version": "2022/0256",
+      "plan_source": "https://mandari.de/insight/dokumente/d1cf8125-4abb-5a23-bfb6-88466166ae40/preview/?download=1",
+      "ordentliche_ertraege_plan": 826675946.0,
+      "ordentliche_aufwendungen_plan": 841556846.0,
+      "ist_value": -67836476.38,
+      "ist_version": "2026/0267",
+      "ist_source": "https://mandari.de/insight/dokumente/a5ce9f20-baae-5a68-b96c-269ca42db0ce/preview/?download=1",
+      "ordentliche_ertraege_ist": 783266442.0,
+      "ordentliche_aufwendungen_ist": 851102919.0,
+      "diff_eur": -52955576.38
+    }
+  ],
+  "produktbereiche": [
+    {
+      "bereich": "01 - Innere Verwaltung",
+      "code": "01",
+      "title": "Innere Verwaltung",
+      "ertraege_2023_vorl": 5992427.0,
+      "aufwendungen_2023_vorl": 49000154.0,
+      "ergebnis_2023_vorl": -42296849.0,
+      "ertraege_2026_ansatz": 4227348.0,
+      "aufwendungen_2026_ansatz": 63954139.0,
+      "ergebnis_2026_ansatz": -59023791.0,
+      "invest_2026_ansatz": 6399428.0,
+      "ergebnis_2029_plan": -59400707.0,
+      "invest_2029_plan": 5490100.0
+    },
+    {
+      "bereich": "02 - Sicherheit und Ordnung",
+      "code": "02",
+      "title": "Sicherheit und Ordnung",
+      "ertraege_2023_vorl": 18566681.0,
+      "aufwendungen_2023_vorl": 63544183.0,
+      "ergebnis_2023_vorl": -44977502.0,
+      "ertraege_2026_ansatz": 21503315.0,
+      "aufwendungen_2026_ansatz": 68668148.0,
+      "ergebnis_2026_ansatz": -47164833.0,
+      "invest_2026_ansatz": 9091000.0,
+      "ergebnis_2029_plan": -48754459.0,
+      "invest_2029_plan": 35448800.0
+    },
+    {
+      "bereich": "03 - Schulträgeraufgaben",
+      "code": "03",
+      "title": "Schulträgeraufgaben",
+      "ertraege_2023_vorl": 7288551.0,
+      "aufwendungen_2023_vorl": 57213959.0,
+      "ergebnis_2023_vorl": -49925407.0,
+      "ertraege_2026_ansatz": 7599833.0,
+      "aufwendungen_2026_ansatz": 80945513.0,
+      "ergebnis_2026_ansatz": -73345680.0,
+      "invest_2026_ansatz": 5244400.0,
+      "ergebnis_2029_plan": -80422023.0,
+      "invest_2029_plan": 2671400.0
+    },
+    {
+      "bereich": "04 - Kultur und Wissenschaft",
+      "code": "04",
+      "title": "Kultur und Wissenschaft",
+      "ertraege_2023_vorl": 8153895.0,
+      "aufwendungen_2023_vorl": 40841554.0,
+      "ergebnis_2023_vorl": -32687659.0,
+      "ertraege_2026_ansatz": 11150332.0,
+      "aufwendungen_2026_ansatz": 49144845.0,
+      "ergebnis_2026_ansatz": -38594143.0,
+      "invest_2026_ansatz": 11783150.0,
+      "ergebnis_2029_plan": -41936440.0,
+      "invest_2029_plan": 622500.0
+    },
+    {
+      "bereich": "05 - Soziale Leistungen",
+      "code": "05",
+      "title": "Soziale Leistungen",
+      "ertraege_2023_vorl": 106777024.0,
+      "aufwendungen_2023_vorl": 174254881.0,
+      "ergebnis_2023_vorl": -67477857.0,
+      "ertraege_2026_ansatz": 127997098.0,
+      "aufwendungen_2026_ansatz": 211147271.0,
+      "ergebnis_2026_ansatz": -83150173.0,
+      "invest_2026_ansatz": 35000.0,
+      "ergebnis_2029_plan": -78165907.0,
+      "invest_2029_plan": 35000.0
+    },
+    {
+      "bereich": "06 - Kinder-/Jugend- und Familienhilfe",
+      "code": "06",
+      "title": "Kinder-/Jugend- und Familienhilfe",
+      "ertraege_2023_vorl": 38073911.0,
+      "aufwendungen_2023_vorl": 177499972.0,
+      "ergebnis_2023_vorl": -139426430.0,
+      "ertraege_2026_ansatz": 40641761.0,
+      "aufwendungen_2026_ansatz": 217870105.0,
+      "ergebnis_2026_ansatz": -177228344.0,
+      "invest_2026_ansatz": 11681000.0,
+      "ergebnis_2029_plan": -194871377.0,
+      "invest_2029_plan": 1817100.0
+    },
+    {
+      "bereich": "07 - Gesundheitsdienste",
+      "code": "07",
+      "title": "Gesundheitsdienste",
+      "ertraege_2023_vorl": 416121.0,
+      "aufwendungen_2023_vorl": 9515475.0,
+      "ergebnis_2023_vorl": -9099353.0,
+      "ertraege_2026_ansatz": 565081.0,
+      "aufwendungen_2026_ansatz": 17049919.0,
+      "ergebnis_2026_ansatz": -16484838.0,
+      "invest_2026_ansatz": 2000000.0,
+      "ergebnis_2029_plan": -17246973.0,
+      "invest_2029_plan": null
+    },
+    {
+      "bereich": "08 - Sportförderung",
+      "code": "08",
+      "title": "Sportförderung",
+      "ertraege_2023_vorl": 910936.0,
+      "aufwendungen_2023_vorl": 13288101.0,
+      "ergebnis_2023_vorl": -12377165.0,
+      "ertraege_2026_ansatz": 7937172.0,
+      "aufwendungen_2026_ansatz": 25153206.0,
+      "ergebnis_2026_ansatz": -18951264.0,
+      "invest_2026_ansatz": 9108000.0,
+      "ergebnis_2029_plan": -19251653.0,
+      "invest_2029_plan": 9488000.0
+    },
+    {
+      "bereich": "09 - Räumliche Planung und Entwicklung, Geoinformation",
+      "code": "09",
+      "title": "Räumliche Planung und Entwicklung, Geoinformation",
+      "ertraege_2023_vorl": 1592387.0,
+      "aufwendungen_2023_vorl": 11970833.0,
+      "ergebnis_2023_vorl": -10566041.0,
+      "ertraege_2026_ansatz": 868034.0,
+      "aufwendungen_2026_ansatz": 13887146.0,
+      "ergebnis_2026_ansatz": -13019112.0,
+      "invest_2026_ansatz": 6513968.0,
+      "ergebnis_2029_plan": -13495012.0,
+      "invest_2029_plan": 1281750.0
+    },
+    {
+      "bereich": "10 - Bauen und Wohnen",
+      "code": "10",
+      "title": "Bauen und Wohnen",
+      "ertraege_2023_vorl": 2393660.0,
+      "aufwendungen_2023_vorl": 6540784.0,
+      "ergebnis_2023_vorl": -4071709.0,
+      "ertraege_2026_ansatz": 2466456.0,
+      "aufwendungen_2026_ansatz": 8428256.0,
+      "ergebnis_2026_ansatz": -5886390.0,
+      "invest_2026_ansatz": 9417000.0,
+      "ergebnis_2029_plan": -9073201.0,
+      "invest_2029_plan": 9350000.0
+    },
+    {
+      "bereich": "11 - Ver- und Entsorgung",
+      "code": "11",
+      "title": "Ver- und Entsorgung",
+      "ertraege_2023_vorl": 41052720.0,
+      "aufwendungen_2023_vorl": 34122342.0,
+      "ergebnis_2023_vorl": 7421515.0,
+      "ertraege_2026_ansatz": 48160740.0,
+      "aufwendungen_2026_ansatz": 37075652.0,
+      "ergebnis_2026_ansatz": 11085088.0,
+      "invest_2026_ansatz": 1960000.0,
+      "ergebnis_2029_plan": 10322103.0,
+      "invest_2029_plan": 30000.0
+    },
+    {
+      "bereich": "12 - Verkehrsflächen und -anlagen/ÖPNV",
+      "code": "12",
+      "title": "Verkehrsflächen und -anlagen/ÖPNV",
+      "ertraege_2023_vorl": 10204478.0,
+      "aufwendungen_2023_vorl": 73613478.0,
+      "ergebnis_2023_vorl": -63422459.0,
+      "ertraege_2026_ansatz": 5118495.0,
+      "aufwendungen_2026_ansatz": 86052101.0,
+      "ergebnis_2026_ansatz": -80933606.0,
+      "invest_2026_ansatz": 28201000.0,
+      "ergebnis_2029_plan": -94576583.0,
+      "invest_2029_plan": 32455000.0
+    },
+    {
+      "bereich": "13 - Natur- und Landschaftspflege",
+      "code": "13",
+      "title": "Natur- und Landschaftspflege",
+      "ertraege_2023_vorl": 4535141.0,
+      "aufwendungen_2023_vorl": 19567846.0,
+      "ergebnis_2023_vorl": -15032705.0,
+      "ertraege_2026_ansatz": 5033916.0,
+      "aufwendungen_2026_ansatz": 26274727.0,
+      "ergebnis_2026_ansatz": -21240811.0,
+      "invest_2026_ansatz": 4292800.0,
+      "ergebnis_2029_plan": -21972811.0,
+      "invest_2029_plan": 2641300.0
+    },
+    {
+      "bereich": "14 - Umweltschutz",
+      "code": "14",
+      "title": "Umweltschutz",
+      "ertraege_2023_vorl": 209684.0,
+      "aufwendungen_2023_vorl": 2235581.0,
+      "ergebnis_2023_vorl": -2025897.0,
+      "ertraege_2026_ansatz": 235986.0,
+      "aufwendungen_2026_ansatz": 5835211.0,
+      "ergebnis_2026_ansatz": -5599225.0,
+      "invest_2026_ansatz": 4502000.0,
+      "ergebnis_2029_plan": -9294430.0,
+      "invest_2029_plan": 10526500.0
+    },
+    {
+      "bereich": "15 - Wirtschaft und Tourismus",
+      "code": "15",
+      "title": "Wirtschaft und Tourismus",
+      "ertraege_2023_vorl": 1124496.0,
+      "aufwendungen_2023_vorl": 8190051.0,
+      "ergebnis_2023_vorl": -7030690.0,
+      "ertraege_2026_ansatz": 1025018.0,
+      "aufwendungen_2026_ansatz": 8655407.0,
+      "ergebnis_2026_ansatz": 10510871.0,
+      "invest_2026_ansatz": 351000.0,
+      "ergebnis_2029_plan": 4975440.0,
+      "invest_2029_plan": 51000.0
+    },
+    {
+      "bereich": "16 - Allgemeine Finanzwirtschaft",
+      "code": "16",
+      "title": "Allgemeine Finanzwirtschaft",
+      "ertraege_2023_vorl": 524121725.0,
+      "aufwendungen_2023_vorl": 93444884.0,
+      "ergebnis_2023_vorl": 425159733.0,
+      "ertraege_2026_ansatz": 682860221.0,
+      "aufwendungen_2026_ansatz": 73942588.0,
+      "ergebnis_2026_ansatz": 588224748.0,
+      "invest_2026_ansatz": 700000.0,
+      "ergebnis_2029_plan": 677655625.0,
+      "invest_2029_plan": 10100000.0
+    }
+  ],
+  "investitionen": [
+    {
+      "name": "09066-6060 - Neubau Brücke Rheinstraße über Bahn (B 26), DA107",
+      "bereich": "Gesamthaushalt",
+      "y2026": 0.0,
+      "y2027": -22000000.0,
+      "y2028": -31250000.0,
+      "y2029": -28000000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 55,
+      "sum_2026_2029": -81250000.0
+    },
+    {
+      "name": "19037-5100 - Feuerwehr Mitte, Neubau Wache Nord",
+      "bereich": "Gesamthaushalt",
+      "y2026": -7000000.0,
+      "y2027": -7100000.0,
+      "y2028": -16700000.0,
+      "y2029": -28900000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 168,
+      "sum_2026_2029": -59700000.0
+    },
+    {
+      "name": "17064-8002 - Investitionszuschüsse für den Soz. Wohnungsbau",
+      "bereich": "Gesamthaushalt",
+      "y2026": -9112000.0,
+      "y2027": -13286000.0,
+      "y2028": -15201000.0,
+      "y2029": -9048000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 143,
+      "sum_2026_2029": -46647000.0
+    },
+    {
+      "name": "26910-9014 - Sondervermögen Infrastruktur",
+      "bereich": "Gesamthaushalt",
+      "y2026": 10500000.0,
+      "y2027": 10500000.0,
+      "y2028": 10500000.0,
+      "y2029": 10500000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 293,
+      "sum_2026_2029": 42000000.0
+    },
+    {
+      "name": "12066-6106 - Verlängerung Straßenbahnlinie 3*",
+      "bereich": "Gesamthaushalt",
+      "y2026": -740000.0,
+      "y2027": -25000000.0,
+      "y2028": -12000000.0,
+      "y2029": -2370000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 85,
+      "sum_2026_2029": -40110000.0
+    },
+    {
+      "name": "14052-9014 - Rollsporthalle Ersatzbau (DSG)",
+      "bereich": "Gesamthaushalt",
+      "y2026": -2300000.0,
+      "y2027": -12100000.0,
+      "y2028": -13800000.0,
+      "y2029": -8020000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 96,
+      "sum_2026_2029": -36220000.0
+    },
+    {
+      "name": "22069-8300 - Maßnahmen klimagerechte Stadt",
+      "bereich": "Gesamthaushalt",
+      "y2026": -4000000.0,
+      "y2027": -10000000.0,
+      "y2028": -10000000.0,
+      "y2029": -10000000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 228,
+      "sum_2026_2029": -34000000.0
+    },
+    {
+      "name": "20040-1539 - Emmy-Noether-Schule",
+      "bereich": "Gesamthaushalt",
+      "y2026": -2000000.0,
+      "y2027": -11400000.0,
+      "y2028": -11400000.0,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 184,
+      "sum_2026_2029": -24800000.0
+    },
+    {
+      "name": "22018-0004 - Anschaffung von Hard- und Software",
+      "bereich": "Gesamthaushalt",
+      "y2026": -4025000.0,
+      "y2027": -4095000.0,
+      "y2028": -4150000.0,
+      "y2029": -4210000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 213,
+      "sum_2026_2029": -16480000.0
+    },
+    {
+      "name": "17910-0002 - Ersatzmaßnahmen Bürgerrathaus",
+      "bereich": "Gesamthaushalt",
+      "y2026": -300000.0,
+      "y2027": -5000000.0,
+      "y2028": -5000000.0,
+      "y2029": -5000000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 148,
+      "sum_2026_2029": -15300000.0
+    },
+    {
+      "name": "24041-5205 - Informationszentrum Mathildenhöhe",
+      "bereich": "Gesamthaushalt",
+      "y2026": -1000000.0,
+      "y2027": -7500000.0,
+      "y2028": -4500000.0,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 252,
+      "sum_2026_2029": -13000000.0
+    },
+    {
+      "name": "15910-0001 - Grundstücksgeschäfte",
+      "bereich": "Gesamthaushalt",
+      "y2026": 2700000.0,
+      "y2027": -5000000.0,
+      "y2028": -5000000.0,
+      "y2029": -5000000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 125,
+      "sum_2026_2029": -12300000.0
+    },
+    {
+      "name": "22051-4100 - Familienzentrum Ludwigshöhviertel (DSE)",
+      "bereich": "Gesamthaushalt",
+      "y2026": -1600000.0,
+      "y2027": -5000000.0,
+      "y2028": -5000000.0,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 220,
+      "sum_2026_2029": -11600000.0
+    },
+    {
+      "name": "09040-1330 - IT an Schulen (bis 2026)",
+      "bereich": "Gesamthaushalt",
+      "y2026": -1300000.0,
+      "y2027": -3300000.0,
+      "y2028": -3300000.0,
+      "y2029": -2300000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 52,
+      "sum_2026_2029": -10200000.0
+    },
+    {
+      "name": "11020-9008 - Klinikum Darmstadt GmbH",
+      "bereich": "Gesamthaushalt",
+      "y2026": -2000000.0,
+      "y2027": -3000000.0,
+      "y2028": -5000000.0,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 68,
+      "sum_2026_2029": -10000000.0
+    },
+    {
+      "name": "24066-6701 - Grunderneuerung Linie 3 Kanalbau",
+      "bereich": "Gesamthaushalt",
+      "y2026": -850000.0,
+      "y2027": -4287000.0,
+      "y2028": -3865000.0,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 261,
+      "sum_2026_2029": -9002000.0
+    },
+    {
+      "name": "20066-6102 - Grunderneuerung Linie 3 Verkehrsanlagen",
+      "bereich": "Gesamthaushalt",
+      "y2026": -765000.0,
+      "y2027": -3442000.0,
+      "y2028": -3480000.0,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 190,
+      "sum_2026_2029": -7687000.0
+    },
+    {
+      "name": "08066-0010 - Erwerb AV und GWG, Straßenbeleuchtung",
+      "bereich": "Gesamthaushalt",
+      "y2026": -1645000.0,
+      "y2027": -1955000.0,
+      "y2028": -1800000.0,
+      "y2029": -1800000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 31,
+      "sum_2026_2029": -7200000.0
+    },
+    {
+      "name": "10066-6530 - Überleitung Heimstättensiedlung",
+      "bereich": "Gesamthaushalt",
+      "y2026": 0.0,
+      "y2027": -2300000.0,
+      "y2028": -4500000.0,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 66,
+      "sum_2026_2029": -6800000.0
+    },
+    {
+      "name": "22066-5020 - Garagen 1+3 Ludwigshöhviertel",
+      "bereich": "Gesamthaushalt",
+      "y2026": -6750000.0,
+      "y2027": null,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 222,
+      "sum_2026_2029": -6750000.0
+    },
+    {
+      "name": "08037-1003 - Erwerb AV und GWG Feuerwehr, Technik",
+      "bereich": "Gesamthaushalt",
+      "y2026": -556000.0,
+      "y2027": -674398.0,
+      "y2028": -180000.0,
+      "y2029": -5180000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 18,
+      "sum_2026_2029": -6590398.0
+    },
+    {
+      "name": "19066-6291 - Kanalumbau Schuchardstr./Luisenstr.",
+      "bereich": "Gesamthaushalt",
+      "y2026": -25000.0,
+      "y2027": -5000000.0,
+      "y2028": -1300000.0,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 173,
+      "sum_2026_2029": -6325000.0
+    },
+    {
+      "name": "19066-6233 - Neugestaltung Ernst-Ludwigs-Platz",
+      "bereich": "Gesamthaushalt",
+      "y2026": -3500000.0,
+      "y2027": -2152440.0,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 172,
+      "sum_2026_2029": -5652440.0
+    },
+    {
+      "name": "23037-7000 - Erwerb Fahrzeuge Feuerwehr (ab 2023)",
+      "bereich": "Gesamthaushalt",
+      "y2026": -500000.0,
+      "y2027": -1950000.0,
+      "y2028": -1950000.0,
+      "y2029": -1200000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 230,
+      "sum_2026_2029": -5600000.0
+    },
+    {
+      "name": "22051-5105 - Kita Bildungscampus Ludwigshöhviertel (DSE)",
+      "bereich": "Gesamthaushalt",
+      "y2026": -1843750.0,
+      "y2027": -3680500.0,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 221,
+      "sum_2026_2029": -5524250.0
+    },
+    {
+      "name": "14067-4053 - Wegebauprogramm in Parkanlagen",
+      "bereich": "Gesamthaushalt",
+      "y2026": -750000.0,
+      "y2027": -1748500.0,
+      "y2028": -1157630.0,
+      "y2029": -1215500.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 106,
+      "sum_2026_2029": -4871630.0
+    },
+    {
+      "name": "15066-6510 - Ausbau Cooperstraße",
+      "bereich": "Gesamthaushalt",
+      "y2026": -300000.0,
+      "y2027": -3900000.0,
+      "y2028": -300000.0,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 119,
+      "sum_2026_2029": -4500000.0
+    },
+    {
+      "name": "14067-4063 - Grünzug Woog (Ostpark)",
+      "bereich": "Gesamthaushalt",
+      "y2026": 0.0,
+      "y2027": -1416000.0,
+      "y2028": -1749000.0,
+      "y2029": -440000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 107,
+      "sum_2026_2029": -3605000.0
+    },
+    {
+      "name": "15051-5001 - Kita-Sanierungsprogramm",
+      "bereich": "Gesamthaushalt",
+      "y2026": -500000.0,
+      "y2027": -1000000.0,
+      "y2028": -1000000.0,
+      "y2029": -1000000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 116,
+      "sum_2026_2029": -3500000.0
+    },
+    {
+      "name": "22040-1600 - Erwerb AV und GWG, Grundschulen, Baumaßnahmen",
+      "bereich": "Gesamthaushalt",
+      "y2026": -565000.0,
+      "y2027": -1175000.0,
+      "y2028": -1319800.0,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 218,
+      "sum_2026_2029": -3059800.0
+    },
+    {
+      "name": "24041-8100 - Städt. Anteil Sanierungskosten Staatstheater",
+      "bereich": "Gesamthaushalt",
+      "y2026": -2000000.0,
+      "y2027": -1000000.0,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 256,
+      "sum_2026_2029": -3000000.0
+    },
+    {
+      "name": "08066-6181 - Baugebiet O 17 Am Judenteich*",
+      "bereich": "Gesamthaushalt",
+      "y2026": -1500000.0,
+      "y2027": -1400000.0,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 43,
+      "sum_2026_2029": -2900000.0
+    },
+    {
+      "name": "14052-9019 - Halle Ludwigshöhviertel",
+      "bereich": "Gesamthaushalt",
+      "y2026": -2600000.0,
+      "y2027": -100000.0,
+      "y2028": -100000.0,
+      "y2029": -100000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 101,
+      "sum_2026_2029": -2900000.0
+    },
+    {
+      "name": "20066-6180 - Gehwegverbindung Marktplatz/Krone (Saladineck)*",
+      "bereich": "Gesamthaushalt",
+      "y2026": -2700000.0,
+      "y2027": null,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 191,
+      "sum_2026_2029": -2700000.0
+    },
+    {
+      "name": "14066-6018 - Tunnel Wilhelminenstraße - elektr. Betriebsräume",
+      "bereich": "Gesamthaushalt",
+      "y2026": -675000.0,
+      "y2027": -2000000.0,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 105,
+      "sum_2026_2029": -2675000.0
+    },
+    {
+      "name": "17067-4064 - Pflege- und Entwicklungsplan Orangerie",
+      "bereich": "Gesamthaushalt",
+      "y2026": -500000.0,
+      "y2027": -1575000.0,
+      "y2028": -370000.0,
+      "y2029": -130000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 146,
+      "sum_2026_2029": -2575000.0
+    },
+    {
+      "name": "24051-5601 - Erweiterung Kindertagesstätte Villa Kunterbunt",
+      "bereich": "Gesamthaushalt",
+      "y2026": -2360900.0,
+      "y2027": null,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 260,
+      "sum_2026_2029": -2360900.0
+    },
+    {
+      "name": "22018-1002 - Telekommunikationstechnik",
+      "bereich": "Gesamthaushalt",
+      "y2026": -994828.0,
+      "y2027": -400000.0,
+      "y2028": -400000.0,
+      "y2029": -400000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 217,
+      "sum_2026_2029": -2194828.0
+    },
+    {
+      "name": "20066-6019 - Ludwigshöhstr. Anbindung Ludwigshöhviertel",
+      "bereich": "Gesamthaushalt",
+      "y2026": -300000.0,
+      "y2027": -1000000.0,
+      "y2028": -700000.0,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 189,
+      "sum_2026_2029": -2000000.0
+    },
+    {
+      "name": "22069-8200 - Förderung Maßnahmen zum Klimaschutz",
+      "bereich": "Gesamthaushalt",
+      "y2026": -500000.0,
+      "y2027": -500000.0,
+      "y2028": -500000.0,
+      "y2029": -500000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 227,
+      "sum_2026_2029": -2000000.0
+    },
+    {
+      "name": "23066-6010 - Haltestellenausbau Niederflurfahrzeuge,Bushaltest.",
+      "bereich": "Gesamthaushalt",
+      "y2026": -300000.0,
+      "y2027": -700000.0,
+      "y2028": -1000000.0,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 231,
+      "sum_2026_2029": -2000000.0
+    },
+    {
+      "name": "24040-2200 - Erwerb AV und GWG Berufliche Schulen, Baumaßnahmen",
+      "bereich": "Gesamthaushalt",
+      "y2026": 0.0,
+      "y2027": -2000000.0,
+      "y2028": 0.0,
+      "y2029": 0.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 235,
+      "sum_2026_2029": -2000000.0
+    },
+    {
+      "name": "16052-8500 - Inv. Maßnahmen Vereine mit eigenen Sportstätten",
+      "bereich": "Gesamthaushalt",
+      "y2026": -450000.0,
+      "y2027": -500000.0,
+      "y2028": -500000.0,
+      "y2029": -500000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 133,
+      "sum_2026_2029": -1950000.0
+    },
+    {
+      "name": "08066-6035 - Kanalsanierung EKVO",
+      "bereich": "Gesamthaushalt",
+      "y2026": -550000.0,
+      "y2027": -1250000.0,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 39,
+      "sum_2026_2029": -1800000.0
+    },
+    {
+      "name": "24041-5203 - Immo Oberhessisches Haus",
+      "bereich": "Gesamthaushalt",
+      "y2026": -750000.0,
+      "y2027": -1000000.0,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 251,
+      "sum_2026_2029": -1750000.0
+    },
+    {
+      "name": "24041-4201 - Bacchusbrunnen inkl. Stützmauer",
+      "bereich": "Gesamthaushalt",
+      "y2026": -1100000.0,
+      "y2027": -500000.0,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 247,
+      "sum_2026_2029": -1600000.0
+    },
+    {
+      "name": "17061-4002 - Zahl. a d Treuhänder (Stadtumbau Kapellpl/Ostbh)",
+      "bereich": "Gesamthaushalt",
+      "y2026": -138256.0,
+      "y2027": -904000.0,
+      "y2028": -412000.0,
+      "y2029": -71000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 141,
+      "sum_2026_2029": -1525256.0
+    },
+    {
+      "name": "11066-6360 - Jägertorstraße von Parkstr. bis Kranichsteiner Str",
+      "bereich": "Gesamthaushalt",
+      "y2026": -770655.0,
+      "y2027": -700000.0,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 74,
+      "sum_2026_2029": -1470655.0
+    },
+    {
+      "name": "17061-4202 - Zahlungen an den Treuhänder (PaMo)",
+      "bereich": "Gesamthaushalt",
+      "y2026": -453641.0,
+      "y2027": -418468.0,
+      "y2028": -285468.0,
+      "y2029": -166000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 142,
+      "sum_2026_2029": -1323577.0
+    },
+    {
+      "name": "09067-0011 - Erwerb AV und GWG, Grünflächen",
+      "bereich": "Gesamthaushalt",
+      "y2026": -330000.0,
+      "y2027": -330000.0,
+      "y2028": -330000.0,
+      "y2029": -330000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 57,
+      "sum_2026_2029": -1320000.0
+    },
+    {
+      "name": "22018-0002 - Glasfaserverkabelung an Schulen u. Verw.geb.",
+      "bereich": "Gesamthaushalt",
+      "y2026": -330000.0,
+      "y2027": -330000.0,
+      "y2028": -330000.0,
+      "y2029": -330000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 212,
+      "sum_2026_2029": -1320000.0
+    },
+    {
+      "name": "22018-0006 - Erwerb AV und GWG, Netzinfrastruktur",
+      "bereich": "Gesamthaushalt",
+      "y2026": -330000.0,
+      "y2027": -330000.0,
+      "y2028": -330000.0,
+      "y2029": -330000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 215,
+      "sum_2026_2029": -1320000.0
+    },
+    {
+      "name": "20066-6190 - Entwässerungstechn. Erschließung Konversion LHV",
+      "bereich": "Gesamthaushalt",
+      "y2026": -300000.0,
+      "y2027": -900000.0,
+      "y2028": -100000.0,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 192,
+      "sum_2026_2029": -1300000.0
+    },
+    {
+      "name": "14064-9002 - Erwerb v. Belegungsrechten Soz. Wohnungsbau",
+      "bereich": "Gesamthaushalt",
+      "y2026": -300000.0,
+      "y2027": -300000.0,
+      "y2028": -300000.0,
+      "y2029": -300000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 103,
+      "sum_2026_2029": -1200000.0
+    },
+    {
+      "name": "14052-8300 - Sonderinvestitionsprogramm Sportförderung (energ.)",
+      "bereich": "Gesamthaushalt",
+      "y2026": -275000.0,
+      "y2027": -275000.0,
+      "y2028": -275000.0,
+      "y2029": -275000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 91,
+      "sum_2026_2029": -1100000.0
+    },
+    {
+      "name": "08052-8100 - Investitionszuschüsse an Sportvereine",
+      "bereich": "Gesamthaushalt",
+      "y2026": -270000.0,
+      "y2027": -270000.0,
+      "y2028": -270000.0,
+      "y2029": -270000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 28,
+      "sum_2026_2029": -1080000.0
+    },
+    {
+      "name": "21741-0004 - Sanierung Bürgerhäuser und Versammlungsstätten",
+      "bereich": "Gesamthaushalt",
+      "y2026": -300000.0,
+      "y2027": -700000.0,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 211,
+      "sum_2026_2029": -1000000.0
+    },
+    {
+      "name": "24041-5100 - Atelierhäuser Rosenhöhe",
+      "bereich": "Gesamthaushalt",
+      "y2026": -100000.0,
+      "y2027": -450000.0,
+      "y2028": -450000.0,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 248,
+      "sum_2026_2029": -1000000.0
+    },
+    {
+      "name": "24041-5102 - Immo Akademie für Tonkunst",
+      "bereich": "Gesamthaushalt",
+      "y2026": -250000.0,
+      "y2027": -250000.0,
+      "y2028": -250000.0,
+      "y2029": -250000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 250,
+      "sum_2026_2029": -1000000.0
+    },
+    {
+      "name": "19040-1527 - Viktoriaschule Ausstattung nach Gesamtsanierung",
+      "bereich": "Gesamthaushalt",
+      "y2026": 0.0,
+      "y2027": 0.0,
+      "y2028": -916800.0,
+      "y2029": 0.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 169,
+      "sum_2026_2029": -916800.0
+    },
+    {
+      "name": "15040-1506 - Erwerb AV Stadteilschule Arheilgen nach San.",
+      "bereich": "Gesamthaushalt",
+      "y2026": -865000.0,
+      "y2027": null,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 115,
+      "sum_2026_2029": -865000.0
+    },
+    {
+      "name": "21015-9005 - Breitbandausbau",
+      "bereich": "Gesamthaushalt",
+      "y2026": -430000.0,
+      "y2027": -430000.0,
+      "y2028": 0.0,
+      "y2029": 0.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 199,
+      "sum_2026_2029": -860000.0
+    },
+    {
+      "name": "21066-6186 - Erweiterung ÖPNV - StraBa (Stradadi)",
+      "bereich": "Gesamthaushalt",
+      "y2026": -835000.0,
+      "y2027": null,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 206,
+      "sum_2026_2029": -835000.0
+    },
+    {
+      "name": "15040-0510 - Haupt- & Realschulen - Ausstattung n. Baumaßnahme",
+      "bereich": "Gesamthaushalt",
+      "y2026": -50000.0,
+      "y2027": 0.0,
+      "y2028": -760000.0,
+      "y2029": 0.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 114,
+      "sum_2026_2029": -810000.0
+    },
+    {
+      "name": "24067-4089 - Sanierung Orangerie-Allee",
+      "bereich": "Gesamthaushalt",
+      "y2026": 0.0,
+      "y2027": -800000.0,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 271,
+      "sum_2026_2029": -800000.0
+    },
+    {
+      "name": "22040-1800 - Erwerb AV und GWG, Gymnasien, Baumaßnahmen",
+      "bereich": "Gesamthaushalt",
+      "y2026": 0.0,
+      "y2027": 0.0,
+      "y2028": -752000.0,
+      "y2029": 0.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 219,
+      "sum_2026_2029": -752000.0
+    },
+    {
+      "name": "08066-6316 - Tunnel Wilhelminenstraße, Sanierung, DA13",
+      "bereich": "Gesamthaushalt",
+      "y2026": -250000.0,
+      "y2027": -500000.0,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 44,
+      "sum_2026_2029": -750000.0
+    },
+    {
+      "name": "25067-5070 - Gesamtsanierung denkmalgeschütze Gebäude Waldfried",
+      "bereich": "Gesamthaushalt",
+      "y2026": -250000.0,
+      "y2027": -250000.0,
+      "y2028": -250000.0,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 285,
+      "sum_2026_2029": -750000.0
+    },
+    {
+      "name": "20067-4005 - Einfriedung Spielplätze",
+      "bereich": "Gesamthaushalt",
+      "y2026": -100000.0,
+      "y2027": -200000.0,
+      "y2028": -200000.0,
+      "y2029": -200000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 196,
+      "sum_2026_2029": -700000.0
+    },
+    {
+      "name": "12051-0640 - Er. AV und GWG Städt. Kindertagesstätten (ab 2012)",
+      "bereich": "Gesamthaushalt",
+      "y2026": -166100.0,
+      "y2027": -166100.0,
+      "y2028": -166100.0,
+      "y2029": -166100.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 80,
+      "sum_2026_2029": -664400.0
+    },
+    {
+      "name": "24041-5101 - Sanierung Wohnhäuser (Edschmid)",
+      "bereich": "Gesamthaushalt",
+      "y2026": -82000.0,
+      "y2027": -280000.0,
+      "y2028": -280000.0,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 249,
+      "sum_2026_2029": -642000.0
+    },
+    {
+      "name": "25061-4001 - Zahlungen an den Treuhänder (Waldkolonie)",
+      "bereich": "Gesamthaushalt",
+      "y2026": -133000.0,
+      "y2027": -166000.0,
+      "y2028": -166000.0,
+      "y2029": -166000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 277,
+      "sum_2026_2029": -631000.0
+    },
+    {
+      "name": "24041-0505 - Erwerb AV und GWG, Ausstellungen Ausstellungshalle",
+      "bereich": "Gesamthaushalt",
+      "y2026": -40000.0,
+      "y2027": -335000.0,
+      "y2028": -120000.0,
+      "y2029": -120000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 243,
+      "sum_2026_2029": -615000.0
+    },
+    {
+      "name": "20066-4015 - Grundhafte Erneuerung+Erwerb v. Lichtsignalanlagen",
+      "bereich": "Gesamthaushalt",
+      "y2026": -590000.0,
+      "y2027": 0.0,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 188,
+      "sum_2026_2029": -590000.0
+    },
+    {
+      "name": "08066-6056 - Sanierung Kleinschmidt-Steg, DA12",
+      "bereich": "Gesamthaushalt",
+      "y2026": -550000.0,
+      "y2027": null,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 41,
+      "sum_2026_2029": -550000.0
+    },
+    {
+      "name": "16067-5103 - Umbau Sozialgebäude Alter Friedhof*",
+      "bereich": "Gesamthaushalt",
+      "y2026": -50000.0,
+      "y2027": -500000.0,
+      "y2028": 0.0,
+      "y2029": 0.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 137,
+      "sum_2026_2029": -550000.0
+    },
+    {
+      "name": "24041-8402 - GZ Sanierung Ensemble Jagdschloss Kranichstein",
+      "bereich": "Gesamthaushalt",
+      "y2026": -375000.0,
+      "y2027": -150000.0,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 259,
+      "sum_2026_2029": -525000.0
+    },
+    {
+      "name": "12051-8642 - Inv.zuschüsse an freie Träger d Kindertagesstätten",
+      "bereich": "Gesamthaushalt",
+      "y2026": -250000.0,
+      "y2027": -85000.0,
+      "y2028": -85000.0,
+      "y2029": -85000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 83,
+      "sum_2026_2029": -505000.0
+    },
+    {
+      "name": "18067-5010 - Pflegestützpunkt Orangerie",
+      "bereich": "Gesamthaushalt",
+      "y2026": -500000.0,
+      "y2027": null,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 161,
+      "sum_2026_2029": -500000.0
+    },
+    {
+      "name": "25910-5015 - Stadthaus Grafenstraße",
+      "bereich": "Gesamthaushalt",
+      "y2026": -500000.0,
+      "y2027": null,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 288,
+      "sum_2026_2029": -500000.0
+    },
+    {
+      "name": "17067-0032 - Erwerb Spielgeräte",
+      "bereich": "Gesamthaushalt",
+      "y2026": -121000.0,
+      "y2027": -121000.0,
+      "y2028": -121000.0,
+      "y2029": -121000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 145,
+      "sum_2026_2029": -484000.0
+    },
+    {
+      "name": "09067-0021 - Erwerb AV und GWG, Ausbildungskolonne",
+      "bereich": "Gesamthaushalt",
+      "y2026": -171500.0,
+      "y2027": -98500.0,
+      "y2028": -98500.0,
+      "y2029": -98500.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 61,
+      "sum_2026_2029": -467000.0
+    },
+    {
+      "name": "19066-6416 - Instands. Fußgängerunterführung AR32 Kranichst. St",
+      "bereich": "Gesamthaushalt",
+      "y2026": -50000.0,
+      "y2027": -400000.0,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 174,
+      "sum_2026_2029": -450000.0
+    },
+    {
+      "name": "19067-4134 - Biodiversität",
+      "bereich": "Gesamthaushalt",
+      "y2026": -80000.0,
+      "y2027": -120000.0,
+      "y2028": -120000.0,
+      "y2029": -120000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 179,
+      "sum_2026_2029": -440000.0
+    },
+    {
+      "name": "14052-9013 - Leichtathletikzentrum (DSG)",
+      "bereich": "Gesamthaushalt",
+      "y2026": -100000.0,
+      "y2027": -100000.0,
+      "y2028": -100000.0,
+      "y2029": -100000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 95,
+      "sum_2026_2029": -400000.0
+    },
+    {
+      "name": "17910-9010 - Darlehen an Beschäftigte und Dritte",
+      "bereich": "Gesamthaushalt",
+      "y2026": -100000.0,
+      "y2027": -100000.0,
+      "y2028": -100000.0,
+      "y2029": -100000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 149,
+      "sum_2026_2029": -400000.0
+    },
+    {
+      "name": "23910-4000 - Infrastruktur LHV",
+      "bereich": "Gesamthaushalt",
+      "y2026": -400000.0,
+      "y2027": null,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 233,
+      "sum_2026_2029": -400000.0
+    },
+    {
+      "name": "24041-5210 - Außenanlagen Ausstellungshallen",
+      "bereich": "Gesamthaushalt",
+      "y2026": -400000.0,
+      "y2027": null,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 254,
+      "sum_2026_2029": -400000.0
+    },
+    {
+      "name": "25066-6127 - Verbesserung Infrastruktur Nahmobilität",
+      "bereich": "Gesamthaushalt",
+      "y2026": -400000.0,
+      "y2027": null,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 280,
+      "sum_2026_2029": -400000.0
+    },
+    {
+      "name": "08037-0004 - Erwerb AV und GWG Feuerwehr, Einsatz",
+      "bereich": "Gesamthaushalt",
+      "y2026": -230000.0,
+      "y2027": -77000.0,
+      "y2028": -30000.0,
+      "y2029": -30000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 16,
+      "sum_2026_2029": -367000.0
+    },
+    {
+      "name": "24041-8101 - Erneuerung Sprachalarmierungs- und Inspizientenanl",
+      "bereich": "Gesamthaushalt",
+      "y2026": -363500.0,
+      "y2027": null,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 257,
+      "sum_2026_2029": -363500.0
+    },
+    {
+      "name": "14052-9016 - Sportstätten Pflegeteam (DSG)",
+      "bereich": "Gesamthaushalt",
+      "y2026": -150000.0,
+      "y2027": -30000.0,
+      "y2028": -150000.0,
+      "y2029": -30000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 98,
+      "sum_2026_2029": -360000.0
+    },
+    {
+      "name": "08066-6023 - Ausb. Pfungst. Str. (B426), Karlsr. Str./Stadtgr.*",
+      "bereich": "Gesamthaushalt",
+      "y2026": 0.0,
+      "y2027": -50000.0,
+      "y2028": -100000.0,
+      "y2029": -200000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 37,
+      "sum_2026_2029": -350000.0
+    },
+    {
+      "name": "15066-6123 - Sanierung Brücke Nordbahnhof (Ff Str.), DA18*",
+      "bereich": "Gesamthaushalt",
+      "y2026": -350000.0,
+      "y2027": null,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 117,
+      "sum_2026_2029": -350000.0
+    },
+    {
+      "name": "19067-0121 - Grünzug Geißengasse/ Untere Mühlstr.",
+      "bereich": "Gesamthaushalt",
+      "y2026": null,
+      "y2027": -350000.0,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 176,
+      "sum_2026_2029": -350000.0
+    },
+    {
+      "name": "12051-8132 - Inv.zuschüsse für ev. Kindertageseinrichtungen",
+      "bereich": "Gesamthaushalt",
+      "y2026": -85000.0,
+      "y2027": -85000.0,
+      "y2028": -85000.0,
+      "y2029": -85000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 82,
+      "sum_2026_2029": -340000.0
+    },
+    {
+      "name": "19037-0202 - Erneuerung und Erweiterung des Sirenennetzes",
+      "bereich": "Gesamthaushalt",
+      "y2026": -100000.0,
+      "y2027": -100000.0,
+      "y2028": -120000.0,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 167,
+      "sum_2026_2029": -320000.0
+    },
+    {
+      "name": "25066-6122 - Radführung Hügelstraße",
+      "bereich": "Gesamthaushalt",
+      "y2026": -310000.0,
+      "y2027": null,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 279,
+      "sum_2026_2029": -310000.0
+    },
+    {
+      "name": "14052-9010 - Bürgerparkhalle (DSG)",
+      "bereich": "Gesamthaushalt",
+      "y2026": -100000.0,
+      "y2027": -100000.0,
+      "y2028": -100000.0,
+      "y2029": 0.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 92,
+      "sum_2026_2029": -300000.0
+    },
+    {
+      "name": "15066-6560 - Anschluss Lincolnsiedlung B3 (Planstraße A)*",
+      "bereich": "Gesamthaushalt",
+      "y2026": 0.0,
+      "y2027": -150000.0,
+      "y2028": -150000.0,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 120,
+      "sum_2026_2029": -300000.0
+    },
+    {
+      "name": "24041-4200 - Albin Müller Becken",
+      "bereich": "Gesamthaushalt",
+      "y2026": -300000.0,
+      "y2027": null,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 246,
+      "sum_2026_2029": -300000.0
+    },
+    {
+      "name": "25040-0100 - Bewegliche Turn- und Sportgeräte",
+      "bereich": "Gesamthaushalt",
+      "y2026": -75000.0,
+      "y2027": -75000.0,
+      "y2028": -75000.0,
+      "y2029": -75000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 276,
+      "sum_2026_2029": -300000.0
+    },
+    {
+      "name": "25066-6121 - Radführung Bürgerpark",
+      "bereich": "Gesamthaushalt",
+      "y2026": -150000.0,
+      "y2027": -150000.0,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 278,
+      "sum_2026_2029": -300000.0
+    },
+    {
+      "name": "17066-6137 - Ollenhauer-Promenade - Querung Pützerstraße",
+      "bereich": "Gesamthaushalt",
+      "y2026": null,
+      "y2027": -295000.0,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 144,
+      "sum_2026_2029": -295000.0
+    },
+    {
+      "name": "08032-1501 - Erwerb AV und GWG Abt. 5 Ordnungs-u.Vollzugsdienst",
+      "bereich": "Gesamthaushalt",
+      "y2026": -190000.0,
+      "y2027": -30000.0,
+      "y2028": -30000.0,
+      "y2029": -30000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 12,
+      "sum_2026_2029": -280000.0
+    },
+    {
+      "name": "22067-9203 - Sanierung Bürgerparkteiche",
+      "bereich": "Gesamthaushalt",
+      "y2026": 128740.0,
+      "y2027": 75300.0,
+      "y2028": 13150.0,
+      "y2029": 62600.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 225,
+      "sum_2026_2029": 279790.0
+    },
+    {
+      "name": "19037-0201 - Erwerb AV und GWG Katastrophenschutz",
+      "bereich": "Gesamthaushalt",
+      "y2026": -180000.0,
+      "y2027": -46500.0,
+      "y2028": -20000.0,
+      "y2029": -20000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 166,
+      "sum_2026_2029": -266500.0
+    },
+    {
+      "name": "19040-1535 - Elly-Heuss-Knapp-Sch. Ausst. n. Baumaß. bis 2026",
+      "bereich": "Gesamthaushalt",
+      "y2026": 0.0,
+      "y2027": -259900.0,
+      "y2028": 0.0,
+      "y2029": 0.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 170,
+      "sum_2026_2029": -259900.0
+    },
+    {
+      "name": "18040-1011 - Städt. Sonderprogramm 2018, Berufliche Schulen",
+      "bereich": "Gesamthaushalt",
+      "y2026": 0.0,
+      "y2027": -85000.0,
+      "y2028": -85000.0,
+      "y2029": -85000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 150,
+      "sum_2026_2029": -255000.0
+    },
+    {
+      "name": "19066-7002 - Erwerb Fahrzeug Straßentechnik",
+      "bereich": "Gesamthaushalt",
+      "y2026": -190000.0,
+      "y2027": -60000.0,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 175,
+      "sum_2026_2029": -250000.0
+    },
+    {
+      "name": "20066-6541 - Ersatzneubau Gewässerbrücken",
+      "bereich": "Gesamthaushalt",
+      "y2026": -250000.0,
+      "y2027": null,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 194,
+      "sum_2026_2029": -250000.0
+    },
+    {
+      "name": "24037-5101 - Feuerwehr Süd",
+      "bereich": "Gesamthaushalt",
+      "y2026": -250000.0,
+      "y2027": null,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 234,
+      "sum_2026_2029": -250000.0
+    },
+    {
+      "name": "25067-4041 - Spielplatz Alter Wixhäuser Weg, Arheilgen",
+      "bereich": "Gesamthaushalt",
+      "y2026": null,
+      "y2027": -250000.0,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 281,
+      "sum_2026_2029": -250000.0
+    },
+    {
+      "name": "25067-4043 - Erweiterung Bürgerpark",
+      "bereich": "Gesamthaushalt",
+      "y2026": null,
+      "y2027": -220000.0,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 283,
+      "sum_2026_2029": -220000.0
+    },
+    {
+      "name": "22018-0005 - Erweiterung der DV-Anlage",
+      "bereich": "Gesamthaushalt",
+      "y2026": -54000.0,
+      "y2027": -54000.0,
+      "y2028": -54000.0,
+      "y2029": -54000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 214,
+      "sum_2026_2029": -216000.0
+    },
+    {
+      "name": "08040-1513 - Erwerb AV und GWG, Berufliche Schulen",
+      "bereich": "Gesamthaushalt",
+      "y2026": -50000.0,
+      "y2027": -50000.0,
+      "y2028": -50000.0,
+      "y2029": -50000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 25,
+      "sum_2026_2029": -200000.0
+    },
+    {
+      "name": "12051-8131 - Inv.zuschüsse für kath. Kindertageseinrichtungen",
+      "bereich": "Gesamthaushalt",
+      "y2026": -50000.0,
+      "y2027": -50000.0,
+      "y2028": -50000.0,
+      "y2029": -50000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 81,
+      "sum_2026_2029": -200000.0
+    },
+    {
+      "name": "12067-4040 - Konversion 67 allgemein",
+      "bereich": "Gesamthaushalt",
+      "y2026": -50000.0,
+      "y2027": -50000.0,
+      "y2028": -50000.0,
+      "y2029": -50000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 86,
+      "sum_2026_2029": -200000.0
+    },
+    {
+      "name": "14052-9012 - Kasinohalle (DSG)",
+      "bereich": "Gesamthaushalt",
+      "y2026": -50000.0,
+      "y2027": -50000.0,
+      "y2028": -50000.0,
+      "y2029": -50000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 94,
+      "sum_2026_2029": -200000.0
+    },
+    {
+      "name": "16051-8004 - Investitionskostenzuschuss Jugendzentren",
+      "bereich": "Gesamthaushalt",
+      "y2026": -50000.0,
+      "y2027": -50000.0,
+      "y2028": -50000.0,
+      "y2029": -50000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 132,
+      "sum_2026_2029": -200000.0
+    },
+    {
+      "name": "16066-6129 - Erneu.Brücke Schwarzer Weg/Flotowstr.üb. DB,DA102*",
+      "bereich": "Gesamthaushalt",
+      "y2026": null,
+      "y2027": -200000.0,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 135,
+      "sum_2026_2029": -200000.0
+    },
+    {
+      "name": "18066-4004 - Digitales Qualitätsmanagement Lichtsignalanlagen",
+      "bereich": "Gesamthaushalt",
+      "y2026": -50000.0,
+      "y2027": -50000.0,
+      "y2028": -50000.0,
+      "y2029": -50000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 153,
+      "sum_2026_2029": -200000.0
+    },
+    {
+      "name": "19067-4135 - Sanierung Rosarium",
+      "bereich": "Gesamthaushalt",
+      "y2026": -50000.0,
+      "y2027": -50000.0,
+      "y2028": -50000.0,
+      "y2029": -50000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 180,
+      "sum_2026_2029": -200000.0
+    },
+    {
+      "name": "24041-8401 - Inv.zuschuss Museumsbahn, Wiederaufbau Lokschuppen",
+      "bereich": "Gesamthaushalt",
+      "y2026": -50000.0,
+      "y2027": -50000.0,
+      "y2028": -50000.0,
+      "y2029": -50000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 258,
+      "sum_2026_2029": -200000.0
+    },
+    {
+      "name": "25067-4042 - W46-Kelley-Barracks Grünflächen u Quartiersplatz*",
+      "bereich": "Gesamthaushalt",
+      "y2026": -100000.0,
+      "y2027": -100000.0,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 282,
+      "sum_2026_2029": -200000.0
+    },
+    {
+      "name": "08040-1510 - Erwerb AV und GWG, Grundschulen",
+      "bereich": "Gesamthaushalt",
+      "y2026": -48000.0,
+      "y2027": -48000.0,
+      "y2028": -50000.0,
+      "y2029": -50000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 22,
+      "sum_2026_2029": -196000.0
+    },
+    {
+      "name": "20040-1531 - Erwerb AV GWG Christoph-Graupner-Sch. n. Sanierung",
+      "bereich": "Gesamthaushalt",
+      "y2026": 0.0,
+      "y2027": 186000.0,
+      "y2028": 0.0,
+      "y2029": 0.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 183,
+      "sum_2026_2029": 186000.0
+    },
+    {
+      "name": "21046-0001 - Erwerb AV und GWG Stadtbibliothek",
+      "bereich": "Gesamthaushalt",
+      "y2026": -32150.0,
+      "y2027": -105850.0,
+      "y2028": -15000.0,
+      "y2029": -30000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 201,
+      "sum_2026_2029": -183000.0
+    },
+    {
+      "name": "24067-4083 - Planung von Maßnahmen, Grünflächen, Baumresilienz*",
+      "bereich": "Gesamthaushalt",
+      "y2026": -30000.0,
+      "y2027": -50000.0,
+      "y2028": -50000.0,
+      "y2029": -50000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 267,
+      "sum_2026_2029": -180000.0
+    },
+    {
+      "name": "20051-9003 - Erwerb AV und GWG Kinderhort Forstmeisterhaus",
+      "bereich": "Gesamthaushalt",
+      "y2026": null,
+      "y2027": -175000.0,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 185,
+      "sum_2026_2029": -175000.0
+    },
+    {
+      "name": "20051-9009 - Erwerb AV und GWG Janusz-Korczak-Haus",
+      "bereich": "Gesamthaushalt",
+      "y2026": -175000.0,
+      "y2027": null,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 186,
+      "sum_2026_2029": -175000.0
+    },
+    {
+      "name": "20051-9017 - Erwerb AV und GWG Lern- und Spielstube",
+      "bereich": "Gesamthaushalt",
+      "y2026": -175000.0,
+      "y2027": null,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 187,
+      "sum_2026_2029": -175000.0
+    },
+    {
+      "name": "19067-4132 - Vorplatz Albin-Müller-Becken Mathildenhöhe*",
+      "bereich": "Gesamthaushalt",
+      "y2026": null,
+      "y2027": -170000.0,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 178,
+      "sum_2026_2029": -170000.0
+    },
+    {
+      "name": "14052-9015 - Sportpark Bürgerpark (DSG)",
+      "bereich": "Gesamthaushalt",
+      "y2026": -40000.0,
+      "y2027": -40000.0,
+      "y2028": -40000.0,
+      "y2029": -40000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 97,
+      "sum_2026_2029": -160000.0
+    },
+    {
+      "name": "19741-1002 - Erwerb AV und GWG, BgA Bürgerhäuser",
+      "bereich": "Gesamthaushalt",
+      "y2026": -40000.0,
+      "y2027": -40000.0,
+      "y2028": -40000.0,
+      "y2029": -40000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 182,
+      "sum_2026_2029": -160000.0
+    },
+    {
+      "name": "24067-4033 - Sanierung Ballspielplatz Kleiststraße",
+      "bereich": "Gesamthaushalt",
+      "y2026": null,
+      "y2027": -150000.0,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 262,
+      "sum_2026_2029": -150000.0
+    },
+    {
+      "name": "24067-4034 - Sanierung Spielplatz Gruberstraße",
+      "bereich": "Gesamthaushalt",
+      "y2026": null,
+      "y2027": -150000.0,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 263,
+      "sum_2026_2029": -150000.0
+    },
+    {
+      "name": "26067-4046 - Calisthenics-Anlage-Bessungen",
+      "bereich": "Gesamthaushalt",
+      "y2026": -150000.0,
+      "y2027": null,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 291,
+      "sum_2026_2029": -150000.0
+    },
+    {
+      "name": "08037-1001 - Erwerb AV und GWG Feuerwehr",
+      "bereich": "Gesamthaushalt",
+      "y2026": -31500.0,
+      "y2027": -44732.0,
+      "y2028": -32500.0,
+      "y2029": -33500.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 17,
+      "sum_2026_2029": -142232.0
+    },
+    {
+      "name": "24041-5211 - Immo Ausstellungsgebäude Mathildenhöhe",
+      "bereich": "Gesamthaushalt",
+      "y2026": -5000.0,
+      "y2027": -75000.0,
+      "y2028": -25000.0,
+      "y2029": -25000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 255,
+      "sum_2026_2029": -130000.0
+    },
+    {
+      "name": "21062-2032 - Geodateninfrastruktur",
+      "bereich": "Gesamthaushalt",
+      "y2026": -65000.0,
+      "y2027": -60000.0,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 202,
+      "sum_2026_2029": -125000.0
+    },
+    {
+      "name": "25067-4044 - Aufwertung südlicher Prinz-Emil-Garten",
+      "bereich": "Gesamthaushalt",
+      "y2026": null,
+      "y2027": -125000.0,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 284,
+      "sum_2026_2029": -125000.0
+    },
+    {
+      "name": "26067-4045 - Sanierung KSP Rudolph-Müller-Anlage",
+      "bereich": "Gesamthaushalt",
+      "y2026": 0.0,
+      "y2027": -125000.0,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 290,
+      "sum_2026_2029": -125000.0
+    },
+    {
+      "name": "26067-9012 - Umsetzung Friedhofsentwicklungsplanung*",
+      "bereich": "Gesamthaushalt",
+      "y2026": -125000.0,
+      "y2027": 0.0,
+      "y2028": 0.0,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 292,
+      "sum_2026_2029": -125000.0
+    },
+    {
+      "name": "20067-1001 - Regenerationsanlage für stehende Gewässer",
+      "bereich": "Gesamthaushalt",
+      "y2026": -120000.0,
+      "y2027": null,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 195,
+      "sum_2026_2029": -120000.0
+    },
+    {
+      "name": "24067-4088 - Sanierung August-Buxbaum-Anlage",
+      "bereich": "Gesamthaushalt",
+      "y2026": null,
+      "y2027": -120000.0,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 270,
+      "sum_2026_2029": -120000.0
+    },
+    {
+      "name": "26052-1200 - Erwerb AV und GWG, Bäder",
+      "bereich": "Gesamthaushalt",
+      "y2026": -28000.0,
+      "y2027": -28000.0,
+      "y2028": -28000.0,
+      "y2029": -28000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 289,
+      "sum_2026_2029": -112000.0
+    },
+    {
+      "name": "08040-1411 - Investive Maßn. \"Familienfreundliche Schule\"",
+      "bereich": "Gesamthaushalt",
+      "y2026": -25000.0,
+      "y2027": -25000.0,
+      "y2028": -30000.0,
+      "y2029": -30000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 21,
+      "sum_2026_2029": -110000.0
+    },
+    {
+      "name": "24067-4035 - Sanierung Spielplatz Parcusstraße",
+      "bereich": "Gesamthaushalt",
+      "y2026": null,
+      "y2027": -110000.0,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 264,
+      "sum_2026_2029": -110000.0
+    },
+    {
+      "name": "18067-0060 - Erwerb AV und GWG, Verwaltung Friedhöfe",
+      "bereich": "Gesamthaushalt",
+      "y2026": -26700.0,
+      "y2027": -26700.0,
+      "y2028": -26700.0,
+      "y2029": -26700.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 154,
+      "sum_2026_2029": -106800.0
+    },
+    {
+      "name": "18067-0062 - Erwerb AV und GWG, Alter Friedhof",
+      "bereich": "Gesamthaushalt",
+      "y2026": -25900.0,
+      "y2027": -25900.0,
+      "y2028": -25900.0,
+      "y2029": -25900.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 156,
+      "sum_2026_2029": -103600.0
+    },
+    {
+      "name": "21067-9201 - Baumpflanzkonzept (alte KST)",
+      "bereich": "Gesamthaushalt",
+      "y2026": -53000.0,
+      "y2027": -50000.0,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 210,
+      "sum_2026_2029": -103000.0
+    },
+    {
+      "name": "08066-0300 - Erwerb AV + GWG, Straßen, Wege, Plätze und Brücken",
+      "bereich": "Gesamthaushalt",
+      "y2026": -25000.0,
+      "y2027": -25000.0,
+      "y2028": -25000.0,
+      "y2029": -25000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 33,
+      "sum_2026_2029": -100000.0
+    },
+    {
+      "name": "08066-6792 - Kanalbau -Tiefbauten allgemein-",
+      "bereich": "Gesamthaushalt",
+      "y2026": -100000.0,
+      "y2027": null,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 47,
+      "sum_2026_2029": -100000.0
+    },
+    {
+      "name": "10050-0000 - Erwerb AV, Amt für Soziales und Prävention",
+      "bereich": "Gesamthaushalt",
+      "y2026": -25000.0,
+      "y2027": -25000.0,
+      "y2028": -25000.0,
+      "y2029": -25000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 64,
+      "sum_2026_2029": -100000.0
+    },
+    {
+      "name": "11066-6356 - Südostsammler Arheilgen*",
+      "bereich": "Gesamthaushalt",
+      "y2026": -50000.0,
+      "y2027": -50000.0,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 73,
+      "sum_2026_2029": -100000.0
+    },
+    {
+      "name": "14741-1999 - Erwerb AV und GWG, Dezernatsbüros",
+      "bereich": "Gesamthaushalt",
+      "y2026": -25000.0,
+      "y2027": -25000.0,
+      "y2028": -25000.0,
+      "y2029": -25000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 108,
+      "sum_2026_2029": -100000.0
+    },
+    {
+      "name": "16066-6132 - Verkehrserschließung Welterbe Mathildenhöhe*",
+      "bereich": "Gesamthaushalt",
+      "y2026": 0.0,
+      "y2027": -100000.0,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 136,
+      "sum_2026_2029": -100000.0
+    },
+    {
+      "name": "17051-0001 - Erwerb AV und GWG Interne Verwaltung",
+      "bereich": "Gesamthaushalt",
+      "y2026": -25000.0,
+      "y2027": -25000.0,
+      "y2028": -25000.0,
+      "y2029": -25000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 138,
+      "sum_2026_2029": -100000.0
+    },
+    {
+      "name": "19067-4102 - Grünzug Erbacher Straße*",
+      "bereich": "Gesamthaushalt",
+      "y2026": -100000.0,
+      "y2027": null,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 177,
+      "sum_2026_2029": -100000.0
+    },
+    {
+      "name": "20066-6540 - Ersatzneubau Brücke Eschollbrücker Str., DA111*",
+      "bereich": "Gesamthaushalt",
+      "y2026": null,
+      "y2027": -100000.0,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 193,
+      "sum_2026_2029": -100000.0
+    },
+    {
+      "name": "21066-6080 - Errichtung von Fahrradstellhilfen im Stadtgebiet",
+      "bereich": "Gesamthaushalt",
+      "y2026": -50000.0,
+      "y2027": -50000.0,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 204,
+      "sum_2026_2029": -100000.0
+    },
+    {
+      "name": "22066-6620 - Unterführung Hindemithstraße, WI2",
+      "bereich": "Gesamthaushalt",
+      "y2026": -100000.0,
+      "y2027": null,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 224,
+      "sum_2026_2029": -100000.0
+    },
+    {
+      "name": "24040-5010 - IGS Neubau (Planung)",
+      "bereich": "Gesamthaushalt",
+      "y2026": -100000.0,
+      "y2027": null,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 236,
+      "sum_2026_2029": -100000.0
+    },
+    {
+      "name": "24040-5011 - Fachklassentrakt Schulinsel",
+      "bereich": "Gesamthaushalt",
+      "y2026": -100000.0,
+      "y2027": null,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 237,
+      "sum_2026_2029": -100000.0
+    },
+    {
+      "name": "24041-0803 - Erwerb AV und GWG, Kunstdepot",
+      "bereich": "Gesamthaushalt",
+      "y2026": null,
+      "y2027": -100000.0,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 245,
+      "sum_2026_2029": -100000.0
+    },
+    {
+      "name": "24041-5207 - Immo Hochzeitsturm",
+      "bereich": "Gesamthaushalt",
+      "y2026": -100000.0,
+      "y2027": null,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 253,
+      "sum_2026_2029": -100000.0
+    },
+    {
+      "name": "24067-4037 - Sanierung Spielplatz Kahlertstraße",
+      "bereich": "Gesamthaushalt",
+      "y2026": 0.0,
+      "y2027": -100000.0,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 265,
+      "sum_2026_2029": -100000.0
+    },
+    {
+      "name": "24067-4085 - Umfeld Besucherzentrum Mathildenhöhe*",
+      "bereich": "Gesamthaushalt",
+      "y2026": -100000.0,
+      "y2027": null,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 268,
+      "sum_2026_2029": -100000.0
+    },
+    {
+      "name": "08040-1512 - Erwerb AV und GWG, Gymnasien",
+      "bereich": "Gesamthaushalt",
+      "y2026": -24000.0,
+      "y2027": -24000.0,
+      "y2028": -24000.0,
+      "y2029": -24000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 24,
+      "sum_2026_2029": -96000.0
+    },
+    {
+      "name": "17052-0563 - nicht-vereinsgebundene Bewegungsangebote",
+      "bereich": "Gesamthaushalt",
+      "y2026": 0.0,
+      "y2027": -30000.0,
+      "y2028": -30000.0,
+      "y2029": -30000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 140,
+      "sum_2026_2029": -90000.0
+    },
+    {
+      "name": "21066-9180 - Sonderinvestitionsprogramm Radverkehr",
+      "bereich": "Gesamthaushalt",
+      "y2026": 88200.0,
+      "y2027": null,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 209,
+      "sum_2026_2029": 88200.0
+    },
+    {
+      "name": "08040-1011 - Erwerb AV und GWG, Medienzentrum",
+      "bereich": "Gesamthaushalt",
+      "y2026": -10000.0,
+      "y2027": -25000.0,
+      "y2028": -25000.0,
+      "y2029": -25000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 19,
+      "sum_2026_2029": -85000.0
+    },
+    {
+      "name": "21043-0001 - Erwerb AV und GWG, Volkshochschule",
+      "bereich": "Gesamthaushalt",
+      "y2026": -6000.0,
+      "y2027": -26000.0,
+      "y2028": -26000.0,
+      "y2029": -26000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 200,
+      "sum_2026_2029": -84000.0
+    },
+    {
+      "name": "18067-0061 - Erwerb AV und GWG, Waldfriedhof",
+      "bereich": "Gesamthaushalt",
+      "y2026": -20800.0,
+      "y2027": -20800.0,
+      "y2028": -20800.0,
+      "y2029": -20800.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 155,
+      "sum_2026_2029": -83200.0
+    },
+    {
+      "name": "08037-0002 - Erwerb AV und GWG Rettungsdienst",
+      "bereich": "Gesamthaushalt",
+      "y2026": -20000.0,
+      "y2027": -20000.0,
+      "y2028": -20000.0,
+      "y2029": -20000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 15,
+      "sum_2026_2029": -80000.0
+    },
+    {
+      "name": "08066-0700 - Erwerb AV und GWG, Abwasserbeseitigung",
+      "bereich": "Gesamthaushalt",
+      "y2026": -20000.0,
+      "y2027": -20000.0,
+      "y2028": -20000.0,
+      "y2029": -20000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 34,
+      "sum_2026_2029": -80000.0
+    },
+    {
+      "name": "08067-0008 - Erwerb AV und GWG, Forsten",
+      "bereich": "Gesamthaushalt",
+      "y2026": -20000.0,
+      "y2027": -20000.0,
+      "y2028": -20000.0,
+      "y2029": -20000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 49,
+      "sum_2026_2029": -80000.0
+    },
+    {
+      "name": "09067-0015 - Erwerb AV und GWG, Baumpflegekolonne",
+      "bereich": "Gesamthaushalt",
+      "y2026": -20000.0,
+      "y2027": -20000.0,
+      "y2028": -20000.0,
+      "y2029": -20000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 60,
+      "sum_2026_2029": -80000.0
+    },
+    {
+      "name": "14052-9011 - Hirtengrundhalle (DSG)",
+      "bereich": "Gesamthaushalt",
+      "y2026": -20000.0,
+      "y2027": -20000.0,
+      "y2028": -20000.0,
+      "y2029": -20000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 93,
+      "sum_2026_2029": -80000.0
+    },
+    {
+      "name": "14052-9018 - Böllenfalltorhalle (DSG)",
+      "bereich": "Gesamthaushalt",
+      "y2026": -20000.0,
+      "y2027": -20000.0,
+      "y2028": -20000.0,
+      "y2029": -20000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 100,
+      "sum_2026_2029": -80000.0
+    },
+    {
+      "name": "24067-4038 - Sanierung Spielplatz Brunnenweg",
+      "bereich": "Gesamthaushalt",
+      "y2026": -75000.0,
+      "y2027": null,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 266,
+      "sum_2026_2029": -75000.0
+    },
+    {
+      "name": "21066-6185 - Rad-Direktverbindung Darmstadt-Frankfurt",
+      "bereich": "Gesamthaushalt",
+      "y2026": -70000.0,
+      "y2027": null,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 205,
+      "sum_2026_2029": -70000.0
+    },
+    {
+      "name": "23067-4062 - Akustik und Beleuchtung Trauerhalle,Alter Friedhof",
+      "bereich": "Gesamthaushalt",
+      "y2026": 0.0,
+      "y2027": -70000.0,
+      "y2028": 0.0,
+      "y2029": 0.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 232,
+      "sum_2026_2029": -70000.0
+    },
+    {
+      "name": "09067-0012 - Erwerb AV und GWG, Spielplätze",
+      "bereich": "Gesamthaushalt",
+      "y2026": -17000.0,
+      "y2027": -17000.0,
+      "y2028": -17000.0,
+      "y2029": -17000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 58,
+      "sum_2026_2029": -68000.0
+    },
+    {
+      "name": "09067-0023 - Erwerb AV und GWG, Grünpflege Verwaltung",
+      "bereich": "Gesamthaushalt",
+      "y2026": -27000.0,
+      "y2027": -27000.0,
+      "y2028": -7000.0,
+      "y2029": -7000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 62,
+      "sum_2026_2029": -68000.0
+    },
+    {
+      "name": "18067-0067 - Erwerb AV und GWG, Jüdischer Friedhof",
+      "bereich": "Gesamthaushalt",
+      "y2026": -16100.0,
+      "y2027": -16100.0,
+      "y2028": -16100.0,
+      "y2029": -16100.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 159,
+      "sum_2026_2029": -64400.0
+    },
+    {
+      "name": "24041-0503 - Erwerb von Kunstgegenständen",
+      "bereich": "Gesamthaushalt",
+      "y2026": -53000.0,
+      "y2027": -3000.0,
+      "y2028": -3000.0,
+      "y2029": -3000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 242,
+      "sum_2026_2029": -62000.0
+    },
+    {
+      "name": "08032-0100 - Erwerb AV u. GWG Bürger- u. Ordnungsamt (bis 2026)",
+      "bereich": "Gesamthaushalt",
+      "y2026": -15000.0,
+      "y2027": -15000.0,
+      "y2028": -15000.0,
+      "y2029": -15000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 7,
+      "sum_2026_2029": -60000.0
+    },
+    {
+      "name": "08040-1517 - Erwerb AV und GWG, Gesamtschulen",
+      "bereich": "Gesamthaushalt",
+      "y2026": -15000.0,
+      "y2027": -15000.0,
+      "y2028": -15000.0,
+      "y2029": -15000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 27,
+      "sum_2026_2029": -60000.0
+    },
+    {
+      "name": "23010-0012 - Bedarfsgerechte Arbeitsplatzausstattung Inklusion",
+      "bereich": "Gesamthaushalt",
+      "y2026": -15000.0,
+      "y2027": -15000.0,
+      "y2028": -15000.0,
+      "y2029": -15000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 229,
+      "sum_2026_2029": -60000.0
+    },
+    {
+      "name": "18067-0064 - Erwerb AV und GWG, Friedhof Arheilgen",
+      "bereich": "Gesamthaushalt",
+      "y2026": -14800.0,
+      "y2027": -14800.0,
+      "y2028": -14800.0,
+      "y2029": -14800.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 157,
+      "sum_2026_2029": -59200.0
+    },
+    {
+      "name": "25067-9010 - Strategieplanung Digitalisierung Friedhöfe*",
+      "bereich": "Gesamthaushalt",
+      "y2026": -14000.0,
+      "y2027": -14000.0,
+      "y2028": -14000.0,
+      "y2029": -14000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 286,
+      "sum_2026_2029": -56000.0
+    },
+    {
+      "name": "25032-0006 - Erwerb AV und GWG, SG 115 Servicecenter",
+      "bereich": "Gesamthaushalt",
+      "y2026": -12600.0,
+      "y2027": -12600.0,
+      "y2028": -12600.0,
+      "y2029": -12600.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 275,
+      "sum_2026_2029": -50400.0
+    },
+    {
+      "name": "08066-6050 - Straßenbaumaßn. f. behindertengerechte Nutzung",
+      "bereich": "Gesamthaushalt",
+      "y2026": -50000.0,
+      "y2027": null,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 40,
+      "sum_2026_2029": -50000.0
+    },
+    {
+      "name": "08066-6501 - Haltestellenausbau für Niederflurfahrzeuge, StraBa",
+      "bereich": "Gesamthaushalt",
+      "y2026": -50000.0,
+      "y2027": 0.0,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 45,
+      "sum_2026_2029": -50000.0
+    },
+    {
+      "name": "08066-6781 - Erschließung des Baugebietes O 17",
+      "bereich": "Gesamthaushalt",
+      "y2026": -50000.0,
+      "y2027": null,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 46,
+      "sum_2026_2029": -50000.0
+    },
+    {
+      "name": "09066-6026 - Rüdesheimer Straße zw. Heidelb. Str./ Danziger Pl*",
+      "bereich": "Gesamthaushalt",
+      "y2026": -50000.0,
+      "y2027": null,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 54,
+      "sum_2026_2029": -50000.0
+    },
+    {
+      "name": "11066-4501 - WRRL Schwarzbachgebiet",
+      "bereich": "Gesamthaushalt",
+      "y2026": -50000.0,
+      "y2027": null,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 71,
+      "sum_2026_2029": -50000.0
+    },
+    {
+      "name": "12067-4041 - Lincoln-Siedlung",
+      "bereich": "Gesamthaushalt",
+      "y2026": -50000.0,
+      "y2027": null,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 87,
+      "sum_2026_2029": -50000.0
+    },
+    {
+      "name": "12067-4042 - Ludwigshöhviertel",
+      "bereich": "Gesamthaushalt",
+      "y2026": -50000.0,
+      "y2027": null,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 88,
+      "sum_2026_2029": -50000.0
+    },
+    {
+      "name": "13066-6011 - Verbesserung der Verkehrssicherheit",
+      "bereich": "Gesamthaushalt",
+      "y2026": -50000.0,
+      "y2027": 0.0,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 90,
+      "sum_2026_2029": -50000.0
+    },
+    {
+      "name": "15066-6507 - Pfungstädter Str. mit Kreisverkehrsplatz W.-Rathe*",
+      "bereich": "Gesamthaushalt",
+      "y2026": null,
+      "y2027": -50000.0,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 118,
+      "sum_2026_2029": -50000.0
+    },
+    {
+      "name": "18067-0066 - Erwerb AV und GWG, Friedhof Eberstadt",
+      "bereich": "Gesamthaushalt",
+      "y2026": -12500.0,
+      "y2027": -12500.0,
+      "y2028": -12500.0,
+      "y2029": -12500.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 158,
+      "sum_2026_2029": -50000.0
+    },
+    {
+      "name": "19066-6131 - Grundhafte Instandsetzung Haltestelle Schloss*",
+      "bereich": "Gesamthaushalt",
+      "y2026": 0.0,
+      "y2027": -50000.0,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 171,
+      "sum_2026_2029": -50000.0
+    },
+    {
+      "name": "21066-6187 - Elektromobilität Konversion",
+      "bereich": "Gesamthaushalt",
+      "y2026": -50000.0,
+      "y2027": null,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 207,
+      "sum_2026_2029": -50000.0
+    },
+    {
+      "name": "25015-9007 - Interkommunales Gewerbegebiet Gehaborner Hof",
+      "bereich": "Gesamthaushalt",
+      "y2026": -25000.0,
+      "y2027": -25000.0,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 274,
+      "sum_2026_2029": -50000.0
+    },
+    {
+      "name": "18067-4106 - Sanierung Platanenhain",
+      "bereich": "Gesamthaushalt",
+      "y2026": -24000.0,
+      "y2027": -24000.0,
+      "y2028": 0.0,
+      "y2029": 0.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 160,
+      "sum_2026_2029": -48000.0
+    },
+    {
+      "name": "24041-0501 - Erwerb AV und GWG, Institut Mathildenhöhe Verwaltu",
+      "bereich": "Gesamthaushalt",
+      "y2026": -41500.0,
+      "y2027": -1500.0,
+      "y2028": -1500.0,
+      "y2029": -1500.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 240,
+      "sum_2026_2029": -46000.0
+    },
+    {
+      "name": "14056-0002 - Taubenschlag",
+      "bereich": "Gesamthaushalt",
+      "y2026": 0.0,
+      "y2027": -15000.0,
+      "y2028": -15000.0,
+      "y2029": -15000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 102,
+      "sum_2026_2029": -45000.0
+    },
+    {
+      "name": "21015-0003 - Erw. AV/GWG Wirtschaftsf. / Standortmarketing",
+      "bereich": "Gesamthaushalt",
+      "y2026": -11000.0,
+      "y2027": -11000.0,
+      "y2028": -11000.0,
+      "y2029": -11000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 197,
+      "sum_2026_2029": -44000.0
+    },
+    {
+      "name": "08066-0020 - Erwerb AV und GWG, Straßenverkehrs- und Tiefbauamt",
+      "bereich": "Gesamthaushalt",
+      "y2026": -10000.0,
+      "y2027": -10000.0,
+      "y2028": -10000.0,
+      "y2029": -10000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 32,
+      "sum_2026_2029": -40000.0
+    },
+    {
+      "name": "14066-1001 - Erwerb AV und GWG, EKVO",
+      "bereich": "Gesamthaushalt",
+      "y2026": -10000.0,
+      "y2027": -10000.0,
+      "y2028": -10000.0,
+      "y2029": -10000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 104,
+      "sum_2026_2029": -40000.0
+    },
+    {
+      "name": "15010-0010 - Erwerb AV und GWG LOGA-Zeitwirtschaft",
+      "bereich": "Gesamthaushalt",
+      "y2026": -10000.0,
+      "y2027": -10000.0,
+      "y2028": -10000.0,
+      "y2029": -10000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 109,
+      "sum_2026_2029": -40000.0
+    },
+    {
+      "name": "15010-0101 - Erwerb AV und GWG Personalabteilung",
+      "bereich": "Gesamthaushalt",
+      "y2026": -10000.0,
+      "y2027": -10000.0,
+      "y2028": -10000.0,
+      "y2029": -10000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 110,
+      "sum_2026_2029": -40000.0
+    },
+    {
+      "name": "21066-0080 - Erwerb AV und GWG,  Konzept. Mobilitätsplanung",
+      "bereich": "Gesamthaushalt",
+      "y2026": -10000.0,
+      "y2027": -10000.0,
+      "y2028": -10000.0,
+      "y2029": -10000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 203,
+      "sum_2026_2029": -40000.0
+    },
+    {
+      "name": "08040-1516 - Erwerb AV und GWG, Förderschulen",
+      "bereich": "Gesamthaushalt",
+      "y2026": -9000.0,
+      "y2027": -9000.0,
+      "y2028": -9000.0,
+      "y2029": -9000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 26,
+      "sum_2026_2029": -36000.0
+    },
+    {
+      "name": "24041-0502 - Erwerb von Museumsgegenständen",
+      "bereich": "Gesamthaushalt",
+      "y2026": -8000.0,
+      "y2027": -8000.0,
+      "y2028": -8000.0,
+      "y2029": -8000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 241,
+      "sum_2026_2029": -32000.0
+    },
+    {
+      "name": "10051-0041 - Erwerb AV und GWG städtische Jugendzentren",
+      "bereich": "Gesamthaushalt",
+      "y2026": -16000.0,
+      "y2027": -5000.0,
+      "y2028": -5000.0,
+      "y2029": -5000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 65,
+      "sum_2026_2029": -31000.0
+    },
+    {
+      "name": "22069-0001 - Erwerb AV+GWG, Amt f. Klimaschutz u Klimaanpassung",
+      "bereich": "Gesamthaushalt",
+      "y2026": -1000.0,
+      "y2027": -10000.0,
+      "y2028": -10000.0,
+      "y2029": -10000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 226,
+      "sum_2026_2029": -31000.0
+    },
+    {
+      "name": "18066-1400 - Straßenmobiliar",
+      "bereich": "Gesamthaushalt",
+      "y2026": -30000.0,
+      "y2027": 0.0,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 152,
+      "sum_2026_2029": -30000.0
+    },
+    {
+      "name": "21066-6188 - Mobilitätsmanagement Konversion",
+      "bereich": "Gesamthaushalt",
+      "y2026": -30000.0,
+      "y2027": null,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 208,
+      "sum_2026_2029": -30000.0
+    },
+    {
+      "name": "09067-0013 - Erwerb AV und GWG, Abt. Forsten u.a.",
+      "bereich": "Gesamthaushalt",
+      "y2026": -7000.0,
+      "y2027": -7000.0,
+      "y2028": -7000.0,
+      "y2029": -7000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 59,
+      "sum_2026_2029": -28000.0
+    },
+    {
+      "name": "08021-1001 - Erwerb AV und GWG Stadtkasse",
+      "bereich": "Gesamthaushalt",
+      "y2026": -6500.0,
+      "y2027": -6500.0,
+      "y2028": -6500.0,
+      "y2029": -6500.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 5,
+      "sum_2026_2029": -26000.0
+    },
+    {
+      "name": "08066-6094 - Ausbau von Gehwegen",
+      "bereich": "Gesamthaushalt",
+      "y2026": -25000.0,
+      "y2027": null,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 42,
+      "sum_2026_2029": -25000.0
+    },
+    {
+      "name": "11066-4502 - WRRL Modaugebiet",
+      "bereich": "Gesamthaushalt",
+      "y2026": -25000.0,
+      "y2027": null,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 72,
+      "sum_2026_2029": -25000.0
+    },
+    {
+      "name": "22066-6047 - Messplatz*",
+      "bereich": "Gesamthaushalt",
+      "y2026": 0.0,
+      "y2027": -25000.0,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 223,
+      "sum_2026_2029": -25000.0
+    },
+    {
+      "name": "09067-0010 - Erwerb AV und GWG, Planung",
+      "bereich": "Gesamthaushalt",
+      "y2026": -6000.0,
+      "y2027": -6000.0,
+      "y2028": -6000.0,
+      "y2029": -6000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 56,
+      "sum_2026_2029": -24000.0
+    },
+    {
+      "name": "21015-0004 - Erw. AV/GWG Stadt- und Regionalentwicklung",
+      "bereich": "Gesamthaushalt",
+      "y2026": -6000.0,
+      "y2027": -6000.0,
+      "y2028": -6000.0,
+      "y2029": -6000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 198,
+      "sum_2026_2029": -24000.0
+    },
+    {
+      "name": "25067-9011 - Biodiversitätsmaßnahmen Friedhöfe",
+      "bereich": "Gesamthaushalt",
+      "y2026": -6000.0,
+      "y2027": -6000.0,
+      "y2028": -6000.0,
+      "y2029": -6000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 287,
+      "sum_2026_2029": -24000.0
+    },
+    {
+      "name": "09062-0030 - Erwerb AV und GWG, Flächen+grundstücksbez. Daten",
+      "bereich": "Gesamthaushalt",
+      "y2026": -3000.0,
+      "y2027": -13000.0,
+      "y2028": -3000.0,
+      "y2029": -3000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 53,
+      "sum_2026_2029": -22000.0
+    },
+    {
+      "name": "11020-1004 - Erwerb AV und GWG Geschäftsführung",
+      "bereich": "Gesamthaushalt",
+      "y2026": -5000.0,
+      "y2027": -5000.0,
+      "y2028": -5000.0,
+      "y2029": -5000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 67,
+      "sum_2026_2029": -20000.0
+    },
+    {
+      "name": "12020-0003 - Erwerb Finanzverwaltung, allgemein",
+      "bereich": "Gesamthaushalt",
+      "y2026": -5000.0,
+      "y2027": -5000.0,
+      "y2028": -5000.0,
+      "y2029": -5000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 75,
+      "sum_2026_2029": -20000.0
+    },
+    {
+      "name": "12051-0020 - Erwerb AV und GWG Eingliederungshilfe",
+      "bereich": "Gesamthaushalt",
+      "y2026": -5000.0,
+      "y2027": -5000.0,
+      "y2028": -5000.0,
+      "y2029": -5000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 79,
+      "sum_2026_2029": -20000.0
+    },
+    {
+      "name": "14052-9017 - Verwaltung (DSG)",
+      "bereich": "Gesamthaushalt",
+      "y2026": -5000.0,
+      "y2027": -5000.0,
+      "y2028": -5000.0,
+      "y2029": -5000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 99,
+      "sum_2026_2029": -20000.0
+    },
+    {
+      "name": "15067-2001 - CAD Software, Grünflächenamt",
+      "bereich": "Gesamthaushalt",
+      "y2026": -5000.0,
+      "y2027": -5000.0,
+      "y2028": -5000.0,
+      "y2029": -5000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 121,
+      "sum_2026_2029": -20000.0
+    },
+    {
+      "name": "15067-4060 - Pflege- und Entwicklungsplan Rosenhöhe",
+      "bereich": "Gesamthaushalt",
+      "y2026": -20000.0,
+      "y2027": null,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 122,
+      "sum_2026_2029": -20000.0
+    },
+    {
+      "name": "17051-2008 - Erwerb Lizenzen, Interne Verwaltung",
+      "bereich": "Gesamthaushalt",
+      "y2026": -5000.0,
+      "y2027": -5000.0,
+      "y2028": -5000.0,
+      "y2029": -5000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 139,
+      "sum_2026_2029": -20000.0
+    },
+    {
+      "name": "24067-4086 - Erstell. Vordach Verwaltungsgeb. jüd. Friedhof",
+      "bereich": "Gesamthaushalt",
+      "y2026": 0.0,
+      "y2027": -10000.0,
+      "y2028": -10000.0,
+      "y2029": 0.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 269,
+      "sum_2026_2029": -20000.0
+    },
+    {
+      "name": "08032-1601 - Erwerb AV und GWG Abt. 6 Einwohnerwesen",
+      "bereich": "Gesamthaushalt",
+      "y2026": -4500.0,
+      "y2027": -4500.0,
+      "y2028": -4500.0,
+      "y2029": -4500.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 13,
+      "sum_2026_2029": -18000.0
+    },
+    {
+      "name": "24772-0004 - Erwerb AV und GWG Abt. Internationale Beziehungen",
+      "bereich": "Gesamthaushalt",
+      "y2026": -2500.0,
+      "y2027": -5000.0,
+      "y2028": -5000.0,
+      "y2029": -5000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 273,
+      "sum_2026_2029": -17500.0
+    },
+    {
+      "name": "19109-2001 - Einrichtung Datenschutz-Management-System",
+      "bereich": "Gesamthaushalt",
+      "y2026": null,
+      "y2027": -16500.0,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 181,
+      "sum_2026_2029": -16500.0
+    },
+    {
+      "name": "16040-1400 - Erwerb v. Inv.gegenst. für körperbeh. Schüler",
+      "bereich": "Gesamthaushalt",
+      "y2026": -4000.0,
+      "y2027": -4000.0,
+      "y2028": -4000.0,
+      "y2029": -4000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 129,
+      "sum_2026_2029": -16000.0
+    },
+    {
+      "name": "24041-0506 - Erwerb AV und GWG, Ausstellungen Museum Künstlerko",
+      "bereich": "Gesamthaushalt",
+      "y2026": -4000.0,
+      "y2027": -4000.0,
+      "y2028": -4000.0,
+      "y2029": -4000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 244,
+      "sum_2026_2029": -16000.0
+    },
+    {
+      "name": "08067-0001 - Erwerb AV und GWG, Grünflächenamt",
+      "bereich": "Gesamthaushalt",
+      "y2026": -3500.0,
+      "y2027": -3500.0,
+      "y2028": -3500.0,
+      "y2029": -3500.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 48,
+      "sum_2026_2029": -14000.0
+    },
+    {
+      "name": "18063-0002 - Erwerb AV und GWG, Bauplanungsrechtl. Planung",
+      "bereich": "Gesamthaushalt",
+      "y2026": -5000.0,
+      "y2027": -5000.0,
+      "y2028": -2000.0,
+      "y2029": -2000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 151,
+      "sum_2026_2029": -14000.0
+    },
+    {
+      "name": "08032-1101 - Erwerb AV und GWG Abt. 1 Ausländerbehörde",
+      "bereich": "Gesamthaushalt",
+      "y2026": -3300.0,
+      "y2027": -3300.0,
+      "y2028": -3300.0,
+      "y2029": -3300.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 8,
+      "sum_2026_2029": -13200.0
+    },
+    {
+      "name": "08020-1001 - Erwerb AV und GWG Kämmerei",
+      "bereich": "Gesamthaushalt",
+      "y2026": -3000.0,
+      "y2027": -3000.0,
+      "y2028": -3000.0,
+      "y2029": -3000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 3,
+      "sum_2026_2029": -12000.0
+    },
+    {
+      "name": "08020-2001 - Erwerb Lizenzen f. NSK",
+      "bereich": "Gesamthaushalt",
+      "y2026": -3000.0,
+      "y2027": -3000.0,
+      "y2028": -3000.0,
+      "y2029": -3000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 4,
+      "sum_2026_2029": -12000.0
+    },
+    {
+      "name": "08030-0001 - Erwerb AV und GWG Rechtsamt",
+      "bereich": "Gesamthaushalt",
+      "y2026": -3000.0,
+      "y2027": -3000.0,
+      "y2028": -3000.0,
+      "y2029": -3000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 6,
+      "sum_2026_2029": -12000.0
+    },
+    {
+      "name": "11051-1008 - Er. AV und GWG Wirtschaftliche Hilfen/UVG",
+      "bereich": "Gesamthaushalt",
+      "y2026": -3000.0,
+      "y2027": -3000.0,
+      "y2028": -3000.0,
+      "y2029": -3000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 69,
+      "sum_2026_2029": -12000.0
+    },
+    {
+      "name": "11051-1017 - Er. AV und GWG Vormundschaften/Beistandsch.,",
+      "bereich": "Gesamthaushalt",
+      "y2026": -3000.0,
+      "y2027": -3000.0,
+      "y2028": -3000.0,
+      "y2029": -3000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 70,
+      "sum_2026_2029": -12000.0
+    },
+    {
+      "name": "12037-1007 - Erwerb AV und GWG, EVM",
+      "bereich": "Gesamthaushalt",
+      "y2026": -3000.0,
+      "y2027": -3000.0,
+      "y2028": -3000.0,
+      "y2029": -3000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 77,
+      "sum_2026_2029": -12000.0
+    },
+    {
+      "name": "16013-0001 - Erwerb AV und GWG Pressestelle",
+      "bereich": "Gesamthaushalt",
+      "y2026": -3000.0,
+      "y2027": -3000.0,
+      "y2028": -3000.0,
+      "y2029": -3000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 126,
+      "sum_2026_2029": -12000.0
+    },
+    {
+      "name": "24041-0001 - Erwerb AV und GWG, Geschäftsführung",
+      "bereich": "Gesamthaushalt",
+      "y2026": -3000.0,
+      "y2027": -3000.0,
+      "y2028": -3000.0,
+      "y2029": -3000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 238,
+      "sum_2026_2029": -12000.0
+    },
+    {
+      "name": "08034-1001 - Erwerb AV und GWG Standesamt",
+      "bereich": "Gesamthaushalt",
+      "y2026": -1200.0,
+      "y2027": -3000.0,
+      "y2028": -3000.0,
+      "y2029": -3000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 14,
+      "sum_2026_2029": -10200.0
+    },
+    {
+      "name": "12051-0017 - Erwerb AV und GWG Familienbildung (ab 2012)",
+      "bereich": "Gesamthaushalt",
+      "y2026": -2500.0,
+      "y2027": -2500.0,
+      "y2028": -2500.0,
+      "y2029": -2500.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 78,
+      "sum_2026_2029": -10000.0
+    },
+    {
+      "name": "16051-1006 - Erwerb AV und GWG Bezirkssozialarbeit",
+      "bereich": "Gesamthaushalt",
+      "y2026": -2500.0,
+      "y2027": -2500.0,
+      "y2028": -2500.0,
+      "y2029": -2500.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 131,
+      "sum_2026_2029": -10000.0
+    },
+    {
+      "name": "08040-1511 - Erwerb AV und GWG, Komb. Haupt- und Realschulen",
+      "bereich": "Gesamthaushalt",
+      "y2026": -2400.0,
+      "y2027": -2400.0,
+      "y2028": -2400.0,
+      "y2029": -2400.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 23,
+      "sum_2026_2029": -9600.0
+    },
+    {
+      "name": "08064-0001 - Erwerb AV und GWG, Amt für Wohnungswesen",
+      "bereich": "Gesamthaushalt",
+      "y2026": -2000.0,
+      "y2027": -2000.0,
+      "y2028": -2000.0,
+      "y2029": -2000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 30,
+      "sum_2026_2029": -8000.0
+    },
+    {
+      "name": "15010-1001 - Erwerb AV und GWG Organisationsabteilung",
+      "bereich": "Gesamthaushalt",
+      "y2026": -2000.0,
+      "y2027": -2000.0,
+      "y2028": -2000.0,
+      "y2029": -2000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 111,
+      "sum_2026_2029": -8000.0
+    },
+    {
+      "name": "16056-0004 - Erwerb AV, Natur- und Artenschutz",
+      "bereich": "Gesamthaushalt",
+      "y2026": -2000.0,
+      "y2027": -2000.0,
+      "y2028": -2000.0,
+      "y2029": -2000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 134,
+      "sum_2026_2029": -8000.0
+    },
+    {
+      "name": "24041-0003 - Erwerb AV und GWG, Akademie für Tonkunst Verwaltun",
+      "bereich": "Gesamthaushalt",
+      "y2026": -2000.0,
+      "y2027": -2000.0,
+      "y2028": -2000.0,
+      "y2029": -2000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 239,
+      "sum_2026_2029": -8000.0
+    },
+    {
+      "name": "08014-0001 - Erwerb AV und GWG Revisionsamt",
+      "bereich": "Gesamthaushalt",
+      "y2026": -1500.0,
+      "y2027": -1500.0,
+      "y2028": -1500.0,
+      "y2029": -1500.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 2,
+      "sum_2026_2029": -6000.0
+    },
+    {
+      "name": "08308-0002 - Erwerb AV und GWG Stadtwirtschaftskoordinator",
+      "bereich": "Gesamthaushalt",
+      "y2026": -1500.0,
+      "y2027": -1500.0,
+      "y2028": -1500.0,
+      "y2029": -1500.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 50,
+      "sum_2026_2029": -6000.0
+    },
+    {
+      "name": "15107-0001 - Erwerb AV und GWG Bezirksverwaltung Wixhausen",
+      "bereich": "Gesamthaushalt",
+      "y2026": -1500.0,
+      "y2027": -1500.0,
+      "y2028": -1500.0,
+      "y2029": -1500.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 123,
+      "sum_2026_2029": -6000.0
+    },
+    {
+      "name": "22018-0007 - Erwerb AV und GWG, ADIT",
+      "bereich": "Gesamthaushalt",
+      "y2026": -1500.0,
+      "y2027": -1500.0,
+      "y2028": -1500.0,
+      "y2029": -1500.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 216,
+      "sum_2026_2029": -6000.0
+    },
+    {
+      "name": "12056-0001 - Erwerb AV, Umweltamt",
+      "bereich": "Gesamthaushalt",
+      "y2026": -1000.0,
+      "y2027": -1500.0,
+      "y2028": -1500.0,
+      "y2029": -1500.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 84,
+      "sum_2026_2029": -5500.0
+    },
+    {
+      "name": "16032-0502 - Erwerb AV und GWG Abt. 5 (bis 2023)",
+      "bereich": "Gesamthaushalt",
+      "y2026": -1300.0,
+      "y2027": -1300.0,
+      "y2028": -1300.0,
+      "y2029": -1300.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 127,
+      "sum_2026_2029": -5200.0
+    },
+    {
+      "name": "08066-4002 - Naturnahe Gewässer",
+      "bereich": "Gesamthaushalt",
+      "y2026": -5000.0,
+      "y2027": null,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 35,
+      "sum_2026_2029": -5000.0
+    },
+    {
+      "name": "08066-4101 - Hochwasserschutzmaßnahmen Großer Woog",
+      "bereich": "Gesamthaushalt",
+      "y2026": -5000.0,
+      "y2027": null,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 36,
+      "sum_2026_2029": -5000.0
+    },
+    {
+      "name": "08066-6029 - Gesamtentwässerungsplan*",
+      "bereich": "Gesamthaushalt",
+      "y2026": -5000.0,
+      "y2027": null,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 38,
+      "sum_2026_2029": -5000.0
+    },
+    {
+      "name": "19032-0711 - Erwerb AV und GWG Verbraucherschutz",
+      "bereich": "Gesamthaushalt",
+      "y2026": -1200.0,
+      "y2027": -1200.0,
+      "y2028": -1200.0,
+      "y2029": -1200.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 164,
+      "sum_2026_2029": -4800.0
+    },
+    {
+      "name": "08032-1201 - Erwerb AV und GWG Abt. 2 S.wesen und Bußgeldst.",
+      "bereich": "Gesamthaushalt",
+      "y2026": -1000.0,
+      "y2027": -1000.0,
+      "y2028": -1000.0,
+      "y2029": -1000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 9,
+      "sum_2026_2029": -4000.0
+    },
+    {
+      "name": "08032-1301 - Erwerb AV und GWG Abt. 3 Kfz-Zulassungswesen",
+      "bereich": "Gesamthaushalt",
+      "y2026": -1000.0,
+      "y2027": -1000.0,
+      "y2028": -1000.0,
+      "y2029": -1000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 10,
+      "sum_2026_2029": -4000.0
+    },
+    {
+      "name": "08040-1013 - Erwerb AV und GWG, Jugendverkehrsschule",
+      "bereich": "Gesamthaushalt",
+      "y2026": -1000.0,
+      "y2027": -1000.0,
+      "y2028": -1000.0,
+      "y2029": -1000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 20,
+      "sum_2026_2029": -4000.0
+    },
+    {
+      "name": "08791-1001 - Erwerb AV und GWG Gesamtpersonalrat",
+      "bereich": "Gesamthaushalt",
+      "y2026": -1000.0,
+      "y2027": -1000.0,
+      "y2028": -1000.0,
+      "y2029": -1000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 51,
+      "sum_2026_2029": -4000.0
+    },
+    {
+      "name": "12020-1005 - Erwerb AV und GWG, Grundsteuer, ZweitWS",
+      "bereich": "Gesamthaushalt",
+      "y2026": -1000.0,
+      "y2027": -1000.0,
+      "y2028": -1000.0,
+      "y2029": -1000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 76,
+      "sum_2026_2029": -4000.0
+    },
+    {
+      "name": "15020-1062 - Erwerb AV und GWG,Gewerbe-Spielapparat-Hundesteuer",
+      "bereich": "Gesamthaushalt",
+      "y2026": -1000.0,
+      "y2027": -1000.0,
+      "y2028": -1000.0,
+      "y2029": -1000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 112,
+      "sum_2026_2029": -4000.0
+    },
+    {
+      "name": "15530-0003 - Erwerb AV und GWG Frauenbüro",
+      "bereich": "Gesamthaushalt",
+      "y2026": -1000.0,
+      "y2027": -1000.0,
+      "y2028": -1000.0,
+      "y2029": -1000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 124,
+      "sum_2026_2029": -4000.0
+    },
+    {
+      "name": "16040-1012 - Erwerb AV Schulamt",
+      "bereich": "Gesamthaushalt",
+      "y2026": -1000.0,
+      "y2027": -1000.0,
+      "y2028": -1000.0,
+      "y2029": -1000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 128,
+      "sum_2026_2029": -4000.0
+    },
+    {
+      "name": "19020-0006 - Erwerb AV und GWG, Haushalt,KLR",
+      "bereich": "Gesamthaushalt",
+      "y2026": -1000.0,
+      "y2027": -1000.0,
+      "y2028": -1000.0,
+      "y2029": -1000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 163,
+      "sum_2026_2029": -4000.0
+    },
+    {
+      "name": "19032-0712 - Erwerb AV und GWG Tiergesundheitsschutz",
+      "bereich": "Gesamthaushalt",
+      "y2026": -1000.0,
+      "y2027": -1000.0,
+      "y2028": -1000.0,
+      "y2029": -1000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 165,
+      "sum_2026_2029": -4000.0
+    },
+    {
+      "name": "08061-0001 - Erwerb AV und GWG, Stadtplanungsamt",
+      "bereich": "Gesamthaushalt",
+      "y2026": -750.0,
+      "y2027": -750.0,
+      "y2028": -750.0,
+      "y2029": -750.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 29,
+      "sum_2026_2029": -3000.0
+    },
+    {
+      "name": "18109-0001 - Erwerb AV und GWG Datenschutz",
+      "bereich": "Gesamthaushalt",
+      "y2026": 0.0,
+      "y2027": -1000.0,
+      "y2028": -1000.0,
+      "y2029": -1000.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 162,
+      "sum_2026_2029": -3000.0
+    },
+    {
+      "name": "08032-1401 - Erwerb AV und GWG Abt. 4 Gewerbewesen",
+      "bereich": "Gesamthaushalt",
+      "y2026": -500.0,
+      "y2027": -500.0,
+      "y2028": -500.0,
+      "y2029": -500.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 11,
+      "sum_2026_2029": -2000.0
+    },
+    {
+      "name": "10015-1004 - Erwerb AV und GWG, Statistik und Stadtforschung",
+      "bereich": "Gesamthaushalt",
+      "y2026": -500.0,
+      "y2027": -500.0,
+      "y2028": -500.0,
+      "y2029": -500.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 63,
+      "sum_2026_2029": -2000.0
+    },
+    {
+      "name": "13020-1064 - Erwerb AV und GWG, Beiträge und Erstattungen",
+      "bereich": "Gesamthaushalt",
+      "y2026": -500.0,
+      "y2027": -500.0,
+      "y2028": -500.0,
+      "y2029": -500.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 89,
+      "sum_2026_2029": -2000.0
+    },
+    {
+      "name": "15020-1063 - Erwerb AV und GWG, Gebühren",
+      "bereich": "Gesamthaushalt",
+      "y2026": -500.0,
+      "y2027": -500.0,
+      "y2028": -500.0,
+      "y2029": -500.0,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 113,
+      "sum_2026_2029": -2000.0
+    },
+    {
+      "name": "16051-0001 - Erwerb AV und GWG, allgem. Abt. Kinderbetreuung",
+      "bereich": "Gesamthaushalt",
+      "y2026": -2000.0,
+      "y2027": null,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 130,
+      "sum_2026_2029": -2000.0
+    },
+    {
+      "name": "24772-0003 - Erwerb AV und GWG Abteilung Protokoll und Ehrungen",
+      "bereich": "Gesamthaushalt",
+      "y2026": -2000.0,
+      "y2027": null,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 272,
+      "sum_2026_2029": -2000.0
+    },
+    {
+      "name": "17772-0001 - Erwerb AV und GWG Büro StaVo und Gremiendienste",
+      "bereich": "Gesamthaushalt",
+      "y2026": -1000.0,
+      "y2027": null,
+      "y2028": null,
+      "y2029": null,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_wichtige_investitionen.csv",
+      "location": 147,
+      "sum_2026_2029": -1000.0
+    }
+  ],
+  "sdg16_type_ii": [
+    {
+      "nr": 93,
+      "sdg": 16,
+      "name": "Kreditfinanzierungsquote",
+      "unit": "%",
+      "latest_ist_year": 2023,
+      "latest_ist_stage": "vorläufiges Ist",
+      "latest_ist_value": 8.94,
+      "latest_year": 2029,
+      "latest_stage": "Finanzplanung",
+      "latest_value": 5.66,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+      "method_note": "Saldo aus Finanzierungstätigkeit / (laufende Verwaltungsauszahlungen + Investitionsauszahlungen) × 100.",
+      "series": [
+        {
+          "year": 2023,
+          "stage": "vorläufiges Ist",
+          "value": 8.94,
+          "version": "IKVS 2025/2026",
+          "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+          "location": [
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+              "location": 10
+            },
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+              "location": 3
+            },
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+              "location": 6
+            }
+          ]
+        },
+        {
+          "year": 2024,
+          "stage": "Ansatz",
+          "value": 12.39,
+          "version": "IKVS 2025/2026",
+          "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+          "location": [
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+              "location": 10
+            },
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+              "location": 3
+            },
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+              "location": 6
+            }
+          ]
+        },
+        {
+          "year": 2025,
+          "stage": "Ansatz",
+          "value": 4.26,
+          "version": "IKVS 2025/2026",
+          "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+          "location": [
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+              "location": 10
+            },
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+              "location": 3
+            },
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+              "location": 6
+            }
+          ]
+        },
+        {
+          "year": 2026,
+          "stage": "Ansatz",
+          "value": 3.61,
+          "version": "IKVS 2025/2026",
+          "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+          "location": [
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+              "location": 10
+            },
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+              "location": 3
+            },
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+              "location": 6
+            }
+          ]
+        },
+        {
+          "year": 2027,
+          "stage": "Finanzplanung",
+          "value": 12.4,
+          "version": "IKVS 2025/2026",
+          "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+          "location": [
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+              "location": 10
+            },
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+              "location": 3
+            },
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+              "location": 6
+            }
+          ]
+        },
+        {
+          "year": 2028,
+          "stage": "Finanzplanung",
+          "value": 10.49,
+          "version": "IKVS 2025/2026",
+          "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+          "location": [
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+              "location": 10
+            },
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+              "location": 3
+            },
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+              "location": 6
+            }
+          ]
+        },
+        {
+          "year": 2029,
+          "stage": "Finanzplanung",
+          "value": 5.66,
+          "version": "IKVS 2025/2026",
+          "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+          "location": [
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+              "location": 10
+            },
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+              "location": 3
+            },
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_finanzhaushalt.csv",
+              "location": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nr": 94,
+      "sdg": 16,
+      "name": "Zins-Steuer-Quote",
+      "unit": "%",
+      "latest_ist_year": 2023,
+      "latest_ist_stage": "vorläufiges Ist",
+      "latest_ist_value": 4.69,
+      "latest_year": 2029,
+      "latest_stage": "Finanzplanung",
+      "latest_value": 6.38,
+      "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv + https://mandari.de/insight/dokumente/13e7322e-5686-5a57-9631-5b233eb47df7/preview/?download=1",
+      "method_note": "Zinsen und ähnliche Aufwendungen / (Ordentliche Erträge × Steuerquote / 100) × 100. Für 2023 und 2024 stammt die Steuerertragsquote aus dem Jahrescontrolling, ab 2026 die Steuerquote aus IKVS. Für 2025 fehlt die Steuerquote.",
+      "series": [
+        {
+          "year": 2023,
+          "stage": "vorläufiges Ist",
+          "value": 4.69,
+          "version": "IKVS 2025/2026 + 2024/0155",
+          "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv + https://mandari.de/insight/dokumente/13e7322e-5686-5a57-9631-5b233eb47df7/preview/?download=1",
+          "location": [
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv",
+              "location": 6
+            },
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv",
+              "location": 2
+            },
+            {
+              "source": "https://mandari.de/insight/dokumente/13e7322e-5686-5a57-9631-5b233eb47df7/preview/?download=1",
+              "location": 12
+            }
+          ],
+          "method_note": "Zinsen und ähnliche Aufwendungen / (Ordentliche Erträge × Steuerquote / 100) × 100. Für 2023 und 2024 stammt die Steuerertragsquote aus dem Jahrescontrolling, ab 2026 die Steuerquote aus IKVS. Für 2025 fehlt die Steuerquote."
+        },
+        {
+          "year": 2024,
+          "stage": "Ansatz",
+          "value": 4.86,
+          "version": "IKVS 2025/2026 + 2025/0107",
+          "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv + https://mandari.de/insight/dokumente/f0d5ca7a-67ea-5f37-af92-f3741c5e3fd4/preview/?download=1",
+          "location": [
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv",
+              "location": 6
+            },
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv",
+              "location": 2
+            },
+            {
+              "source": "https://mandari.de/insight/dokumente/f0d5ca7a-67ea-5f37-af92-f3741c5e3fd4/preview/?download=1",
+              "location": 12
+            }
+          ],
+          "method_note": "Zinsen und ähnliche Aufwendungen / (Ordentliche Erträge × Steuerquote / 100) × 100. Für 2023 und 2024 stammt die Steuerertragsquote aus dem Jahrescontrolling, ab 2026 die Steuerquote aus IKVS. Für 2025 fehlt die Steuerquote."
+        },
+        {
+          "year": 2026,
+          "stage": "Ansatz",
+          "value": 5.67,
+          "version": "IKVS 2025/2026",
+          "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv + data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_kennzahlen.csv",
+          "location": [
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv",
+              "location": 6
+            },
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv",
+              "location": 2
+            },
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_kennzahlen.csv",
+              "location": 3
+            }
+          ],
+          "method_note": "Zinsen und ähnliche Aufwendungen / (Ordentliche Erträge × Steuerquote / 100) × 100. Für 2023 und 2024 stammt die Steuerertragsquote aus dem Jahrescontrolling, ab 2026 die Steuerquote aus IKVS. Für 2025 fehlt die Steuerquote."
+        },
+        {
+          "year": 2027,
+          "stage": "Finanzplanung",
+          "value": 6.06,
+          "version": "IKVS 2025/2026",
+          "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv + data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_kennzahlen.csv",
+          "location": [
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv",
+              "location": 6
+            },
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv",
+              "location": 2
+            },
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_kennzahlen.csv",
+              "location": 3
+            }
+          ],
+          "method_note": "Zinsen und ähnliche Aufwendungen / (Ordentliche Erträge × Steuerquote / 100) × 100. Für 2023 und 2024 stammt die Steuerertragsquote aus dem Jahrescontrolling, ab 2026 die Steuerquote aus IKVS. Für 2025 fehlt die Steuerquote."
+        },
+        {
+          "year": 2028,
+          "stage": "Finanzplanung",
+          "value": 6.38,
+          "version": "IKVS 2025/2026",
+          "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv + data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_kennzahlen.csv",
+          "location": [
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv",
+              "location": 6
+            },
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv",
+              "location": 2
+            },
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_kennzahlen.csv",
+              "location": 3
+            }
+          ],
+          "method_note": "Zinsen und ähnliche Aufwendungen / (Ordentliche Erträge × Steuerquote / 100) × 100. Für 2023 und 2024 stammt die Steuerertragsquote aus dem Jahrescontrolling, ab 2026 die Steuerquote aus IKVS. Für 2025 fehlt die Steuerquote."
+        },
+        {
+          "year": 2029,
+          "stage": "Finanzplanung",
+          "value": 6.38,
+          "version": "IKVS 2025/2026",
+          "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv + data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_kennzahlen.csv",
+          "location": [
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv",
+              "location": 6
+            },
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_ergebnishaushalt.csv",
+              "location": 2
+            },
+            {
+              "source": "data/statistik/haushalt/ikvs_2025_2026_gesamthaushalt_kennzahlen.csv",
+              "location": 3
+            }
+          ],
+          "method_note": "Zinsen und ähnliche Aufwendungen / (Ordentliche Erträge × Steuerquote / 100) × 100. Für 2023 und 2024 stammt die Steuerertragsquote aus dem Jahrescontrolling, ab 2026 die Steuerquote aus IKVS. Für 2025 fehlt die Steuerquote."
+        }
+      ]
+    }
+  ]
+}
