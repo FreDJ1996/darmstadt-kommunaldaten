@@ -482,3 +482,6 @@ footer p {
 .num {text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
 #haushalt-charts > section {min-width:0;}
 #haushalt-kpis {grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));}
+#klima-kpis {grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));}
+#klima-charts > section {min-width:0;}
+#klima-air-table .badge {margin:.15em;white-space:nowrap;}

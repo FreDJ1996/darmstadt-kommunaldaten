@@ -35,10 +35,10 @@ if (!onPages && window.location.pathname.includes('/site/')) local.push('../data
 const preference = new URLSearchParams(window.location.search).get('source');
 const liveFirst = preference === 'live' || (preference !== 'local' && onPages);
 const bases = liveFirst ? [live, ...local] : [...local, live];
-const tabs = ['termine', 'maengelmelder', 'ris', 'presse', 'sdg', 'haushalt', 'roadmap'];
+const tabs = ['termine', 'maengelmelder', 'ris', 'presse', 'sdg', 'haushalt', 'klima', 'roadmap'];
 const tabButton = id => $((id === 'termine' || id === 'maengelmelder') ? id : 'tab-' + id);
-const sourcePrefix = {termine: '', maengelmelder: 'report-', ris: 'ris-', presse: 'presse-', sdg: 'sdg-', haushalt: 'haushalt-'};
-const tabDataDir = {termine: 'termine', maengelmelder: 'maengelmelder', ris: 'ris', presse: 'presse_kpi', sdg: 'sdg', haushalt: 'haushalt'};
+const sourcePrefix = {termine: '', maengelmelder: 'report-', ris: 'ris-', presse: 'presse-', sdg: 'sdg-', haushalt: 'haushalt-', klima: 'klima-'};
+const tabDataDir = {termine: 'termine', maengelmelder: 'maengelmelder', ris: 'ris', presse: 'presse_kpi', sdg: 'sdg', haushalt: 'haushalt', klima: 'klima'};
 
 function selectTab(selected, updateUrl) {
   for (const id of tabs) {
@@ -1540,4 +1540,136 @@ async function startHaushalt() {
 startHaushalt().catch(() => {
   sourceFailed('haushalt');
   $('haushalt-kpis').replaceChildren(el('p', 'Die Haushaltskennzahlen konnten nicht geladen werden.', 'empty'));
+});
+
+function parseKlima(text) {
+  const data = JSON.parse(text);
+  if (!data?.timestamp_utc || !data.temperature_kpis?.recent_10y_years?.length ||
+      !['temperature_series', 'air_series', 'api_audit'].every(key => Array.isArray(data[key])) ||
+      !['NO2', 'PM10', 'PM2.5', 'O3'].every(key => data.air_latest?.[key]?.stations)) {
+    throw new Error('Ungültiger Klimaexport');
+  }
+  return data;
+}
+
+function klimaRating(label, ok) {
+  return label + (ok == null ? ' ohne Bewertung' : ok ? ' eingehalten' : ' überschritten');
+}
+
+function renderKlimaCards(data) {
+  const t = data.temperature_kpis, a = data.air_latest, years = t.recent_10y_years;
+  const {warmest_year: warm, hottest_day: hot, coldest_day: cold} = t;
+  const reading = (component, station) => num(a[component].stations[station]?.value);
+  const traffic = data.api_audit.find(row => row.access_status === 'open_zip_inventory')?.coverage;
+  const year = Object.keys(traffic ?? {}).sort().at(-1);
+  const road = a.NO2.stations['668'], ozone = a.O3.stations['629'];
+  const platform = data.api_audit.find(row => row.url === 'https://datenplattform.darmstadt.de');
+  renderCards($('klima-kpis'), [
+    ['Erwärmung gegenüber 1961–1990', (t.warming_delta_c > 0 ? '+' : '') + fmtVal(t.warming_delta_c, 2) + ' °C',
+      years[0] + '–' + years.at(-1) + ' Ø ' + fmtVal(t.recent_10y_tmean, 2) + ' °C · Referenz Ø ' + fmtVal(t.ref_1961_1990_tmean, 2) + ' °C'],
+    ['Wärmstes Jahr', warm.year + ': ' + num(warm.tmean_c) + ' °C',
+      'Heißester Tag ' + num(hot.tmax_c) + ' °C am ' + hot.tmax_date + hot.year + ' · Kältester Tag ' + num(cold.tmin_c) + ' °C'],
+    ['Stickstoffdioxid NO₂ · ' + a.NO2.latest_year, reading('NO2', '668') + ' µg/m³',
+      'Hügelstraße · ' + klimaRating('EU', road?.eu_ok) + ' · ' + klimaRating('WHO (' + a.NO2.who_threshold + ' µg/m³)', road?.who_ok) +
+      ' · Hintergrund ' + reading('NO2', '629') + ' µg/m³'],
+    ['Feinstaub · Hügelstraße / Hintergrund', 'PM2.5 · ' + reading('PM2.5', '668') + ' / ' + reading('PM2.5', '629') + ' µg/m³',
+      'PM2.5 (' + a['PM2.5'].latest_year + ') · PM10 (' + a.PM10.latest_year + ') ' + reading('PM10', '668') + ' / ' + reading('PM10', '629') + ' µg/m³'],
+    ['Ozon O₃ · ' + a.O3.latest_year, reading('O3', '629') + ' Tage > 120 µg/m³',
+      'DEHE001 · ' + klimaRating('EU-Zielwert im Dreijahresmittel', ozone?.eu_ok)],
+    ['Smart-City-Audit', num(traffic?.[year]?.zip_count) + ' Verkehrs-ZIPs ' + (year ?? dash),
+      'datenplattform.darmstadt.de · ' + (platform?.access_status === 'no_open_api' ? 'Keine offene API' : platform?.access_status ?? dash)]
+  ]);
+}
+
+function renderKlimaCharts(data) {
+  const air = [];
+  for (const component of ['NO2', 'PM10', 'PM2.5']) {
+    for (const [code, station] of [['DEHE001', 'Hintergrund'], ['DEHE040', 'Hügelstraße']]) {
+      air.push([component + ' · ' + code + ' ' + station,
+        data.air_series.filter(row => row.station_code === code && row.component === component && row.year >= 2010)]);
+    }
+  }
+  const temperature = [['tmean_c', 'Jahresmittel'], ['tmax_c', 'Höchstwert'], ['tmin_c', 'Tiefstwert']]
+    .map(([key, label]) => [label, data.temperature_series.map(row => ({year: row.year, value: row[key]}))]);
+  const colors = ['#17695f', '#a04d17', '#435fa2', '#873973', '#735a1b', '#32373a'];
+  for (const [title, groups] of [['Luftqualität Darmstadt (µg/m³)', air], ['Lufttemperatur Darmstadt (°C)', temperature]]) {
+    const panel = el('section', undefined, 'panel');
+    $('klima-charts').append(panel);
+    panel.append(el('h3', title));
+    const points = groups.flatMap(([, rows]) => rows).filter(row => Number.isFinite(row.value));
+    if (!points.length) {
+      panel.append(el('p', 'Keine Jahreswerte verfügbar.'));
+      continue;
+    }
+    const first = Math.min(...points.map(p => p.year)), last = Math.max(...points.map(p => p.year));
+    const low = Math.min(0, ...points.map(p => p.value)), high = Math.max(0, ...points.map(p => p.value));
+    const x = year => 46 + 486 * (year - first) / (last - first || 1);
+    const y = value => 178 - 158 * (value - low) / (high - low || 1);
+    const {scroll, plot} = chartArea(title, 560, 210);
+    for (const tick of new Set([low, 0, high])) {
+      plot.append(svg('line', {x1: 46, x2: 532, y1: y(tick), y2: y(tick), stroke: '#c4ceca'}),
+        svg('text', {x: 41, y: y(tick) + 4, 'text-anchor': 'end'}, num(tick)));
+    }
+    const years = Array.from({length: last - first + 1}, (_, i) => first + i);
+    for (const year of years.filter(v => v === first || v === last || (v % 5 === 0 && v-first >= 4 && last-v >= 4))) {
+      plot.append(svg('text', {x: x(year), y: 201, 'text-anchor': 'middle'}, year));
+    }
+    const series = groups.map(([label, rows], i) => {
+      const values = new Map(rows.map(p => [p.year, p.value]));
+      let path = '';
+      for (const year of years) {
+        const value = values.get(year);
+        if (!Number.isFinite(value)) continue;
+        path += (Number.isFinite(values.get(year - 1)) ? 'L' : 'M') + x(year) + ' ' + y(value);
+        plot.append(svg('circle', {cx: x(year), cy: y(value), r: 2, fill: colors[i]}));
+      }
+      plot.append(svg('path', {d: path, fill: 'none', stroke: colors[i], 'stroke-width': 2}));
+      return [values, label, colors[i]];
+    });
+    const labels = series.map(([, label]) => label);
+    panel.append(scroll, seriesLegend(series), valueTable(title, ['Jahr', ...labels],
+      years.map(year => [year, ...series.map(([values]) => num(values.get(year)))])));
+  }
+}
+
+function initKlima(data) {
+  for (const [component, info] of Object.entries(data.air_latest)) {
+    for (const row of Object.values(info.stations)) {
+      const tr = el('tr'), ozone = component === 'O3';
+      for (const cell of [component, row.station_code + ' · ' + row.station_name, row.year,
+        num(row.value) + ' ' + info.unit, num(info.eu_threshold) + ' ' + info.unit + (ozone ? ' (Zielwert, 3-Jahresmittel: ' + num(row.days_over_120_3y) + ')' : ''),
+        num(info.who_threshold) + ' ' + info.unit + (ozone ? ' (Näherung)' : '')]) tr.append(el('td', cell));
+      const rating = el('td');
+      for (const [label, ok] of [['EU', row.eu_ok], ['WHO', row.who_ok]]) {
+        rating.append(el('span', klimaRating(label, ok), 'badge' + (ok == null ? '' : ok ? ' ok' : ' no_slots')));
+      }
+      tr.append(rating);
+      $('klima-air-table').append(tr);
+    }
+  }
+  for (const row of data.api_audit) {
+    const tr = el('tr'), coverage = el('td');
+    if (row.access_status === 'open_zip_inventory') {
+      for (const [year, entry] of Object.entries(row.coverage)) {
+        coverage.append(el('div', year + ': ' + (entry.status === 'ok' ? num(entry.zip_count) + ' ZIPs' : 'Abruffehler')));
+      }
+    } else {
+      coverage.textContent = Array.isArray(row.coverage) ? row.coverage.join('–') : row.coverage;
+    }
+    tr.append(el('td', row.source), el('td', row.access_status), coverage, el('td', row.sdg_relevance.join(', ')), el('td', row.finding));
+    $('klima-audit-table').append(tr);
+  }
+}
+
+async function startKlima() {
+  const {base, data} = await load('klima/kpi_summary.json', parseKlima);
+  renderKlimaCards(data);
+  renderKlimaCharts(data);
+  initKlima(data);
+  $('klima-run').textContent = $('klima-export').textContent = date(data.timestamp_utc);
+  setSource('klima', base, true);
+}
+startKlima().catch(() => {
+  sourceFailed('klima');
+  $('klima-kpis').replaceChildren(el('p', 'Die Klimakennzahlen konnten nicht geladen werden.', 'empty'));
 });

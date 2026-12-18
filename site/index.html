@@ -19,6 +19,7 @@
     <button type="button" role="tab" id="tab-presse" aria-selected="false" aria-controls="panel-presse" tabindex="-1">Presse &amp; Pressespiegel</button>
     <button type="button" role="tab" id="tab-sdg" aria-selected="false" aria-controls="panel-sdg" tabindex="-1">SDG &amp; Städtevergleich</button>
     <button type="button" role="tab" id="tab-haushalt" aria-selected="false" aria-controls="panel-haushalt" tabindex="-1">Haushalt &amp; Finanzen</button>
+    <button type="button" role="tab" id="tab-klima" aria-selected="false" aria-controls="panel-klima" tabindex="-1">Klima, Luft &amp; Smart City</button>
     <button type="button" role="tab" id="tab-roadmap" aria-selected="false" aria-controls="panel-roadmap" tabindex="-1">Roadmap &amp; Open Data</button>
   </div>
 </div></header>
@@ -208,6 +209,29 @@
     <footer><h2>Methodik &amp; Quellen</h2><p>Das Ist stammt aus dem Jahresabschluss. Das vorläufige Ist gibt den Berichtsstand vor Abschluss wieder. Die Planvorlage zeigt den eingebrachten Entwurf, der Ansatz den Haushaltsplan und die Finanzplanung die erwarteten Beträge der Folgejahre. Negative Maßnahmenbeträge kennzeichnen Auszahlungen.</p>
       <p>IKVS 2025/2026 liefert Ansätze, Finanzplanung und vorläufiges Ist. Die Datei mandari_zeitreihen.csv dokumentiert die Vorlagen und Abschlüsse aus OParl/Mandari. Für SDG 16 setzt Nr. 93 den Finanzierungssaldo zu den laufenden Auszahlungen und Investitionsauszahlungen ins Verhältnis. Nr. 94 misst die Zinsaufwendungen im Verhältnis zu den Steuererträgen.</p></footer>
   </section>
+  <section role="tabpanel" id="panel-klima" aria-labelledby="tab-klima" tabindex="0" hidden>
+    <div class="meta"><span>Datenlauf <b id="klima-run">–</b></span><span>Export <b id="klima-export">–</b></span>
+      <span>KPI-Quelle: <b id="klima-source">Daten werden geladen</b></span>
+      <a id="klima-switch" href="?source=live&amp;tab=klima#klima">Quelle wechseln</a><a id="klima-raw" aria-disabled="true">KPI-JSON ↗</a></div>
+    <section><h2>Klima und Luftqualität in Darmstadt</h2><div class="cards" id="klima-kpis" aria-live="polite"></div></section>
+    <section><h2>Jahreswerte im Zeitverlauf</h2><div class="charts" id="klima-charts"></div></section>
+    <section class="panel"><h2>Messstellen und Grenzwerte</h2><div class="scroll"><table><thead><tr>
+      <th>Schadstoff</th><th>Station</th><th>Jahr</th><th>Wert</th><th>EU-Grenzwert</th><th>WHO-2021-Richtwert</th><th>Bewertung</th>
+    </tr></thead><tbody id="klima-air-table"></tbody></table></div></section>
+    <section class="panel"><h2>Smart-City- und Open-Data-API-Audit</h2><div class="scroll"><table><thead><tr>
+      <th>Datenquelle</th><th>Status</th><th>Abdeckung</th><th>SDG-Bezug</th><th>Befund</th>
+    </tr></thead><tbody id="klima-audit-table"></tbody></table></div></section>
+    <footer><h2>Methodik und Quellen</h2>
+      <p>Die Temperaturkarten vergleichen das jüngste Zehnjahresmittel mit 1961–1990. Grundlage ist die Datei
+      <a href="https://opendata.darmstadt.de/sites/default/files/Lufttemperatur_1961-2025_Extremwerte.csv">Lufttemperatur_1961-2025_Extremwerte.csv</a> von Open Data Darmstadt.</p>
+      <p>Die UBA Air Data API v4 liefert Jahresbilanzen für DEHE001 (städtischer Hintergrund) und DEHE040 (Hügelstraße).
+      Die Tabelle zeigt EU-Grenzwerte und WHO-2021-Richtwerte. Bei Ozon gilt der EU-Zielwert für das Dreijahresmittel
+      der Tage über 120 µg/m³. Der WHO-Abgleich im Export nutzt drei Tage als Näherung.</p>
+      <p>Bei den Verkehrsdaten 2022–2026 zählt der Audit eindeutige ZIP-Links je Jahr.
+      Für datenplattform.darmstadt.de dokumentiert er eine R-Shiny-Webanwendung ohne öffentliche Datenschnittstelle.</p>
+    </footer>
+  </section>
+
   <section role="tabpanel" id="panel-roadmap" aria-labelledby="tab-roadmap" tabindex="0" hidden>
     <aside class="roadmap-lead">
       <strong>Leitbild: Nutzen statt Gängeln</strong>
@@ -224,7 +248,7 @@
           <tr><td><strong>RIS / Stavo</strong></td><td>Antwortzeiten bei Anfragen (§§ 21, 23 GO Stavo) und offene Anträge/Prüfaufträge</td><td>OParl / darmstadt.gremien.info</td><td>Täglich</td><td><span class="badge ok">Live</span></td></tr>
           <tr><td><strong>Presseportal</strong></td><td>Sichtbarkeit und Zitate von Oberbürgermeister und Dezernent:innen im Zeitverlauf</td><td>darmstadt.de/presseportal</td><td>Täglich (Backfill ab 2023)</td><td><span class="badge ok">Live</span></td></tr>
           <tr><td><strong>OZG &amp; Digitales Rathaus</strong></td><td>Abdeckung vollständiger Online-Verfahren vs. PDF-/Terminpflicht je Lebenslage</td><td>digitales-rathaus.darmstadt.de</td><td>Wöchentlich</td><td><span class="badge">Geplant</span></td></tr>
-          <tr><td><strong>Klima, Energie &amp; Mobilität</strong></td><td>Verkehrszählung, Luftqualität, PV-/Speicher-Zubau, Ladesäulen, Temperaturextreme</td><td>Open Data, BNetzA, UBA, DWD</td><td>Täglich / monatlich</td><td><span class="badge">Geplant</span></td></tr>
+          <tr><td><strong>Klima, Energie &amp; Mobilität</strong></td><td>Luftqualität und Temperaturextreme. Verkehrsdaten im Rohformat (ZIP), Energiekennzahlen weiter offen.</td><td>Open Data Darmstadt, UBA</td><td>Wöchentlich</td><td><span class="badge ok">Live (Luft &amp; Klima)</span></td></tr>
           <tr><td><strong>Stadtwirtschaft &amp; Finanzen</strong></td><td>Kernhaushalt mit Plan-Ist-Abgleich und Investitionen. Beteiligungen siehe Beteiligungsbericht.</td><td>IKVS 2025/2026 &amp; OParl/Mandari</td><td>Jährlich</td><td><span class="badge ok">Live (Kernhaushalt)</span></td></tr>
           <tr><td><strong>SDG &amp; Städtevergleich</strong></td><td>Interkommunales Benchmarking ausgewählter kommunal beeinflussbarer Indikatoren (Typ-I-Indikatoren und Typ-II-Lücken)</td><td>Wegweiser Kommune und Open-Data-Zusatzquellen</td><td>Monatlich</td><td><span class="badge ok">Live</span></td></tr>
         </tbody>

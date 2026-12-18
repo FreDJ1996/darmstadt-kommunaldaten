@@ -11,6 +11,7 @@ name: Dashboard auf GitHub Pages bereitstellen
       - 'data/ris/kpi_summary.json'
       - 'data/presse_kpi/kpi_summary.json'
       - 'data/presse_kpi/pressespiegel_summary.json'
+      - 'data/klima/kpi_summary.json'
       - 'data/haushalt/kpi_summary.json'
       - 'data/sdg/kpi_summary.json'
       - 'data/sdg/catalog_v4.json'
@@ -22,6 +23,7 @@ name: Dashboard auf GitHub Pages bereitstellen
       - 'Öffentlichen Mängelmelder aktualisieren'
       - 'Öffentliche RIS-KPIs aktualisieren'
       - 'Presseportal-KPIs aktualisieren'
+      - 'Klima- & Luftdaten aktualisieren'
       - 'SDG-KPIs aktualisieren'
     types: [completed]
   workflow_dispatch:
@@ -78,6 +80,7 @@ jobs:
             mkdir -p _site/data/haushalt
             cp data/haushalt/kpi_summary.json _site/data/haushalt/
           fi
+          if [ -f data/klima/kpi_summary.json ]; then mkdir -p _site/data/klima && cp data/klima/kpi_summary.json _site/data/klima/; fi
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
