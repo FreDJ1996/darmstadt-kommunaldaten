@@ -17,6 +17,31 @@ import sync_sdg_extra as mod
 WAHL = b"Jahr;Waehler_innen;Wahlberechtigte\n2021;30;40\n2016;20;40\n"
 
 
+def make_uba_zip(encoding="utf-8"):
+    stamm = (
+        "Messstellennummer;Gemeinde (laut Koordinaten);Bundesland\n"
+        "S1;Darmstadt;Hessen\n"
+        "S2;Darmstadt;Hessen\n"
+        "S3;Wiesbaden;Hessen\n"
+        "S4;München;Bayern\n"
+    )
+    werte = (
+        "Messstellennummer;Bundesland;Parameteralias - Parameteralias;Messung - Probenahmedatum;"
+        "Grundwassermesswert - Messwert;Grundwassermesswert - Bestimmungsgrenze\n"
+        "S1;Hessen;Nitrat;2023-05-01;10,0;2,0\n"
+        "S1;Hessen;Nitrat;2023-11-01;14,0;2,0\n"
+        "S2;Hessen;Nitrat;2023-06-01;;4,0\n"
+        "S2;Hessen;Chlorid;2023-06-01;99,0;1,0\n"
+        "S3;Hessen;Nitrat;2023-07-01;30,0;2,0\n"
+        "S4;Bayern;Nitrat;2024-02-01;50,0;2,0\n"
+    )
+    buf = io.BytesIO()
+    with ZipFile(buf, "w") as archive:
+        archive.writestr("2026-02-18_EUA_Messnetz_Grundwasser/2026-02-18_GW_Stammdaten.csv", stamm.encode(encoding))
+        archive.writestr("2026-02-18_EUA_Messnetz_Grundwasser/2026-02-18_GW_Messwerte.csv", werte.encode(encoding))
+    return buf.getvalue()
+
+
 class ExtraTests(unittest.TestCase):
     def test_wahlen(self):
         data = WAHL + b"2011;;40\n2006;10;0\n2001;/;50\n"
@@ -44,6 +69,13 @@ class ExtraTests(unittest.TestCase):
                 self.assertEqual(kwargs["data"]["format"], "ffcsv")
                 self.assertEqual(kwargs["headers"], {"username": "token", "password": ""})
 
+    def test_regionaldatenbank_umlaut_und_ags8(self):
+        with patch.dict(os.environ, {"REGIONALSTATISTIK_TOKEN": "token"}, clear=True):
+            session = Mock()
+            fixture = "Zeit;1_Ausprägung_Code;A__Oeko_Betriebe__Anzahl;B__Alle_Betriebe__Anzahl\n2021;06411000;12;60\n"
+            session.post.return_value.content = fixture.encode("utf-8")
+            self.assertEqual(mod.parse(7, mod.fetch(7, session)), ([2021], {"darmstadt": [20.0]}))
+
     def test_genesis_credentials(self):
         env = {"REGIONALSTATISTIK_USER": "user", "REGIONALSTATISTIK_PASSWORD": "pass"}
         with patch.dict(os.environ, env, clear=True):
@@ -55,6 +87,19 @@ class ExtraTests(unittest.TestCase):
         data = (b"messstelle;ags;jahr;nitrat_mg_l\nA;06411;2020;2\nA;06411;2020;4\n"
                 b"B;06411;2020;9\nA;06411;2021;7\nC;06412;2020;12\n")
         self.assertEqual(mod.parse(27, data), ([2020, 2021], {"darmstadt": [6, 7], "frankfurt-am-main": [12, None]}))
+
+    def test_uba_multi_csv_zip(self):
+        # S1=12.0, S2=2.0 (LOD/2) -> DA 2023=(12+2)/2=7.0; Hessen 2023=(12+2+30)/3=14.67; DE 2024=50.0
+        for encoding in ("utf-8", "cp1252"):
+            with self.subTest(encoding=encoding):
+                years, values = mod.parse(27, make_uba_zip(encoding))
+                self.assertEqual(years, [2023, 2024])
+                self.assertEqual(values, {
+                    "darmstadt": [7.0, None],
+                    "deutschland": [14.67, 50.0],
+                    "hessen": [14.67, None],
+                    "wiesbaden": [30.0, None],
+                })
 
     def test_inkar(self):
         self.assertEqual(mod.parse(53, b"ags;2022;2020\n06411;340;410\n"),
@@ -98,7 +143,14 @@ class ExtraTests(unittest.TestCase):
             mod, "OUT_DIR", Path(tmp)
         ), patch.object(mod.requests, "Session") as factory, redirect_stdout(io.StringIO()):
             session = factory.return_value.__enter__.return_value
-            session.get.return_value.content = WAHL
+            uba_zip = make_uba_zip()
+
+            def fake_get(url, timeout=30):
+                resp = Mock()
+                resp.content = uba_zip if url == mod.URLS[27] else WAHL
+                return resp
+
+            session.get.side_effect = fake_get
             imports = Path(tmp) / "imports"
             imports.mkdir()
             (imports / "nr_53.csv").write_bytes(b"ags;2022\n06411;500\n")
@@ -106,10 +158,10 @@ class ExtraTests(unittest.TestCase):
             target = Path(tmp) / "extra_type_i.json"
             original = target.read_bytes()
             status = {c["nr"]: c["status"] for c in json.loads(original)["connectors"]}
-            self.assertEqual(status, {7: "token_required", 20: "token_required", 27: "import_available",
+            self.assertEqual(status, {7: "token_required", 20: "token_required", 27: "live",
                                       46: "token_required", 53: "imported", 65: "token_required",
                                       82: "import_available", 86: "token_required", 96: "live"})
-            session.get.assert_called_once_with(mod.URLS[96], timeout=30)
+            self.assertEqual([call.args[0] for call in session.get.call_args_list], [mod.URLS[27], mod.URLS[96]])
             session.post.assert_not_called()
             session.get.side_effect = mod.requests.ConnectionError()
             with self.assertRaises(ValueError):

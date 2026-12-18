@@ -10,6 +10,7 @@ IÖR: U04RG als CSV oder GeoJSON. Für den registrierten WFS-Export
 IOER_WFS_URL auf die GetFeature-URL mit {key} als Schlüsselplatzhalter setzen.
 """
 import argparse
+import codecs
 from collections import defaultdict
 import csv
 from datetime import datetime, timezone
@@ -32,7 +33,7 @@ from sync_sdg_kpi import BERLIN, CATALOG, OUT_DIR, write_json
 GENESIS = "https://www.regionalstatistik.de/genesisws/rest/2020/data/tablefile"
 TABLES = {7: "41141-04-02-4", 20: "22541-01-04-4", 46: "22311-01-02-4", 65: "43531-01-02-4"}
 URLS = {
-    27: "https://www.umweltbundesamt.de/daten/wasser/grundwasserbeschaffenheit",
+    27: "https://gis.uba.de/daten/6911e5c7-1123-49aa-8ca9-8a9c57e627c2_csv.zip",
     53: "https://www.inkar.de/", 82: "https://geoportal.bafg.de/",
     86: "https://monitor.ioer.de/monitor_api",
     96: "https://opendata.darmstadt.de/sites/default/files/Kommunalwahlen%20Zeitreihe_0.csv",
@@ -50,9 +51,16 @@ COMPONENTS = {
 }
 
 
+UBA_CITIES = {"darmstadt", "frankfurt-am-main", "offenbach-am-main", "wiesbaden", "kassel"}
+
+
 def region(value):
     key = str(value).strip().lower().replace(" ", "-")
-    return REGIONS.get(key, key if key in REGIONS.values() else None)
+    if key in REGIONS:
+        return REGIONS[key]
+    if re.fullmatch(r"\d{8,12}", key) and key[:5] in REGIONS and set(key[5:]) == {"0"}:
+        return REGIONS[key[:5]]
+    return key if key in REGIONS.values() else None
 
 
 def number(value):
@@ -96,6 +104,81 @@ def regional_value(nr, row):
     return ratio(row[parts[0]], row[parts[1]], factor)
 
 
+def zip_csv_encoding(archive, member):
+    decoder = codecs.getincrementaldecoder("utf-8-sig")()
+    with archive.open(member) as raw:
+        try:
+            while chunk := raw.read(65536):
+                decoder.decode(chunk)
+            decoder.decode(b"", final=True)
+            return "utf-8-sig"
+        except UnicodeDecodeError:
+            return "cp1252"
+
+
+def iter_zip_csv(archive, member):
+    encoding = zip_csv_encoding(archive, member)
+    with archive.open(member) as raw:
+        first = raw.readline()
+    delimiter = ";" if b";" in first else ","
+    with archive.open(member) as raw:
+        text = io.TextIOWrapper(raw, encoding=encoding, newline="")
+        yield from csv.DictReader(text, delimiter=delimiter)
+
+
+def parse_uba_zip(data):
+    with ZipFile(io.BytesIO(data)) as archive:
+        names = archive.namelist()
+        stamm = next((p for p in names if p.endswith("GW_Stammdaten.csv")), None)
+        werte = next((p for p in names if p.endswith("GW_Messwerte.csv")), None)
+        if not (stamm and werte):
+            raise ValueError("UBA-ZIP muss GW_Stammdaten.csv und GW_Messwerte.csv enthalten")
+        station_regions = {}
+        for row in iter_zip_csv(archive, stamm):
+            station = (row.get("Messstellennummer") or "").strip()
+            if not station:
+                continue
+            slugs = ["deutschland"]
+            if (row.get("Bundesland") or "").strip().lower() == "hessen":
+                slugs.append("hessen")
+            city = region((row.get("Gemeinde (laut Koordinaten)") or "").split(",")[0])
+            if city in UBA_CITIES:
+                slugs.append(city)
+            station_regions[station] = slugs
+        sites = defaultdict(lambda: defaultdict(list))
+        for row in iter_zip_csv(archive, werte):
+            if (row.get("Parameteralias - Parameteralias") or "").strip().lower() != "nitrat":
+                continue
+            station = (row.get("Messstellennummer") or "").strip()
+            datum = (row.get("Messung - Probenahmedatum") or "").strip()
+            if not station or len(datum) < 4 or not datum[:4].isdigit():
+                continue
+            value = number(row.get("Grundwassermesswert - Messwert") or "")
+            if value is None:
+                lod = number(row.get("Grundwassermesswert - Bestimmungsgrenze") or "")
+                if lod is not None:
+                    value = lod / 2
+            if value is None:
+                continue
+            slugs = station_regions.get(station)
+            if slugs is None:
+                slugs = ["deutschland"]
+                if (row.get("Bundesland") or "").strip().lower() == "hessen":
+                    slugs.append("hessen")
+            year = int(datum[:4])
+            for slug in slugs:
+                sites[(year, slug)][station].append(value)
+    observations = {
+        (year, slug): round(mean(mean(samples) for samples in stations.values()), 2)
+        for (year, slug), stations in sites.items()
+    }
+    regions = sorted({slug for _, slug in observations})
+    if "darmstadt" not in regions:
+        raise ValueError("Nr. 27: kein Darmstädter Wert")
+    years = sorted({year for year, _ in observations})
+    return years, {slug: [observations.get((year, slug)) for year in years] for slug in regions}
+
+
 def read_rows(data):
     if data.startswith(b"PK"):
         with ZipFile(io.BytesIO(data)) as archive:
@@ -114,6 +197,11 @@ def read_rows(data):
 
 
 def parse(nr, data):
+    if nr == 27 and data.startswith(b"PK"):
+        with ZipFile(io.BytesIO(data)) as archive:
+            names = archive.namelist()
+            if any(p.endswith("GW_Stammdaten.csv") for p in names) and any(p.endswith("GW_Messwerte.csv") for p in names):
+                return parse_uba_zip(data)
     observations = {}
     sites = defaultdict(lambda: defaultdict(list))
     lengths = defaultdict(list)
@@ -134,7 +222,8 @@ def parse(nr, data):
             continue
         slug = next((region(v) for k, v in row.items()
                      if (k in ("region", "ags", "ars", "rs", "gebietskennziffer", "regionalschlüssel")
-                         or k.endswith("_auspraegung_code")) and region(v)), None)
+                         or k.endswith(("_auspraegung_code", "_ausprägung_code", "_variable_attribute_code")))
+                     and region(v)), None)
         if not slug:
             for field, value in row.items():
                 if region(field):
@@ -191,11 +280,14 @@ def genesis_headers():
     return None
 
 
-def fetch(nr, session):
+def fetch(nr, session, regionalkey="06411,06412,06413,06414,06611,06,DG"):
     if nr in TABLES:
-        response = session.post(GENESIS, headers=genesis_headers(), data={
+        payload = {
             "name": TABLES[nr], "format": "ffcsv", "area": "all", "compress": "false", "language": "de",
-        }, timeout=90, allow_redirects=False)
+        }
+        if regionalkey:
+            payload["regionalkey"] = regionalkey
+        response = session.post(GENESIS, headers=genesis_headers(), data=payload, timeout=90, allow_redirects=False)
     elif nr == 86:
         template = os.getenv("IOER_WFS_URL", "")
         host = urlsplit(template)
@@ -234,12 +326,26 @@ def sync(import_dir, overrides, dry_run):
             connector = {"nr": nr, "sdg": ind["sdg"], "name": ind["name"], "status": status,
                          "hint": hint, "source_url": URLS.get(nr, GENESIS)}
             result["connectors"].append(connector)
-            enabled = nr == 96 or (nr in TABLES and genesis_headers()) or (nr == 86 and os.getenv("IOER_API_KEY"))
+            enabled = nr in (27, 96) or (nr in TABLES and genesis_headers()) or (nr == 86 and os.getenv("IOER_API_KEY"))
             if not (path or enabled):
                 continue
+            raw = None
             try:
-                years, values = parse(nr, path.read_bytes() if path else fetch(nr, session))
+                if path:
+                    years, values = parse(nr, path.read_bytes())
+                elif nr in TABLES:
+                    try:
+                        raw = fetch(nr, session)
+                        years, values = parse(nr, raw)
+                    except (requests.RequestException, ValueError, OSError, KeyError):
+                        raw = fetch(nr, session, regionalkey=None)
+                        years, values = parse(nr, raw)
+                else:
+                    years, values = parse(nr, fetch(nr, session))
             except (requests.RequestException, ValueError, OSError, KeyError) as exc:
+                if nr in TABLES and raw is not None:
+                    preview = raw[:300].decode("utf-8-sig", errors="replace").replace("\r", " ").replace("\n", " | ")
+                    print(f"DEBUG Nr. {nr} preview: {preview}", file=sys.stderr)
                 # Request exceptions may include the WFS key in the URL.
                 reason = type(exc).__name__ if isinstance(exc, requests.RequestException) else str(exc)
                 connector.update(status="import_available", hint=f"{reason}. {hint}")

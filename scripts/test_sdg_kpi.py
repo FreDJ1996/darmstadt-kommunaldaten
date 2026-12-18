@@ -118,6 +118,7 @@ class SdgKpiTests(unittest.TestCase):
             election = out / "nr_96.csv"
             election.write_text("jahr;wahlberechtigte;waehler_innen\n2026;1000;630\n2021;1000;500\n")
             with patch.object(mod, "OUT_DIR", out), patch.object(extra, "OUT_DIR", out), \
+                    patch.object(extra, "fetch", side_effect=extra.requests.ConnectionError("offline")), \
                     patch.dict("os.environ", {}, clear=True):
                 extra.sync(out, {}, dry_run=True)
                 self.assertFalse((out / "extra_type_i.json").exists())
