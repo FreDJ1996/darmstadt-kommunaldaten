@@ -1,21 +1,21 @@
 {
-  "generated_at_utc": "2026-12-18T12:11:20.045842+00:00",
-  "generated_at_local": "2026-12-18T13:11:20.045842+01:00",
+  "generated_at_utc": "2026-12-18T12:21:18.066205+00:00",
+  "generated_at_local": "2026-12-18T13:21:18.066205+01:00",
   "connectors": [
     {
       "nr": 7,
       "sdg": 2,
       "name": "Betriebe mit ökologischem Landbau",
-      "status": "import_available",
-      "hint": "Nr. 7: kein Darmstädter Wert. Regionaldatenbank: Import data/sdg/imports/nr_7.csv oder REGIONALSTATISTIK_TOKEN bzw. REGIONALSTATISTIK_USER und REGIONALSTATISTIK_PASSWORD setzen",
+      "status": "live",
+      "hint": "Live (Regionaldatenbank)",
       "source_url": "https://www.regionalstatistik.de/genesisws/rest/2020/data/tablefile"
     },
     {
       "nr": 20,
       "sdg": 4,
       "name": "Personal zur Betreuung von Kindern",
-      "status": "import_available",
-      "hint": "Nr. 20: kein Darmstädter Wert. Regionaldatenbank: Import data/sdg/imports/nr_20.csv oder REGIONALSTATISTIK_TOKEN bzw. REGIONALSTATISTIK_USER und REGIONALSTATISTIK_PASSWORD setzen",
+      "status": "live",
+      "hint": "Live (Regionaldatenbank)",
       "source_url": "https://www.regionalstatistik.de/genesisws/rest/2020/data/tablefile"
     },
     {
@@ -31,7 +31,7 @@
       "sdg": 11,
       "name": "Überlastung durch Wohnkosten",
       "status": "import_available",
-      "hint": "Nr. 46: kein Darmstädter Wert. Regionaldatenbank: Import data/sdg/imports/nr_46.csv oder REGIONALSTATISTIK_TOKEN bzw. REGIONALSTATISTIK_USER und REGIONALSTATISTIK_PASSWORD setzen",
+      "hint": "Nr. 46: Tabelle 22311-01-02-4 enthält keinen Nenner (Haushalte insgesamt). Regionaldatenbank: Import data/sdg/imports/nr_46.csv oder REGIONALSTATISTIK_TOKEN bzw. REGIONALSTATISTIK_USER und REGIONALSTATISTIK_PASSWORD setzen",
       "source_url": "https://www.regionalstatistik.de/genesisws/rest/2020/data/tablefile"
     },
     {
@@ -46,8 +46,8 @@
       "nr": 65,
       "sdg": 12,
       "name": "Energieverbrauch – Verarbeitendes Gewerbe",
-      "status": "import_available",
-      "hint": "Nr. 65: kein Darmstädter Wert. Regionaldatenbank: Import data/sdg/imports/nr_65.csv oder REGIONALSTATISTIK_TOKEN bzw. REGIONALSTATISTIK_USER und REGIONALSTATISTIK_PASSWORD setzen",
+      "status": "live",
+      "hint": "Live (Regionaldatenbank)",
       "source_url": "https://www.regionalstatistik.de/genesisws/rest/2020/data/tablefile"
     },
     {
@@ -76,6 +76,81 @@
     }
   ],
   "indicators": [
+    {
+      "id": 10007,
+      "catalog_nr": 7,
+      "sdg": 2,
+      "name": "Betriebe mit ökologischem Landbau",
+      "unit": "%",
+      "decimal_places": 1,
+      "better": "higher",
+      "explanation": "Anteil der ökologisch landwirtschaftenden Betriebe an allen landwirtschaftlichen Betrieben",
+      "calculation": "(Anzahl der Betriebe mit ökologischem Landbau) / (Anzahl der landwirtschaftlichen Betriebe) * 100",
+      "source_kind": "extra",
+      "source": "Statistische Ämter der Länder",
+      "years": [
+        2020
+      ],
+      "values": {
+        "darmstadt": [
+          17.65
+        ],
+        "deutschland": [
+          9.93
+        ],
+        "frankfurt-am-main": [
+          7.95
+        ],
+        "hessen": [
+          13.93
+        ],
+        "kassel": [
+          23.08
+        ],
+        "wiesbaden": [
+          8.9
+        ]
+      }
+    },
+    {
+      "id": 10020,
+      "catalog_nr": 20,
+      "sdg": 4,
+      "name": "Personal zur Betreuung von Kindern",
+      "unit": "Plätze/VZÄ",
+      "decimal_places": 1,
+      "better": "lower",
+      "explanation": "Anzahl der genehmigten Plätze in Kindertageseinrichtungen je pädagogisches Personal",
+      "calculation": "(Genehmigte Plätze in Tageseinrichtungen für Kinder) / (Pädagogisches Personal (rechnerische VZÄ))",
+      "source_kind": "extra",
+      "source": "Statistische Ämter der Länder",
+      "years": [
+        2026
+      ],
+      "values": {
+        "darmstadt": [
+          6.16
+        ],
+        "deutschland": [
+          7.6
+        ],
+        "frankfurt-am-main": [
+          6.13
+        ],
+        "hessen": [
+          7.42
+        ],
+        "kassel": [
+          8.26
+        ],
+        "offenbach-am-main": [
+          8.49
+        ],
+        "wiesbaden": [
+          6.7
+        ]
+      }
+    },
     {
       "id": 10027,
       "catalog_nr": 27,
@@ -543,6 +618,45 @@
           0.14,
           0.18,
           null
+        ]
+      }
+    },
+    {
+      "id": 10065,
+      "catalog_nr": 65,
+      "sdg": 12,
+      "name": "Energieverbrauch – Verarbeitendes Gewerbe",
+      "unit": "MWh/Erwerbst.",
+      "decimal_places": 1,
+      "better": "lower",
+      "explanation": "Energieverbrauch einschließlich nichtenergetischem Verbrauch des verarbeitenden Gewerbes je Erwerbstätigem am Arbeitsort",
+      "calculation": "(Energieverbrauch einschließlich nichtenergetischem Verbrauch des verarbeitenden Gewerbes)) / (Anzahl der Erwerbstätigen am Arbeitsort)",
+      "source_kind": "extra",
+      "source": "Statistische Ämter der Länder; Bundesagentur für Arbeit",
+      "years": [
+        2024
+      ],
+      "values": {
+        "darmstadt": [
+          5.15
+        ],
+        "deutschland": [
+          20.19
+        ],
+        "frankfurt-am-main": [
+          6.42
+        ],
+        "hessen": [
+          8.32
+        ],
+        "kassel": [
+          2.33
+        ],
+        "offenbach-am-main": [
+          1.34
+        ],
+        "wiesbaden": [
+          9.57
         ]
       }
     },

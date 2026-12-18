@@ -1,9 +1,9 @@
 {
-  "generated_at_utc": "2026-12-18T12:17:49.605708+00:00",
-  "generated_at_local": "2026-12-18T13:17:49.605708+01:00",
+  "generated_at_utc": "2026-12-18T12:22:56.466453+00:00",
+  "generated_at_local": "2026-12-18T13:22:56.466453+01:00",
   "source_url": "https://www.wegweiser-kommune.de/data-api/rest/export/nachhaltigkeit+darmstadt+wiesbaden+offenbach-am-main+kassel+frankfurt-am-main+hessen+deutschland+2006-2026+tabelle.json",
-  "run_count": 5,
-  "last_run_local": "2026-12-18T13:17:49.569043+01:00",
+  "run_count": 6,
+  "last_run_local": "2026-12-18T13:22:56.356988+01:00",
   "years": [
     2006,
     2007,
@@ -70,15 +70,15 @@
     }
   ],
   "overview": {
-    "indicator_count": 55,
+    "indicator_count": 58,
     "sdgs_covered_count": 15,
     "catalog_edition": "4. Auflage (Dezember 2024)",
     "catalog_total": 100,
     "catalog_type_i_total": 62,
     "catalog_type_i_wegweiser": 53,
-    "catalog_type_i_extra_live": 2,
-    "catalog_type_i_live": 55,
-    "catalog_type_i_missing": 7,
+    "catalog_type_i_extra_live": 5,
+    "catalog_type_i_live": 58,
+    "catalog_type_i_missing": 4,
     "type_ii_local_filled_count": 2,
     "catalog_type_ii_total": 38,
     "type_ii_gap_count": 38,
@@ -88,10 +88,10 @@
     "improved_5y_count": 27,
     "worsened_5y_count": 15,
     "stable_5y_count": 6,
-    "better_than_hessen_count": 17,
+    "better_than_hessen_count": 20,
     "worse_than_hessen_count": 20,
-    "hessian_cities_ranked_count": 50,
-    "hessian_cities_top2_count": 25
+    "hessian_cities_ranked_count": 52,
+    "hessian_cities_top2_count": 26
   },
   "by_sdg": [
     {
@@ -109,12 +109,12 @@
       "sdg": 2,
       "title": "Kein Hunger",
       "color": "#dda63a",
-      "type_i_count": 1,
-      "type_i_missing_count": 1,
+      "type_i_count": 2,
+      "type_i_missing_count": 0,
       "type_ii_gap_count": 1,
       "improved_count": 1,
       "worsened_count": 0,
-      "better_than_hessen_count": 0
+      "better_than_hessen_count": 1
     },
     {
       "sdg": 3,
@@ -131,12 +131,12 @@
       "sdg": 4,
       "title": "Hochwertige Bildung",
       "color": "#c5192d",
-      "type_i_count": 4,
-      "type_i_missing_count": 1,
+      "type_i_count": 5,
+      "type_i_missing_count": 0,
       "type_ii_gap_count": 2,
       "improved_count": 3,
       "worsened_count": 1,
-      "better_than_hessen_count": 2
+      "better_than_hessen_count": 3
     },
     {
       "sdg": 5,
@@ -219,12 +219,12 @@
       "sdg": 12,
       "title": "Nachhaltiger Konsum & Produktion",
       "color": "#bf8b2e",
-      "type_i_count": 2,
-      "type_i_missing_count": 1,
+      "type_i_count": 3,
+      "type_i_missing_count": 0,
       "type_ii_gap_count": 6,
       "improved_count": 1,
       "worsened_count": 0,
-      "better_than_hessen_count": 1
+      "better_than_hessen_count": 2
     },
     {
       "sdg": 13,
@@ -6750,6 +6750,105 @@
     },
     {
       "source_kind": "extra",
+      "catalog_nr": 7,
+      "unterziel": "2.4.2",
+      "bnk_status": "none",
+      "v4_change": "aufstieg",
+      "id": 10007,
+      "friendly_url": "sdg-10007",
+      "name": "Betriebe mit ökologischem Landbau",
+      "sdg": 2,
+      "sdg_title": "Kein Hunger",
+      "unit": "%",
+      "decimal_places": 1,
+      "better": "higher",
+      "explanation": "Anteil der ökologisch landwirtschaftenden Betriebe an allen landwirtschaftlichen Betrieben",
+      "calculation": "(Anzahl der Betriebe mit ökologischem Landbau) / (Anzahl der landwirtschaftlichen Betriebe) * 100",
+      "source": "Statistische Ämter der Länder",
+      "latest_year": 2020,
+      "darmstadt_latest": 17.65,
+      "prev_5y_year": null,
+      "darmstadt_prev_5y": null,
+      "delta_5y": null,
+      "trend_5y": null,
+      "hessen_latest": 13.93,
+      "deutschland_latest": 9.93,
+      "vs_hessen": "better",
+      "hessian_rank": 2,
+      "hessian_city_count": 4,
+      "hessian_cities": {
+        "Darmstadt": 17.65,
+        "Wiesbaden": 8.9,
+        "Kassel": 23.08,
+        "Frankfurt am Main": 7.95
+      },
+      "series": {
+        "years": [
+          2020
+        ],
+        "darmstadt": [
+          17.65
+        ],
+        "hessen": [
+          13.93
+        ],
+        "deutschland": [
+          9.93
+        ]
+      }
+    },
+    {
+      "source_kind": "extra",
+      "catalog_nr": 20,
+      "unterziel": "4.2",
+      "bnk_status": "none",
+      "v4_change": "aufstieg",
+      "id": 10020,
+      "friendly_url": "sdg-10020",
+      "name": "Personal zur Betreuung von Kindern",
+      "sdg": 4,
+      "sdg_title": "Hochwertige Bildung",
+      "unit": "Plätze/VZÄ",
+      "decimal_places": 1,
+      "better": "lower",
+      "explanation": "Anzahl der genehmigten Plätze in Kindertageseinrichtungen je pädagogisches Personal",
+      "calculation": "(Genehmigte Plätze in Tageseinrichtungen für Kinder) / (Pädagogisches Personal (rechnerische VZÄ))",
+      "source": "Statistische Ämter der Länder",
+      "latest_year": 2026,
+      "darmstadt_latest": 6.16,
+      "prev_5y_year": null,
+      "darmstadt_prev_5y": null,
+      "delta_5y": null,
+      "trend_5y": null,
+      "hessen_latest": 7.42,
+      "deutschland_latest": 7.6,
+      "vs_hessen": "better",
+      "hessian_rank": 2,
+      "hessian_city_count": 5,
+      "hessian_cities": {
+        "Darmstadt": 6.16,
+        "Wiesbaden": 6.7,
+        "Offenbach am Main": 8.49,
+        "Kassel": 8.26,
+        "Frankfurt am Main": 6.13
+      },
+      "series": {
+        "years": [
+          2026
+        ],
+        "darmstadt": [
+          6.16
+        ],
+        "hessen": [
+          7.42
+        ],
+        "deutschland": [
+          7.6
+        ]
+      }
+    },
+    {
+      "source_kind": "extra",
       "catalog_nr": 27,
       "unterziel": "6.3.1",
       "bnk_status": "none",
@@ -7149,6 +7248,56 @@
     },
     {
       "source_kind": "extra",
+      "catalog_nr": 65,
+      "unterziel": "12.2",
+      "bnk_status": "none",
+      "v4_change": "aufstieg",
+      "id": 10065,
+      "friendly_url": "sdg-10065",
+      "name": "Energieverbrauch – Verarbeitendes Gewerbe",
+      "sdg": 12,
+      "sdg_title": "Nachhaltiger Konsum & Produktion",
+      "unit": "MWh/Erwerbst.",
+      "decimal_places": 1,
+      "better": "lower",
+      "explanation": "Energieverbrauch einschließlich nichtenergetischem Verbrauch des verarbeitenden Gewerbes je Erwerbstätigem am Arbeitsort",
+      "calculation": "(Energieverbrauch einschließlich nichtenergetischem Verbrauch des verarbeitenden Gewerbes)) / (Anzahl der Erwerbstätigen am Arbeitsort)",
+      "source": "Statistische Ämter der Länder; Bundesagentur für Arbeit",
+      "latest_year": 2024,
+      "darmstadt_latest": 5.15,
+      "prev_5y_year": null,
+      "darmstadt_prev_5y": null,
+      "delta_5y": null,
+      "trend_5y": null,
+      "hessen_latest": 8.32,
+      "deutschland_latest": 20.19,
+      "vs_hessen": "better",
+      "hessian_rank": 3,
+      "hessian_city_count": 5,
+      "hessian_cities": {
+        "Darmstadt": 5.15,
+        "Wiesbaden": 9.57,
+        "Offenbach am Main": 1.34,
+        "Kassel": 2.33,
+        "Frankfurt am Main": 6.42
+      },
+      "series": {
+        "years": [
+          2024
+        ],
+        "darmstadt": [
+          5.15
+        ],
+        "hessen": [
+          8.32
+        ],
+        "deutschland": [
+          20.19
+        ]
+      }
+    },
+    {
+      "source_kind": "extra",
       "catalog_nr": 96,
       "unterziel": "16.7",
       "bnk_status": "empfohlen",
@@ -7224,38 +7373,6 @@
   ],
   "missing_type_i": [
     {
-      "nr": 7,
-      "sdg": 2,
-      "unterziel": "2.4.2",
-      "name": "Betriebe mit ökologischem Landbau",
-      "definition": "Anteil der ökologisch landwirtschaftenden Betriebe an allen landwirtschaftlichen Betrieben",
-      "bnk_status": "none",
-      "v4_change": "aufstieg",
-      "v4_change_note": "geändert, andere Definition, mit Daten hinterlegt",
-      "sdg_title": "Kein Hunger",
-      "source_institution": "Statistische Ämter der Länder",
-      "source_spatial_level": "Kreisfreie Städte, Kreise",
-      "source_period": "2010 - 2020",
-      "connector_status": "import_available",
-      "connector_hint": "Nr. 7: kein Darmstädter Wert. Regionaldatenbank: Import data/sdg/imports/nr_7.csv oder REGIONALSTATISTIK_TOKEN bzw. REGIONALSTATISTIK_USER und REGIONALSTATISTIK_PASSWORD setzen"
-    },
-    {
-      "nr": 20,
-      "sdg": 4,
-      "unterziel": "4.2",
-      "name": "Personal zur Betreuung von Kindern",
-      "definition": "Anzahl der genehmigten Plätze in Kindertageseinrichtungen je pädagogisches Personal",
-      "bnk_status": "none",
-      "v4_change": "aufstieg",
-      "v4_change_note": "geändert, andere Definition, mit Daten hinterlegt",
-      "sdg_title": "Hochwertige Bildung",
-      "source_institution": "Statistische Ämter der Länder",
-      "source_spatial_level": "Kreisfreie Städte, Kreise",
-      "source_period": "2007 - 2023",
-      "connector_status": "import_available",
-      "connector_hint": "Nr. 20: kein Darmstädter Wert. Regionaldatenbank: Import data/sdg/imports/nr_20.csv oder REGIONALSTATISTIK_TOKEN bzw. REGIONALSTATISTIK_USER und REGIONALSTATISTIK_PASSWORD setzen"
-    },
-    {
       "nr": 46,
       "sdg": 11,
       "unterziel": "11.1.1",
@@ -7269,7 +7386,7 @@
       "source_spatial_level": "Kreisfreie Städte, Kreise",
       "source_period": "2006 - 2023",
       "connector_status": "import_available",
-      "connector_hint": "Nr. 46: kein Darmstädter Wert. Regionaldatenbank: Import data/sdg/imports/nr_46.csv oder REGIONALSTATISTIK_TOKEN bzw. REGIONALSTATISTIK_USER und REGIONALSTATISTIK_PASSWORD setzen"
+      "connector_hint": "Nr. 46: Tabelle 22311-01-02-4 enthält keinen Nenner (Haushalte insgesamt). Regionaldatenbank: Import data/sdg/imports/nr_46.csv oder REGIONALSTATISTIK_TOKEN bzw. REGIONALSTATISTIK_USER und REGIONALSTATISTIK_PASSWORD setzen"
     },
     {
       "nr": 53,
@@ -7286,22 +7403,6 @@
       "source_period": "2020",
       "connector_status": "import_available",
       "connector_hint": "INKAR: Import data/sdg/imports/nr_53.csv"
-    },
-    {
-      "nr": 65,
-      "sdg": 12,
-      "unterziel": "12.2",
-      "name": "Energieverbrauch – Verarbeitendes Gewerbe",
-      "definition": "Energieverbrauch einschließlich nichtenergetischem Verbrauch des verarbeitenden Gewerbes je Erwerbstätigem am Arbeitsort",
-      "bnk_status": "none",
-      "v4_change": "aufstieg",
-      "v4_change_note": "geändert, andere Definition, mit Daten hinterlegt",
-      "sdg_title": "Nachhaltiger Konsum & Produktion",
-      "source_institution": "Statistische Ämter der Länder; Bundesagentur für Arbeit",
-      "source_spatial_level": "Kreisfreie Städte, Kreise",
-      "source_period": "2006 - 2023",
-      "connector_status": "import_available",
-      "connector_hint": "Nr. 65: kein Darmstädter Wert. Regionaldatenbank: Import data/sdg/imports/nr_65.csv oder REGIONALSTATISTIK_TOKEN bzw. REGIONALSTATISTIK_USER und REGIONALSTATISTIK_PASSWORD setzen"
     },
     {
       "nr": 82,
