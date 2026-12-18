@@ -163,7 +163,7 @@
       <p id="sdg-detail-desc">Klick auf eine Zeile in der Tabelle oder ein SDG oben wechselt die Detailansicht.</p>
       <div class="charts" id="sdg-detail"></div>
     </section>
-    <section class="panel"><h2>53 von 62 Typ-I-Indikatoren mit Daten (Darmstadt vs. Hessen &amp; kreisfreie Städte)</h2>
+    <section class="panel"><h2 id="sdg-live-heading">Typ-I-Indikatoren mit Daten (Darmstadt vs. Hessen &amp; kreisfreie Städte)</h2>
       <form id="sdg-filters">
         <label>Suche<input id="sdg-search" type="search" placeholder="Indikator, SDG oder Quelle…"></label>
         <label>SDG<select id="sdg-filter-sdg"><option value="">Alle SDGs</option></select></label>
@@ -175,7 +175,7 @@
       <p id="sdg-count" aria-live="polite"></p>
       <div class="scroll service-scroll" tabindex="0" aria-label="Sortierbare SDG-Indikatoren"><table><thead><tr id="sdg-columns"></tr></thead><tbody id="sdg-rows"></tbody></table></div>
     </section>
-    <section class="panel"><h2>9 fehlende Typ-I-Indikatoren (4. Auflage, statistisch nachziehbar)</h2>
+    <section class="panel"><h2 id="sdg-missing-heading">Fehlende Typ-I-Indikatoren (4. Auflage, statistisch nachziehbar)</h2>
       <p id="sdg-missing-count" aria-live="polite"></p>
       <div class="scroll"><table><thead><tr><th>SDG</th><th>Nr.</th><th>Indikator</th><th>BNK / Änderung</th><th>Datenquelle &amp; Zeitraum</th></tr></thead><tbody id="sdg-missing-type-i"></tbody></table></div>
     </section>
@@ -188,7 +188,7 @@
       <div id="sdg-questionnaires"></div>
     </details>
     <footer><h2>Methodik &amp; Quellen</h2>
-      <p>Grundlage der 53 Typ-I-Indikatoren ist die offizielle Daten-API des <a href="https://www.wegweiser-kommune.de/kommunen/darmstadt">Wegweiser Kommune</a> der Bertelsmann Stiftung (Themenbereich „Nachhaltigkeit / SDGs“, 2006–2024) im Abgleich mit dem Katalog „SDG-Indikatoren für Kommunen“ (4. Auflage, Dezember 2024). Der Katalog umfasst 100 Indikatoren (62 Typ I und 38 Typ II) und weist die Zuordnung zum BNK 2.0 aus.</p>
+      <p>Grundlage ist die offizielle Daten-API des <a href="https://www.wegweiser-kommune.de/kommunen/darmstadt">Wegweiser Kommune</a> der Bertelsmann Stiftung (Themenbereich „Nachhaltigkeit / SDGs“, 2006–2024), ergänzt um öffentliche Open-Data-Zusatzquellen, im Abgleich mit dem Katalog „SDG-Indikatoren für Kommunen“ (4. Auflage, Dezember 2024). Der Katalog umfasst 100 Indikatoren (62 Typ I und 38 Typ II) und weist die Zuordnung zum BNK 2.0 aus.</p>
       <p>Der 5-Jahres-Trend vergleicht den jeweils jüngsten verfügbaren Darmstädter Wert mit dem Wert fünf Jahre zuvor (±1 Jahr Toleranz). Der Rang (1–5) ordnet Darmstadt unter allen fünf hessischen kreisfreien Städten (Darmstadt, Frankfurt am Main, Wiesbaden, Kassel, Offenbach am Main) nach der Wirkungsrichtung des Indikators.</p>
     </footer>
   </section>
@@ -210,7 +210,7 @@
           <tr><td><strong>OZG &amp; Digitales Rathaus</strong></td><td>Abdeckung vollständiger Online-Verfahren vs. PDF-/Terminpflicht je Lebenslage</td><td>digitales-rathaus.darmstadt.de</td><td>Wöchentlich</td><td><span class="badge">Geplant</span></td></tr>
           <tr><td><strong>Klima, Energie &amp; Mobilität</strong></td><td>Verkehrszählung, Luftqualität, PV-/Speicher-Zubau, Ladesäulen, Temperaturextreme</td><td>Open Data, BNetzA, UBA, DWD</td><td>Täglich / monatlich</td><td><span class="badge">Geplant</span></td></tr>
           <tr><td><strong>Stadtwirtschaft &amp; Finanzen</strong></td><td>Kernkennzahlen städtischer Beteiligungen, Haushalts- und Schuldenindikatoren pro EW</td><td>Beteiligungsbericht &amp; Haushaltsdaten</td><td>Jährlich</td><td><span class="badge">Geplant</span></td></tr>
-          <tr><td><strong>SDG &amp; Städtevergleich</strong></td><td>Interkommunales Benchmarking ausgewählter kommunal beeinflussbarer Indikatoren (53 Typ-I-Indikatoren + Typ-II-Lücken)</td><td>Wegweiser Kommune / Bertelsmann</td><td>Monatlich</td><td><span class="badge ok">Live</span></td></tr>
+          <tr><td><strong>SDG &amp; Städtevergleich</strong></td><td>Interkommunales Benchmarking ausgewählter kommunal beeinflussbarer Indikatoren (Typ-I-Indikatoren und Typ-II-Lücken)</td><td>Wegweiser Kommune und Open-Data-Zusatzquellen</td><td>Monatlich</td><td><span class="badge ok">Live</span></td></tr>
         </tbody>
       </table></div>
     </section>

@@ -1137,14 +1137,15 @@ function renderSdgDetail(ind) {
   }
   $('sdg-detail-title').textContent = 'SDG ' + ind.sdg + ': ' + ind.name + (ind.unit ? ' (' + ind.unit + ')' : '');
   $('sdg-detail-desc').textContent = [ind.catalog_nr ? 'Katalog-Nr. ' + ind.catalog_nr : '',
-    ind.bnk_status === 'empfohlen' ? 'BNK-Empfohlen' : bnkLabels.get(ind.bnk_status), ind.explanation, ind.source ? 'Quelle: ' + ind.source : ''].filter(Boolean).join(' · ');
+    ind.bnk_status === 'empfohlen' ? 'BNK-Empfohlen' : bnkLabels.get(ind.bnk_status), ind.explanation,
+    ind.source_kind === 'extra' ? 'Open-Data-Zusatzquelle' : '', ind.source ? 'Quelle: ' + ind.source : ''].filter(Boolean).join(' · ');
   const dec = Math.min(2, ind.decimal_places ?? 1);
   const years = ind.series?.years ?? [];
   const lines = [
     ['darmstadt', 'Darmstadt', '#17695f'],
     ['hessen', 'Hessen', '#b06318'],
     ['deutschland', 'Deutschland', '#5267a0']
-  ];
+  ].filter(([key]) => ind.series?.[key]?.some(Number.isFinite));
   const points = lines.flatMap(([k]) => (ind.series?.[k] ?? []).filter(Number.isFinite));
   const box = $('sdg-detail');
   const panels = [];
@@ -1218,6 +1219,11 @@ function renderSdgDetail(ind) {
 }
 
 function initSdg(data) {
+  const live = data.indicators.length;
+  const missing = (data.missing_type_i ?? []).length;
+  const total = data.overview?.catalog_type_i_total ?? live + missing;
+  $('sdg-live-heading').textContent = live + ' von ' + total + ' Typ-I-Indikatoren mit Daten (Darmstadt vs. Hessen & kreisfreie Städte)';
+  $('sdg-missing-heading').textContent = missing + ' fehlende Typ-I-Indikatoren (4. Auflage, statistisch nachziehbar)';
   let activeId = (data.indicators.find(r => r.id === 96) ?? data.indicators[0])?.id;
 
   function renderGrid() {
@@ -1295,6 +1301,7 @@ function initSdg(data) {
       nameTd.append(btn);
       if (r.catalog_nr != null) nameTd.append(el('small', '#' + r.catalog_nr, 'sdg-number'));
       appendBnkBadge(nameTd, r.bnk_status);
+      if (r.source_kind === 'extra') nameTd.append(el('span', 'Open Data', 'badge sdg-extra'));
       tr.append(nameTd, el('td', r.latest_year ? String(r.latest_year) : dash),
         el('td', fmtVal(r.darmstadt_latest, dec)));
       const tInfo = sdgTrendLabels.get(r.trend_5y) ?? [dash, ''];
@@ -1336,6 +1343,9 @@ function renderGaps(entries, matches, missingTypeI) {
     const description = missingTypeI
       ? [g.source_institution, g.source_spatial_level, g.source_period]
       : [g.definition ?? g.note, g.is_index ? 'Index-Fragebogen' : 'Typ II'];
+    if (missingTypeI && g.connector_hint && !description.join(' · ').includes(g.connector_hint)) {
+      description.push(g.connector_hint);
+    }
     tr.append(el('td', 'SDG ' + g.sdg), el('td', g.nr ?? dash), el('td', g.name), status,
       el('td', description.filter(Boolean).join(' · ')));
     return tr;

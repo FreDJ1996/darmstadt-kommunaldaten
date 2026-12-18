@@ -470,9 +470,10 @@ footer p {
 .sdg-tile small {color:var(--muted);font-size:.73rem;margin-top:auto;}
 .sdg-tile.active {background:#e2f2e9;border-color:var(--green);}
 .active-row {background:#ebf6f0;}
-.sdg-number,.sdg-bnk {margin-inline-start:.4em;}
+.sdg-number,.sdg-bnk,.sdg-extra {margin-inline-start:.4em;}
 .sdg-number,.sdg-change {color:var(--muted);}
 .sdg-bnk {background:#e2f2e9;color:var(--green);}
+.sdg-extra {background:#e8eff5;color:#36546c;}
 .sdg-change {display:inline-block;background:#f1f3f2;border-radius:4px;padding:.1em .4em;font-size:.8rem;}
 #sdg-questionnaires-box summary {cursor:pointer;font-weight:600;}
 #sdg-questionnaires details {border-top:1px solid var(--line);margin-top:.75rem;padding-top:.75rem;}

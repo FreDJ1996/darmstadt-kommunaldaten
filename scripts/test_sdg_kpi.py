@@ -109,6 +109,39 @@ class SdgKpiTests(unittest.TestCase):
                     obs_count = conn.execute("SELECT COUNT(*) FROM observations").fetchone()[0]
                     self.assertEqual(obs_count, 3 * 7 * 2 - 1)
 
+    def test_extra_election_calendar_and_missing_connectors(self):
+        import sync_sdg_extra as extra
+
+        with TemporaryDirectory() as tmp:
+            out = Path(tmp) / "sdg"
+            out.mkdir()
+            election = out / "nr_96.csv"
+            election.write_text("jahr;wahlberechtigte;waehler_innen\n2026;1000;630\n2021;1000;500\n")
+            with patch.object(mod, "OUT_DIR", out), patch.object(extra, "OUT_DIR", out), \
+                    patch.dict("os.environ", {}, clear=True):
+                extra.sync(out, {}, dry_run=True)
+                self.assertFalse((out / "extra_type_i.json").exists())
+                extra.sync(out, {}, dry_run=False)
+                raw = mod.normalize_payload(json.loads(FIXTURE.read_text()), expected_ids=FIXTURE_IDS)
+                db = out.with_suffix(".sqlite")
+                (out / "runs.jsonl").touch()
+                mod.write_db(db, raw)
+                summary = mod.kpi_summary(db, raw)
+                entry = next(i for i in summary["indicators"] if i["id"] == 10096)
+                self.assertEqual(entry["source_kind"], "extra")
+                self.assertEqual(entry["series"]["years"], [2021, 2026])
+                self.assertEqual((entry["latest_year"], entry["darmstadt_latest"]), (2026, 63))
+                self.assertEqual(entry["trend_5y"], "improved")
+                self.assertIsNone(entry["vs_hessen"])
+                self.assertIsNone(entry["hessian_rank"])
+                self.assertEqual(summary["overview"]["catalog_type_i_extra_live"], 1)
+                self.assertEqual(summary["overview"]["catalog_type_i_missing"], 8)
+                self.assertEqual(summary["by_sdg"][15]["type_i_missing_count"], 0)
+                with sqlite3.connect(db) as conn:
+                    self.assertEqual(conn.execute(
+                        "SELECT year, value FROM observations WHERE indicator_id=10096 ORDER BY year"
+                    ).fetchall(), [(2021, 50), (2026, 63)])
+
     def test_catalog_mapping(self):
         self.assertEqual(mod.INDICATOR_META[255][0], 11)
 

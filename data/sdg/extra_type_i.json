@@ -1,0 +1,115 @@
+{
+  "generated_at_utc": "2026-12-18T06:35:38.765547+00:00",
+  "generated_at_local": "2026-12-18T07:35:38.765547+01:00",
+  "connectors": [
+    {
+      "nr": 7,
+      "sdg": 2,
+      "name": "Betriebe mit ökologischem Landbau",
+      "status": "token_required",
+      "hint": "Regionaldatenbank: Import data/sdg/imports/nr_7.csv oder REGIONALSTATISTIK_TOKEN bzw. REGIONALSTATISTIK_USER und REGIONALSTATISTIK_PASSWORD setzen",
+      "source_url": "https://www.regionalstatistik.de/genesisws/rest/2020/data/tablefile"
+    },
+    {
+      "nr": 20,
+      "sdg": 4,
+      "name": "Personal zur Betreuung von Kindern",
+      "status": "token_required",
+      "hint": "Regionaldatenbank: Import data/sdg/imports/nr_20.csv oder REGIONALSTATISTIK_TOKEN bzw. REGIONALSTATISTIK_USER und REGIONALSTATISTIK_PASSWORD setzen",
+      "source_url": "https://www.regionalstatistik.de/genesisws/rest/2020/data/tablefile"
+    },
+    {
+      "nr": 27,
+      "sdg": 6,
+      "name": "Nitrat im Grundwasser",
+      "status": "import_available",
+      "hint": "UBA EUA-Messnetz: Import data/sdg/imports/nr_27.csv",
+      "source_url": "https://www.umweltbundesamt.de/daten/wasser/grundwasserbeschaffenheit"
+    },
+    {
+      "nr": 46,
+      "sdg": 11,
+      "name": "Überlastung durch Wohnkosten",
+      "status": "token_required",
+      "hint": "Regionaldatenbank: Import data/sdg/imports/nr_46.csv oder REGIONALSTATISTIK_TOKEN bzw. REGIONALSTATISTIK_USER und REGIONALSTATISTIK_PASSWORD setzen",
+      "source_url": "https://www.regionalstatistik.de/genesisws/rest/2020/data/tablefile"
+    },
+    {
+      "nr": 53,
+      "sdg": 11,
+      "name": "Wohnungsnahe Grundversorgung - Haltestellen",
+      "status": "import_available",
+      "hint": "INKAR: Import data/sdg/imports/nr_53.csv",
+      "source_url": "https://www.inkar.de/"
+    },
+    {
+      "nr": 65,
+      "sdg": 12,
+      "name": "Energieverbrauch – Verarbeitendes Gewerbe",
+      "status": "token_required",
+      "hint": "Regionaldatenbank: Import data/sdg/imports/nr_65.csv oder REGIONALSTATISTIK_TOKEN bzw. REGIONALSTATISTIK_USER und REGIONALSTATISTIK_PASSWORD setzen",
+      "source_url": "https://www.regionalstatistik.de/genesisws/rest/2020/data/tablefile"
+    },
+    {
+      "nr": 82,
+      "sdg": 14,
+      "name": "Fließgewässerqualität",
+      "status": "import_available",
+      "hint": "BfG WRRL: Import data/sdg/imports/nr_82.csv",
+      "source_url": "https://geoportal.bafg.de/"
+    },
+    {
+      "nr": 86,
+      "sdg": 15,
+      "name": "Unzerschnittene Freiraumflächen",
+      "status": "token_required",
+      "hint": "IÖR U04RG: Import data/sdg/imports/nr_86.csv oder IOER_API_KEY und IOER_WFS_URL setzen",
+      "source_url": "https://monitor.ioer.de/monitor_api"
+    },
+    {
+      "nr": 96,
+      "sdg": 16,
+      "name": "Beteiligung an Kommunalwahlen",
+      "status": "live",
+      "hint": "Live (Open Data Darmstadt)",
+      "source_url": "https://opendata.darmstadt.de/sites/default/files/Kommunalwahlen%20Zeitreihe_0.csv"
+    }
+  ],
+  "indicators": [
+    {
+      "id": 10096,
+      "catalog_nr": 96,
+      "sdg": 16,
+      "name": "Beteiligung an Kommunalwahlen",
+      "unit": "%",
+      "decimal_places": 1,
+      "better": "higher",
+      "explanation": "Anteil der Wähler:innen an Wahlberechtigten einer Kommune",
+      "calculation": "(Anzahl der Wähler:innen) / (Anzahl der Wahlberechtigten) * 100",
+      "source_kind": "extra",
+      "source": "Wissenschaftsstadt Darmstadt (Open Data: Kommunalwahlen Zeitreihe)",
+      "years": [
+        1993,
+        1997,
+        2001,
+        2006,
+        2011,
+        2016,
+        2021,
+        2026
+      ],
+      "values": {
+        "darmstadt": [
+          63.13,
+          60.93,
+          49.5,
+          43.66,
+          49.43,
+          47.84,
+          54.69,
+          58.28
+        ]
+      }
+    }
+  ]
+}

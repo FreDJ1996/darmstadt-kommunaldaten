@@ -13,6 +13,7 @@ name: Dashboard auf GitHub Pages bereitstellen
       - 'data/presse_kpi/pressespiegel_summary.json'
       - 'data/sdg/kpi_summary.json'
       - 'data/sdg/catalog_v4.json'
+      - 'data/sdg/extra_type_i.json'
   workflow_run:
     branches: [main]
     workflows:
@@ -67,6 +68,10 @@ jobs:
           if [ -f data/sdg/kpi_summary.json ]; then
             mkdir -p _site/data/sdg
             cp data/sdg/kpi_summary.json data/sdg/catalog_v4.json _site/data/sdg/
+          fi
+          if [ -f data/sdg/extra_type_i.json ]; then
+            mkdir -p _site/data/sdg
+            cp data/sdg/extra_type_i.json _site/data/sdg/
           fi
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3

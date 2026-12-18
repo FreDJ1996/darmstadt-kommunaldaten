@@ -1,0 +1,280 @@
+#!/usr/bin/env python3
+"""Zusätzliche Typ-I-Zeitreihen synchronisieren.
+
+Lokale CSV-Dateien enthalten einen Indikator in der angegebenen Einheit:
+year;region;value, jahr;darmstadt;hessen;... oder AGS mit Jahresspalten.
+Regionaltabellen können Zähler und Nenner in derselben Zeile enthalten.
+UBA: messstelle;ags;jahr;nitrat_mg_l (EUA-Messnetz).
+BfG: ags;jahr;zustand;laenge_km (auf Gebietsgrenzen zugeschnitten).
+IÖR: U04RG als CSV oder GeoJSON. Für den registrierten WFS-Export
+IOER_WFS_URL auf die GetFeature-URL mit {key} als Schlüsselplatzhalter setzen.
+"""
+import argparse
+from collections import defaultdict
+import csv
+from datetime import datetime, timezone
+import io
+import json
+import math
+import os
+from pathlib import Path
+import re
+from statistics import mean
+import sys
+from tempfile import TemporaryDirectory
+from urllib.parse import quote, urlsplit
+from zipfile import ZipFile
+
+import requests
+
+from sync_sdg_kpi import BERLIN, CATALOG, OUT_DIR, write_json
+
+GENESIS = "https://www.regionalstatistik.de/genesisws/rest/2020/data/tablefile"
+TABLES = {7: "41141-04-02-4", 20: "22541-01-04-4", 46: "22311-01-02-4", 65: "43531-01-02-4"}
+URLS = {
+    27: "https://www.umweltbundesamt.de/daten/wasser/grundwasserbeschaffenheit",
+    53: "https://www.inkar.de/", 82: "https://geoportal.bafg.de/",
+    86: "https://monitor.ioer.de/monitor_api",
+    96: "https://opendata.darmstadt.de/sites/default/files/Kommunalwahlen%20Zeitreihe_0.csv",
+}
+LABELS = {27: "UBA EUA-Messnetz", 53: "INKAR", 82: "BfG WRRL", 86: "IÖR U04RG", 96: "Open Data Darmstadt"}
+UNITS = {7: "%", 20: "Plätze/VZÄ", 27: "mg/l", 46: "%", 53: "m", 65: "MWh/Erwerbst.", 82: "%", 86: "%", 96: "%"}
+REGIONS = {"06411": "darmstadt", "06412": "frankfurt-am-main", "06413": "offenbach-am-main",
+           "06414": "wiesbaden", "06611": "kassel", "06": "hessen", "dg": "deutschland"}
+# FFCSV metric labels are between double underscores, followed by their unit.
+COMPONENTS = {
+    7: (r"^oeko_betriebe$|betriebe.*(?:ökolog|oekolog)", r"^(?:alle_|landwirtschaftliche_)betriebe$|betriebe_insgesamt"),
+    20: (r"genehmigte_plätze|genehmigte_plaetze", r"(pädagogisch|paedagogisch).*?(vzä|vzae|vollzeitäquivalent)"),
+    46: (r"reine_wohngeldhaushalte", r"^(alle_haushalte|haushalte_insgesamt)$"),
+    65: (r"energieverbrauch", r"erwerbstätige_am_arbeitsort|erwerbstaetige_am_arbeitsort"),
+}
+
+
+def region(value):
+    key = str(value).strip().lower().replace(" ", "-")
+    return REGIONS.get(key, key if key in REGIONS.values() else None)
+
+
+def number(value):
+    text = str(value).strip()
+    if text in ("", "-", ".", "...", "/", "x", "None"):
+        return None
+    if "," in text:
+        text = text.replace(".", "").replace(",", ".")
+    result = float(text)
+    if not math.isfinite(result):
+        raise ValueError(f"Ungültiger Zahlenwert {value!r}")
+    return result
+
+
+def ratio(numerator, denominator, scale):
+    a, b = number(numerator), number(denominator)
+    if a is not None and b:
+        return round(a / b * scale, 2)
+    return None
+
+
+def regional_value(nr, row):
+    parts = []
+    for pattern in COMPONENTS[nr]:
+        matches = []
+        for field in row:
+            pieces = field.split("__")
+            label = pieces[1] if len(pieces) >= 3 else field
+            if re.search(pattern, label) and not field.endswith(("qualitaet", "qualitätskennzeichen")):
+                matches.append(field)
+        if len(matches) != 1:
+            raise ValueError(f"Nr. {nr}: eindeutige Zähler-/Nennerspalten oder vorberechneten value angeben")
+        parts.append(matches[0])
+    factor = 100 if nr in (7, 46) else 1
+    if nr == 65:
+        energy_col = parts[0]
+        if energy_col.endswith(("__gj", "_gj")):
+            factor = 1 / 3.6
+        elif not energy_col.endswith(("__mwh", "_mwh")):
+            raise ValueError("Energieeinheit GJ oder MWh angeben")
+    return ratio(row[parts[0]], row[parts[1]], factor)
+
+
+def read_rows(data):
+    if data.startswith(b"PK"):
+        with ZipFile(io.BytesIO(data)) as archive:
+            files = [p for p in archive.namelist() if p.lower().endswith(".csv")]
+            if len(files) != 1:
+                raise ValueError("ZIP muss genau eine Indikator-CSV enthalten")
+            data = archive.read(files[0])
+    if data.lstrip().startswith(b"{"):
+        return (f["properties"] for f in json.loads(data)["features"])
+    try:
+        text = data.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        text = data.decode("cp1252")
+    first = text.partition("\n")[0]
+    return csv.DictReader(io.StringIO(text), delimiter=";" if ";" in first else ",")
+
+
+def parse(nr, data):
+    observations = {}
+    sites = defaultdict(lambda: defaultdict(list))
+    lengths = defaultdict(list)
+
+    def put(year, slug, value):
+        if value is None:
+            return
+        key = (int(year), slug)
+        if key in observations and observations[key] != value:
+            raise ValueError(f"Widersprüchliche Werte für {key}")
+        observations[key] = value
+
+    for raw in read_rows(data):
+        row = {k.strip().lower().replace(" ", "_"): v for k, v in raw.items() if k}
+        year = next((row[k] for k in ("year", "jahr", "zeit") if k in row), None)
+        if nr == 96 and "waehler_innen" in row:
+            put(year, "darmstadt", ratio(row["waehler_innen"], row["wahlberechtigte"], 100))
+            continue
+        slug = next((region(v) for k, v in row.items()
+                     if (k in ("region", "ags", "ars", "rs", "gebietskennziffer", "regionalschlüssel")
+                         or k.endswith("_auspraegung_code")) and region(v)), None)
+        if not slug:
+            for field, value in row.items():
+                if region(field):
+                    put(year, region(field), number(value))
+            continue
+        if not year:
+            for field, value in row.items():
+                if re.fullmatch(r"\d{4}", field):
+                    put(field, slug, number(value))
+            continue
+        key = (int(year), slug)
+        if nr == 27 and "messstelle" in row:
+            value = number(row["nitrat_mg_l"])
+            if value is not None:
+                sites[key][row["messstelle"]].append(value)
+            continue
+        if nr == 82 and "laenge_km" in row:
+            length = number(row["laenge_km"])
+            if length is None or length < 0:
+                raise ValueError("Segmentlänge fehlt oder ist negativ")
+            lengths[key].append((length, str(row["zustand"]).lower() in ("1", "2", "sehr gut", "gut")))
+            continue
+        fields = ["value", "wert", "quote"]
+        if nr == 86:
+            fields += ["u04rg", "indikatorwert"]
+        if nr == 53:
+            fields += ["distanz_m"]
+        col = next((k for k in fields if k in row), None)
+        if col:
+            value = number(row[col])
+        elif nr in TABLES:
+            value = regional_value(nr, row)
+        else:
+            raise ValueError(f"Nr. {nr}: Wertspalte fehlt")
+        put(year, slug, value)
+    for (year, slug), stations in sites.items():
+        put(year, slug, mean(mean(samples) for samples in stations.values()))
+    for (year, slug), segments in lengths.items():
+        put(year, slug, ratio(sum(n for n, good in segments if good), sum(n for n, _ in segments), 100))
+    regions = sorted({slug for year, slug in observations})
+    if "darmstadt" not in regions:
+        raise ValueError(f"Nr. {nr}: kein Darmstädter Wert")
+    years = sorted({year for year, slug in observations})
+    return years, {slug: [observations.get((year, slug)) for year in years] for slug in regions}
+
+
+def genesis_headers():
+    token = os.getenv("REGIONALSTATISTIK_TOKEN")
+    if token:
+        return {"username": token, "password": ""}
+    user, password = os.getenv("REGIONALSTATISTIK_USER"), os.getenv("REGIONALSTATISTIK_PASSWORD")
+    if user and password:
+        return {"username": user, "password": password}
+    return None
+
+
+def fetch(nr, session):
+    if nr in TABLES:
+        response = session.post(GENESIS, headers=genesis_headers(), data={
+            "name": TABLES[nr], "format": "ffcsv", "area": "all", "compress": "false", "language": "de",
+        }, timeout=90, allow_redirects=False)
+    elif nr == 86:
+        template = os.getenv("IOER_WFS_URL", "")
+        host = urlsplit(template)
+        if host.scheme != "https" or not (host.hostname or "").endswith(".ioer.de") or "{key}" not in template:
+            raise ValueError("IOER_WFS_URL aus dem Monitor-Export für U04RG mit {key} angeben")
+        response = session.get(template.replace("{key}", quote(os.environ["IOER_API_KEY"], safe="")),
+                               timeout=60, allow_redirects=False)
+    else:
+        response = session.get(URLS[nr], timeout=30)
+    response.raise_for_status()
+    return response.content
+
+
+def sync(import_dir, overrides, dry_run):
+    now = datetime.now(timezone.utc)
+    result = {"generated_at_utc": now.isoformat(), "generated_at_local": now.astimezone(BERLIN).isoformat(),
+              "connectors": [], "indicators": []}
+    failed = []
+    with requests.Session() as session:
+        for ind in CATALOG["indicators"]:
+            nr = ind["nr"]
+            if ind["typ"] != "I" or ind["wegweiser_id"] is not None:
+                continue
+            stems = [f"nr_{nr}", str(nr)]
+            label = LABELS.get(nr, "Regionaldatenbank")
+            display_dir = Path("data/sdg/imports") if import_dir == OUT_DIR / "imports" else import_dir
+            hint = f"{label}: Import {display_dir / (stems[0] + '.csv')}"
+            if nr in TABLES:
+                stems += [TABLES[nr], "reg_" + TABLES[nr]]
+                hint += " oder REGIONALSTATISTIK_TOKEN bzw. REGIONALSTATISTIK_USER und REGIONALSTATISTIK_PASSWORD setzen"
+            elif nr == 86:
+                hint += " oder IOER_API_KEY und IOER_WFS_URL setzen"
+            candidates = (import_dir / (s + ext) for s in stems for ext in (".csv", ".zip", ".geojson"))
+            path = overrides.get(nr) or next((p for p in candidates if p.is_file()), None)
+            status = "token_required" if nr in TABLES or nr == 86 else "import_available"
+            connector = {"nr": nr, "sdg": ind["sdg"], "name": ind["name"], "status": status,
+                         "hint": hint, "source_url": URLS.get(nr, GENESIS)}
+            result["connectors"].append(connector)
+            enabled = nr == 96 or (nr in TABLES and genesis_headers()) or (nr == 86 and os.getenv("IOER_API_KEY"))
+            if not (path or enabled):
+                continue
+            try:
+                years, values = parse(nr, path.read_bytes() if path else fetch(nr, session))
+            except (requests.RequestException, ValueError, OSError, KeyError) as exc:
+                # Request exceptions may include the WFS key in the URL.
+                reason = type(exc).__name__ if isinstance(exc, requests.RequestException) else str(exc)
+                connector.update(status="import_available", hint=f"{reason}. {hint}")
+                failed.append(nr)
+                continue
+            connector.update(status="imported" if path else "live",
+                             hint=f"Import {path.name}" if path else f"Live ({label})")
+            result["indicators"].append({
+                "id": 10000 + nr, "catalog_nr": nr, "sdg": ind["sdg"], "name": ind["name"],
+                "unit": UNITS[nr], "decimal_places": 1, "better": "higher" if nr in (7, 82, 86, 96) else "lower",
+                "explanation": ind["definition"], "calculation": ind["berechnung"], "source_kind": "extra",
+                "source": "Wissenschaftsstadt Darmstadt (Open Data: Kommunalwahlen Zeitreihe)" if nr == 96 else ind["source_institution"],
+                "years": years, "values": values,
+            })
+    target = OUT_DIR / "extra_type_i.json"
+    if failed and target.exists():
+        previous = json.loads(target.read_text())
+        if any(ind["catalog_nr"] in failed for ind in previous["indicators"]):
+            raise ValueError(f"Abruf/Import {failed} fehlgeschlagen. Vorhandene Zeitreihe bleibt erhalten.")
+    if not dry_run:
+        with TemporaryDirectory(dir=OUT_DIR) as tmp:
+            stage = Path(tmp) / target.name
+            write_json(stage, result)
+            stage.replace(target)
+    for c in result["connectors"]:
+        print(c["nr"], c["status"], c["hint"])
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--sync", action="store_true", required=True)
+    parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--import-dir", type=Path, default=OUT_DIR / "imports")
+    for nr in UNITS:
+        parser.add_argument(f"--import-{nr}", type=Path)
+    args = parser.parse_args()
+    sys.exit(sync(args.import_dir, {nr: getattr(args, f"import_{nr}") for nr in UNITS}, args.dry_run))

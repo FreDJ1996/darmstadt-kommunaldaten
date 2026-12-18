@@ -38,6 +38,7 @@ ACCESS = re.compile(r"captcha|challenge|login|sign.?in|access denied|zugriff ver
 HESSIAN_CITIES = ("darmstadt", "wiesbaden", "offenbach-am-main", "kassel", "frankfurt-am-main")
 OUTPUTS = ("raw_snapshot.json", "runs.jsonl")
 
+EXTRA_PATH = OUT_DIR / "extra_type_i.json"
 CATALOG_PATH = OUT_DIR / "catalog_v4.json"
 CATALOG = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
 SDG_META = {s["sdg"]: (s["title"], s["color"]) for s in CATALOG["sdgs"]}
@@ -244,7 +245,14 @@ def build_db():
     return db
 
 
-def write_db(staged, raw):
+def load_extra():
+    path = OUT_DIR / EXTRA_PATH.name
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"indicators": [], "connectors": []}
+
+
+def write_db(staged, raw, extra=None):
+    if extra is None:
+        extra = load_extra()
     with closing(sqlite3.connect(staged)) as conn, conn:
         conn.executescript(SCHEMA)
         rpath = OUT_DIR / OUTPUTS[1]
@@ -256,11 +264,11 @@ def write_db(staged, raw):
                 )
             except sqlite3.Error as exc:
                 raise ValueError(f"{rpath}:{line}: {exc}") from exc
-        years = raw["years"]
-        for ind in raw["indicators"]:
+        for ind in raw["indicators"] + extra["indicators"]:
+            years = ind.get("years", raw["years"])
             conn.execute(
                 "INSERT INTO indicators VALUES(?,?,?,?,?,?,?,?,?,?)",
-                (ind["id"], ind["friendly_url"], ind["name"], ind["unit"], ind["decimal_places"],
+                (ind["id"], ind.get("friendly_url", f"sdg-{ind['id']}"), ind["name"], ind["unit"], ind["decimal_places"],
                  ind["sdg"], ind["better"], ind["explanation"], ind["calculation"], ind["source"]),
             )
             for slug, series in ind["values"].items():
@@ -320,14 +328,19 @@ def export_kpi():
     with TemporaryDirectory(dir=db.parent) as db_tmp, TemporaryDirectory(dir=OUT_DIR) as summary_tmp:
         staged_db = Path(db_tmp) / db.name
         staged_summary = Path(summary_tmp) / "kpi_summary.json"
-        write_db(staged_db, raw)
-        write_json(staged_summary, kpi_summary(staged_db, raw))
+        extra = load_extra()
+        write_db(staged_db, raw, extra)
+        write_json(staged_summary, kpi_summary(staged_db, raw, extra))
         staged_db.replace(db)
         staged_summary.replace(OUT_DIR / staged_summary.name)
 
 
-def kpi_summary(db, raw):
-    years = raw["years"]
+def kpi_summary(db, raw, extra=None):
+    if extra is None:
+        extra = load_extra()
+    extra_numbers = {ind["catalog_nr"] for ind in extra["indicators"]}
+    connectors = {c["nr"]: c for c in extra["connectors"]}
+    catalog_by_nr = {ind["nr"]: ind for ind in CATALOG["indicators"]}
     regions = raw["regions"]
     reg_names = {r["slug"]: r["name"] for r in regions}
 
@@ -359,12 +372,15 @@ def kpi_summary(db, raw):
     missing_type_i = []
     type_ii_gaps = []
     for ind in CATALOG["indicators"]:
-        if ind["typ"] == "I" and ind["wegweiser_id"] is not None:
+        if ind["typ"] == "I" and (ind["wegweiser_id"] is not None or ind["nr"] in extra_numbers):
             continue
         gap = {field: ind[field] for field in gap_fields}
         gap["sdg_title"] = SDG_META[ind["sdg"]][0]
         if ind["typ"] == "I":
             gap.update({field: ind[field] for field in source_fields})
+            connector = connectors.get(ind["nr"], {})
+            gap["connector_status"] = connector.get("status", "import_available")
+            gap["connector_hint"] = connector.get("hint", ind["source_institution"])
             missing_type_i.append(gap)
         else:
             gap["is_index"] = ind["nr"] in index_numbers
@@ -376,7 +392,8 @@ def kpi_summary(db, raw):
         sdg_stats[gap["sdg"]]["type_ii_gap_count"] += 1
 
     max_latest_year = None
-    for ind in raw["indicators"]:
+    for ind in raw["indicators"] + extra["indicators"]:
+        years = ind.get("years", raw["years"])
         da_series = ind["values"].get("darmstadt") or [None] * len(years)
         latest_idx = next((i for i in range(len(years) - 1, -1, -1) if da_series[i] is not None), None)
         latest_yr = years[latest_idx] if latest_idx is not None else None
@@ -424,14 +441,15 @@ def kpi_summary(db, raw):
         elif vs_hessen == "worse":
             counts["worse_hessen"] += 1
 
-        catalog_ind = CATALOG_BY_ID.get(ind["id"], {})
+        catalog_ind = catalog_by_nr[ind["catalog_nr"]] if "catalog_nr" in ind else CATALOG_BY_ID.get(ind["id"], {})
         entries.append({
+            "source_kind": ind.get("source_kind", "wegweiser"),
             "catalog_nr": catalog_ind.get("nr"),
             "unterziel": catalog_ind.get("unterziel"),
             "bnk_status": catalog_ind.get("bnk_status", "none"),
             "v4_change": catalog_ind.get("v4_change"),
             "id": ind["id"],
-            "friendly_url": ind["friendly_url"],
+            "friendly_url": ind.get("friendly_url", f"sdg-{ind['id']}"),
             "name": ind["name"],
             "sdg": ind["sdg"],
             "sdg_title": SDG_META[ind["sdg"]][0],
@@ -468,7 +486,7 @@ def kpi_summary(db, raw):
         "source_url": EXPORT_URL,
         "run_count": run_count,
         "last_run_local": last_local,
-        "years": years,
+        "years": raw["years"],
         "regions": regions,
         "overview": {
             "indicator_count": len(entries),
@@ -476,6 +494,8 @@ def kpi_summary(db, raw):
             "catalog_edition": CATALOG["meta"]["edition"],
             "catalog_total": CATALOG["meta"]["total_indicators"],
             "catalog_type_i_total": CATALOG["meta"]["type_i_count"],
+            "catalog_type_i_wegweiser": len(raw["indicators"]),
+            "catalog_type_i_extra_live": len(extra["indicators"]),
             "catalog_type_i_live": len(entries),
             "catalog_type_i_missing": len(missing_type_i),
             "catalog_type_ii_total": len(type_ii_gaps),

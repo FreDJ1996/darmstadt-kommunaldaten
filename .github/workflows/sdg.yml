@@ -21,13 +21,20 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install requests
       - name: Offline-Tests
-        run: python scripts/test_sdg_kpi.py
+        run: python -m unittest scripts/test_sdg_extra.py scripts/test_sdg_catalog.py scripts/test_sdg_kpi.py
+      - name: Zusätzliche Typ-I-Zeitreihen abrufen
+        continue-on-error: true
+        env:
+          REGIONALSTATISTIK_TOKEN: ${{ secrets.REGIONALSTATISTIK_TOKEN }}
+          IOER_API_KEY: ${{ secrets.IOER_API_KEY }}
+          IOER_WFS_URL: ${{ secrets.IOER_WFS_URL }}
+        run: python scripts/sync_sdg_extra.py --sync
       - name: SDG-Daten von Wegweiser Kommune abrufen
         run: python scripts/sync_sdg_kpi.py --snapshot --build-db --export-kpi
       - name: SDG-Daten veröffentlichen
         if: success()
         run: |
-          git add -- data/sdg/raw_snapshot.json data/sdg/runs.jsonl data/sdg/kpi_summary.json
+          git add -- data/sdg/extra_type_i.json data/sdg/raw_snapshot.json data/sdg/runs.jsonl data/sdg/kpi_summary.json
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+users.noreply.github.com'
