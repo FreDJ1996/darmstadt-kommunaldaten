@@ -1,21 +1,21 @@
 {
-  "generated_at_utc": "2026-12-18T06:35:38.765547+00:00",
-  "generated_at_local": "2026-12-18T07:35:38.765547+01:00",
+  "generated_at_utc": "2026-12-18T12:04:30.310322+00:00",
+  "generated_at_local": "2026-12-18T13:04:30.310322+01:00",
   "connectors": [
     {
       "nr": 7,
       "sdg": 2,
       "name": "Betriebe mit ökologischem Landbau",
-      "status": "token_required",
-      "hint": "Regionaldatenbank: Import data/sdg/imports/nr_7.csv oder REGIONALSTATISTIK_TOKEN bzw. REGIONALSTATISTIK_USER und REGIONALSTATISTIK_PASSWORD setzen",
+      "status": "import_available",
+      "hint": "Nr. 7: kein Darmstädter Wert. Regionaldatenbank: Import data/sdg/imports/nr_7.csv oder REGIONALSTATISTIK_TOKEN bzw. REGIONALSTATISTIK_USER und REGIONALSTATISTIK_PASSWORD setzen",
       "source_url": "https://www.regionalstatistik.de/genesisws/rest/2020/data/tablefile"
     },
     {
       "nr": 20,
       "sdg": 4,
       "name": "Personal zur Betreuung von Kindern",
-      "status": "token_required",
-      "hint": "Regionaldatenbank: Import data/sdg/imports/nr_20.csv oder REGIONALSTATISTIK_TOKEN bzw. REGIONALSTATISTIK_USER und REGIONALSTATISTIK_PASSWORD setzen",
+      "status": "import_available",
+      "hint": "Nr. 20: kein Darmstädter Wert. Regionaldatenbank: Import data/sdg/imports/nr_20.csv oder REGIONALSTATISTIK_TOKEN bzw. REGIONALSTATISTIK_USER und REGIONALSTATISTIK_PASSWORD setzen",
       "source_url": "https://www.regionalstatistik.de/genesisws/rest/2020/data/tablefile"
     },
     {
@@ -30,8 +30,8 @@
       "nr": 46,
       "sdg": 11,
       "name": "Überlastung durch Wohnkosten",
-      "status": "token_required",
-      "hint": "Regionaldatenbank: Import data/sdg/imports/nr_46.csv oder REGIONALSTATISTIK_TOKEN bzw. REGIONALSTATISTIK_USER und REGIONALSTATISTIK_PASSWORD setzen",
+      "status": "import_available",
+      "hint": "Nr. 46: kein Darmstädter Wert. Regionaldatenbank: Import data/sdg/imports/nr_46.csv oder REGIONALSTATISTIK_TOKEN bzw. REGIONALSTATISTIK_USER und REGIONALSTATISTIK_PASSWORD setzen",
       "source_url": "https://www.regionalstatistik.de/genesisws/rest/2020/data/tablefile"
     },
     {
@@ -46,8 +46,8 @@
       "nr": 65,
       "sdg": 12,
       "name": "Energieverbrauch – Verarbeitendes Gewerbe",
-      "status": "token_required",
-      "hint": "Regionaldatenbank: Import data/sdg/imports/nr_65.csv oder REGIONALSTATISTIK_TOKEN bzw. REGIONALSTATISTIK_USER und REGIONALSTATISTIK_PASSWORD setzen",
+      "status": "import_available",
+      "hint": "Nr. 65: kein Darmstädter Wert. Regionaldatenbank: Import data/sdg/imports/nr_65.csv oder REGIONALSTATISTIK_TOKEN bzw. REGIONALSTATISTIK_USER und REGIONALSTATISTIK_PASSWORD setzen",
       "source_url": "https://www.regionalstatistik.de/genesisws/rest/2020/data/tablefile"
     },
     {
