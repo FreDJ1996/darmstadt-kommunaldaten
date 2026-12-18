@@ -165,7 +165,26 @@ def air_series(session, last_year):
     return result
 
 
+def enrich_ozone_3y_means(series):
+    by_station_year = {
+        (r["station_id"], r["year"]): r["value"]
+        for r in series
+        if r.get("component") == "O3" and r.get("value") is not None
+    }
+    enriched = []
+    for row in series:
+        item = dict(row)
+        if item.get("component") == "O3":
+            y = item["year"]
+            sid = item["station_id"]
+            window = [by_station_year.get((sid, yr)) for yr in (y - 2, y - 1, y)]
+            item["days_over_120_3y"] = round(mean(window), 1) if all(v is not None for v in window) else None
+        enriched.append(item)
+    return enriched
+
+
 def latest_air(series):
+    series = enrich_ozone_3y_means(series)
     latest = {}
     for component, eu, who in COMPONENTS.values():
         rows = [r for r in series if r["component"] == component]
@@ -182,8 +201,9 @@ def latest_air(series):
         latest[component] = dict(latest_year=year, stations=stations, eu_threshold=eu,
                                  who_threshold=who, unit="Tage" if ozone else "µg/m³")
         if ozone:
-            latest[component]["method"] = ("value = Tage über 120 µg/m³ im Kalenderjahr (row[3]). "
-                                            "EU-Vergleich mit dem Dreijahresmittel (row[1]). "
+            latest[component]["method"] = ("value = Tage über 120 µg/m³ im Kalenderjahr (UBA row[3]). "
+                                            "EU-Zielwert-Abgleich nutzt das aus den Jahreswerten (y-2..y) "
+                                            "berechnete Dreijahresmittel (≤ 25 Tage). "
                                             "who_ok vergleicht die Jahrestage mit der vorgegebenen "
                                             "Schwelle 3, als Näherung für den WHO-Abgleich.")
     return latest
@@ -243,7 +263,7 @@ def snapshot():
     with requests.Session() as session:
         temps = temperatures(session)
         temperature_kpis(temps)
-        air = air_series(session, now.astimezone(ZoneInfo("Europe/Berlin")).year)
+        air = enrich_ozone_3y_means(air_series(session, now.astimezone(ZoneInfo("Europe/Berlin")).year))
         latest_air(air)
         sources = audit(session, temps, air)
     return dict(timestamp_utc=now.isoformat(), temperature_series=temps, air_series=air, api_audit=sources)
@@ -317,9 +337,11 @@ def run(args):
                 raw = json.loads((OUT / "raw_snapshot.json").read_text(encoding="utf-8"))
             if args.build_db or args.export_kpi:
                 try:
-                    summary = dict(**raw, temperature_kpis=temperature_kpis(raw["temperature_series"]),
-                                   air_latest=latest_air(raw["air_series"]))
-                    write_db(stage / "klima.sqlite", raw)
+                    enriched_air = enrich_ozone_3y_means(raw["air_series"])
+                    normalized = {**raw, "air_series": enriched_air}
+                    summary = {**normalized, "temperature_kpis": temperature_kpis(normalized["temperature_series"]),
+                               "air_latest": latest_air(enriched_air)}
+                    write_db(stage / "klima.sqlite", normalized)
                 except (KeyError, TypeError, ValueError, sqlite3.IntegrityError, sqlite3.ProgrammingError) as exc:
                     raise Incomplete(f"Ungültiger Snapshot: {exc}") from exc
                 if args.export_kpi:

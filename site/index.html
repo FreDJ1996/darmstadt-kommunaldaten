@@ -3,294 +3,745 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Verwaltungs-KPI Darmstadt</title>
+  <title>Darmstadt · Kommunaldaten</title>
   <link rel="stylesheet" href="./styles.css">
   <script defer src="./app.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Zum Inhalt</a>
-<header><div class="wrap">
-  <nav aria-label="Hauptnavigation"><a class="brand" href="#main"><span aria-hidden="true">▥</span> Darmstadt · Kommunaldaten</a><a href="https://github.com/FreDJ1996/darmstadt-kommunaldaten">GitHub ↗</a></nav>
-  <h1>Verwaltungs-KPI Darmstadt</h1>
-  <div role="tablist" aria-label="Verwaltungskennzahlen">
-    <button type="button" role="tab" id="termine" aria-selected="true" aria-controls="panel-termine">Termin-Erreichbarkeit</button>
-    <button type="button" role="tab" id="maengelmelder" aria-selected="false" aria-controls="panel-maengelmelder" tabindex="-1">Mängelmelder („DA ist was!“)</button>
-    <button type="button" role="tab" id="tab-ris" aria-selected="false" aria-controls="panel-ris" tabindex="-1">RIS / Stavo</button>
-    <button type="button" role="tab" id="tab-presse" aria-selected="false" aria-controls="panel-presse" tabindex="-1">Presse &amp; Pressespiegel</button>
-    <button type="button" role="tab" id="tab-sdg" aria-selected="false" aria-controls="panel-sdg" tabindex="-1">SDG &amp; Städtevergleich</button>
-    <button type="button" role="tab" id="tab-haushalt" aria-selected="false" aria-controls="panel-haushalt" tabindex="-1">Haushalt &amp; Finanzen</button>
-    <button type="button" role="tab" id="tab-klima" aria-selected="false" aria-controls="panel-klima" tabindex="-1">Klima, Luft &amp; Smart City</button>
-    <button type="button" role="tab" id="tab-roadmap" aria-selected="false" aria-controls="panel-roadmap" tabindex="-1">Roadmap &amp; Open Data</button>
+<header>
+  <div class="wrap">
+    <nav aria-label="Hauptnavigation">
+      <a class="brand" href="#ueberblick"><span aria-hidden="true">▥</span> Darmstadt · Kommunaldaten</a>
+      <div class="nav-right">
+        <span class="source-pill">Quelle: <b id="global-source">Lädt…</b></span>
+        <a id="global-switch" class="nav-link" href="?source=live">Quelle wechseln</a>
+        <a class="nav-link" href="https://github.com/FreDJ1996/darmstadt-kommunaldaten">GitHub ↗</a>
+      </div>
+    </nav>
+    <div class="hero">
+      <h1>Darmstadt · Kommunaldaten</h1>
+      <p class="subtitle">Gestuftes Steuerungs- und Transparenz-Dashboard: kompakter Überblick für Bürger:innen, Vergleichsdaten für Stadtverordnete und offene Rohdaten im Detail.</p>
+    </div>
+    <div role="tablist" aria-label="Themenbereiche" class="primary-tabs">
+      <button type="button" role="tab" id="tab-ueberblick" aria-selected="true" aria-controls="panel-ueberblick">Überblick</button>
+      <button type="button" role="tab" id="tab-buergerservice" aria-selected="false" aria-controls="panel-buergerservice" tabindex="-1">Bürgerservice</button>
+      <button type="button" role="tab" id="tab-finanzen" aria-selected="false" aria-controls="panel-finanzen" tabindex="-1">Finanzen &amp; Nachhaltigkeit</button>
+      <button type="button" role="tab" id="tab-klima" aria-selected="false" aria-controls="panel-klima" tabindex="-1">Klima &amp; Umwelt</button>
+      <button type="button" role="tab" id="tab-politik" aria-selected="false" aria-controls="panel-politik" tabindex="-1">Politik &amp; Medien</button>
+      <button type="button" role="tab" id="tab-datenqualitaet" aria-selected="false" aria-controls="panel-datenqualitaet" tabindex="-1">Datenqualität &amp; Roadmap</button>
+    </div>
   </div>
-</div></header>
+</header>
+
 <main id="main" class="wrap">
   <noscript>Bitte JavaScript aktivieren, um die Daten zu laden.</noscript>
-  <section role="tabpanel" id="panel-termine" aria-labelledby="termine" tabindex="0">
-  <p>Beobachtung der Online-Terminvergabe über das Digitale Rathaus Darmstadt. <a href="#dienste">Dienste durchsuchen ↓</a></p>
-  <div class="meta"><span>Letzte Messung <b id="stand">–</b></span><span>Export <b id="export">–</b></span><span>Läufe <b id="runs">–</b></span><span>Messungen <b id="measurements">–</b></span><span class="source">KPI-Quelle: <b id="source">Daten werden geladen</b></span><a id="switch" href="?source=live">Quelle wechseln</a><a id="raw" aria-disabled="true">KPI-JSON ↗</a></div>
-  <section><h2>Terminlage im Überblick</h2><div id="kpis" class="cards"></div></section>
-  <section class="panel"><h2>Ämter im Vergleich</h2><p>Wartezeiten in Tagen und Status der aktuellen Dienste. Ein Klick auf das Amt filtert die Dienste-Tabelle.</p>
-    <div class="scroll"><table class="offices"><thead><tr><th>Amt</th><th>Median · Tage</th><th>P90</th><th>0-Termine-Quote¹</th><th>Verfügbar</th><th>Keine Termine</th><th>Ohne Vorschau</th><th>Gesperrt</th><th>Unbemessen</th></tr></thead><tbody id="offices"></tbody></table></div>
-  </section>
-  <div class="charts">
-    <section class="panel"><h2>Tageszeit-Profil</h2><p>Median-Wartezeit in Tagen je Berliner Ortsstunde</p><div id="hourly"></div></section>
-    <section class="panel"><h2>Zeitverlauf</h2><p>Median-Wartezeit in Tagen je Messlauf</p><div id="history" aria-live="polite">Messreihe wird geladen …</div></section>
-  </div>
-  <section class="panel" id="dienste"><h2>Dienste im Detail</h2>
-    <form id="filters"><label>Suche<input id="search" type="search" placeholder="Dienst, Amt, Standort oder Kürzel"></label><label>Amt<select id="office"><option value="">Alle Ämter</option></select></label><label>Status<select id="status"><option value="">Alle Status</option></select></label><button type="reset">Zurücksetzen</button></form>
-    <p id="count" aria-live="polite"></p>
-    <div class="scroll service-scroll" tabindex="0" aria-label="Sortierbare Dienste-Tabelle"><table><thead><tr id="columns"></tr></thead><tbody id="services"></tbody></table></div>
-  </section>
-  <footer><h2>Methodik &amp; Hinweise</h2>
-    <p>TEVIS zeigt je Standort den frühesten Terminvorschlag. „Nächster Termin“ bezeichnet das früheste dieser Daten. Die Zahl freier Termine in 7, 14 oder 30 Tagen bleibt in der Vorschau unbekannt (Felder <code>slots_next_*</code>).</p>
-    <p>Median und P90 berücksichtigen verfügbare Termine mit bekannter Wartezeit. P90 gibt an, innerhalb wie vieler Tage mindestens 90 % dieser Beobachtungen liegen. ¹ Die 0-Termine-Quote bezieht sich auf alle bisherigen Messungen mit Termindatum oder ausdrücklicher Ausbuchungsmeldung.</p>
-    <p>Bei der Fahrerlaubnisbehörde kann die Datumsvorschau fehlen (error). Beim Standesamt endet die Beobachtung vor der Eingabe von Personendaten (blocked). Beide Status bleiben außerhalb der 0-Termine-Quote. Die automatisierten Abrufe erfolgen schonend und ausschließlich lesend.</p>
-  </footer>
-  </section>
-  <section role="tabpanel" id="panel-maengelmelder" aria-labelledby="maengelmelder" tabindex="0" hidden>
-    <div class="meta">
-      <span>Letzter Lauf <b id="report-run">–</b></span>
-      <span>Meldezeitraum <b id="report-period">–</b></span>
-      <span>Export <b id="report-export">–</b></span>
-      <span class="source">KPI-Quelle: <b id="report-source">Daten werden geladen</b></span>
-      <a id="report-switch" href="?source=live&amp;tab=maengelmelder#maengelmelder">Quelle wechseln</a>
-      <a id="report-raw" aria-disabled="true">KPI-JSON ↗</a>
+
+  <!-- ==================== EBENE 1: ÜBERBLICK ==================== -->
+  <section role="tabpanel" id="panel-ueberblick" aria-labelledby="tab-ueberblick" tabindex="0">
+    <div class="global-legend" aria-label="Orientierungslegende">
+      <strong>Lesehilfe (Ebene 1 · Lagebild):</strong>
+      <span class="legend-item"><span class="badge ok">Im Ziel / Verbessert</span> Richtwert erreicht</span>
+      <span class="legend-item"><span class="badge warn">Beobachtung / Planwert</span> Eingeschränkte Basis oder Entwurf</span>
+      <span class="legend-item"><span class="badge bad">Handlungsbedarf</span> Ziel verfehlt / Rückstand</span>
+      <span class="legend-item"><span class="badge neutral">Referenz / Ist</span> Historischer oder faktischer Stand</span>
     </div>
-    <section><h2>Mängelmeldungen im Überblick</h2><div class="cards" id="report-kpis" aria-live="polite"></div></section>
-    <section class="panel"><h2>Monatsverlauf</h2>
-      <p>Eingänge und zuletzt als sichtbar geführte offene Meldungen nach Meldemonat, datierte Erledigungen nach Abschlussmonat.</p>
-      <label>Zeitraum<select id="month-range"><option value="12">Letzte 12 Monate</option><option value="24">Letzte 24 Monate</option><option value="all">Alle Monate</option></select></label>
-      <div id="month-chart"></div>
-    </section>
-    <section class="panel"><h2>Stadtteile</h2><p>Meldungen nach Stadtteil, mit Lösungsquote und aktivem Rückstand über 90 Tage.</p><div id="district-chart"></div></section>
-    <section class="panel"><h2>Kategorien</h2>
-      <p>„Offen / In Bearb.“ zeigt beide Status getrennt. Beim Sortieren zählt ihre Summe.</p>
-      <form id="category-filter"><label>Kategorie suchen<input type="search" id="category-search" placeholder="Kategorie suchen…"></label><button type="reset">Zurücksetzen</button></form>
-      <p id="category-count" aria-live="polite"></p>
-      <div class="scroll service-scroll" tabindex="0" aria-label="Sortierbare Kategorien-Tabelle"><table><thead><tr id="category-columns"></tr></thead><tbody id="categories"></tbody></table></div>
-    </section>
-    <footer><h2>Methodik und Datenschutz</h2>
-      <p>Die Lösungsquote bezieht sich auf alle gespeicherten Meldungen. „Zuletzt offen / in Bearbeitung“ summiert die letzten Status „Ungeprüft“ und „In Bearbeitung“. Statuszahlen schließen archivierte Meldungen ein. Für den Rückstand und „Noch offen“ im Monatsverlauf zählen nur offene Meldungen, die zuletzt als im Portal sichtbar geführt wurden (<code>in_portal</code>). Archivierte Meldungen werden separat gezählt (<code>archived_count</code>).</p>
-      <p>Die Detailhistorien werden schrittweise abgerufen. Gelöste Meldungen ohne Abschlussdatum (<code>resolved_undated_count</code>) können dadurch später einem Abschlussmonat zugeordnet werden. Median und P90 beruhen auf gelösten Meldungen mit auswertbarem Anfang und Ende (<code>resolution_sample_count</code>). Der Median teilt diese Stichprobe in zwei Hälften. 90 % wurden spätestens nach der angegebenen P90-Dauer gelöst.</p>
-      <p>Die Kennzahl „Meldungen / 1.000 EW“ bezieht sich auf den Melderegisterstand von 169.948 Einwohner:innen (30.09.2026) im jeweils letzten abgeschlossenen Kalendermonat. Die Start-Richtwerte („Ziel ≤ 5 Tage“ gesamt bzw. „≤ 3 Tage“ für Oberflächenschäden) folgen internationalen 311-Kommunalbenchmarks.</p>
-      <p>Personenbezogene Daten der Meldenden werden weder gespeichert noch veröffentlicht.</p>
-    </footer>
-  </section>
-  <section role="tabpanel" id="panel-ris" aria-labelledby="tab-ris" tabindex="0" hidden>
-    <div class="meta">
-      <span>Letzter Lauf <b id="ris-run">–</b></span><span>Zeitraum <b id="ris-period">–</b></span>
-      <span>Export <b id="ris-export">–</b></span><span class="source">KPI-Quelle: <b id="ris-source">Daten werden geladen</b></span>
-      <a id="ris-switch" href="?source=live&amp;tab=ris#ris">Quelle wechseln</a><a id="ris-raw" aria-disabled="true">KPI-JSON ↗</a>
-    </div>
-    <aside class="ris-note"><strong>Lücke in der OParl-Schnittstelle</strong>
-      <p>Im Darmstädter OParl-Bestand fehlen laufende Anfragen weitgehend. Unter <code>/body/WD/paper</code> erscheinen Vorlagen teils mehrfach auf derselben Ergebnisseite. Die Anfragen-Kennzahlen beschreiben nur die über OParl veröffentlichten Vorgänge.</p>
-    </aside>
-    <section><h2>Anfragen und Anträge im Überblick</h2><div class="cards" id="ris-kpis" aria-live="polite"></div></section>
-    <div class="charts">
-      <section class="panel"><h2>Jahresverlauf der Antwortzeiten</h2><p>Median und P90 in Tagen, nach Eingangsjahr. Grundlage sind Antworten mit bekanntem Datum.</p><div id="ris-years"></div></section>
-      <section class="panel"><h2>Statusverteilung der Anträge und Prüfaufträge</h2><div id="ris-status-chart"></div></section>
-    </div>
-    <section class="panel"><h2>Überfällige offene Anfragen</h2><div class="scroll" id="ris-overdue"></div></section>
-    <section class="panel"><h2>Offene Anträge und Prüfaufträge</h2>
-      <form id="ris-filters">
-        <label>Suche<input type="search" id="ris-search" placeholder="Titel, Vorlage, Einbringer…"></label>
-        <label>Status<select id="ris-status"><option value="">Alle</option><option value="open">Offen</option><option value="decided_adopted">Angenommen (Prüfauftrag)</option><option value="referred">Verwiesen</option></select></label>
-        <label>Typ<select id="ris-category"><option value="">Alle</option><option value="antrag">Antrag</option><option value="pruefauftrag">Prüfauftrag</option></select></label>
-        <button type="reset">Zurücksetzen</button>
-      </form>
-      <p id="ris-count" aria-live="polite"></p>
-      <div class="scroll service-scroll" tabindex="0" aria-label="Sortierbare offene Vorlagen"><table><thead><tr id="ris-columns"></tr></thead><tbody id="ris-motions"></tbody></table></div>
-    </section>
-    <footer><h2>Methodik und Rechtsgrundlagen</h2>
-      <p>Die Antwortfrist beträgt für Kleine Anfragen 21 Tage (§ 23 GO Stavo) und für Große Anfragen 28 Tage (§ 21 GO Stavo). Für dringliche Große Anfragen nach § 22 verwendet die Auswertung ebenfalls 28 Tage als Vergleichswert. Die Fristquote gibt den Anteil fristgerechter Antworten unter den datierten Antworten an.</p>
-      <p>Ist eine Kenntnisnahme ohne Antwortdatum dokumentiert, verwendet die Auswertung das Sitzungsdatum, ersatzweise das Datum des Beschlussdokuments. Wegen der lückenhaften Abdeckung laufender Anfragen lassen sich die gemessenen Antwortzeiten nur auf den veröffentlichten Bestand beziehen.</p>
-      <p>Nach § 19 Abs. 3 GO Stavo müssen Anträge in geschäftsordnungsmäßiger Behandlung erneut auf die Tagesordnung der Stadtverordnetenversammlung, wenn sie nach drei Monaten noch unerledigt sind. Das Alter einer Vorlage allein ersetzt keine rechtliche Prüfung im Einzelfall. § 50 Abs. 3 HGO regelt die Unterrichtungspflicht des Magistrats. Der Rückstand umfasst offene und verwiesene Vorlagen sowie angenommene Prüfaufträge ohne verknüpften Folgebericht. Kontaktangaben in Titeln und Bezeichnungen werden vor der Speicherung redigiert.</p>
-    </footer>
-  </section>
-  <section role="tabpanel" id="panel-presse" aria-labelledby="tab-presse" tabindex="0" hidden>
-    <div class="meta">
-      <span>Letzter Lauf <b id="presse-run">–</b></span><span>Zeitraum <b id="presse-period">–</b></span>
-      <span>Export <b id="presse-export">–</b></span><span class="source">KPI-Quelle: <b id="presse-source">Daten werden geladen</b></span>
-      <a id="presse-switch" href="?source=live&amp;tab=presse#presse">Quelle wechseln</a><a id="presse-raw" aria-disabled="true">KPI-JSON ↗</a>
-    </div>
-    <section><h2>Presseportal im Überblick</h2><div class="cards" id="presse-kpis" aria-live="polite"></div></section>
-    <div class="charts">
-      <section class="panel"><h2>Personen im Vergleich</h2><p>Nennungen, wörtliche Zitate und Exklusiv-Artikel im erfassten Bestand.</p><div id="presse-persons-chart"></div></section>
-      <section class="panel"><h2>Monatsverlauf</h2><p>Artikel mit OB-Nennung im Vergleich zu Artikeln mit übrigen Dezernent:innen.</p><div id="presse-months-chart"></div></section>
-    </div>
-    <section class="panel"><h2>Alle erfassten Dezernent:innen &amp; OB</h2>
-      <div class="scroll service-scroll" tabindex="0" aria-label="Sortierbare Personen-Tabelle"><table><thead><tr id="presse-columns"></tr></thead><tbody id="presse-persons"></tbody></table></div>
-    </section>
-    <section class="pressespiegel">
-      <h2>Pressespiegel (Medienauswertung inkl. Volt-Zeitreihe)</h2>
-      <div class="meta">
-        <span>Auswertungsstand <b id="ps-export">–</b></span>
-        <span>Zeitraum <b id="ps-period">–</b></span>
-        <span>Ausgaben <b id="ps-issues">–</b></span>
-        <span class="source">Quelle: <b id="ps-source">Daten werden geladen</b></span>
-        <a id="ps-raw" aria-disabled="true">Pressespiegel-JSON ↗</a>
+
+    <section class="section-block">
+      <div class="section-head">
+        <div>
+          <h2>Darmstadt auf einen Blick</h2>
+          <p>Sechs zentrale Leitkennzahlen mit aktuellem Status. Klicken Sie auf eine Karte, um Verläufe, Vergleiche und Detailtabellen zu öffnen.</p>
+        </div>
       </div>
-      <section><h3>Pressespiegel im Überblick</h3><div class="cards" id="ps-kpis" aria-live="polite"></div></section>
-      <div class="charts">
-        <section class="panel"><h3>Volt-Fraktion in der Presse (Monatsverlauf)</h3><p>Artikel mit Volt-Nennung (gesamt vs. ohne Stadtrat Klötzner) sowie Anteil an allen Fraktionsartikeln.</p><div id="ps-volt-chart"></div></section>
-        <section class="panel"><h3>Stavo-Fraktionen im Pressespiegel</h3><p>Erwähnungen in Artikeln und Ausgaben (nur statistische Zählungen).</p><div id="ps-factions-chart"></div></section>
+      <div id="exec-cards" class="exec-grid" aria-live="polite">
+        <p class="empty">Kennzahlen werden geladen …</p>
       </div>
-      <div class="charts">
-        <section class="panel"><h3>OB vs. Dezernent:innen (Pressespiegel)</h3><p>Artikel mit Nennung und Exklusiv-Artikel im Pressespiegel.</p><div id="ps-persons-chart"></div></section>
-        <section class="panel"><h3>Monatsverlauf OB vs. übrige Dezernent:innen</h3><p>Artikel pro Monat mit OB-Nennung im Vergleich zu übrigen Dezernent:innen.</p><div id="ps-months-chart"></div></section>
+    </section>
+
+    <section class="section-block">
+      <div class="section-head">
+        <div>
+          <h2>Was die Zahlen zusammen bedeuten</h2>
+          <p>Verknüpfung verwandter Themenfelder – statt isolierter Einzeltabellen.</p>
+        </div>
       </div>
-      <section class="panel"><h3>Personen-Details (Pressespiegel)</h3>
-        <div class="scroll service-scroll" tabindex="0" aria-label="Sortierbare Pressespiegel-Personen-Tabelle"><table><thead><tr id="ps-columns"></tr></thead><tbody id="ps-persons"></tbody></table></div>
-      </section>
+      <div id="exec-synthesis" class="synthesis-grid" aria-live="polite"></div>
     </section>
-    <section class="instagram" id="ig-section" hidden>
-      <h2>Instagram (@wissenschaftsstadt_darmstadt · OB vs. Dezernent:innen)</h2>
-      <div class="meta">
-        <span>Auswertungsstand <b id="ig-export">–</b></span>
-        <span>Zeitraum <b id="ig-period">–</b></span>
-        <span>Beiträge <b id="ig-posts">–</b></span>
-        <span class="source">Quelle: <b id="ig-source">–</b></span>
-        <a id="ig-raw" aria-disabled="true">Instagram-Kennzahlen als JSON ↗</a>
+
+    <details class="guide">
+      <summary>Wie dieses Dashboard aufgebaut ist (3-Ebenen-Prinzip &amp; Begriffserklärung)</summary>
+      <div class="guide-body">
+        <ul>
+          <li><strong>Ebene 1 (Überblick):</strong> Zeigt ausschließlich die wichtigsten Ergebnis-Kennzahlen mit Status-Einordnung – ohne Datenballast oder leere Messreihen.</li>
+          <li><strong>Ebene 2 (Themen-Dashboards):</strong> Bietet je Fachbereich 3–5 Kernkennzahlen sowie Zeit- und Vergleichsgrafiken inklusive direkter Legenden.</li>
+          <li><strong>Ebene 3 (Fachdetail &amp; Rohdaten):</strong> Vollständige durchsuchbare Tabellen (einzelne Dienste, Kategorien, Investitionen, SDG-Indikatoren, RIS-Vorlagen) sowie Methodik und JSON-Exporte.</li>
+          <li><strong>Median vs. P90:</strong> Der <em>Median</em> ist der typische Mittelwert (50 % liegen darunter). <em>P90</em> zeigt das 90. Perzentil – 90 % aller Fälle liegen innerhalb dieser Dauer (Ausreißer-Indikator).</li>
+          <li><strong>Ist vs. Plan / Ansatz:</strong> <em>Ist</em> = geprüfter Jahresabschluss; <em>vorl. Ist</em> = vorläufiges Ergebnis; <em>Ansatz</em> = beschlossener Haushaltsplan; <em>Planung</em> = mittelfristige Finanzplanung.</li>
+        </ul>
       </div>
-      <div class="cards" id="ig-kpis"></div>
-      <div class="charts">
-        <section class="panel"><h3>Beiträge mit Personennennung</h3><div id="ig-persons-chart"></div></section>
-        <section class="panel"><h3>OB und übrige Dezernent:innen im Monatsverlauf</h3><div id="ig-months-chart"></div></section>
-      </div>
-      <section class="panel"><h3>Personen im Detail</h3>
-        <div class="scroll service-scroll" tabindex="0" aria-label="Sortierbare Instagram-Personentabelle"><table><thead><tr id="ig-columns"></tr></thead><tbody id="ig-persons"></tbody></table></div>
-      </section>
-    </section>
-    <footer><h2>Methodik &amp; Hinweise</h2>
-      <p>Ausgewertet werden öffentliche Meldungen im Presseportal der Wissenschaftsstadt Darmstadt (<code>darmstadt.de/presseportal/pressemitteilungen</code>). Gezählt werden Namensnennungen (inkl. Amtstitel) sowie unmittelbar dem Zitat zugeordnete wörtliche Reden (<code>quoted</code>).</p>
-      <p>Ein Artikel kann sowohl den Oberbürgermeister als auch weitere Dezernent:innen nennen (Schnittmenge). Der Datenbestand wird inkrementell bis mindestens <code>2023-01-01</code> zurück aufgebaut; die Laufzeitbegrenzung (<code>max_articles</code>) steuert den schrittweisen Backfill.</p>
-      <p>Strikte Namens- und Titelprüfungen verhindern Verwechslungen (z. B. Stadtverordnetenvorsteher Yücel Akdeniz vs. Bürgermeisterin Barbara Akdeniz).</p>
-      <p>Der Pressespiegel ist eine rein statistische Auswertung lokaler Medienspiegel-PDFs. Artikeltexte und Überschriften werden nicht gespeichert. Wortgrenzen und zusätzliche Filter schließen Falschtreffer wie „Photovoltaik“ und „230 Volt“ aus.</p>
-      <p>Liegt eine lokale Instagram-Auswertung vor, werden ausschließlich aggregierte Zählungen ohne Post-Texte veröffentlicht.</p>
-    </footer>
-  </section>
-  <section role="tabpanel" id="panel-sdg" aria-labelledby="tab-sdg" tabindex="0" hidden>
-    <div class="meta">
-      <span>Letzter Lauf <b id="sdg-run">–</b></span><span>Zeitraum <b id="sdg-period">–</b></span>
-      <span>Export <b id="sdg-export">–</b></span><span class="source">KPI-Quelle: <b id="sdg-source">Daten werden geladen</b></span>
-      <a id="sdg-switch" href="?source=live&amp;tab=sdg#sdg">Quelle wechseln</a><a id="sdg-raw" aria-disabled="true">KPI-JSON ↗</a><a id="sdg-catalog" aria-disabled="true">Katalog 4. Aufl. (JSON) ↗</a>
-    </div>
-    <section><h2>SDG-Nachhaltigkeitsziele im Überblick</h2><div class="cards" id="sdg-kpis" aria-live="polite"></div></section>
-    <section class="panel"><h2>Die 17 UN-Nachhaltigkeitsziele (Klick filtert Indikatoren)</h2>
-      <div id="sdg-grid" class="sdg-grid"></div>
-    </section>
-    <section class="panel" id="sdg-detail-panel">
-      <h2 id="sdg-detail-title">Detailverlauf &amp; Städtevergleich</h2>
-      <p id="sdg-detail-desc">Klick auf eine Zeile in der Tabelle oder ein SDG oben wechselt die Detailansicht.</p>
-      <div class="charts" id="sdg-detail"></div>
-    </section>
-    <section class="panel"><h2 id="sdg-live-heading">Typ-I-Indikatoren mit Daten (Darmstadt vs. Hessen &amp; kreisfreie Städte)</h2>
-      <form id="sdg-filters">
-        <label>Suche<input id="sdg-search" type="search" placeholder="Indikator, SDG oder Quelle…"></label>
-        <label>SDG<select id="sdg-filter-sdg"><option value="">Alle SDGs</option></select></label>
-        <label>5-Jahres-Trend<select id="sdg-filter-trend"><option value="">Alle Trends</option><option value="improved">Verbessert</option><option value="worsened">Verschlechtert</option><option value="stable">Stabil</option></select></label>
-        <label>Vs. Hessen<select id="sdg-filter-hessen"><option value="">Alle</option><option value="better">Besser als Hessen</option><option value="worse">Schlechter als Hessen</option></select></label>
-        <label>BNK 2.0<select id="sdg-filter-bnk"><option value="">Alle</option><option value="kern">BNK-Kern (19)</option><option value="empfohlen">BNK-Empfohlen (41)</option><option value="any">Alle BNK (60)</option></select></label>
-        <button type="reset">Zurücksetzen</button>
-      </form>
-      <p id="sdg-count" aria-live="polite"></p>
-      <div class="scroll service-scroll" tabindex="0" aria-label="Sortierbare SDG-Indikatoren"><table><thead><tr id="sdg-columns"></tr></thead><tbody id="sdg-rows"></tbody></table></div>
-    </section>
-    <section class="panel"><h2 id="sdg-missing-heading">Fehlende Typ-I-Indikatoren (4. Auflage, statistisch nachziehbar)</h2>
-      <p id="sdg-missing-count" aria-live="polite"></p>
-      <div class="scroll"><table><thead><tr><th>SDG</th><th>Nr.</th><th>Indikator</th><th>BNK / Änderung</th><th>Datenquelle &amp; Zeitraum</th></tr></thead><tbody id="sdg-missing-type-i"></tbody></table></div>
-    </section>
-    <section class="panel"><h2>38 lokale Typ-II-Indikatoren (4. Auflage, Open Data / Kleine Anfrage)</h2>
-      <p id="sdg-gaps-count" aria-live="polite"></p>
-      <div class="scroll"><table><thead><tr><th>SDG</th><th>Nr.</th><th>Indikator</th><th>BNK / Änderung</th><th>Beschreibung / Typ</th></tr></thead><tbody id="sdg-gaps"></tbody></table></div>
-    </section>
-    <details class="panel" id="sdg-questionnaires-box">
-      <summary>6 standardisierte Typ-II-Index-Fragebögen (81 Fragen als Vorlage für Kleine Anfragen)</summary>
-      <div id="sdg-questionnaires"></div>
     </details>
-    <footer><h2>Methodik &amp; Quellen</h2>
-      <p>Grundlage ist die offizielle Daten-API des <a href="https://www.wegweiser-kommune.de/kommunen/darmstadt">Wegweiser Kommune</a> der Bertelsmann Stiftung (Themenbereich „Nachhaltigkeit / SDGs“, 2006–2024), ergänzt um öffentliche Open-Data-Zusatzquellen, im Abgleich mit dem Katalog „SDG-Indikatoren für Kommunen“ (4. Auflage, Dezember 2024). Der Katalog umfasst 100 Indikatoren (62 Typ I und 38 Typ II) und weist die Zuordnung zum BNK 2.0 aus.</p>
-      <p>Der 5-Jahres-Trend vergleicht den jeweils jüngsten verfügbaren Darmstädter Wert mit dem Wert fünf Jahre zuvor (±1 Jahr Toleranz). Der Rang (1–5) ordnet Darmstadt unter allen fünf hessischen kreisfreien Städten (Darmstadt, Frankfurt am Main, Wiesbaden, Kassel, Offenbach am Main) nach der Wirkungsrichtung des Indikators.</p>
-    </footer>
   </section>
-  <section role="tabpanel" id="panel-haushalt" aria-labelledby="tab-haushalt" tabindex="0" hidden>
-    <div class="meta"><span>Export <b id="haushalt-export">–</b></span><span>KPI-Quelle: <b id="haushalt-source">Daten werden geladen</b></span>
-      <a id="haushalt-switch" href="?source=live&amp;tab=haushalt#haushalt">Quelle wechseln</a><a id="haushalt-raw" aria-disabled="true">KPI-JSON ↗</a></div>
-    <section><h2>Kernhaushalt Darmstadt</h2><div class="cards" id="haushalt-kpis" aria-live="polite"></div></section>
-    <section><h2>Finanzen im Zeitverlauf</h2><div class="charts" id="haushalt-charts"></div></section>
-    <section class="panel"><h2>Ordentliches Ergebnis im Plan-Ist-Abgleich (€)</h2>
-      <div class="scroll"><table><thead><tr><th>Jahr</th><th>Planvorlage</th><th>Ist</th><th>Abweichung (Ist − Plan)</th><th>Planquelle / Ist-Abschluss</th></tr></thead><tbody id="haushalt-plan-ist"></tbody></table></div></section>
-    <section class="panel"><h2>Produktbereiche (€)</h2><div class="scroll service-scroll"><table><thead><tr id="haushalt-bereiche-columns"></tr></thead><tbody id="haushalt-bereiche"></tbody></table></div></section>
-    <section class="panel"><h2>Investitionsmaßnahmen (€)</h2>
-      <label>Maßnahme suchen<input type="search" id="haushalt-invest-search" placeholder="Bezeichnung oder Nummer"></label>
-      <p id="haushalt-invest-count" aria-live="polite"></p>
-      <div class="scroll service-scroll"><table><thead><tr><th>Maßnahme</th><th>2026</th><th>2027</th><th>2028</th><th>2029</th><th>Summe 2026–2029</th></tr></thead><tbody id="haushalt-investitionen"></tbody></table></div></section>
-    <footer><h2>Methodik &amp; Quellen</h2><p>Das Ist stammt aus dem Jahresabschluss. Das vorläufige Ist gibt den Berichtsstand vor Abschluss wieder. Die Planvorlage zeigt den eingebrachten Entwurf, der Ansatz den Haushaltsplan und die Finanzplanung die erwarteten Beträge der Folgejahre. Negative Maßnahmenbeträge kennzeichnen Auszahlungen.</p>
-      <p>IKVS 2025/2026 liefert Ansätze, Finanzplanung und vorläufiges Ist. Die Datei mandari_zeitreihen.csv dokumentiert die Vorlagen und Abschlüsse aus OParl/Mandari. Für SDG 16 setzt Nr. 93 den Finanzierungssaldo zu den laufenden Auszahlungen und Investitionsauszahlungen ins Verhältnis. Nr. 94 misst die Zinsaufwendungen im Verhältnis zu den Steuererträgen.</p></footer>
+
+  <!-- ==================== EBENE 2/3: BÜRGERSERVICE ==================== -->
+  <section role="tabpanel" id="panel-buergerservice" aria-labelledby="tab-buergerservice" tabindex="0" hidden>
+    <div class="subtabs" role="tablist" aria-label="Bürgerservice Unterbereiche">
+      <button type="button" role="tab" id="subtab-termine" aria-selected="true" aria-controls="subpanel-termine">Termin-Erreichbarkeit (TEVIS)</button>
+      <button type="button" role="tab" id="subtab-maengelmelder" aria-selected="false" aria-controls="subpanel-maengelmelder" tabindex="-1">Mängelmelder („DA ist was!“)</button>
+    </div>
+
+    <!-- Unterbereich: Termine -->
+    <div role="tabpanel" id="subpanel-termine" aria-labelledby="subtab-termine" tabindex="0">
+      <div class="meta">
+        <span>Letzte Messung <b id="stand">–</b></span>
+        <span>Läufe <b id="runs">–</b></span>
+        <span>Messungen <b id="measurements">–</b></span>
+        <span class="source">Stand: <b id="source">Lädt…</b></span>
+        <a id="switch" href="?source=live&amp;tab=termine#termine">Quelle wechseln</a>
+        <a id="raw" aria-disabled="true">KPI-JSON ↗</a>
+      </div>
+
+      <div id="termine-notice" class="notice-banner" hidden></div>
+
+      <details class="guide">
+        <summary>Legende &amp; Einordnung: So liest man die Termin-Kennzahlen</summary>
+        <div class="guide-body">
+          <ul>
+            <li><strong>Messbare Ämter im Fokus:</strong> Standardmäßig werden nur die <span id="termine-measurable-count">3</span> Ämter angezeigt, die eine öffentliche Terminvorschau liefern (Meldewesen, Zulassungsbehörde, Sicherheitswesen). <em>Fahrerlaubnisbehörde</em> und <em>Standesamt</em> sind technisch nicht automatisiert messbar und deshalb in <a href="#datenqualitaet" data-nav="datenqualitaet">Datenqualität &amp; Roadmap</a> ausgelagert.</li>
+            <li><strong>Median &amp; P90:</strong> Wartezeit in Kalendertagen bis zum frühesten angebotenen Termin (Ziel-Richtwert: ≤ 14 Tage im Median).</li>
+            <li><strong>0-Termine-Quote¹:</strong> Anteil von Messungen mit ausdrücklicher Ausbuchungsmeldung („Keine Termine verfügbar“) an allen auswertbaren Messungen.</li>
+          </ul>
+        </div>
+      </details>
+
+      <section class="section-block">
+        <h2>Terminlage der messbaren Bürgerämter</h2>
+        <div id="kpis" class="cards"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Messbare Ämter im Vergleich</h2>
+        <p>Wartezeiten in Tagen (letzter gültiger Lauf bzw. Gesamthistorie) und Status. Ein Klick auf das Amt filtert die Detailtabelle unten.</p>
+        <div class="scroll">
+          <table class="offices">
+            <thead>
+              <tr>
+                <th>Amt</th>
+                <th>Median · Tage</th>
+                <th>P90</th>
+                <th>0-Termine-Quote¹</th>
+                <th>Messbare Dienste</th>
+                <th>Verfügbar</th>
+                <th>Keine Termine</th>
+                <th>Ohne Vorschau</th>
+              </tr>
+            </thead>
+            <tbody id="offices"></tbody>
+          </table>
+        </div>
+        <p id="termine-omitted-note" class="caption"></p>
+      </section>
+
+      <div class="charts">
+        <section class="panel">
+          <h2>Tageszeit-Profil (gemessene Stunden)</h2>
+          <p>Median-Wartezeit in Tagen nach Uhrzeit (nur Stunden mit vorliegenden Messungen)</p>
+          <div id="hourly"></div>
+        </section>
+        <section class="panel">
+          <h2>Zeitverlauf nach Messlauf</h2>
+          <p>Median-Wartezeit in Tagen je Messlauf</p>
+          <div id="history" aria-live="polite">Messreihe wird geladen …</div>
+        </section>
+      </div>
+
+      <details class="detail-drawer" id="dienste">
+        <summary>Ebene 3 · Alle Dienste im Detail durchsuchen &amp; filtern (<span id="termine-drawer-count">…</span>)</summary>
+        <div class="drawer-body">
+          <form id="filters">
+            <label>Suche<input id="search" type="search" placeholder="Dienst, Amt, Standort oder Kürzel"></label>
+            <label>Amt<select id="office"><option value="">Alle messbaren Ämter</option></select></label>
+            <label>Status<select id="status"><option value="">Alle Status</option></select></label>
+            <label class="checkbox-label"><input type="checkbox" id="termine-show-unmeasurable"> Nicht messbare Ämter einblenden</label>
+            <button type="reset">Zurücksetzen</button>
+          </form>
+          <p id="count" aria-live="polite"></p>
+          <div class="scroll service-scroll" tabindex="0" aria-label="Sortierbare Dienste-Tabelle">
+            <table><thead><tr id="columns"></tr></thead><tbody id="services"></tbody></table>
+          </div>
+        </div>
+      </details>
+
+      <footer>
+        <h2>Methodik &amp; Hinweise</h2>
+        <p>TEVIS zeigt je Standort den frühesten Terminvorschlag. „Nächster Termin“ bezeichnet das früheste dieser Daten. Die Zahl freier Termine in 7, 14 oder 30 Tagen bleibt in der Vorschau unbekannt (<code>slots_next_*</code>).</p>
+        <p>Median und P90 berücksichtigen verfügbare Termine mit bekannter Wartezeit. ¹ Die 0-Termine-Quote bezieht sich auf alle Messungen mit Termindatum oder ausdrücklicher Ausbuchungsmeldung. Bei Wartungsfenstern des Portals greift die Anzeige auf den letzten gültigen Messlauf zurück und weist dies explizit aus.</p>
+      </footer>
+    </div>
+
+    <!-- Unterbereich: Mängelmelder -->
+    <div role="tabpanel" id="subpanel-maengelmelder" aria-labelledby="subtab-maengelmelder" tabindex="0" hidden>
+      <div class="meta">
+        <span>Letzter Lauf <b id="report-run">–</b></span>
+        <span>Meldezeitraum <b id="report-period">–</b></span>
+        <span>Export <b id="report-export">–</b></span>
+        <span class="source">Stand: <b id="report-source">Lädt…</b></span>
+        <a id="report-switch" href="?source=live&amp;tab=maengelmelder#maengelmelder">Quelle wechseln</a>
+        <a id="report-raw" aria-disabled="true">KPI-JSON ↗</a>
+      </div>
+
+      <details class="guide">
+        <summary>Legende &amp; Einordnung: Stichprobe, Stadtteil-Zuordnung &amp; 311-Ziele</summary>
+        <div class="guide-body">
+          <ul>
+            <li><strong>Stichprobe Bearbeitungsdauer:</strong> Nicht jede erledigte Meldung enthält ein Abschlussdatum. Median und P90 basieren ausschließlich auf den datierten Erledigungen (der genaue Stichprobenanteil steht direkt auf der Karte).</li>
+            <li><strong>Stadtteil-Diagramm ohne „Unbekannt“:</strong> Rund 71 % der Portal-Meldungen haben keine Stadtteil-Zuordnung. Damit diese Größe das Balkendiagramm nicht verzerrt, wird „Unbekannt“ separat als Hinweiszeile genannt und nur die zugeordneten Stadtteile skaliert.</li>
+            <li><strong>Kommunale 311-Benchmarks:</strong> Ziel ≤ 5 Tage Bearbeitungsdauer gesamt bzw. ≤ 3 Tage für Geh- und Radweg-Oberflächenschäden.</li>
+          </ul>
+        </div>
+      </details>
+
+      <section class="section-block">
+        <h2>Mängelmeldungen im Überblick</h2>
+        <div class="cards" id="report-kpis" aria-live="polite"></div>
+      </section>
+
+      <div class="charts">
+        <section class="panel">
+          <h2>Monatsverlauf</h2>
+          <p>Eingänge, weiterhin offene Meldungen (nach Meldemonat) und datierte Erledigungen (nach Abschlussmonat).</p>
+          <label class="inline-select">Zeitraum
+            <select id="month-range">
+              <option value="12">Letzte 12 Monate</option>
+              <option value="24">Letzte 24 Monate</option>
+              <option value="all">Alle Monate</option>
+            </select>
+          </label>
+          <div id="month-chart"></div>
+        </section>
+
+        <section class="panel">
+          <h2>Zugeordnete Stadtteile</h2>
+          <p>Vergleich der Meldungen mit Stadtteilangabe, Lösungsquote und aktivem Rückstand &gt; 90 Tage.</p>
+          <div id="district-unknown-note" class="notice-banner info" hidden></div>
+          <div id="district-chart"></div>
+        </section>
+      </div>
+
+      <details class="detail-drawer">
+        <summary>Ebene 3 · Alle 20 Mängel-Kategorien mit Bearbeitungszeiten &amp; Rückstand</summary>
+        <div class="drawer-body">
+          <p class="caption">„Offen / In Bearb.“ zeigt beide Status getrennt. Kategorien ohne datierte Erledigungen werden explizit mit „keine Datierung“ markiert.</p>
+          <form id="category-filter">
+            <label>Kategorie suchen<input type="search" id="category-search" placeholder="Kategorie suchen…"></label>
+            <button type="reset">Zurücksetzen</button>
+          </form>
+          <p id="category-count" aria-live="polite"></p>
+          <div class="scroll service-scroll" tabindex="0" aria-label="Sortierbare Kategorien-Tabelle">
+            <table><thead><tr id="category-columns"></tr></thead><tbody id="categories"></tbody></table>
+          </div>
+        </div>
+      </details>
+
+      <footer>
+        <h2>Methodik und Datenschutz</h2>
+        <p>Die Lösungsquote bezieht sich auf alle gespeicherten Meldungen. Für Rückstand und „Noch offen“ zählen offene Meldungen im Portalbestand (<code>in_portal</code>); archivierte Meldungen werden gesondert gezählt.</p>
+        <p>Die Kennzahl „Meldungen / 1.000 EW“ basiert auf dem Melderegisterstand von 169.948 Einwohner:innen (30.09.2026) im letzten abgeschlossenen Kalendermonat. Personenbezogene Daten der Meldenden werden weder gespeichert noch veröffentlicht.</p>
+      </footer>
+    </div>
   </section>
+
+  <!-- ==================== EBENE 2/3: FINANZEN & NACHHALTIGKEIT ==================== -->
+  <section role="tabpanel" id="panel-finanzen" aria-labelledby="tab-finanzen" tabindex="0" hidden>
+    <div class="subtabs" role="tablist" aria-label="Finanzen und Nachhaltigkeit Unterbereiche">
+      <button type="button" role="tab" id="subtab-haushalt" aria-selected="true" aria-controls="subpanel-haushalt">Kernhaushalt &amp; Investitionen</button>
+      <button type="button" role="tab" id="subtab-sdg" aria-selected="false" aria-controls="subpanel-sdg" tabindex="-1">SDG &amp; Städtevergleich</button>
+    </div>
+
+    <!-- Unterbereich: Haushalt -->
+    <div role="tabpanel" id="subpanel-haushalt" aria-labelledby="subtab-haushalt" tabindex="0">
+      <div class="meta">
+        <span>Export <b id="haushalt-export">–</b></span>
+        <span class="source">Stand: <b id="haushalt-source">Lädt…</b></span>
+        <a id="haushalt-switch" href="?source=live&amp;tab=haushalt#haushalt">Quelle wechseln</a>
+        <a id="haushalt-raw" aria-disabled="true">KPI-JSON ↗</a>
+      </div>
+
+      <details class="guide">
+        <summary>Legende &amp; Einordnung: Ist vs. Plan, Vorzeichen &amp; kommunale Kennzahlen</summary>
+        <div class="guide-body">
+          <ul>
+            <li><strong>Datenstände (IBCS-Markierung):</strong> <span class="badge stage-ist">IST</span> = geprüfter Jahresabschluss · <span class="badge stage-ist">VORL. IST</span> = vorläufiges Rechnungsergebnis · <span class="badge stage-plan">ANSATZ</span> = beschlossener Haushalt · <span class="badge stage-plan">PLANUNG</span> = mittelfristige Finanzplanung.</li>
+            <li><strong>Ordentliches Ergebnis:</strong> Laufende Erträge minus laufende Aufwendungen. Ein negativer Wert bedeutet ein Defizit im Kernhaushalt.</li>
+            <li><strong>Vorzeichen bei Investitionen:</strong> Im Haushaltsplan werden <em>Auszahlungen</em> (Baukosten, Anschaffungen) negativ und <em>Einzahlungen</em> (Fördermittel/Zuschüsse) positiv dargestellt.</li>
+            <li><strong>SDG 16 Finanzen:</strong> Nr. 93 misst die <em>Kreditfinanzierungsquote</em>, Nr. 94 die <em>Zins-Steuer-Quote</em> (Zinslast im Verhältnis zu den Steuererträgen).</li>
+          </ul>
+        </div>
+      </details>
+
+      <section class="section-block">
+        <h2>Kernhaushalt Darmstadt</h2>
+        <div class="cards" id="haushalt-kpis" aria-live="polite"></div>
+      </section>
+
+      <section class="section-block">
+        <h2>Finanzen im Zeitverlauf</h2>
+        <div class="charts" id="haushalt-charts"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Ordentliches Ergebnis im Plan-Ist-Abgleich (€)</h2>
+        <p>Vergleich zwischen eingebrachter Planvorlage und tatsächlichem Jahresabschluss.</p>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>Jahr</th><th>Planvorlage</th><th>Ist</th><th>Abweichung (Ist − Plan)</th><th>Planquelle / Ist-Abschluss</th></tr></thead>
+            <tbody id="haushalt-plan-ist"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <details class="detail-drawer">
+        <summary>Ebene 3 · 16 Produktbereiche (Erträge, Aufwendungen &amp; Investitionen)</summary>
+        <div class="drawer-body">
+          <div class="scroll service-scroll">
+            <table><thead><tr id="haushalt-bereiche-columns"></tr></thead><tbody id="haushalt-bereiche"></tbody></table>
+          </div>
+        </div>
+      </details>
+
+      <details class="detail-drawer" id="haushalt-invest-drawer">
+        <summary>Ebene 3 · Investitionsmaßnahmen 2026–2029 (<span id="haushalt-invest-total">…</span>)</summary>
+        <div class="drawer-body">
+          <p class="caption">Hinweis: Negative Beträge stehen für Investitionsauszahlungen (Kosten der Stadt), positive Beträge für Einzahlungen/Zuschüsse. Standardmäßig werden die größten 15 Maßnahmen nach Summe angezeigt.</p>
+          <form id="haushalt-invest-form">
+            <label>Maßnahme suchen<input type="search" id="haushalt-invest-search" placeholder="Bezeichnung oder Nummer"></label>
+            <label class="checkbox-label"><input type="checkbox" id="haushalt-invest-all"> Alle Maßnahmen anzeigen</label>
+          </form>
+          <p id="haushalt-invest-count" aria-live="polite"></p>
+          <div class="scroll service-scroll">
+            <table>
+              <thead><tr><th>Maßnahme</th><th>2026</th><th>2027</th><th>2028</th><th>2029</th><th>Summe 2026–2029</th></tr></thead>
+              <tbody id="haushalt-investitionen"></tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+
+      <footer>
+        <h2>Methodik &amp; Quellen</h2>
+        <p>IKVS 2025/2026 liefert Ansätze, Finanzplanung und vorläufiges Ist. Die Datei <code>mandari_zeitreihen.csv</code> dokumentiert Vorlagen und Abschlüsse aus OParl/Mandari. Für SDG 16 setzt Nr. 93 den Finanzierungssaldo ins Verhältnis zu laufenden Auszahlungen und Investitionsauszahlungen; Nr. 94 misst Zinsaufwendungen im Verhältnis zu Steuererträgen.</p>
+      </footer>
+    </div>
+
+    <!-- Unterbereich: SDG -->
+    <div role="tabpanel" id="subpanel-sdg" aria-labelledby="subtab-sdg" tabindex="0" hidden>
+      <div class="meta">
+        <span>Letzter Lauf <b id="sdg-run">–</b></span>
+        <span>Zeitraum <b id="sdg-period">–</b></span>
+        <span>Export <b id="sdg-export">–</b></span>
+        <span class="source">Stand: <b id="sdg-source">Lädt…</b></span>
+        <a id="sdg-switch" href="?source=live&amp;tab=sdg#sdg">Quelle wechseln</a>
+        <a id="sdg-raw" aria-disabled="true">KPI-JSON ↗</a>
+        <a id="sdg-catalog" aria-disabled="true">Katalog 4. Aufl. (JSON) ↗</a>
+      </div>
+
+      <details class="guide">
+        <summary>Legende &amp; Einordnung: Typ I vs. Typ II, BNK 2.0 &amp; Städtevergleich</summary>
+        <div class="guide-body">
+          <ul>
+            <li><strong>Typ-I-Indikatoren:</strong> Überregional vergleichbare Statistik-Indikatoren (z. B. Wegweiser Kommune, Destatis, UBA). Hieraus stammen die 58 aktiven Reihen.</li>
+            <li><strong>Typ-II-Indikatoren &amp; Lücken:</strong> 38 rein lokale Erhebungen und 4 statistisch noch offene Typ-I-Indikatoren – zur Übersichtlichkeit ausgelagert in <a href="#datenqualitaet" data-nav="datenqualitaet">Datenqualität &amp; Roadmap</a>.</li>
+            <li><strong>5-Jahres-Trend &amp; Rang:</strong> Der Trend vergleicht den jüngsten Darmstädter Wert mit dem Stand vor 5 Jahren (±1 Jahr) gemäß Wirkungsrichtung (grün = verbessert, rot = verschlechtert). Der Rang (1–5) vergleicht Darmstadt mit Frankfurt, Wiesbaden, Kassel und Offenbach.</li>
+            <li><strong>BNK 2.0:</strong> Berichtsrahmen Nachhaltige Kommune (19 Kern- und 41 empfohlene Indikatoren).</li>
+          </ul>
+        </div>
+      </details>
+
+      <section class="section-block">
+        <h2>SDG-Nachhaltigkeitsziele im Überblick</h2>
+        <div class="cards" id="sdg-kpis" aria-live="polite"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Die 17 UN-Nachhaltigkeitsziele (Klick filtert Indikatoren)</h2>
+        <p>Kacheln ohne verfügbare Typ-I-Daten (SDG 14 &amp; 17) sind ausgegraut gekennzeichnet.</p>
+        <div id="sdg-grid" class="sdg-grid"></div>
+      </section>
+
+      <section class="panel" id="sdg-detail-panel">
+        <h2 id="sdg-detail-title">Detailverlauf &amp; Städtevergleich</h2>
+        <p id="sdg-detail-desc">Klick auf eine Zeile in der Tabelle oder ein SDG oben wechselt die Detailansicht.</p>
+        <div class="charts" id="sdg-detail"></div>
+      </section>
+
+      <details class="detail-drawer" open>
+        <summary id="sdg-live-heading">Ebene 3 · Typ-I-Indikatoren filtern &amp; vergleichen</summary>
+        <div class="drawer-body">
+          <form id="sdg-filters">
+            <label>Suche<input id="sdg-search" type="search" placeholder="Indikator, SDG oder Quelle…"></label>
+            <label>SDG<select id="sdg-filter-sdg"><option value="">Alle SDGs</option></select></label>
+            <label>5-Jahres-Trend<select id="sdg-filter-trend"><option value="">Alle Trends</option><option value="improved">Verbessert</option><option value="worsened">Verschlechtert</option><option value="stable">Stabil</option></select></label>
+            <label>Vs. Hessen<select id="sdg-filter-hessen"><option value="">Alle</option><option value="better">Besser als Hessen</option><option value="worse">Schlechter als Hessen</option></select></label>
+            <label>BNK 2.0<select id="sdg-filter-bnk"><option value="">Alle</option><option value="kern">BNK-Kern (19)</option><option value="empfohlen">BNK-Empfohlen (41)</option><option value="any">Alle BNK (60)</option></select></label>
+            <button type="reset">Zurücksetzen</button>
+          </form>
+          <p id="sdg-count" aria-live="polite"></p>
+          <div class="scroll service-scroll" tabindex="0" aria-label="Sortierbare SDG-Indikatoren">
+            <table><thead><tr id="sdg-columns"></tr></thead><tbody id="sdg-rows"></tbody></table>
+          </div>
+          <p class="caption">Hinweis: Die 4 statistisch nachziehbaren Typ-I-Lücken, 38 lokalen Typ-II-Indikatoren sowie die 6 Index-Fragebögen finden Sie gebündelt unter <a href="#datenqualitaet" data-nav="datenqualitaet">Datenqualität &amp; Roadmap</a>.</p>
+        </div>
+      </details>
+
+      <footer>
+        <h2>Methodik &amp; Quellen</h2>
+        <p>Grundlage ist die offizielle Daten-API des <a href="https://www.wegweiser-kommune.de/kommunen/darmstadt">Wegweiser Kommune</a> der Bertelsmann Stiftung (2006–2024), ergänzt um öffentliche Open-Data-Zusatzquellen, im Abgleich mit dem Katalog „SDG-Indikatoren für Kommunen“ (4. Auflage, Dezember 2024; 62 Typ I und 38 Typ II).</p>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ==================== EBENE 2/3: KLIMA & UMWELT ==================== -->
   <section role="tabpanel" id="panel-klima" aria-labelledby="tab-klima" tabindex="0" hidden>
-    <div class="meta"><span>Datenlauf <b id="klima-run">–</b></span><span>Export <b id="klima-export">–</b></span>
-      <span>KPI-Quelle: <b id="klima-source">Daten werden geladen</b></span>
-      <a id="klima-switch" href="?source=live&amp;tab=klima#klima">Quelle wechseln</a><a id="klima-raw" aria-disabled="true">KPI-JSON ↗</a></div>
-    <section><h2>Klima und Luftqualität in Darmstadt</h2><div class="cards" id="klima-kpis" aria-live="polite"></div></section>
-    <section><h2>Jahreswerte im Zeitverlauf</h2><div class="charts" id="klima-charts"></div></section>
-    <section class="panel"><h2>Messstellen und Grenzwerte</h2><div class="scroll"><table><thead><tr>
-      <th>Schadstoff</th><th>Station</th><th>Jahr</th><th>Wert</th><th>EU-Grenzwert</th><th>WHO-2021-Richtwert</th><th>Bewertung</th>
-    </tr></thead><tbody id="klima-air-table"></tbody></table></div></section>
-    <section class="panel"><h2>Smart-City- und Open-Data-API-Audit</h2><div class="scroll"><table><thead><tr>
-      <th>Datenquelle</th><th>Status</th><th>Abdeckung</th><th>SDG-Bezug</th><th>Befund</th>
-    </tr></thead><tbody id="klima-audit-table"></tbody></table></div></section>
-    <footer><h2>Methodik und Quellen</h2>
-      <p>Die Temperaturkarten vergleichen das jüngste Zehnjahresmittel mit 1961–1990. Grundlage ist die Datei
-      <a href="https://opendata.darmstadt.de/sites/default/files/Lufttemperatur_1961-2025_Extremwerte.csv">Lufttemperatur_1961-2025_Extremwerte.csv</a> von Open Data Darmstadt.</p>
-      <p>Die UBA Air Data API v4 liefert Jahresbilanzen für DEHE001 (städtischer Hintergrund) und DEHE040 (Hügelstraße).
-      Die Tabelle zeigt EU-Grenzwerte und WHO-2021-Richtwerte. Bei Ozon gilt der EU-Zielwert für das Dreijahresmittel
-      der Tage über 120 µg/m³. Der WHO-Abgleich im Export nutzt drei Tage als Näherung.</p>
-      <p>Bei den Verkehrsdaten 2022–2026 zählt der Audit eindeutige ZIP-Links je Jahr.
-      Für datenplattform.darmstadt.de dokumentiert er eine R-Shiny-Webanwendung ohne öffentliche Datenschnittstelle.</p>
+    <div class="meta">
+      <span>Datenlauf <b id="klima-run">–</b></span>
+      <span>Export <b id="klima-export">–</b></span>
+      <span class="source">Stand: <b id="klima-source">Lädt…</b></span>
+      <a id="klima-switch" href="?source=live&amp;tab=klima#klima">Quelle wechseln</a>
+      <a id="klima-raw" aria-disabled="true">KPI-JSON ↗</a>
+    </div>
+
+    <details class="guide">
+      <summary>Legende &amp; Einordnung: EU-Grenzwerte vs. WHO-2021-Richtwerte</summary>
+      <div class="guide-body">
+        <ul>
+          <li><strong>EU-Grenzwert / Zielwert:</strong> Rechtlich verbindliche Obergrenzen in Deutschland bzw. der EU.</li>
+          <li><strong>WHO-2021-Richtwert:</strong> Medizinisch empfohlene Schutzschwellen der Weltgesundheitsorganisation – deutlich strenger als EU-Recht (z. B. NO₂: WHO 10 µg/m³ vs. EU 40 µg/m³).</li>
+          <li><strong>Ozon (O₃):</strong> Anzahl Tage über 120 µg/m³ im Jahr; EU-Zielwert (≤ 25 Tage) gilt für das berechnete Dreijahresmittel aus den Kalenderjahren y−2 bis y.</li>
+          <li><strong>Temperatur-Referenz:</strong> Das jüngste Zehnjahresmittel (2016–2025) wird mit der internationalen Klimanormalperiode 1961–1990 verglichen.</li>
+        </ul>
+      </div>
+    </details>
+
+    <section class="section-block">
+      <h2>Klima und Luftqualität in Darmstadt</h2>
+      <div class="cards" id="klima-kpis" aria-live="polite"></div>
+    </section>
+
+    <section class="section-block">
+      <h2>Jahreswerte im Zeitverlauf</h2>
+      <div class="charts" id="klima-charts"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Messstellen und Grenzwerte (aktuellstes Bilanzjahr)</h2>
+      <p>Direkter Abgleich der zwei UBA-Messstationen (DEHE001 städtischer Hintergrund · DEHE040 Hügelstraße/Verkehr) gegen EU-Recht und WHO-Empfehlung.</p>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Schadstoff</th><th>Station</th><th>Jahr</th><th>Messwert</th><th>EU-Grenzwert</th><th>WHO-2021-Richtwert</th><th>Bewertung</th></tr></thead>
+          <tbody id="klima-air-table"></tbody>
+        </table>
+      </div>
+      <p class="caption">Das technische API-Audit zur Urban Data Platform und den Verkehrs-ZIPs ist unter <a href="#datenqualitaet" data-nav="datenqualitaet">Datenqualität &amp; Roadmap</a> dokumentiert.</p>
+    </section>
+
+    <footer>
+      <h2>Methodik und Quellen</h2>
+      <p>Temperaturdaten: <a href="https://opendata.darmstadt.de/sites/default/files/Lufttemperatur_1961-2025_Extremwerte.csv">Lufttemperatur_1961-2025_Extremwerte.csv</a> (Open Data Darmstadt). Luftqualität: UBA Air Data API v4 Jahresbilanzen für DEHE001 und DEHE040.</p>
     </footer>
   </section>
 
-  <section role="tabpanel" id="panel-roadmap" aria-labelledby="tab-roadmap" tabindex="0" hidden>
+  <!-- ==================== EBENE 2/3: POLITIK & MEDIEN ==================== -->
+  <section role="tabpanel" id="panel-politik" aria-labelledby="tab-politik" tabindex="0" hidden>
+    <div class="subtabs" role="tablist" aria-label="Politik und Medien Unterbereiche">
+      <button type="button" role="tab" id="subtab-ris" aria-selected="true" aria-controls="subpanel-ris">RIS / Stadtverordnetenversammlung</button>
+      <button type="button" role="tab" id="subtab-presse" aria-selected="false" aria-controls="subpanel-presse" tabindex="-1">Presseportal, Pressespiegel &amp; Instagram</button>
+    </div>
+
+    <!-- Unterbereich: RIS -->
+    <div role="tabpanel" id="subpanel-ris" aria-labelledby="subtab-ris" tabindex="0">
+      <div class="meta">
+        <span>Letzter Lauf <b id="ris-run">–</b></span>
+        <span>Zeitraum <b id="ris-period">–</b></span>
+        <span>Export <b id="ris-export">–</b></span>
+        <span class="source">Stand: <b id="ris-source">Lädt…</b></span>
+        <a id="ris-switch" href="?source=live&amp;tab=ris#ris">Quelle wechseln</a>
+        <a id="ris-raw" aria-disabled="true">KPI-JSON ↗</a>
+      </div>
+
+      <aside class="notice-banner" role="note">
+        <strong>Eingeschränkte Stichprobe durch OParl-Schnittstelle:</strong>
+        <span>Im Darmstädter OParl-Bestand fehlen laufende Anfragen weitgehend (nur 6 Kleine und 8 Große Anfragen seit 2021 erfasst). Die Antwortzeiten beziehen sich ausschließlich auf diese veröffentlichten Vorgänge – nicht auf alle in der Stavo gestellten Anfragen.</span>
+      </aside>
+
+      <details class="guide">
+        <summary>Legende &amp; Rechtsgrundlagen (GO Stavo &amp; HGO)</summary>
+        <div class="guide-body">
+          <ul>
+            <li><strong>Antwortfristen:</strong> Kleine Anfragen 21 Tage (§ 23 GO Stavo), Große Anfragen 28 Tage (§ 21 GO Stavo).</li>
+            <li><strong>Wiedervorlage nach 3 Monaten:</strong> Nach § 19 Abs. 3 GO Stavo müssen unerledigte Anträge nach 3 Monaten (90 Tagen) erneut auf die Tagesordnung.</li>
+            <li><strong>Offener Rückstand:</strong> Umfasst offene und verwiesene Anträge sowie angenommene Prüfaufträge ohne verknüpften Folgebericht (§ 50 Abs. 3 HGO).</li>
+          </ul>
+        </div>
+      </details>
+
+      <section class="section-block">
+        <h2>Anfragen und Anträge im Überblick</h2>
+        <div class="cards" id="ris-kpis" aria-live="polite"></div>
+      </section>
+
+      <div class="charts">
+        <section class="panel">
+          <h2>Jahresverlauf der Antwortzeiten (OParl-Stichprobe)</h2>
+          <p>Median und P90 in Tagen nach Eingangsjahr (nur Antworten mit bekanntem Datum).</p>
+          <div id="ris-years"></div>
+        </section>
+        <section class="panel">
+          <h2>Statusverteilung der Anträge und Prüfaufträge</h2>
+          <div id="ris-status-chart"></div>
+        </section>
+      </div>
+
+      <section class="panel" id="ris-overdue-panel">
+        <h2>Überfällige offene Anfragen</h2>
+        <div class="scroll" id="ris-overdue"></div>
+      </section>
+
+      <details class="detail-drawer">
+        <summary>Ebene 3 · Offene Anträge &amp; Prüfaufträge filtern (<span id="ris-drawer-count">…</span>)</summary>
+        <div class="drawer-body">
+          <div class="quick-filters" id="ris-quick-filters">
+            <button type="button" class="pill-btn active" data-ris-quick="all">Alle offenen</button>
+            <button type="button" class="pill-btn" data-ris-quick="gt365">&gt; 1 Jahr offen</button>
+            <button type="button" class="pill-btn" data-ris-quick="pruefauftrag">Nur Prüfaufträge</button>
+          </div>
+          <form id="ris-filters">
+            <label>Suche<input type="search" id="ris-search" placeholder="Titel, Vorlage, Einbringer…"></label>
+            <label>Status<select id="ris-status"><option value="">Alle</option><option value="open">Offen</option><option value="decided_adopted">Angenommen (Prüfauftrag)</option><option value="referred">Verwiesen</option></select></label>
+            <label>Typ<select id="ris-category"><option value="">Alle</option><option value="antrag">Antrag</option><option value="pruefauftrag">Prüfauftrag</option></select></label>
+            <button type="reset">Zurücksetzen</button>
+          </form>
+          <p id="ris-count" aria-live="polite"></p>
+          <div class="scroll service-scroll" tabindex="0" aria-label="Sortierbare offene Vorlagen">
+            <table><thead><tr id="ris-columns"></tr></thead><tbody id="ris-motions"></tbody></table>
+          </div>
+        </div>
+      </details>
+
+      <footer>
+        <h2>Methodik und Rechtsgrundlagen</h2>
+        <p>Quelle: OParl-Schnittstelle <code>darmstadt.gremien.info</code>. Ist eine Kenntnisnahme ohne Antwortdatum dokumentiert, nutzt die Auswertung das Sitzungs- bzw. Beschlussdatum. Kontaktangaben in Titeln werden vor der Speicherung redigiert.</p>
+      </footer>
+    </div>
+
+    <!-- Unterbereich: Presse -->
+    <div role="tabpanel" id="subpanel-presse" aria-labelledby="subtab-presse" tabindex="0" hidden>
+      <div class="meta">
+        <span>Presseportal-Lauf <b id="presse-run">–</b></span>
+        <span>Zeitraum <b id="presse-period">–</b></span>
+        <span class="source">Stand: <b id="presse-source">Lädt…</b></span>
+        <a id="presse-switch" href="?source=live&amp;tab=presse#presse">Quelle wechseln</a>
+        <a id="presse-raw" aria-disabled="true">Presseportal-JSON ↗</a>
+      </div>
+
+      <div class="channel-strip" id="media-channel-strip">
+        <div class="channel-pill"><strong>Presseportal (Stadt)</strong><span id="strip-presse">Lädt…</span></div>
+        <div class="channel-pill"><strong>Pressespiegel (Medien)</strong><span id="strip-ps">Lädt…</span></div>
+        <div class="channel-pill"><strong>Instagram (@wissenschaftsstadt_darmstadt)</strong><span id="strip-ig">Lädt…</span></div>
+      </div>
+
+      <details class="guide">
+        <summary>Legende &amp; Einordnung: Drei Kanäle, drei Zeiträume</summary>
+        <div class="guide-body">
+          <ul>
+            <li><strong>Unterschiedliche Zeiträume beachten:</strong> Das <em>Presseportal</em> umfasst Meldungen ab Feb 2026, der <em>Pressespiegel</em> lokale Zeitungsausgaben ab Sep 2023 und <em>Instagram</em> Beiträge ab Nov 2019. Prozentanteile sind daher immer innerhalb ihres jeweiligen Kanals zu lesen.</li>
+            <li><strong>OB-Anteil (Dezernenten-Artikel):</strong> Anteil der Beiträge mit Erwähnung des Oberbürgermeisters bezogen auf alle Beiträge, in denen mindestens ein Magistratsmitglied vorkommt (Schnittmengen möglich).</li>
+            <li><strong>Pressespiegel-Methodik:</strong> Rein statistische Auswertung ohne Speicherung von Artikeltexten; Wortgrenzen schließen Fehlgriffe wie „Photovoltaik“ oder „230 Volt“ bei der Volt-Auswertung aus.</li>
+          </ul>
+        </div>
+      </details>
+
+      <section class="section-block">
+        <h2>1. Städtisches Presseportal</h2>
+        <div class="cards" id="presse-kpis" aria-live="polite"></div>
+      </section>
+      <div class="charts">
+        <section class="panel"><h3>Personen im Vergleich (Presseportal)</h3><p>Nennungen, wörtliche Zitate und Exklusiv-Artikel.</p><div id="presse-persons-chart"></div></section>
+        <section class="panel"><h3>Monatsverlauf (Presseportal)</h3><p>Artikel mit OB-Nennung vs. übrige Dezernent:innen.</p><div id="presse-months-chart"></div></section>
+      </div>
+      <details class="detail-drawer">
+        <summary>Ebene 3 · Alle erfassten Dezernent:innen &amp; OB im Presseportal</summary>
+        <div class="drawer-body">
+          <div class="scroll service-scroll" tabindex="0" aria-label="Sortierbare Personen-Tabelle">
+            <table><thead><tr id="presse-columns"></tr></thead><tbody id="presse-persons"></tbody></table>
+          </div>
+        </div>
+      </details>
+
+      <section class="pressespiegel">
+        <h2>2. Pressespiegel (Medienauswertung inkl. Fraktionen)</h2>
+        <div class="meta">
+          <span>Stand <b id="ps-export">–</b></span>
+          <span>Zeitraum <b id="ps-period">–</b></span>
+          <span>Ausgaben <b id="ps-issues">–</b></span>
+          <span class="source">Quelle: <b id="ps-source">Lädt…</b></span>
+          <a id="ps-raw" aria-disabled="true">Pressespiegel-JSON ↗</a>
+        </div>
+        <div class="cards" id="ps-kpis" aria-live="polite"></div>
+        <div class="charts">
+          <section class="panel"><h3>Volt-Fraktion in der Presse (Monatsverlauf)</h3><p>Artikel mit Volt-Nennung (gesamt vs. ohne Stadtrat Klötzner).</p><div id="ps-volt-chart"></div></section>
+          <section class="panel"><h3>Stavo-Fraktionen im Pressespiegel</h3><p>Erwähnungen in Artikeln und Ausgaben.</p><div id="ps-factions-chart"></div></section>
+        </div>
+        <div class="charts">
+          <section class="panel"><h3>OB vs. Dezernent:innen (Pressespiegel)</h3><p>Artikel mit Nennung und Exklusiv-Artikel.</p><div id="ps-persons-chart"></div></section>
+          <section class="panel"><h3>Monatsverlauf OB vs. übrige Dezernent:innen</h3><p>Artikel pro Monat.</p><div id="ps-months-chart"></div></section>
+        </div>
+        <details class="detail-drawer">
+          <summary>Ebene 3 · Personen-Details im Pressespiegel</summary>
+          <div class="drawer-body">
+            <div class="scroll service-scroll" tabindex="0" aria-label="Sortierbare Pressespiegel-Personen-Tabelle">
+              <table><thead><tr id="ps-columns"></tr></thead><tbody id="ps-persons"></tbody></table>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <section class="instagram" id="ig-section" hidden>
+        <h2>3. Instagram (@wissenschaftsstadt_darmstadt)</h2>
+        <div class="meta">
+          <span>Stand <b id="ig-export">–</b></span>
+          <span>Zeitraum <b id="ig-period">–</b></span>
+          <span>Beiträge <b id="ig-posts">–</b></span>
+          <span class="source">Quelle: <b id="ig-source">–</b></span>
+          <a id="ig-raw" aria-disabled="true">Instagram-JSON ↗</a>
+        </div>
+        <div class="cards" id="ig-kpis"></div>
+        <div class="charts">
+          <section class="panel"><h3>Beiträge mit Personennennung</h3><div id="ig-persons-chart"></div></section>
+          <section class="panel"><h3>OB und übrige Dezernent:innen im Monatsverlauf</h3><div id="ig-months-chart"></div></section>
+        </div>
+        <details class="detail-drawer">
+          <summary>Ebene 3 · Personen im Detail (Instagram)</summary>
+          <div class="drawer-body">
+            <div class="scroll service-scroll" tabindex="0" aria-label="Sortierbare Instagram-Personentabelle">
+              <table><thead><tr id="ig-columns"></tr></thead><tbody id="ig-persons"></tbody></table>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <footer>
+        <h2>Methodik &amp; Hinweise</h2>
+        <p>Strikte Namens- und Titelprüfungen verhindern Verwechslungen (z. B. Stadtverordnetenvorsteher Yücel Akdeniz vs. Bürgermeisterin Barbara Akdeniz). Sowohl bei Presseportal als auch Pressespiegel und Instagram werden ausschließlich aggregierte statistische Zählungen veröffentlicht.</p>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ==================== DATENQUALITÄT & ROADMAP ==================== -->
+  <section role="tabpanel" id="panel-datenqualitaet" aria-labelledby="tab-datenqualitaet" tabindex="0" hidden>
     <aside class="roadmap-lead">
-      <strong>Leitbild: Nutzen statt Gängeln</strong>
-      <p>Dieses Dashboard dient einem konstruktiven Zweck: datenbasierte Steuerung, nachvollziehbare Kontrolle durch Stadtverordnetenversammlung und Öffentlichkeit sowie konkrete Verbesserungen für die Verwaltung selbst. Es geht ausdrücklich nicht um ein Gängeln der Ämter oder um „Datenfriedhöfe“, sondern um wenige aussagekräftige Qualitäts- und Wirkungskennzahlen im Zeitverlauf (orientiert an der Bertelsmann-/KGSt-Studie sowie dem Beschluss <strong>SV-2024/0014</strong>).</p>
-      <p><strong>Endziel Open Data:</strong> Langfristig soll ausschließlich <a href="https://opendata.darmstadt.de/">opendata.darmstadt.de</a> als Datenquelle dienen. Die unten genannte Pipeline für Kleine Anfragen (§ 23 GO Stavo) wird bewusst vorab veröffentlicht, damit Fachämter wissen, welche Kennzahlen angefragt werden – sobald ein Datensatz regelmäßig und maschinenlesbar (CSV/JSON) als Open Data erscheint, entfallen die entsprechenden Einzelanfragen sofort.</p>
+      <strong>Leitbild: Nutzen statt Gängeln · Ehrliche Datenabdeckung</strong>
+      <p>Dieses Dashboard trennt bewusst zwischen <strong>belastbaren Messwerten</strong> (Ebene 1 &amp; 2) und <strong>bekannten Datenlücken</strong>. Statt leere Tabellen oder verzerrte Restwerte in den Hauptansichten zu zeigen, dokumentieren wir hier transparent, was aktuell nicht automatisiert erhoben werden kann und wie diese Lücken über Open Data geschlossen werden sollen (orientiert an Bertelsmann/KGSt und Beschluss <strong>SV-2024/0014</strong>).</p>
     </aside>
-    <section class="panel"><h2>Laufende Module &amp; geplante Open-Data-Ausbaustufen</h2>
+
+    <section class="section-block">
+      <h2>Datenabdeckung &amp; bekannte Lücken im Überblick</h2>
+      <div class="cards" id="dq-summary-cards" aria-live="polite"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Nicht messbare Termin-Dienste (TEVIS &amp; Traukalender)</h2>
+      <p>Diese Ämter und Dienste werden aus den Haupt-Wartezeiten ausgeblendet, weil sie technisch keine öffentlich auswertbare Datumsvorschau bieten.</p>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Amt</th><th>Anzahl Dienste</th><th>Status</th><th>Technischer Grund</th></tr></thead>
+          <tbody id="dq-termine-unmeasurable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Smart-City- &amp; Open-Data-API-Audit</h2>
+      <p>Technische Prüfung offener Datenschnittstellen für Klima, Verkehr, Energie und Umwelt.</p>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Datenquelle</th><th>Status</th><th>Abdeckung</th><th>SDG-Bezug</th><th>Befund</th></tr></thead>
+          <tbody id="klima-audit-table"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>SDG-Datenlücken (4. Auflage, 2024)</h2>
+      <p>Fehlende Typ-I-Indikatoren und die 38 rein lokal zu erhebenden Typ-II-Indikatoren wurden aus dem Hauptvergleich hierher ausgelagert.</p>
+      <details class="detail-drawer">
+        <summary id="sdg-missing-heading">Fehlende Typ-I-Indikatoren (statistisch nachziehbar)</summary>
+        <div class="drawer-body">
+          <p id="sdg-missing-count" aria-live="polite"></p>
+          <div class="scroll">
+            <table><thead><tr><th>SDG</th><th>Nr.</th><th>Indikator</th><th>BNK / Änderung</th><th>Datenquelle &amp; Zeitraum</th></tr></thead><tbody id="sdg-missing-type-i"></tbody></table>
+          </div>
+        </div>
+      </details>
+      <details class="detail-drawer">
+        <summary>38 lokale Typ-II-Indikatoren (Open Data / Kleine Anfrage)</summary>
+        <div class="drawer-body">
+          <p id="sdg-gaps-count" aria-live="polite"></p>
+          <div class="scroll">
+            <table><thead><tr><th>SDG</th><th>Nr.</th><th>Indikator</th><th>BNK / Änderung</th><th>Beschreibung / Typ</th></tr></thead><tbody id="sdg-gaps"></tbody></table>
+          </div>
+        </div>
+      </details>
+      <details class="detail-drawer" id="sdg-questionnaires-box">
+        <summary>6 standardisierte Typ-II-Index-Fragebögen (81 Fragen als Vorlage für Kleine Anfragen)</summary>
+        <div class="drawer-body" id="sdg-questionnaires"></div>
+      </details>
+    </section>
+
+    <section class="panel">
+      <h2>Laufende Module &amp; geplante Open-Data-Ausbaustufen</h2>
       <p>Öffentlich automatisierbare Auswertungen im Dashboard auf Basis offener Portale und Registerdaten.</p>
-      <div class="scroll"><table>
-        <thead><tr><th>Modul / Ausbaustufe</th><th>Inhalt &amp; Kennzahlen</th><th>Quelle</th><th>Turnus</th><th>Status</th></tr></thead>
-        <tbody>
-          <tr><td><strong>Termin-Erreichbarkeit</strong></td><td>Wartezeiten (Median/P90) und 0-Termine-Quote über die städtischen Bürgerämter</td><td>Digitales Rathaus / TEVIS</td><td>Mo–Fr 4× täglich</td><td><span class="badge ok">Live</span></td></tr>
-          <tr><td><strong>Mängelmelder („DA ist was!“)</strong></td><td>Eingänge/1.000 EW, Lösungsquote, Rückstand &gt;30/90/180 Tage, Bearbeitungsdauer (311-Ziele)</td><td>da-bei.darmstadt.de</td><td>Täglich</td><td><span class="badge ok">Live</span></td></tr>
-          <tr><td><strong>RIS / Stavo</strong></td><td>Antwortzeiten bei Anfragen (§§ 21, 23 GO Stavo) und offene Anträge/Prüfaufträge</td><td>OParl / darmstadt.gremien.info</td><td>Täglich</td><td><span class="badge ok">Live</span></td></tr>
-          <tr><td><strong>Presseportal</strong></td><td>Sichtbarkeit und Zitate von Oberbürgermeister und Dezernent:innen im Zeitverlauf</td><td>darmstadt.de/presseportal</td><td>Täglich (Backfill ab 2023)</td><td><span class="badge ok">Live</span></td></tr>
-          <tr><td><strong>OZG &amp; Digitales Rathaus</strong></td><td>Abdeckung vollständiger Online-Verfahren vs. PDF-/Terminpflicht je Lebenslage</td><td>digitales-rathaus.darmstadt.de</td><td>Wöchentlich</td><td><span class="badge">Geplant</span></td></tr>
-          <tr><td><strong>Klima, Energie &amp; Mobilität</strong></td><td>Luftqualität und Temperaturextreme. Verkehrsdaten im Rohformat (ZIP), Energiekennzahlen weiter offen.</td><td>Open Data Darmstadt, UBA</td><td>Wöchentlich</td><td><span class="badge ok">Live (Luft &amp; Klima)</span></td></tr>
-          <tr><td><strong>Stadtwirtschaft &amp; Finanzen</strong></td><td>Kernhaushalt mit Plan-Ist-Abgleich und Investitionen. Beteiligungen siehe Beteiligungsbericht.</td><td>IKVS 2025/2026 &amp; OParl/Mandari</td><td>Jährlich</td><td><span class="badge ok">Live (Kernhaushalt)</span></td></tr>
-          <tr><td><strong>SDG &amp; Städtevergleich</strong></td><td>Interkommunales Benchmarking ausgewählter kommunal beeinflussbarer Indikatoren (Typ-I-Indikatoren und Typ-II-Lücken)</td><td>Wegweiser Kommune und Open-Data-Zusatzquellen</td><td>Monatlich</td><td><span class="badge ok">Live</span></td></tr>
-        </tbody>
-      </table></div>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Modul / Ausbaustufe</th><th>Inhalt &amp; Kennzahlen</th><th>Quelle</th><th>Turnus</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Termin-Erreichbarkeit</strong></td><td>Wartezeiten (Median/P90) und 0-Termine-Quote über die messbaren Bürgerämter</td><td>Digitales Rathaus / TEVIS</td><td>Mo–Fr 4× täglich</td><td><span class="badge ok">Live</span></td></tr>
+            <tr><td><strong>Mängelmelder („DA ist was!“)</strong></td><td>Eingänge/1.000 EW, Lösungsquote, Rückstand &gt;30/90/180 Tage, Bearbeitungsdauer (311-Ziele)</td><td>da-bei.darmstadt.de</td><td>Täglich</td><td><span class="badge ok">Live</span></td></tr>
+            <tr><td><strong>RIS / Stavo</strong></td><td>Antwortzeiten bei Anfragen (§§ 21, 23 GO Stavo) und offene Anträge/Prüfaufträge</td><td>OParl / darmstadt.gremien.info</td><td>Täglich</td><td><span class="badge ok">Live (OParl-Lücke)</span></td></tr>
+            <tr><td><strong>Presse, Pressespiegel &amp; Instagram</strong></td><td>Sichtbarkeit und Zitate von Oberbürgermeister, Dezernent:innen und Fraktionen</td><td>darmstadt.de &amp; Medienauswertung</td><td>Täglich</td><td><span class="badge ok">Live</span></td></tr>
+            <tr><td><strong>Klima, Energie &amp; Mobilität</strong></td><td>Luftqualität und Temperaturextreme; Verkehrsdaten im Rohformat (ZIP)</td><td>Open Data Darmstadt, UBA</td><td>Wöchentlich</td><td><span class="badge ok">Live (Luft &amp; Klima)</span></td></tr>
+            <tr><td><strong>Stadtwirtschaft &amp; Finanzen</strong></td><td>Kernhaushalt mit Plan-Ist-Abgleich und Investitionen</td><td>IKVS 2025/2026 &amp; OParl/Mandari</td><td>Jährlich</td><td><span class="badge ok">Live (Kernhaushalt)</span></td></tr>
+            <tr><td><strong>SDG &amp; Städtevergleich</strong></td><td>Interkommunales Benchmarking von 58 Typ-I-Indikatoren</td><td>Wegweiser Kommune &amp; Open Data</td><td>Monatlich</td><td><span class="badge ok">Live</span></td></tr>
+            <tr><td><strong>OZG &amp; Digitales Rathaus</strong></td><td>Abdeckung vollständiger Online-Verfahren vs. PDF-/Terminpflicht je Lebenslage</td><td>digitales-rathaus.darmstadt.de</td><td>Wöchentlich</td><td><span class="badge">Geplant</span></td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
-    <section class="panel"><h2>Transparente Anfrage-Pipeline (Ziel: Ablösung durch Open Data)</h2>
-      <p>Geplante standardisierte Kleine Anfragen (§ 23 GO Stavo) für zentrale Steuerungskennzahlen, die bislang nicht öffentlich vorliegen.</p>
-      <div class="scroll"><table>
-        <thead><tr><th>Prio</th><th>Themenfeld</th><th>Ziel-Kennzahlen</th><th>Geplanter Turnus</th><th>Status</th><th>Open-Data-Ablösung</th></tr></thead>
-        <tbody>
-          <tr><td><strong>Prio 1</strong></td><td>Ausländerbehörde &amp; Bauaufsicht</td><td>Monatliche TEVIS-Auswertungen (Termine, Warte-/Bearbeitungszeit, Einbürgerung, E-Mail-Bestand) sowie Baugenehmigungs-Durchlaufzeiten (Median/Ø)</td><td>Quartalsweise / Halbjährlich</td><td><span class="badge error">In Vorbereitung</span></td><td>Aggregierte monatliche/quartalsweise CSV/JSON auf opendata.darmstadt.de</td></tr>
-          <tr><td><strong>Prio 1</strong></td><td>SV-2024/0014, OZG &amp; Datenplattform</td><td>Sachstand Kennzahlen-Prüfauftrag, OZG-Umsetzung inkl. Online-Nutzungsquoten der Top-10-Dienste, offene APIs für Datenplattform-Sensoren</td><td>Halbjährlich</td><td><span class="badge error">In Vorbereitung</span></td><td>Halbjährlicher OZG-Report &amp; offene API-/CSV-Exporte auf opendata.darmstadt.de</td></tr>
-          <tr><td><strong>Prio 1</strong></td><td>Personal-Frühwarnindikatoren</td><td>Vakanzquote (VZÄ), Überstundenanteil, Krankenstand und Fluktuation nach Dezernaten</td><td>Halbjährlich</td><td><span class="badge">Geplant</span></td><td>Halbjährliche Personalstatistik als CSV auf opendata.darmstadt.de</td></tr>
-          <tr><td><strong>Prio 1</strong></td><td>Unterjähriger Haushaltsvollzug</td><td>Plan-vs.-Ist im Ergebnishaushalt, Investitionsabflussquote, Kassenkredite &amp; Haushaltsreste je Dezernat</td><td>Quartalsweise</td><td><span class="badge">Geplant</span></td><td>Quartalsweiser Finanzvollzug-Datensatz auf opendata.darmstadt.de</td></tr>
-          <tr><td><strong>Prio 2</strong></td><td>Kita-Versorgung &amp; Kosten</td><td>Unversorgte Rechtsansprüche, Notbetreuungstage, Kosten pro Platz nach Trägertyp</td><td>Halbjährlich</td><td><span class="badge">Geplant</span></td><td>Halbjährliche Kita-Ausbau- und Bedarfszahlen als Open Data</td></tr>
-          <tr><td><strong>Prio 2</strong></td><td>Ordnungswesen &amp; Ruhender Verkehr</td><td>Feststellungen, Ahndungen, Abschleppfälle, Verjährungsquote &amp; Abhilfezeiten</td><td>Halbjährlich</td><td><span class="badge">Geplant</span></td><td>Halbjährliche aggregierte OWi-Statistik auf opendata.darmstadt.de</td></tr>
-          <tr><td><strong>Prio 2</strong></td><td>Grünflächen, Bäume &amp; Straßenunterhaltung</td><td>Erledigungsquote geplanter Pflegeaufträge, Netto-Baumbilanz (Fällungen vs. Pflanzungen), Schlagloch-Reparaturdauer</td><td>Halbjährlich</td><td><span class="badge">Geplant</span></td><td>Halbjährliche Baum- und Unterhaltungsbilanz als Open Data</td></tr>
-          <tr><td><strong>Prio 3</strong></td><td>Bibliothek, Bäder, Zufriedenheit, Schul-IT &amp; Fördermittel</td><td>Besuche/1.000 EW, Ausfalltage, Bürgerzufriedenheit, Endgeräte-/WLAN-Quote, Schulsanierungsstau, abgerufene Fördermittel</td><td>Jährlich</td><td><span class="badge">Geplant</span></td><td>Jährliche Kennzahlen-Übersicht auf opendata.darmstadt.de</td></tr>
-        </tbody>
-      </table></div>
+
+    <section class="panel">
+      <h2>Transparente Anfrage-Pipeline (Ziel: Ablösung durch Open Data)</h2>
+      <p>Geplante standardisierte Kleine Anfragen (§ 23 GO Stavo) für zentrale Steuerungskennzahlen, die bislang nicht öffentlich vorliegen. Sobald ein Datensatz als CSV/JSON unter <a href="https://opendata.darmstadt.de/">opendata.darmstadt.de</a> erscheint, entfällt die entsprechende Anfrage.</p>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Prio</th><th>Themenfeld</th><th>Ziel-Kennzahlen</th><th>Geplanter Turnus</th><th>Status</th><th>Open-Data-Ablösung</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Prio 1</strong></td><td>Ausländerbehörde &amp; Bauaufsicht</td><td>Monatliche TEVIS-Auswertungen (Termine, Warte-/Bearbeitungszeit, Einbürgerung, E-Mail-Bestand) sowie Baugenehmigungs-Durchlaufzeiten (Median/Ø)</td><td>Quartalsweise / Halbjährlich</td><td><span class="badge warn">In Vorbereitung</span></td><td>Aggregierte monatliche/quartalsweise CSV/JSON auf opendata.darmstadt.de</td></tr>
+            <tr><td><strong>Prio 1</strong></td><td>SV-2024/0014, OZG &amp; Datenplattform</td><td>Sachstand Kennzahlen-Prüfauftrag, OZG-Umsetzung inkl. Online-Nutzungsquoten der Top-10-Dienste, offene APIs für Datenplattform-Sensoren</td><td>Halbjährlich</td><td><span class="badge warn">In Vorbereitung</span></td><td>Halbjährlicher OZG-Report &amp; offene API-/CSV-Exporte auf opendata.darmstadt.de</td></tr>
+            <tr><td><strong>Prio 1</strong></td><td>Personal-Frühwarnindikatoren</td><td>Vakanzquote (VZÄ), Überstundenanteil, Krankenstand und Fluktuation nach Dezernaten</td><td>Halbjährlich</td><td><span class="badge">Geplant</span></td><td>Halbjährliche Personalstatistik als CSV auf opendata.darmstadt.de</td></tr>
+            <tr><td><strong>Prio 1</strong></td><td>Unterjähriger Haushaltsvollzug</td><td>Plan-vs.-Ist im Ergebnishaushalt, Investitionsabflussquote, Kassenkredite &amp; Haushaltsreste je Dezernat</td><td>Quartalsweise</td><td><span class="badge">Geplant</span></td><td>Quartalsweiser Finanzvollzug-Datensatz auf opendata.darmstadt.de</td></tr>
+            <tr><td><strong>Prio 2</strong></td><td>Kita-Versorgung &amp; Kosten</td><td>Unversorgte Rechtsansprüche, Notbetreuungstage, Kosten pro Platz nach Trägertyp</td><td>Halbjährlich</td><td><span class="badge">Geplant</span></td><td>Halbjährliche Kita-Ausbau- und Bedarfszahlen als Open Data</td></tr>
+            <tr><td><strong>Prio 2</strong></td><td>Ordnungswesen &amp; Ruhender Verkehr</td><td>Feststellungen, Ahndungen, Abschleppfälle, Verjährungsquote &amp; Abhilfezeiten</td><td>Halbjährlich</td><td><span class="badge">Geplant</span></td><td>Halbjährliche aggregierte OWi-Statistik auf opendata.darmstadt.de</td></tr>
+            <tr><td><strong>Prio 2</strong></td><td>Grünflächen, Bäume &amp; Straßenunterhaltung</td><td>Erledigungsquote geplanter Pflegeaufträge, Netto-Baumbilanz (Fällungen vs. Pflanzungen), Schlagloch-Reparaturdauer</td><td>Halbjährlich</td><td><span class="badge">Geplant</span></td><td>Halbjährliche Baum- und Unterhaltungsbilanz als Open Data</td></tr>
+            <tr><td><strong>Prio 3</strong></td><td>Bibliothek, Bäder, Zufriedenheit, Schul-IT &amp; Fördermittel</td><td>Besuche/1.000 EW, Ausfalltage, Bürgerzufriedenheit, Endgeräte-/WLAN-Quote, Schulsanierungsstau, abgerufene Fördermittel</td><td>Jährlich</td><td><span class="badge">Geplant</span></td><td>Jährliche Kennzahlen-Übersicht auf opendata.darmstadt.de</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
-    <footer><h2>Hinweise zur Zusammenarbeit</h2>
+
+    <footer>
+      <h2>Hinweise zur Zusammenarbeit</h2>
       <p>Die Übersicht wird laufend aktualisiert. Sobald Kennzahlen direkt als offene Datensätze unter <code>opendata.darmstadt.de</code> oder im Parlamentsinformationssystem bereitstehen, werden die zugehörigen Anfragen beendet und die Visualisierung direkt auf Open Data umgestellt.</p>
     </footer>
   </section>
-</main></body></html>
+</main>
+</body>
+</html>

@@ -42,7 +42,8 @@ def air_response(url, *, params, timeout):
     if params["year"] == 2026:
         return response({} if params["component"] == "3" else {"data": {}})
     if params["component"] == "3":
-        return response({"data": [["629", 26, None, 2]]})
+        o3_val = {2023: 40, 2024: 36, 2025: 2}.get(params["year"], 2)
+        return response({"data": [["629", 0, None, o3_val]]})
     return response({"data": [["629", 14], ["668", 23], ["999", 100]]})
 
 
@@ -83,7 +84,7 @@ class KlimaTests(unittest.TestCase):
         latest = klima.latest_air(series)
         self.assertEqual(set(latest["NO2"]["stations"]), {"629", "668"})
         ozone = latest["O3"]["stations"]["629"]
-        self.assertEqual((ozone["year"], ozone["value"], ozone["days_over_120_3y"]), (2025, 2, 26))
+        self.assertEqual((ozone["year"], ozone["value"], ozone["days_over_120_3y"]), (2025, 2, 26.0))
         self.assertIs(ozone["eu_ok"], False)
         self.assertIs(ozone["who_ok"], True)
         session.get.side_effect = None

@@ -233,6 +233,32 @@ class PipelineTests(unittest.TestCase):
         with self.assertRaisesRegex(FileNotFoundError, "services.json"):
             st.export_kpi()
 
+    def test_last_valid_run_fallback_on_maintenance_run(self):
+        self.catalog.write_text(json.dumps([
+            {"service_slug": "svc-ok", "office": "Meldewesen"},
+            {"service_slug": "svc-err", "office": "Fahrerlaubnis"},
+        ]))
+        self.append(dict(self.row("ok", "2026-12-17T14:00:00+01:00", 4),
+                         run_id="r-valid", service_slug="svc-ok", office="Meldewesen"))
+        self.append(dict(self.row("error", "2026-12-17T14:00:00+01:00", None),
+                         run_id="r-valid", service_slug="svc-err", office="Fahrerlaubnis"))
+        self.append(dict(self.row("error", "2026-12-18T13:00:00+01:00", None),
+                         run_id="r-maint", service_slug="svc-ok", office="Meldewesen"))
+        self.append(dict(self.row("error", "2026-12-18T13:00:00+01:00", None),
+                         run_id="r-maint", service_slug="svc-err", office="Fahrerlaubnis"))
+        data = self.export()
+        o = data["overview"]
+        self.assertIs(o["latest_run_has_valid_data"], False)
+        self.assertEqual(o["latest_run_ok_count"], 0)
+        self.assertEqual(o["last_valid_run_local"], "2026-12-17T14:00:00+01:00")
+        self.assertEqual(o["last_valid_median_days_until_next"], 4)
+        self.assertEqual(o["last_valid_p90_days_until_next"], 4)
+        self.assertEqual(o["measurable_service_count"], 1)
+        self.assertIsNone(o["latest_median_days_until_next"])
+        self.assertEqual(data["by_office"]["Meldewesen"]["last_valid_median_days_until_next"], 4)
+        self.assertEqual(data["by_office"]["Meldewesen"]["measurable_service_count"], 1)
+        self.assertEqual(data["by_office"]["Fahrerlaubnis"]["measurable_service_count"], 0)
+
     @staticmethod
     def row(status, local, days):
         dt = datetime.fromisoformat(local)

@@ -3,11 +3,17 @@
 const $ = id => document.getElementById(id);
 const dash = '–';
 const num = value => Number.isFinite(value) ? value.toLocaleString('de-DE') : dash;
+const decimal = value => Number.isFinite(value)
+  ? value.toLocaleString('de-DE', {minimumFractionDigits: 1, maximumFractionDigits: 1}) : dash;
+const fmtVal = (value, decimals = 1) => Number.isFinite(value)
+  ? value.toLocaleString('de-DE', {minimumFractionDigits: decimals, maximumFractionDigits: decimals}) : dash;
 const percent = value => Number.isFinite(value)
   ? value.toLocaleString('de-DE', {style: 'percent', maximumFractionDigits: 1}) : dash;
+const mio = value => Number.isFinite(value) ? fmtVal(value / 1e6, 2) + ' Mio. €' : dash;
 const collator = new Intl.Collator('de', {numeric: true});
 const fmtDate = new Intl.DateTimeFormat('de-DE', {timeZone: 'Europe/Berlin', dateStyle: 'medium'});
 const fmtTime = new Intl.DateTimeFormat('de-DE', {timeZone: 'Europe/Berlin', dateStyle: 'medium', timeStyle: 'short'});
+
 function date(value, formatter = fmtTime) {
   const d = new Date(value);
   return value != null && Number.isFinite(d.getTime()) ? formatter.format(d) : dash;
@@ -24,61 +30,196 @@ function svg(tag, attrs, value) {
   if (value !== undefined) node.textContent = value;
   return node;
 }
+
 const statusLabels = new Map(Object.entries({
-  ok: 'Verfügbar', no_slots: 'Keine Termine', error: 'Ohne Vorschau (error)',
-  blocked: 'Gesperrt (blocked)', unmeasured: 'Unbemessen'
+  ok: 'Verfügbar',
+  no_slots: 'Keine Termine',
+  error: 'Ohne Vorschau (error)',
+  blocked: 'Gesperrt (blocked)',
+  unmeasured: 'Unbemessen'
 }));
+
 const live = 'https://raw.githubusercontent.com/FreDJ1996/darmstadt-kommunaldaten/main/data/';
-const local = ['./data/'];
 const onPages = window.location.hostname.endsWith('.github.io');
-if (!onPages && window.location.pathname.includes('/site/')) local.push('../data/');
+const local = (!onPages && window.location.pathname.includes('/site/')) ? ['../data/', './data/'] : ['./data/'];
 const preference = new URLSearchParams(window.location.search).get('source');
 const liveFirst = preference === 'live' || (preference !== 'local' && onPages);
 const bases = liveFirst ? [live, ...local] : [...local, live];
-const tabs = ['termine', 'maengelmelder', 'ris', 'presse', 'sdg', 'haushalt', 'klima', 'roadmap'];
-const tabButton = id => $((id === 'termine' || id === 'maengelmelder') ? id : 'tab-' + id);
+
+const primaryTabs = ['ueberblick', 'buergerservice', 'finanzen', 'klima', 'politik', 'datenqualitaet'];
+const subtabsByPrimary = {
+  buergerservice: ['termine', 'maengelmelder'],
+  finanzen: ['haushalt', 'sdg'],
+  politik: ['ris', 'presse']
+};
+const routeAliases = {
+  ueberblick: {tab: 'ueberblick'},
+  buergerservice: {tab: 'buergerservice', sub: 'termine'},
+  termine: {tab: 'buergerservice', sub: 'termine'},
+  dienste: {tab: 'buergerservice', sub: 'termine', scrollTo: 'dienste'},
+  maengelmelder: {tab: 'buergerservice', sub: 'maengelmelder'},
+  finanzen: {tab: 'finanzen', sub: 'haushalt'},
+  haushalt: {tab: 'finanzen', sub: 'haushalt'},
+  sdg: {tab: 'finanzen', sub: 'sdg'},
+  klima: {tab: 'klima'},
+  politik: {tab: 'politik', sub: 'ris'},
+  ris: {tab: 'politik', sub: 'ris'},
+  presse: {tab: 'politik', sub: 'presse'},
+  datenqualitaet: {tab: 'datenqualitaet'},
+  roadmap: {tab: 'datenqualitaet'}
+};
+
 const sourcePrefix = {termine: '', maengelmelder: 'report-', ris: 'ris-', presse: 'presse-', sdg: 'sdg-', haushalt: 'haushalt-', klima: 'klima-'};
 const tabDataDir = {termine: 'termine', maengelmelder: 'maengelmelder', ris: 'ris', presse: 'presse_kpi', sdg: 'sdg', haushalt: 'haushalt', klima: 'klima'};
 
-function selectTab(selected, updateUrl) {
-  for (const id of tabs) {
+const state = {
+  termine: null,
+  termineServices: null,
+  maengelmelder: null,
+  haushalt: null,
+  sdg: null,
+  klima: null,
+  ris: null,
+  presse: null,
+  pressespiegel: null,
+  instagram: null
+};
+
+const primaryBtn = id => $('tab-' + id);
+const subBtn = id => $('subtab-' + id);
+const activeSubtab = Object.fromEntries(Object.entries(subtabsByPrimary).map(([k, list]) => [k, list[0]]));
+
+function selectPrimary(selected, updateUrl = true) {
+  for (const id of primaryTabs) {
     const active = id === selected;
-    tabButton(id).setAttribute('aria-selected', String(active));
-    tabButton(id).tabIndex = active ? 0 : -1;
+    primaryBtn(id).setAttribute('aria-selected', String(active));
+    primaryBtn(id).tabIndex = active ? 0 : -1;
     $('panel-' + id).hidden = !active;
   }
   if (updateUrl) {
+    const sub = subtabsByPrimary[selected] ? activeSubtab[selected] : selected;
     const url = new URL(window.location.href);
-    url.hash = selected;
-    url.searchParams.set('tab', selected);
+    url.hash = sub;
+    url.searchParams.set('tab', sub);
     window.history.replaceState(null, '', url);
   }
 }
-function tabFromUrl() {
+
+function selectSubtab(primary, sub, updateUrl = true) {
+  const list = subtabsByPrimary[primary];
+  if (!list || !list.includes(sub)) return;
+  activeSubtab[primary] = sub;
+  for (const id of list) {
+    const active = id === sub;
+    subBtn(id).setAttribute('aria-selected', String(active));
+    subBtn(id).tabIndex = active ? 0 : -1;
+    $('subpanel-' + id).hidden = !active;
+  }
+  if (updateUrl) {
+    const url = new URL(window.location.href);
+    url.hash = sub;
+    url.searchParams.set('tab', sub);
+    window.history.replaceState(null, '', url);
+  }
+}
+
+function navigateTo(routeKey, updateUrl = true) {
+  const target = routeAliases[routeKey] ?? routeAliases.ueberblick;
+  if (target.sub) selectSubtab(target.tab, target.sub, false);
+  selectPrimary(target.tab, updateUrl);
+  if (target.scrollTo === 'dienste') {
+    const drawer = $('dienste');
+    if (drawer) {
+      drawer.open = true;
+      drawer.scrollIntoView();
+    }
+  } else if (updateUrl) {
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+}
+
+function routeFromUrl() {
   const url = new URL(window.location.href);
   const hash = url.hash.slice(1);
-  if (hash === 'dienste') return 'termine';
-  if (tabs.includes(hash)) return hash;
-  return tabs.includes(url.searchParams.get('tab')) ? url.searchParams.get('tab') : 'termine';
+  if (Object.hasOwn(routeAliases, hash)) return hash;
+  const param = url.searchParams.get('tab');
+  if (Object.hasOwn(routeAliases, param)) return param;
+  return 'ueberblick';
 }
+
+function bindTabKeyboard(ids, getBtn, onSelect) {
+  ids.forEach((id, index) => {
+    const btn = getBtn(id);
+    btn.onclick = () => onSelect(id);
+    btn.onkeydown = event => {
+      const targets = {
+        Home: 0,
+        End: ids.length - 1,
+        ArrowLeft: (index + ids.length - 1) % ids.length,
+        ArrowRight: (index + 1) % ids.length
+      };
+      if (!Object.hasOwn(targets, event.key)) return;
+      event.preventDefault();
+      const next = ids[targets[event.key]];
+      onSelect(next);
+      getBtn(next).focus();
+    };
+  });
+}
+
+bindTabKeyboard(primaryTabs, primaryBtn, id => selectPrimary(id, true));
+for (const [primary, list] of Object.entries(subtabsByPrimary)) {
+  bindTabKeyboard(list, subBtn, sub => selectSubtab(primary, sub, true));
+}
+
+document.addEventListener('click', event => {
+  const nav = event.target.closest('[data-nav]');
+  if (!nav) return;
+  event.preventDefault();
+  navigateTo(nav.dataset.nav, true);
+});
+
+function updateGlobalSource(base) {
+  const isLive = base === live;
+  $('global-source').textContent = isLive ? 'Live (GitHub main)' : 'Lokal';
+  const toggle = new URL(window.location.href);
+  toggle.searchParams.set('source', isLive ? 'local' : 'live');
+  const sw = $('global-switch');
+  sw.href = toggle.href;
+  sw.textContent = isLive ? 'Lokal laden' : 'Live laden';
+}
+updateGlobalSource(bases[0]);
+
 function setSource(tab, base, loaded) {
   const prefix = sourcePrefix[tab];
   const toggle = new URL(window.location.href);
   toggle.hash = tab;
   toggle.searchParams.set('tab', tab);
   toggle.searchParams.set('source', base === live ? 'local' : 'live');
-  $(prefix + 'switch').href = toggle.href;
-  $(prefix + 'switch').textContent = base === live ? 'Lokal laden' : 'Live laden';
+  const sw = $(prefix + 'switch');
+  sw.href = toggle.href;
+  sw.textContent = base === live ? 'Lokal laden' : 'Live laden';
+  sw.onclick = event => {
+    const target = new URL(sw.href);
+    const current = window.location;
+    if (target.origin === current.origin && target.pathname === current.pathname && target.search === current.search) {
+      event.preventDefault();
+      window.history.replaceState(null, '', target);
+      current.reload();
+    }
+  };
   if (loaded) {
     const raw = $(prefix + 'raw');
     raw.href = base + (tabDataDir[tab] ?? tab) + '/kpi_summary.json';
     raw.removeAttribute('aria-disabled');
     $(prefix + 'source').textContent = base === live ? 'Live (GitHub main)' : 'Lokal';
+    updateGlobalSource(base);
   }
 }
+
 function sourceFailed(tab) {
   const prefix = sourcePrefix[tab];
-  $(prefix + 'source').textContent = 'Daten nicht verfügbar';
+  $(prefix + 'source').textContent = 'Nicht verfügbar';
   const links = [$(prefix + 'raw')];
   if (tab === 'sdg') links.push($('sdg-catalog'));
   for (const link of links) {
@@ -86,39 +227,13 @@ function sourceFailed(tab) {
     link.setAttribute('aria-disabled', 'true');
   }
 }
-for (const [index, id] of tabs.entries()) {
-  if (Object.hasOwn(sourcePrefix, id)) {
-    setSource(id, bases[0], false);
-    const sourceSwitch = $(sourcePrefix[id] + 'switch');
-    sourceSwitch.onclick = event => {
-      const target = new URL(sourceSwitch.href);
-      const current = window.location;
-      if (target.origin === current.origin && target.pathname === current.pathname && target.search === current.search) {
-        event.preventDefault();
-        window.history.replaceState(null, '', target);
-        current.reload();
-      }
-    };
-  }
-  tabButton(id).onclick = () => selectTab(id, true);
-  tabButton(id).onkeydown = event => {
-    const targets = {Home: 0, End: tabs.length - 1, ArrowLeft: (index + tabs.length - 1) % tabs.length,
-      ArrowRight: (index + 1) % tabs.length};
-    if (!Object.hasOwn(targets, event.key)) return;
-    event.preventDefault();
-    const next = tabs[targets[event.key]];
-    selectTab(next, true);
-    tabButton(next).focus();
-  };
-}
-function showTabFromUrl() {
-  selectTab(tabFromUrl(), false);
-  if (window.location.hash === '#dienste') $('dienste').scrollIntoView();
-}
-showTabFromUrl();
+
+for (const id of Object.keys(sourcePrefix)) setSource(id, bases[0], false);
+
+navigateTo(routeFromUrl(), false);
 window.addEventListener('hashchange', () => {
   const hash = window.location.hash.slice(1);
-  if (!hash || hash === 'dienste' || tabs.includes(hash)) showTabFromUrl();
+  if (!hash || Object.hasOwn(routeAliases, hash)) navigateTo(routeFromUrl(), false);
 });
 
 async function load(file, parse, candidates = bases) {
@@ -126,102 +241,12 @@ async function load(file, parse, candidates = bases) {
     try {
       const response = await fetch(base + file, {signal: AbortSignal.timeout(12000)});
       if (response.ok) return {base, data: parse(await response.text())};
-    } catch { /* Try the next source on network or parse failure. */ }
+    } catch { /* Try next source. */ }
   }
   throw new Error(file);
 }
 
-let services = [];
-let sortKey = 'office';
-let direction = 1;
-const columns = [
-  ['office', 'Amt'], ['service_name', 'Dienst'], ['status', 'Status'],
-  ['next_available_date', 'Nächster Termin'], ['days_until_next', 'Wartezeit (Tage)'],
-  ['median_days_until_next', 'Hist. Median'], ['p90_days_until_next', 'Hist. P90'], ['location', 'Standort']
-];
-function compareValues(x, y, direction) {
-  if (x == null || y == null) return Number(x == null) - Number(y == null);
-  return direction * (typeof x === 'number' ? x - y : collator.compare(x, y));
-}
-function renderTable() {
-  const query = $('search').value.trim().toLocaleLowerCase('de');
-  const rows = services.filter(s =>
-    (!$('office').value || $('office').value === s.office) &&
-    (!$('status').value || $('status').value === s.status) &&
-    [s.service_name, s.office, s.location, s.service_slug].some(v => String(v ?? '').toLocaleLowerCase('de').includes(query))
-  );
-  const sortValue = s => sortKey === 'status' ? statusLabels.get(s.status) : s[sortKey];
-  rows.sort((a, b) => compareValues(sortValue(a), sortValue(b), direction));
-  const body = document.createDocumentFragment();
-  for (const row of rows) {
-    const tr = el('tr');
-    for (const [key] of columns) {
-      const td = el('td');
-      if (key === 'status') td.append(el('span', statusLabels.get(row.status) ?? dash, 'badge ' + (statusLabels.has(row.status) ? row.status : '')));
-      else if (key === 'next_available_date') td.textContent = date(row[key], fmtDate);
-      else td.textContent = typeof row[key] === 'number' ? num(row[key]) : row[key] ?? dash;
-      tr.append(td);
-    }
-    body.append(tr);
-  }
-  $('services').replaceChildren(body);
-  $('count').textContent = rows.length + ' von ' + services.length + ' Diensten';
-  markSort($('columns'), columns, sortKey, direction);
-}
-function markSort(header, columns, sortKey, direction) {
-  columns.forEach(([key], index) => {
-    const th = header.children[index];
-    if (key === sortKey) th.setAttribute('aria-sort', direction === 1 ? 'ascending' : 'descending');
-    else th.removeAttribute('aria-sort');
-    th.firstChild.lastChild.textContent = key === sortKey ? (direction === 1 ? ' ↑' : ' ↓') : ' ↕';
-  });
-}
-function option(select, value, label) {
-  const node = el('option', label);
-  node.value = value;
-  select.append(node);
-}
-function sortHeaders(header, columns, onSort) {
-  for (const [key, label] of columns) {
-    const th = el('th'), button = el('button', label);
-    const arrow = el('span');
-    arrow.setAttribute('aria-hidden', 'true');
-    button.append(arrow);
-    button.onclick = () => onSort(key);
-    th.append(button);
-    header.append(th);
-  }
-}
-function initControls() {
-  for (const [key, label] of statusLabels) option($('status'), key, label);
-  sortHeaders($('columns'), columns, key => {
-    direction = key === sortKey ? -direction : 1;
-    sortKey = key;
-    renderTable();
-  });
-  $('filters').oninput = renderTable;
-  $('filters').onreset = () => setTimeout(renderTable, 0);
-  $('filters').onsubmit = event => event.preventDefault();
-}
-function counts(rows) {
-  const result = Object.fromEntries([...statusLabels.keys()].map(k => [k, 0]));
-  for (const row of rows) if (statusLabels.has(row.status)) result[row.status]++;
-  return result;
-}
-function renderOverview(summary) {
-  const o = summary.overview ?? {}, current = counts(services);
-  const items = [
-    ['Median-Wartezeit', num(o.latest_median_days_until_next),
-      'Tage · historischer Median ' + num(o.all_ok_median_days_until_next),
-      targetBadge(o.latest_median_days_until_next, 14, 'Tage')],
-    ['P90-Wartezeit', num(o.latest_p90_days_until_next), 'Tage bis zum nächsten Termin'],
-    ['Erreichbare Dienste', current.ok + ' / ' + services.length, current.no_slots + ' ausdrücklich ausgebucht'],
-    ['0-Termine-Quote¹', percent(o.zero_slots_rate), 'Über alle Messläufe'],
-    ['Ohne Vorschau', num(current.error), num(o.error_count) + ' Fehlermessungen insgesamt'],
-    ['Gesperrt', num(current.blocked), num(o.blocked_count) + ' gesperrte Messungen insgesamt']
-  ];
-  renderCards($('kpis'), items);
-}
+/* ==================== SHARED UI HELPERS ==================== */
 function targetBadge(value, limit, unit, note = '') {
   const suffix = note ? ' · ' + note : '';
   if (!Number.isFinite(value)) return {text: 'Ziel ≤ ' + num(limit) + ' ' + unit + ' · offen' + suffix, state: ''};
@@ -231,50 +256,80 @@ function targetBadge(value, limit, unit, note = '') {
     state: ok ? 'ok' : (value <= limit * 1.5 ? 'warn' : 'bad')
   };
 }
+
 function renderCards(container, items) {
-  for (const [label, value, hint, badge] of items) {
+  container.replaceChildren();
+  for (const item of items) {
+    const [label, value, hint, badge, stage] = item;
     const card = el('article', undefined, 'card');
-    card.append(el('h3', label), el('strong', value), el('small', hint));
+    if (stage) {
+      const head = el('div', undefined, 'card-head');
+      head.append(el('h3', label), el('span', stage.text, 'badge ' + stage.cls));
+      card.append(head);
+    } else {
+      card.append(el('h3', label));
+    }
+    card.append(el('strong', value), el('small', hint));
     if (badge) card.append(el('span', badge.text, 'badge target' + (badge.state ? ' ' + badge.state : '')));
     container.append(card);
   }
 }
-function renderOffices(data) {
-  const names = [...new Set([...Object.keys(data), ...services.map(s => s.office).filter(Boolean)])].sort(collator.compare);
-  const max = names.reduce((m, k) => Math.max(m, data[k]?.latest_median_days_until_next ?? 0), 1);
-  $('offices').replaceChildren();
-  $('office').length = 1;
-  for (const name of names) {
-    option($('office'), name, name);
-    const office = data[name] ?? {}, median = office.latest_median_days_until_next;
-    const tr = el('tr'), th = el('th'), button = el('button', name, 'office-link');
-    button.onclick = () => {
-      $('office').value = name;
-      renderTable();
-      $('dienste').scrollIntoView();
-      $('office').focus({preventScroll: true});
-    };
+
+function compareValues(x, y, direction) {
+  if (x == null || y == null) return Number(x == null) - Number(y == null);
+  return direction * (typeof x === 'number' ? x - y : collator.compare(x, y));
+}
+
+function markSort(header, columns, sortKey, direction) {
+  columns.forEach(([key], index) => {
+    const th = header.children[index];
+    if (key === sortKey) th.setAttribute('aria-sort', direction === 1 ? 'ascending' : 'descending');
+    else th.removeAttribute('aria-sort');
+    th.firstChild.lastChild.textContent = key === sortKey ? (direction === 1 ? ' ↑' : ' ↓') : ' ↕';
+  });
+}
+
+function option(select, value, label) {
+  const node = el('option', label);
+  node.value = value;
+  select.append(node);
+}
+
+function sortHeaders(header, columns, onSort) {
+  header.replaceChildren();
+  for (const [key, label] of columns) {
+    const th = el('th'), button = el('button', label);
+    button.type = 'button';
+    const arrow = el('span');
+    arrow.setAttribute('aria-hidden', 'true');
+    button.append(arrow);
+    button.onclick = () => onSort(key);
     th.append(button);
-    const cell = el('td');
-    const bar = svg('svg', {class: 'meter', viewBox: '0 0 70 7', 'aria-hidden': 'true'});
-    bar.append(svg('rect', {width: 70, height: 7, fill: '#e4eeea', rx: 3}));
-    if (Number.isFinite(median)) bar.append(svg('rect', {width: 70 * median / max, height: 7, fill: '#298371', rx: 3}));
-    cell.append(bar, num(median));
-    tr.append(th, cell, el('td', num(office.latest_p90_days_until_next)), el('td', percent(office.zero_slots_rate)));
-    const totals = counts(services.filter(s => s.office === name));
-    for (const key of statusLabels.keys()) tr.append(el('td', num(totals[key])));
-    $('offices').append(tr);
+    header.append(th);
   }
 }
+
 function chart(label) {
   return svg('svg', {class: 'chart', viewBox: '0 0 540 156', role: 'img', 'aria-label': label});
 }
+
 function grid(plot, max) {
   for (const [y, value] of [[22, max], [118, 0]]) {
     plot.append(svg('line', {x1: 30, x2: 524, y1: y, y2: y, stroke: '#d8e2de'}),
       svg('text', {x: 24, y: y + 4, 'text-anchor': 'end'}, num(value)));
   }
 }
+
+function chartArea(label, width, height) {
+  const scroll = el('div', undefined, 'scroll');
+  const plot = svg('svg', {class: 'report-chart', viewBox: '0 0 ' + width + ' ' + height,
+    role: 'img', 'aria-label': label});
+  plot.style.minWidth = width + 'px';
+  plot.style.maxWidth = width + 'px';
+  scroll.append(plot);
+  return {scroll, plot};
+}
+
 function valueTable(caption, headers, rows) {
   const details = el('details'), scroll = el('div', undefined, 'scroll');
   const table = el('table'), head = el('thead'), header = el('tr'), body = el('tbody');
@@ -294,41 +349,490 @@ function valueTable(caption, headers, rows) {
   details.append(el('summary', 'Wertetabelle anzeigen'), scroll);
   return details;
 }
-function renderHours(profile) {
-  const plot = chart('Median-Wartezeit je Stunde von 00 bis 23 Uhr');
-  const hours = Array.from({length: 24}, (_, h) => profile[h] ?? {});
-  const max = Math.max(1, ...hours.map(h => h.median_days_until_next ?? 0));
-  grid(plot, max);
-  hours.forEach((h, i) => {
-    const val = h.median_days_until_next, x = 33 + i * 20.5;
-    const label = String(i).padStart(2, '0');
-    const group = svg('g', {});
-    group.append(svg('title', {}, label + ' Uhr · ' + num(h.measurements) + ' Messungen · Median ' + num(val) + ' Tage · 0-Termine-Quote ' + percent(h.zero_slots_rate)),
-      svg('rect', {x, y: 8, width: 18, height: 135, fill: 'transparent'}));
-    if (Number.isFinite(val)) {
-      const height = Math.max(2, val / max * 96);
-      group.append(svg('rect', {x, y: 118 - height, width: 13, height, rx: 2, fill: '#237f72'}));
-    } else group.append(svg('text', {x: x + 1, y: 114}, dash));
-    group.append(svg('text', {x: x + 6, y: 140, 'text-anchor': 'middle'}, label));
-    plot.append(group);
-  });
-  $('hourly').append(plot, el('p', '–  Kein auswertbarer Termin in dieser Stunde', 'caption'),
-    valueTable('Tageszeit-Profil', ['Stunde', 'Messungen', 'Median (Tage)', '0-Termine-Quote'],
-      hours.map((h, i) => [String(i).padStart(2, '0'), num(h.measurements), num(h.median_days_until_next), percent(h.zero_slots_rate)])));
+
+function seriesLegend(series) {
+  const legend = el('p', undefined, 'legend');
+  for (const [, label, color] of series) {
+    const item = el('span'), swatch = el('i');
+    swatch.style.backgroundColor = color;
+    item.append(swatch, label);
+    legend.append(item);
+  }
+  return legend;
 }
+
 function median(values) {
   if (!values.length) return null;
   values.sort((a, b) => a - b);
   const mid = Math.floor(values.length / 2);
   return values.length % 2 ? values[mid] : (values[mid - 1] + values[mid]) / 2;
 }
+
+/* ==================== EBENE 1: EXECUTIVE OVERVIEW & SYNTHESIS ==================== */
+function makeExecCard(cfg) {
+  const card = el('article', undefined, 'exec-card state-' + (cfg.state || 'neutral'));
+  const top = el('div', undefined, 'exec-top');
+  top.append(el('span', cfg.topic, 'exec-label'), el('span', cfg.badge, 'badge ' + (cfg.state || 'neutral')));
+  const btn = el('button', 'Details & Verlauf →', 'exec-cta');
+  btn.type = 'button';
+  btn.onclick = () => navigateTo(cfg.target, true);
+  const footer = el('div', undefined, 'exec-footer');
+  footer.append(el('span', cfg.meta, 'exec-meta'), btn);
+  card.append(top, el('div', cfg.value, 'exec-value'), el('p', cfg.context, 'exec-context'), footer);
+  return card;
+}
+
+function makeSynthesisCard(title, body, links) {
+  const card = el('article', undefined, 'synthesis-card');
+  card.append(el('h3', title), el('p', body));
+  const row = el('div', undefined, 'synthesis-links');
+  for (const [label, target] of links) {
+    const btn = el('button', label + ' →');
+    btn.type = 'button';
+    btn.onclick = () => navigateTo(target, true);
+    row.append(btn);
+  }
+  card.append(row);
+  return card;
+}
+
+function renderExecutiveOverview() {
+  const cards = [];
+
+  if (state.termine) {
+    const t = state.termine, o = t.overview ?? {};
+    const valid = o.latest_run_has_valid_data === true;
+    const med = valid ? o.latest_median_days_until_next : (o.last_valid_median_days_until_next ?? o.all_ok_median_days_until_next);
+    const p90 = valid ? o.latest_p90_days_until_next : (o.last_valid_p90_days_until_next ?? o.all_ok_p90_days_until_next);
+    const totalServices = Object.keys(t.by_service ?? {}).length;
+    const measurable = o.measurable_service_count ?? Object.values(t.by_service ?? {}).filter(s => (s.ok_count + s.no_slots_count) > 0).length;
+    const ok = Number.isFinite(med) && med <= 14;
+    cards.push(makeExecCard({
+      topic: 'Bürgertermine (TEVIS)',
+      value: num(med) + ' Tage',
+      badge: ok ? 'Ziel ≤ 14 T. · Im Ziel' : 'Über 14 Tagen',
+      state: !Number.isFinite(med) ? 'warn' : (ok ? 'ok' : 'bad'),
+      context: 'Typische Wartezeit (Median) über ' + num(measurable) + ' messbare Dienste (P90: ' + num(p90) + ' Tage). ' +
+        (valid ? 'Aktueller Lauf.' : 'Letzter gültiger Stand (TEVIS zuletzt im Wartungsmodus).'),
+      meta: 'Basis: 3 messbare Ämter (' + num(measurable) + '/' + num(totalServices) + ' Dienste)',
+      target: 'termine'
+    }));
+  }
+
+  if (state.maengelmelder) {
+    const m = state.maengelmelder, o = m.overview ?? {};
+    const ok = o.median_resolution_days <= 5;
+    cards.push(makeExecCard({
+      topic: 'Mängelmelder („DA ist was!“)',
+      value: decimal(o.median_resolution_days) + ' Tage',
+      badge: ok ? 'Ziel ≤ 5 T. · Im Ziel' : 'Über 5-Tage-Ziel',
+      state: ok ? 'ok' : (o.median_resolution_days <= 7.5 ? 'warn' : 'bad'),
+      context: 'Median-Bearbeitungsdauer · Lösungsquote ' + percent(o.resolution_rate) +
+        ' bei ' + num(o.open_gt_90d) + ' aktiven Rückständen > 90 Tage.',
+      meta: 'Stichprobe: ' + num(o.resolution_sample_count) + ' datierte von ' + num(o.resolved_count) + ' erledigten',
+      target: 'maengelmelder'
+    }));
+  }
+
+  if (state.haushalt) {
+    const h = state.haushalt, o = h.overview ?? {};
+    const defizit = (o.latest_ist_ordentliches_ergebnis ?? 0) < 0;
+    cards.push(makeExecCard({
+      topic: 'Kernhaushalt',
+      value: mio(o.latest_ist_ordentliches_ergebnis),
+      badge: (defizit ? 'Defizit' : 'Überschuss') + ' · IST ' + o.latest_ist_year,
+      state: defizit ? 'bad' : 'ok',
+      context: 'Ordentliches Ergebnis im Jahresabschluss ' + o.latest_ist_year + '. Ansatz ' +
+        o.latest_ansatz_year + ': ' + mio(o.ansatz_ordentliches_ergebnis) + ' · Investitionen ' +
+        mio(o.investitionsauszahlungen_2026_ansatz) + '.',
+      meta: 'IST ' + o.latest_ist_year + ' vs. ANSATZ ' + o.latest_ansatz_year,
+      target: 'haushalt'
+    }));
+  }
+
+  if (state.sdg) {
+    const s = state.sdg, o = s.overview ?? {};
+    const totalTrend = (o.improved_5y_count ?? 0) + (o.worsened_5y_count ?? 0) + (o.stable_5y_count ?? 0);
+    cards.push(makeExecCard({
+      topic: 'Nachhaltigkeit (SDG)',
+      value: num(o.improved_5y_count) + ' / ' + num(totalTrend) + ' verbessert',
+      badge: num(o.hessian_cities_top2_count) + '× Top 2 in Hessen',
+      state: (o.improved_5y_count ?? 0) >= (o.worsened_5y_count ?? 0) ? 'ok' : 'warn',
+      context: '5-Jahres-Trend der messbaren Typ-I-Indikatoren (' + num(o.worsened_5y_count) + ' verschlechtert, ' +
+        num(o.stable_5y_count) + ' stabil). ' + num(o.better_than_hessen_count) + ' besser als Hessenschnitt.',
+      meta: num(o.catalog_type_i_live) + '/' + num(o.catalog_type_i_total) + ' Typ-I-Indikatoren live',
+      target: 'sdg'
+    }));
+  }
+
+  if (state.klima) {
+    const k = state.klima, t = k.temperature_kpis, a = k.air_latest;
+    const roadNo2 = a.NO2.stations['668']?.value;
+    const o3Mean = a.O3.stations['629']?.days_over_120_3y;
+    const anyWhoFail = Object.values(a).some(comp => Object.values(comp.stations).some(st => st.who_ok === false));
+    cards.push(makeExecCard({
+      topic: 'Klima & Luftqualität',
+      value: '+' + fmtVal(t.warming_delta_c, 1) + ' °C',
+      badge: anyWhoFail ? 'EU ok · WHO überschritten' : 'EU & WHO eingehalten',
+      state: anyWhoFail ? 'warn' : 'ok',
+      context: 'Erwärmung 2016–2025 gegenüber 1961–1990. NO₂ Hügelstraße: ' + num(roadNo2) +
+        ' µg/m³ (EU ≤ 40, WHO ≤ 10) · O₃ 3J-Mittel: ' + fmtVal(o3Mean, 1) + ' Tage.',
+      meta: 'Luft-Bilanzjahr ' + a.NO2.latest_year + ' · Open Data + UBA',
+      target: 'klima'
+    }));
+  }
+
+  if (state.ris) {
+    const r = state.ris, m = r.motions_overview, inq = r.inquiries_overview;
+    const nInq = (inq.kleine_anfragen?.total ?? 0) + (inq.grosse_anfragen?.total ?? 0);
+    cards.push(makeExecCard({
+      topic: 'Rathaus & Stavo',
+      value: num(m.open_motions_total) + ' offene Vorlagen',
+      badge: num(m.open_or_referred_gt_365d) + ' älter als 1 Jahr',
+      state: 'warn',
+      context: 'Unerledigte Anträge & Prüfaufträge (' + num(m.open_or_referred_gt_90d) + ' > 90 Tage). ' +
+        'Anfragen-Stichprobe wegen OParl-Lücke stark eingeschränkt (nur n = ' + num(nInq) + ' seit 2021).',
+      meta: num(r.paper_count) + ' OParl-Vorlagen · Stichprobe lückenhaft',
+      target: 'ris'
+    }));
+  }
+
+  if (cards.length) $('exec-cards').replaceChildren(...cards);
+
+  const synth = [];
+  if (state.termine && state.maengelmelder) {
+    const to = state.termine.overview ?? {};
+    const mo = state.maengelmelder.overview ?? {};
+    const medT = to.latest_run_has_valid_data ? to.latest_median_days_until_next : (to.last_valid_median_days_until_next ?? to.all_ok_median_days_until_next);
+    const meldeOffen = (mo.open_count ?? 0) + (mo.in_progress_count ?? 0);
+    synth.push(makeSynthesisCard(
+      'Bürgerservice: Schnelle Termine, aber großer Mängel-Rückstand',
+      'Wer einen Termin im Melde- oder Zulassungswesen braucht, wartet im Median nur ' + num(medT) +
+      ' Tage. Gleichzeitig stauen sich im Mängelmelder ' + num(meldeOffen) + ' offene Meldungen – davon ' +
+      num(mo.open_gt_90d) + ' länger als 90 Tage. Bei erledigten Meldungen (datierte Stichprobe ' +
+      percent(mo.resolution_sample_count / mo.resolved_count) + ') liegt der Median bei ' +
+      decimal(mo.median_resolution_days) + ' Tagen.',
+      [['Terminlage prüfen', 'termine'], ['Mängelmelder öffnen', 'maengelmelder']]
+    ));
+  }
+
+  if (state.haushalt && state.sdg) {
+    const ho = state.haushalt.overview ?? {};
+    synth.push(makeSynthesisCard(
+      'Finanzspielraum & SDG 16: Steigende Zinslast bei Haushaltsdefizit',
+      'Das ordentliche Ergebnis rutschte im Ist ' + ho.latest_ist_year + ' auf ' +
+      mio(ho.latest_ist_ordentliches_ergebnis) + ' und bleibt auch im Ansatz 2026 negativ (' +
+      mio(ho.ansatz_ordentliches_ergebnis) + '). Parallel steigt die Zins-Steuer-Quote (SDG 16 Nr. 94) von ' +
+      fmtVal(ho.zins_steuer_quote_2023_vorl, 2) + ' % (vorl. Ist 2023) auf geplante ' +
+      fmtVal(ho.zins_steuer_quote_2026_ansatz, 2) + ' % bei Zinsaufwendungen von ' +
+      mio(ho.zinsen_2026_ansatz) + '.',
+      [['Kernhaushalt & Investitionen', 'haushalt'], ['SDG-Vergleich', 'sdg']]
+    ));
+  }
+
+  if (state.klima) {
+    const k = state.klima, t = k.temperature_kpis, a = k.air_latest;
+    synth.push(makeSynthesisCard(
+      'Stadtklima & Luftgesundheit: EU-konform, aber unter WHO-Anspruch',
+      'Das Darmstädter Jahrzehnt 2016–2025 ist im Mittel ' + fmtVal(t.warming_delta_c, 2) +
+      ' °C wärmer als 1961–1990 (wärmstes Jahr ' + t.warmest_year.year + ' mit ' +
+      num(t.warmest_year.tmean_c) + ' °C). Bei der Luftqualität hält Darmstadt alle rechtlichen EU-Grenzwerte ein ' +
+      '(O₃-Dreijahresmittel ' + fmtVal(a.O3.stations['629']?.days_over_120_3y, 1) + ' ≤ 25 Tage), überschreitet aber bei NO₂ (' +
+      num(a.NO2.stations['668']?.value) + ' vs. 10 µg/m³) und PM2.5 (' +
+      num(a['PM2.5'].stations['668']?.value) + ' vs. 5 µg/m³) die gesundheitlichen WHO-2021-Richtwerte.',
+      [['Klima & Messstellen ansehen', 'klima']]
+    ));
+  }
+
+  if (state.termine || state.sdg || state.ris) {
+    const totalServices = state.termine ? Object.keys(state.termine.by_service ?? {}).length : 97;
+    const measurable = state.termine?.overview?.measurable_service_count ?? 73;
+    const sdgLive = state.sdg?.overview?.catalog_type_i_live ?? 58;
+    const sdgTot = state.sdg?.overview?.catalog_type_i_total ?? 62;
+    const nInq = state.ris ? (state.ris.inquiries_overview.kleine_anfragen.total + state.ris.inquiries_overview.grosse_anfragen.total) : 14;
+    synth.push(makeSynthesisCard(
+      'Transparenz & Datenlücken: Was heute messbar ist – und was fehlt',
+      num(measurable) + ' von ' + num(totalServices) + ' Termin-Diensten und ' + num(sdgLive) + ' von ' + num(sdgTot) +
+      ' Typ-I-SDG-Indikatoren sind automatisiert auswertbar. Größte Lücken: OParl-Anfragen (nur ' + num(nInq) +
+      ' Vorgänge seit 2021), fehlende Stadtteilzuordnung bei 71 % der Mängel, 24 technisch blockierte Termin-Dienste sowie fehlende APIs auf datenplattform.darmstadt.de.',
+      [['Alle Datenlücken & Roadmap', 'datenqualitaet']]
+    ));
+  }
+
+  if (synth.length) $('exec-synthesis').replaceChildren(...synth);
+  renderDataQualitySummary();
+}
+
+function renderDataQualitySummary() {
+  const dqCards = [];
+  if (state.termine) {
+    const total = Object.keys(state.termine.by_service ?? {}).length;
+    const measurable = state.termine.overview?.measurable_service_count ?? 0;
+    dqCards.push([
+      'Termin-Dienste messbar',
+      num(measurable) + ' / ' + num(total),
+      num(total - measurable) + ' Dienste (Fahrerlaubnis & Standesamt) technisch nicht messbar',
+      {text: percent(total ? measurable / total : null) + ' abgedeckt', state: 'warn'}
+    ]);
+    const unmRows = [];
+    for (const [office, info] of Object.entries(state.termine.by_office ?? {})) {
+      const mCount = info.measurable_service_count ?? 0;
+      const officeServices = services.filter(s => s.office === office);
+      const svcCount = officeServices.length || (state.termine.run_count ? Math.round((info.measurements ?? 0) / state.termine.run_count) : 0);
+      if (mCount === 0 && svcCount > 0) {
+        const reason = info.blocked_count > 0
+          ? 'Traukalender verlangt Personendaten vor Terminauswahl (blocked)'
+          : 'TEVIS liefert keine öffentliche Datumsvorschau (error)';
+        unmRows.push([office, num(svcCount), info.blocked_count > 0 ? 'Gesperrt (blocked)' : 'Ohne Vorschau (error)', reason]);
+      }
+    }
+    const tbody = $('dq-termine-unmeasurable');
+    tbody.replaceChildren(...unmRows.map(cells => {
+      const tr = el('tr');
+      cells.forEach((c, idx) => {
+        const td = el('td');
+        if (idx === 2) td.append(el('span', c, 'badge ' + (c.includes('blocked') ? 'blocked' : 'error')));
+        else td.textContent = c;
+        tr.append(td);
+      });
+      return tr;
+    }));
+  }
+  if (state.maengelmelder) {
+    const m = state.maengelmelder, o = m.overview ?? {};
+    const unk = m.by_district?.Unbekannt?.report_count ?? 0;
+    dqCards.push([
+      'Mängelmelder-Stichprobe',
+      percent(o.resolved_count ? o.resolution_sample_count / o.resolved_count : null),
+      num(o.resolution_sample_count) + ' datiert von ' + num(o.resolved_count) + ' gelösten · ' +
+        percent(m.report_count ? unk / m.report_count : null) + ' ohne Stadtteil',
+      {text: 'Teilweise datiert', state: 'warn'}
+    ]);
+  }
+  if (state.ris) {
+    const inq = state.ris.inquiries_overview;
+    const total = (inq.kleine_anfragen?.total ?? 0) + (inq.grosse_anfragen?.total ?? 0);
+    dqCards.push([
+      'OParl-Anfragen-Abdeckung',
+      'n = ' + num(total),
+      'Seit 2021 nur ' + num(inq.kleine_anfragen?.total) + ' Kleine und ' + num(inq.grosse_anfragen?.total) + ' Große Anfragen veröffentlicht',
+      {text: 'OParl-Schnittstellenlücke', state: 'bad'}
+    ]);
+  }
+  if (state.sdg) {
+    const o = state.sdg.overview ?? {};
+    dqCards.push([
+      'SDG-Katalogabdeckung',
+      num(o.catalog_type_i_live) + ' / ' + num(o.catalog_type_i_total) + ' Typ I',
+      num(o.catalog_type_i_missing) + ' Typ I statistisch offen · ' + num(o.catalog_type_ii_total) + ' Typ II nur lokal erhebbar',
+      {text: num(o.type_ii_local_filled_count ?? 0) + ' Typ II lokal befüllt', state: 'ok'}
+    ]);
+  }
+  if (dqCards.length) renderCards($('dq-summary-cards'), dqCards);
+}
+
+/* ==================== TERMINE ==================== */
+let services = [];
+let sortKey = 'office';
+let direction = 1;
+const columns = [
+  ['office', 'Amt'], ['service_name', 'Dienst'], ['status', 'Status'],
+  ['next_available_date', 'Nächster Termin'], ['days_until_next', 'Wartezeit (Tage)'],
+  ['median_days_until_next', 'Hist. Median'], ['p90_days_until_next', 'Hist. P90'], ['location', 'Standort']
+];
+
+function isMeasurableService(s) {
+  return ((s.ok_count ?? 0) + (s.no_slots_count ?? 0)) > 0;
+}
+
+function renderTable() {
+  const query = $('search').value.trim().toLocaleLowerCase('de');
+  const includeUnmeasurable = $('termine-show-unmeasurable').checked;
+  const baseRows = includeUnmeasurable ? services : services.filter(isMeasurableService);
+  const rows = baseRows.filter(s =>
+    (!$('office').value || $('office').value === s.office) &&
+    (!$('status').value || $('status').value === s.status) &&
+    [s.service_name, s.office, s.location, s.service_slug].some(v => String(v ?? '').toLocaleLowerCase('de').includes(query))
+  );
+  const sortValue = s => sortKey === 'status' ? statusLabels.get(s.status) : s[sortKey];
+  rows.sort((a, b) => compareValues(sortValue(a), sortValue(b), direction));
+  const body = document.createDocumentFragment();
+  for (const row of rows) {
+    const tr = el('tr');
+    for (const [key] of columns) {
+      const td = el('td');
+      if (key === 'status') td.append(el('span', statusLabels.get(row.status) ?? dash, 'badge ' + (statusLabels.has(row.status) ? row.status : '')));
+      else if (key === 'next_available_date') td.textContent = date(row[key], fmtDate);
+      else td.textContent = typeof row[key] === 'number' ? num(row[key]) : row[key] ?? dash;
+      tr.append(td);
+    }
+    body.append(tr);
+  }
+  $('services').replaceChildren(body);
+  $('count').textContent = rows.length + ' von ' + baseRows.length + ' angezeigten Diensten' +
+    (includeUnmeasurable ? '' : ' (' + (services.length - baseRows.length) + ' nicht messbare ausgeblendet)');
+  $('termine-drawer-count').textContent = baseRows.length + ' messbare Dienste';
+  markSort($('columns'), columns, sortKey, direction);
+}
+
+function initControls() {
+  for (const [key, label] of statusLabels) option($('status'), key, label);
+  sortHeaders($('columns'), columns, key => {
+    direction = key === sortKey ? -direction : 1;
+    sortKey = key;
+    renderTable();
+  });
+  $('filters').oninput = renderTable;
+  $('filters').onchange = renderTable;
+  $('filters').onreset = () => setTimeout(renderTable, 0);
+  $('filters').onsubmit = event => event.preventDefault();
+}
+
+function counts(rows) {
+  const result = Object.fromEntries([...statusLabels.keys()].map(k => [k, 0]));
+  for (const row of rows) if (statusLabels.has(row.status)) result[row.status]++;
+  return result;
+}
+
+function renderOverview(summary) {
+  const o = summary.overview ?? {}, current = counts(services);
+  const measurable = services.filter(isMeasurableService);
+  const unmeasurableCount = services.length - measurable.length;
+  const valid = o.latest_run_has_valid_data === true;
+  const med = valid ? o.latest_median_days_until_next : (o.last_valid_median_days_until_next ?? o.all_ok_median_days_until_next);
+  const p90 = valid ? o.latest_p90_days_until_next : (o.last_valid_p90_days_until_next ?? o.all_ok_p90_days_until_next);
+  const standLabel = valid ? 'Letzter Lauf' : 'Letzter gültiger Lauf (' + date(o.last_valid_run_local, fmtDate) + ')';
+
+  const notice = $('termine-notice');
+  if (!valid && o.last_valid_run_local) {
+    notice.hidden = false;
+    notice.replaceChildren(
+      el('strong', 'TEVIS-Wartungsmodus / Abruffehler im jüngsten Lauf:'),
+      document.createTextNode('Am ' + date(summary.date_range?.max_timestamp_local) +
+        ' lieferte das Terminportal für alle ' + num(current.error) +
+        ' TEVIS-Dienste keine Terminvorschau. Damit keine leeren Werte („–“) erscheinen, zeigen die KPIs den letzten gültigen Lauf vom ' +
+        date(o.last_valid_run_local) + '.')
+    );
+  } else {
+    notice.hidden = true;
+  }
+
+  renderCards($('kpis'), [
+    ['Median-Wartezeit', num(med) + ' Tage',
+      standLabel + ' · Gesamthistorie: ' + num(o.all_ok_median_days_until_next) + ' Tage',
+      targetBadge(med, 14, 'Tage')],
+    ['P90-Wartezeit', num(p90) + ' Tage',
+      '90 % aller messbaren Dienste liegen innerhalb dieser Frist · Historie: ' + num(o.all_ok_p90_days_until_next) + ' Tage'],
+    ['Messbare Dienste', num(measurable.length) + ' / ' + num(services.length),
+      num(unmeasurableCount) + ' nicht messbare Dienste (Fahrerlaubnis & Standesamt) ausgelagert'],
+    ['0-Termine-Quote¹', percent(o.zero_slots_rate),
+      'Über ' + num((o.ok_count ?? 0) + (o.no_slots_count ?? 0)) + ' auswertbare Messungen in ' + num(summary.run_count) + ' Läufen']
+  ]);
+}
+
+function renderOffices(data, summary) {
+  const validLatest = summary?.overview?.latest_run_has_valid_data === true;
+  const allNames = [...new Set([...Object.keys(data), ...services.map(s => s.office).filter(Boolean)])].sort(collator.compare);
+  const measurableNames = allNames.filter(name => {
+    const off = data[name] ?? {};
+    return (off.measurable_service_count ?? (off.ok_count + off.no_slots_count)) > 0;
+  });
+  $('termine-measurable-count').textContent = num(measurableNames.length);
+  const omitted = allNames.filter(name => !measurableNames.includes(name));
+  const medOf = office => validLatest
+    ? office.latest_median_days_until_next
+    : (office.last_valid_median_days_until_next ?? office.median_days_until_next);
+  const p90Of = office => validLatest
+    ? office.latest_p90_days_until_next
+    : (office.last_valid_p90_days_until_next ?? office.p90_days_until_next);
+
+  const max = measurableNames.reduce((m, k) => Math.max(m, medOf(data[k] ?? {}) ?? 0), 1);
+  $('offices').replaceChildren();
+  $('office').length = 1;
+  for (const name of allNames) option($('office'), name, name + (omitted.includes(name) ? ' (nicht messbar)' : ''));
+
+  for (const name of measurableNames) {
+    const office = data[name] ?? {}, medianVal = medOf(office);
+    const tr = el('tr'), th = el('th'), button = el('button', name, 'office-link');
+    button.type = 'button';
+    button.onclick = () => {
+      $('office').value = name;
+      const drawer = $('dienste');
+      drawer.open = true;
+      renderTable();
+      drawer.scrollIntoView();
+      $('office').focus({preventScroll: true});
+    };
+    th.append(button);
+    const cell = el('td');
+    const bar = svg('svg', {class: 'meter', viewBox: '0 0 70 7', 'aria-hidden': 'true'});
+    bar.append(svg('rect', {width: 70, height: 7, fill: '#e4eeea', rx: 3}));
+    if (Number.isFinite(medianVal)) bar.append(svg('rect', {width: 70 * medianVal / max, height: 7, fill: '#298371', rx: 3}));
+    cell.append(bar, num(medianVal));
+    const totals = counts(services.filter(s => s.office === name && isMeasurableService(s)));
+    const mCount = office.measurable_service_count ?? totals.ok + totals.no_slots + totals.error;
+    tr.append(
+      th,
+      cell,
+      el('td', num(p90Of(office))),
+      el('td', percent(office.zero_slots_rate)),
+      el('td', num(mCount)),
+      el('td', num(office.ok_count)),
+      el('td', num(office.no_slots_count)),
+      el('td', num(office.error_count))
+    );
+    $('offices').append(tr);
+  }
+  $('termine-omitted-note').textContent = omitted.length
+    ? 'Ausgeblendet mangels technischer Messbarkeit: ' + omitted.join(', ') +
+      ' (Details siehe Datenqualität & Roadmap). Spalten Verfügbar/Keine Termine/Ohne Vorschau zählen kumulierte Einzelmessungen über alle Läufe.'
+    : '';
+}
+
+function renderHours(profile) {
+  const entries = Object.entries(profile)
+    .map(([h, v]) => ({hour: Number(h), ...v}))
+    .filter(h => (h.measurements ?? 0) > 0 && Number.isFinite(h.median_days_until_next))
+    .sort((a, b) => a.hour - b.hour);
+  const box = $('hourly');
+  if (!entries.length) {
+    box.replaceChildren(el('p', 'Noch keine auswertbaren Tageszeit-Profile vorhanden.', 'empty'));
+    return;
+  }
+  const plot = chart('Median-Wartezeit nach gemessener Tagesstunde');
+  const max = Math.max(1, ...entries.map(h => h.median_days_until_next ?? 0));
+  grid(plot, max);
+  const step = Math.min(62, 470 / entries.length);
+  entries.forEach((h, i) => {
+    const val = h.median_days_until_next;
+    const x = 42 + i * step;
+    const w = Math.min(28, step * 0.58);
+    const label = String(h.hour).padStart(2, '0') + 'h';
+    const group = svg('g', {});
+    group.append(
+      svg('title', {}, String(h.hour).padStart(2, '0') + ' Uhr · ' + num(h.measurements) + ' Messungen · Median ' + num(val) + ' Tage · 0-Termine-Quote ' + percent(h.zero_slots_rate)),
+      svg('rect', {x, y: 8, width: w + 8, height: 135, fill: 'transparent'})
+    );
+    const height = Math.max(3, val / max * 96);
+    group.append(svg('rect', {x, y: 118 - height, width: w, height, rx: 3, fill: '#237f72'}));
+    group.append(svg('text', {x: x + w / 2, y: 140, 'text-anchor': 'middle'}, label));
+    plot.append(group);
+  });
+  box.replaceChildren(
+    plot,
+    el('p', entries.length + ' Stunden mit vorliegenden Messungen (Aufbauphase; Stunden ohne Messlauf werden nicht als Leer-Spalte gezeigt).', 'caption'),
+    valueTable('Tageszeit-Profil (gemessene Stunden)', ['Stunde', 'Messungen', 'Median (Tage)', '0-Termine-Quote'],
+      entries.map(h => [String(h.hour).padStart(2, '0') + ' Uhr', num(h.measurements), num(h.median_days_until_next), percent(h.zero_slots_rate)]))
+  );
+}
+
 function parseHistory(text, expectRecords) {
   const records = [];
   let skippedLines = 0;
   for (const line of text.split(/\r?\n/)) {
     if (!line.trim()) continue;
     let row;
-    try { row = JSON.parse(line); } catch { /* Count malformed rows below. */ }
+    try { row = JSON.parse(line); } catch { /* Count malformed rows. */ }
     if (row && typeof row === 'object' && !Array.isArray(row) &&
         typeof row.service_slug === 'string' && row.service_slug.trim() &&
         typeof row.status === 'string' && row.status.trim()) {
@@ -344,6 +848,7 @@ function parseHistory(text, expectRecords) {
   if (!records.length && (text.length || expectRecords)) throw new Error('Keine gültigen Messungen');
   return {records, skippedLines};
 }
+
 function renderHistory(records) {
   const grouped = new Map();
   for (const row of records) {
@@ -361,13 +866,13 @@ function renderHistory(records) {
   box.replaceChildren();
   const schedule = 'Die Zeitreihe wächst mit jedem GitHub-Actions-Lauf (Mo–Fr 4× täglich).';
   const table = runs.length && valueTable('Zeitverlauf', ['Messbeginn', 'Messungen', 'Median (Tage)'],
-    runs.map(r => [date(r.time), num(r.count), num(r.value)]));
+    runs.map(r => [date(r.time), num(r.count), r.value == null ? 'Wartung / kein Wert' : num(r.value)]));
   if (runs.length < 2) {
     const r = runs[0];
-    const state = el('div', undefined, 'empty');
-    state.append(el('strong', r ? 'Erster Messlauf erfasst' : 'Noch kein Messlauf erfasst'));
-    if (r) state.append(el('div', date(r.time) + ' · ' + num(r.count) + ' Messungen · Median ' + num(r.value) + ' Tage'));
-    box.append(state, el('p', schedule, 'caption'));
+    const stateBox = el('div', undefined, 'empty');
+    stateBox.append(el('strong', r ? 'Erster Messlauf erfasst' : 'Noch kein Messlauf erfasst'));
+    if (r) stateBox.append(el('div', date(r.time) + ' · ' + num(r.count) + ' Messungen · Median ' + num(r.value) + ' Tage'));
+    box.append(stateBox, el('p', schedule, 'caption'));
     if (r) box.append(table);
     return;
   }
@@ -375,26 +880,34 @@ function renderHistory(records) {
   const max = runs.reduce((m, r) => Math.max(m, r.value ?? 0), 1);
   grid(plot, max);
   let previous;
+  const span = runs.at(-1).time - runs[0].time;
   runs.forEach((r, i) => {
-    if (r.value == null) { previous = undefined; return; }
-    const span = runs.at(-1).time - runs[0].time;
     const x = 33 + 485 * (span ? (r.time - runs[0].time) / span : i / (runs.length - 1));
+    if (r.value == null) {
+      previous = undefined;
+      const mark = svg('circle', {cx: x, cy: 118, r: 3.5, fill: '#fff', stroke: '#b06318', 'stroke-width': 1.5});
+      mark.append(svg('title', {}, date(r.time) + ' · Keine auswertbaren Termine (z. B. Wartung)'));
+      plot.append(mark);
+      return;
+    }
     const y = 118 - 96 * r.value / max;
     if (previous) plot.append(svg('line', {x1: previous.x, y1: previous.y, x2: x, y2: y, stroke: '#237f72', 'stroke-width': 2}));
-    const dot = svg('circle', {cx: x, cy: y, r: 3, fill: '#116a5d'});
+    const dot = svg('circle', {cx: x, cy: y, r: 3.5, fill: '#116a5d'});
     dot.append(svg('title', {}, date(r.time) + ' · Median ' + num(r.value) + ' Tage'));
     plot.append(dot);
     previous = {x, y};
   });
   plot.append(svg('text', {x: 30, y: 140}, date(runs[0].time)),
     svg('text', {x: 524, y: 140, 'text-anchor': 'end'}, date(runs.at(-1).time)));
-  box.append(plot, el('p', num(runs.filter(r => r.value != null).length) + ' von ' + num(runs.length) + ' Läufen mit auswertbarer Wartezeit', 'caption'), table);
+  box.append(plot, el('p', num(runs.filter(r => r.value != null).length) + ' von ' + num(runs.length) +
+    ' Läufen mit auswertbarer Wartezeit (offene Kreise = Wartungs-/Fehlerläufe)', 'caption'), table);
 }
-async function start() {
+
+async function startTermine() {
   const {data: summary, base} = await load('termine/kpi_summary.json', JSON.parse);
+  state.termine = summary;
   const candidates = [base, ...bases.filter(b => b !== base)];
   $('stand').textContent = summary.snapshot_count > 0 ? date(summary.date_range?.max_timestamp_local) : dash;
-  $('export').textContent = date(summary.generated_at_local);
   $('runs').textContent = num(summary.run_count);
   $('measurements').textContent = num(summary.snapshot_count);
   setSource('termine', base, true);
@@ -402,20 +915,23 @@ async function start() {
   function updateServices(metadata) {
     services = byService.map(([slug, values]) => {
       const info = metadata.get(slug) ?? {};
-      return {...values, service_slug: slug, office: values.office?.trim() || info.office?.trim() || 'Unbekannt',
+      return {...values, service_slug: slug,
+        office: values.office?.trim() || info.office?.trim() || 'Unbekannt',
         service_name: values.service_name?.trim() || info.service_name?.trim() || 'Unbekannt'};
     });
     const selected = $('office').value;
-    renderOffices(summary.by_office ?? {});
+    renderOffices(summary.by_office ?? {}, summary);
     $('office').value = selected;
     renderTable();
+    renderOverview(summary);
+    renderExecutiveOverview();
   }
   initControls();
   updateServices(new Map());
-  renderOverview(summary);
   renderHours(summary.hourly_profile ?? {});
   const catalog = load('termine/services.json', body => {
     const rows = JSON.parse(body);
+    state.termineServices = rows;
     return new Map(rows.map(row => [row.service_slug, row]));
   }, candidates).then(({data}) => updateServices(data)).catch(() => {});
   try {
@@ -430,28 +946,23 @@ async function start() {
   }
   await catalog;
 }
-start().catch(() => {
+startTermine().catch(() => {
   sourceFailed('termine');
   $('history').textContent = 'Die KPI-Zusammenfassung konnte nicht geladen werden. Bitte die Datenquelle prüfen oder die Seite erneut laden.';
 });
 
-const decimal = value => Number.isFinite(value)
-  ? value.toLocaleString('de-DE', {minimumFractionDigits: 1, maximumFractionDigits: 1}) : dash;
+/* ==================== MAENGELMELDER ==================== */
 function openCount(row) {
   return Number.isFinite(row.open_count) && Number.isFinite(row.in_progress_count)
     ? row.open_count + row.in_progress_count : null;
 }
 const DARMSTADT_POP = 169948;
+
 function reportOverview(summary) {
   const o = summary.overview ?? {};
   const status = [num(o.open_count) + ' ungeprüft', num(o.in_progress_count) + ' in Bearbeitung'];
-  for (const [key, label] of [['other_count', 'sonstige'], ['rejected_count', 'abgelehnt'], ['archived_count', 'archiviert']]) {
-    if (o[key] > 0) status.push(num(o[key]) + ' ' + label);
-  }
-  if (o.archived_count > 0) status.push('inkl. Archiv');
-  if (o.archived_count === 0) status.push('alle im Portal sichtbar');
-  const sample = num(o.resolution_sample_count) + ' von ' + num(o.resolved_count) + ' gelösten Meldungen mit auswertbarer Dauer. '
-    + num(o.details_fetched_count) + ' Meldungen mit Detaildaten, ' + num(o.resolved_undated_count) + ' gelöste Meldungen ohne Abschlussdatum im Backfill.';
+  if (o.archived_count > 0) status.push(num(o.archived_count) + ' archiviert');
+  const samplePct = o.resolved_count ? percent(o.resolution_sample_count / o.resolved_count) : dash;
   const months = Object.entries(summary.by_month ?? {}).sort(([a], [b]) => collator.compare(a, b));
   const maxDate = summary.date_range?.max_created_date ?? '';
   const complete = months.length > 1 && maxDate.startsWith(months.at(-1)[0]) && Number(maxDate.slice(8, 10)) < 28
@@ -470,16 +981,21 @@ function reportOverview(summary) {
   const surfaceSample = sampled.reduce((s, r) => s + r.resolution_sample_count, 0);
   const surfaceMedian = surfaceSample
     ? sampled.reduce((s, r) => s + r.median_resolution_days * r.resolution_sample_count, 0) / surfaceSample : null;
+
   renderCards($('report-kpis'), [
-    ['Meldungen gesamt', num(summary.report_count), num(o.resolved_count) + ' gelöst'],
-    ['Lösungsquote', percent(o.resolution_rate), 'Anteil gelöster Meldungen am Gesamtbestand'],
-    ['Zuletzt offen / in Bearbeitung', num(openCount(o)), status.join(' · ')],
-    ['Aktiver Rückstand', num(o.open_gt_30d) + ' > 30 Tage', num(o.open_gt_90d) + ' > 90 Tage · ' + num(o.open_gt_180d) + ' > 180 Tage'],
-    ['Bearbeitungsdauer', decimal(o.median_resolution_days) + ' Tage', 'Median · P90 ' + decimal(o.p90_resolution_days) + ' Tage. ' + sample,
+    ['Meldungen gesamt', num(summary.report_count),
+      num(o.resolved_count) + ' gelöst · Lösungsquote ' + percent(o.resolution_rate)],
+    ['Aktuell offen / in Arbeit', num(openCount(o)),
+      status.join(' · ')],
+    ['Aktiver Rückstand', num(o.open_gt_30d) + ' > 30 T.',
+      num(o.open_gt_90d) + ' > 90 Tage · ' + num(o.open_gt_180d) + ' > 180 Tage'],
+    ['Bearbeitungsdauer', decimal(o.median_resolution_days) + ' Tage',
+      'Median · P90 ' + decimal(o.p90_resolution_days) + ' Tage · Stichprobe: ' +
+      num(o.resolution_sample_count) + ' / ' + num(o.resolved_count) + ' (' + samplePct + ')',
       targetBadge(o.median_resolution_days, 5, 'Tage')],
-    ['Meldungen / 1.000 EW (Monat)', decimal(per1000Latest),
-      (latestMonth ? latestMonth[0] + ' (' + num(latestMonth[1].created_count) + ' Eingänge) · Ø 12M: ' + decimal(per1000Avg) + ' · Basis ' + num(DARMSTADT_POP) + ' EW' : 'Keine Monatsdaten')],
-    ['Gehweg- & Radweg-Oberflächenschäden', Number.isFinite(surfaceMedian) ? decimal(surfaceMedian) + ' Tage' : dash,
+    ['Meldungen / 1.000 EW', decimal(per1000Latest),
+      (latestMonth ? latestMonth[0] + ' (' + num(latestMonth[1].created_count) + ' Eingänge) · Ø 12M: ' + decimal(per1000Avg) : 'Keine Monatsdaten')],
+    ['Oberflächenschäden (Geh-/Radweg)', Number.isFinite(surfaceMedian) ? decimal(surfaceMedian) + ' Tage' : dash,
       num(surfaceCount) + ' Meldungen (' + num(surfaceOpen) + ' offen) · Stichprobe ' + num(surfaceSample),
       targetBadge(surfaceMedian, 3, 'Tage', surfaceSample > 0 && surfaceSample < 10 ? 'kleine Stichprobe' : '')]
   ]);
@@ -490,15 +1006,6 @@ const monthSeries = [
   ['open_still_count', 'Noch offen', '#b06318'],
   ['resolved_count', 'Datierte Erledigungen', '#5267a0']
 ];
-function chartArea(label, width, height) {
-  const scroll = el('div', undefined, 'scroll');
-  const plot = svg('svg', {class: 'report-chart', viewBox: '0 0 ' + width + ' ' + height,
-    role: 'img', 'aria-label': label});
-  plot.style.minWidth = width + 'px';
-  plot.style.maxWidth = width + 'px';
-  scroll.append(plot);
-  return {scroll, plot};
-}
 function monthNumber(month) {
   const [year, part] = month.split('-').map(Number);
   return year * 12 + part - 1;
@@ -533,40 +1040,51 @@ function renderMonths(data, lastRun) {
     });
     plot.append(svg('text', {x: x + 17, y: 175, 'text-anchor': 'middle'}, month.slice(5) + '/' + month.slice(2, 4)));
   });
-  const legend = el('p', undefined, 'legend');
-  for (const [, label, color] of monthSeries) {
-    const item = el('span'), swatch = el('i');
-    swatch.style.backgroundColor = color;
-    item.append(swatch, label);
-    legend.append(item);
-  }
-  $('month-chart').replaceChildren(legend, scroll, valueTable('Monatsverlauf',
+  $('month-chart').replaceChildren(seriesLegend(monthSeries), scroll, valueTable('Monatsverlauf',
     ['Monat', ...monthSeries.map(([, label]) => label)],
     rows.map(([month, row]) => [month, ...monthSeries.map(([key]) => num(row[key]))])));
 }
-function renderDistricts(data) {
-  const rows = Object.entries(data).sort(([a, x], [b, y]) =>
-    compareValues(x.report_count, y.report_count, -1) || collator.compare(a, b));
+
+function renderDistricts(data, totalReports) {
+  const unknown = data.Unbekannt;
+  const unknownBox = $('district-unknown-note');
+  if (unknown && unknown.report_count > 0) {
+    unknownBox.hidden = false;
+    unknownBox.replaceChildren(
+      el('strong', 'Ohne Stadtteilzuordnung („Unbekannt“):'),
+      document.createTextNode(num(unknown.report_count) + ' von ' + num(totalReports) + ' Meldungen (' +
+        percent(totalReports ? unknown.report_count / totalReports : null) + ', Lösungsquote ' +
+        percent(unknown.resolution_rate) + ', > 90 Tage offen: ' + num(unknown.open_gt_90d) +
+        '). Zur besseren Vergleichbarkeit zeigt die Skala unten ausschließlich die zugeordneten Stadtteile.')
+    );
+  } else {
+    unknownBox.hidden = true;
+  }
+
+  const rows = Object.entries(data)
+    .filter(([district]) => district !== 'Unbekannt')
+    .sort(([a, x], [b, y]) => compareValues(x.report_count, y.report_count, -1) || collator.compare(a, b));
   if (!rows.length) {
-    $('district-chart').replaceChildren(el('p', 'Keine Stadtteildaten vorhanden.', 'empty'));
+    $('district-chart').replaceChildren(el('p', 'Keine zugeordneten Stadtteildaten vorhanden.', 'empty'));
     return;
   }
-  const {scroll, plot} = chartArea('Meldungen, Lösungsquote und aktiver Rückstand je Stadtteil', 700, 40 + rows.length * 30);
+  const {scroll, plot} = chartArea('Meldungen, Lösungsquote und aktiver Rückstand je Stadtteil', 660, 40 + rows.length * 30);
   const headers = ['Stadtteil', 'Meldungen', 'Lösungsquote', '> 90 Tage'];
-  [8, 205, 494, 605].forEach((x, i) => plot.append(svg('text', {x, y: 18, 'font-weight': 700}, headers[i])));
+  [8, 175, 454, 565].forEach((x, i) => plot.append(svg('text', {x, y: 18, 'font-weight': 700}, headers[i])));
   const max = Math.max(1, ...rows.map(([, row]) => row.report_count ?? 0));
   const values = rows.map(([district, row], index) => {
     const y = 44 + index * 30;
     const cells = [district, num(row.report_count), percent(row.resolution_rate), num(row.open_gt_90d)];
-    const bar = svg('rect', {x: 205, y: y - 12, height: 15, width: 200 * (row.report_count ?? 0) / max,
-      fill: district === 'Unbekannt' ? '#717979' : '#237f72'});
+    const bar = svg('rect', {x: 175, y: y - 12, height: 15, width: 205 * (row.report_count ?? 0) / max, fill: '#237f72', rx: 2});
     bar.append(svg('title', {}, district + ' · ' + cells[1] + ' Meldungen'));
     plot.append(bar);
-    [8, 415, 494, 605].forEach((x, i) => plot.append(svg('text', {x, y}, cells[i])));
+    [8, 390, 454, 565].forEach((x, i) => plot.append(svg('text', {x, y}, cells[i])));
     return cells;
   });
-  $('district-chart').replaceChildren(scroll, valueTable('Stadtteile', headers, values));
+  const allRows = unknown ? [...values, ['Unbekannt (nicht skaliert)', num(unknown.report_count), percent(unknown.resolution_rate), num(unknown.open_gt_90d)]] : values;
+  $('district-chart').replaceChildren(scroll, valueTable('Stadtteile (inkl. Unbekannt)', headers, allRows));
 }
+
 function initCategories(data) {
   const fields = [['name', 'Kategorie'], ['report_count', 'Meldungen'], ['active', 'Offen / In Bearb.'],
     ['resolved_count', 'Gelöst'], ['resolution_rate', 'Lösungsquote'], ['open_gt_30d', '> 30 Tage'],
@@ -581,12 +1099,13 @@ function initCategories(data) {
     const body = document.createDocumentFragment();
     for (const row of rows) {
       const tr = el('tr');
+      const hasSample = (row.resolution_sample_count ?? 0) > 0;
       for (const [field] of fields) {
         let value = num(row[field]);
         if (field === 'name') value = row.name;
-        if (field === 'active') value = num(row.open_count) + ' / ' + num(row.in_progress_count);
-        if (field === 'resolution_rate') value = percent(row[field]);
-        if (field.endsWith('_days')) value = decimal(row[field]);
+        else if (field === 'active') value = num(row.open_count) + ' / ' + num(row.in_progress_count);
+        else if (field === 'resolution_rate') value = percent(row[field]);
+        else if (field.endsWith('_days')) value = hasSample ? decimal(row[field]) : 'keine Datierung';
         tr.append(el('td', value));
       }
       body.append(tr);
@@ -605,8 +1124,10 @@ function initCategories(data) {
   $('category-filter').onsubmit = event => event.preventDefault();
   render();
 }
+
 async function startReports() {
   const {data, base} = await load('maengelmelder/kpi_summary.json', JSON.parse);
+  state.maengelmelder = data;
   const range = data.date_range ?? {};
   $('report-run').textContent = date(range.last_run_local);
   $('report-period').textContent = date(range.min_created_date, fmtDate) + ' bis ' + date(range.max_created_date, fmtDate);
@@ -616,14 +1137,16 @@ async function startReports() {
   const updateMonths = () => renderMonths(data.by_month ?? {}, range.last_run_local);
   $('month-range').onchange = updateMonths;
   updateMonths();
-  renderDistricts(data.by_district ?? {});
+  renderDistricts(data.by_district ?? {}, data.report_count);
   initCategories(data.by_category ?? {});
+  renderExecutiveOverview();
 }
 startReports().catch(() => {
   sourceFailed('maengelmelder');
-  $('report-kpis').replaceChildren(el('p', 'Die Mängelmelder-Kennzahlen konnten nicht geladen werden. Bitte die Datenquelle prüfen oder die Seite erneut laden.', 'empty'));
+  $('report-kpis').replaceChildren(el('p', 'Die Mängelmelder-Kennzahlen konnten nicht geladen werden.', 'empty'));
 });
 
+/* ==================== RIS / STAVO ==================== */
 const motionStatuses = new Map(Object.entries({
   open: 'Offen', referred: 'Verwiesen', decided_adopted: 'Angenommen', decided_rejected: 'Abgelehnt',
   reported_done: 'Erledigt', withdrawn: 'Zurückgezogen', unknown: 'Unklar'
@@ -632,20 +1155,25 @@ const motionTypes = new Map([['antrag', 'Antrag'], ['pruefauftrag', 'Prüfauftra
 
 function renderRisCards(inquiries, motions) {
   function inquiryCard(label, row, showOpen, limitDays) {
-    return [label, num(row?.median_answer_days) + ' Tage',
+    return [
+      label,
+      num(row?.median_answer_days) + ' Tage',
       'Median · P90 ' + num(row?.p90_answer_days) + ' Tage · ' + percent(row?.on_time_rate) + ' fristgerecht · ' +
-      num(row?.answered_count) + ' von ' + num(row?.total) + ' beantwortet · ' +
-      num(row?.overdue_open_count) + ' offen und überfällig' + (showOpen ? ' · ' + num(row?.open_count) + ' insgesamt offen' : ''),
-      targetBadge(row?.median_answer_days, limitDays, 'Tage')];
+        num(row?.answered_count) + ' von ' + num(row?.total) + ' beantwortet · ' +
+        num(row?.overdue_open_count) + ' offen und überfällig' + (showOpen ? ' · ' + num(row?.open_count) + ' insgesamt offen' : ''),
+      targetBadge(row?.median_answer_days, limitDays, 'Tage', 'n = ' + num(row?.total) + ' OParl'),
+      {text: 'OParl-Stichprobe n=' + num(row?.total), cls: 'warn'}
+    ];
   }
   renderCards($('ris-kpis'), [
-    inquiryCard('Kleine Anfragen · § 23 GO Stavo · 21 Tage', inquiries.kleine_anfragen, false, 21),
-    inquiryCard('Große Anfragen · § 21 GO Stavo · 28 Tage', inquiries.grosse_anfragen, true, 28),
-    ['Anträge und Prüfaufträge', num(motions.total), num(motions.antraege_total) + ' Anträge · ' +
-      num(motions.pruefauftraege_total) + ' Prüfaufträge · ' + num(motions.with_followup_report_count) +
-      ' mit Folgebericht · ' + num(motions.by_motion_status?.withdrawn) + ' zurückgezogen'],
-    ['Offener Rückstand', num(motions.open_motions_total), [90, 180, 365].map(days =>
-      num(motions['open_or_referred_gt_' + days + 'd']) + ' älter als ' + days + ' Tage').join(' · ')]
+    inquiryCard('Kleine Anfragen · § 23 GO Stavo · 21 T.', inquiries.kleine_anfragen, false, 21),
+    inquiryCard('Große Anfragen · § 21 GO Stavo · 28 T.', inquiries.grosse_anfragen, true, 28),
+    ['Anträge und Prüfaufträge', num(motions.total),
+      num(motions.antraege_total) + ' Anträge · ' + num(motions.pruefauftraege_total) + ' Prüfaufträge · ' +
+      num(motions.with_followup_report_count) + ' mit Folgebericht · ' + num(motions.by_motion_status?.withdrawn) + ' zurückgezogen'],
+    ['Offener Rückstand', num(motions.open_motions_total),
+      [90, 180, 365].map(days => num(motions['open_or_referred_gt_' + days + 'd']) + ' älter als ' + days + ' Tage').join(' · '),
+      {text: 'Rückstand > 365 Tage: ' + num(motions.open_or_referred_gt_365d), cls: 'warn'}]
   ]);
 }
 
@@ -656,7 +1184,7 @@ function renderRisYears(byYear) {
     box.replaceChildren(el('p', 'Keine Jahresdaten zu Antwortzeiten vorhanden.', 'empty'));
     return;
   }
-  const headers = ['Jahr', 'Median (Tage)', 'P90 (Tage)', 'Anfragen', 'Datierte Antworten', 'Verspätete Antworten', 'Fristgerecht'];
+  const headers = ['Jahr', 'Median (Tage)', 'P90 (Tage)', 'Anfragen (n)', 'Datierte Antworten', 'Verspätet', 'Fristgerecht'];
   const width = Math.max(280, 50 + years.length * 62);
   const {plot, scroll} = chartArea('Median und P90 in Tagen je Eingangsjahr', width, 180);
   const max = Math.max(1, ...years.flatMap(([, r]) => [r?.median_answer_days ?? 0, r?.p90_answer_days ?? 0]));
@@ -684,8 +1212,11 @@ function renderRisYears(byYear) {
     plot.append(group);
     return values;
   });
-  box.replaceChildren(el('p', 'Grün (links): Median · Ocker (rechts): P90', 'caption'), scroll,
-    valueTable('Antwortzeiten nach Eingangsjahr', headers, rows));
+  box.replaceChildren(
+    seriesLegend([[0, 'Median', '#17695f'], [1, 'P90', '#b06318']]),
+    scroll,
+    valueTable('Antwortzeiten nach Eingangsjahr', headers, rows)
+  );
 }
 
 function renderMotionStatuses(status) {
@@ -713,6 +1244,7 @@ function risUrl(raw) {
   } catch { /* Invalid URL. */ }
   return null;
 }
+
 function paperValues(row) {
   const web = risUrl(row.web_url), oparl = risUrl(row.oparl_url);
   return {...row, paper: [row.reference, row.title].filter(Boolean).join(' · ') || null,
@@ -720,6 +1252,7 @@ function paperValues(row) {
     type: motionTypes.get(row.category) ?? row.paper_type,
     status: motionStatuses.get(row.motion_status), link: web ?? oparl};
 }
+
 function paperRow(row, columns) {
   const tr = el('tr');
   for (const [key] of columns) {
@@ -755,12 +1288,18 @@ function initOpenMotions(motions) {
   const all = motions.open_motions.map(paperValues);
   const columns = [['date', 'Datum'], ['paper', 'Vorlage / Titel'], ['type', 'Typ'], ['origin', 'Einbringer'],
     ['status', 'Status'], ['days_open', 'Tage offen'], ['link', 'Link']];
-  let key = 'date', order = 1;
+  let key = 'date', order = 1, quick = 'all';
+  $('ris-drawer-count').textContent = num(motions.open_motions_total ?? all.length) + ' offene Vorlagen';
+
   function render() {
     const status = $('ris-status').value, category = $('ris-category').value;
     const query = $('ris-search').value.trim().toLocaleLowerCase('de');
-    const rows = all.filter(row => (!status || row.motion_status === status) && (!category || row.category === category) &&
-      [row.paper, row.origin].some(value => (value ?? '').toLocaleLowerCase('de').includes(query)));
+    const rows = all.filter(row => {
+      if (quick === 'gt365' && !(Number.isFinite(row.days_open) && row.days_open > 365)) return false;
+      if (quick === 'pruefauftrag' && row.category !== 'pruefauftrag') return false;
+      return (!status || row.motion_status === status) && (!category || row.category === category) &&
+        [row.paper, row.origin].some(value => (value ?? '').toLocaleLowerCase('de').includes(query));
+    });
     rows.sort((a, b) => compareValues(a[key], b[key], order));
     $('ris-motions').replaceChildren(...rows.map(row => paperRow(row, columns)));
     const cap = motions.open_motions_total > all.length
@@ -773,15 +1312,29 @@ function initOpenMotions(motions) {
     key = field;
     render();
   });
+  for (const btn of $('ris-quick-filters').querySelectorAll('[data-ris-quick]')) {
+    btn.onclick = () => {
+      quick = btn.dataset.risQuick;
+      for (const b of $('ris-quick-filters').querySelectorAll('[data-ris-quick]')) {
+        b.classList.toggle('active', b === btn);
+      }
+      render();
+    };
+  }
   $('ris-filters').oninput = render;
-  $('ris-filters').onreset = () => setTimeout(render, 0);
+  $('ris-filters').onreset = () => {
+    quick = 'all';
+    for (const b of $('ris-quick-filters').querySelectorAll('[data-ris-quick]')) {
+      b.classList.toggle('active', b.dataset.risQuick === 'all');
+    }
+    setTimeout(render, 0);
+  };
   $('ris-filters').onsubmit = event => event.preventDefault();
   render();
 }
 
 function parseRis(text) {
   const data = JSON.parse(text);
-  // JSON.parse produces only plain objects, arrays and primitive values.
   const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value);
   const isRowList = value => Array.isArray(value) && value.every(isObject);
   const inquiries = data?.inquiries_overview, motions = data?.motions_overview;
@@ -796,6 +1349,7 @@ function parseRis(text) {
 
 async function startRis() {
   const {base, data} = await load('ris/kpi_summary.json', parseRis);
+  state.ris = data;
   const range = data.date_range ?? {}, inquiries = data.inquiries_overview, motions = data.motions_overview;
   $('ris-run').textContent = date(range.last_run_local);
   $('ris-period').textContent = date(range.min_date, fmtDate) + ' – ' + date(range.max_date, fmtDate);
@@ -806,12 +1360,14 @@ async function startRis() {
   renderOverdue(inquiries.open_overdue_inquiries);
   initOpenMotions(motions);
   setSource('ris', base, true);
+  renderExecutiveOverview();
 }
 startRis().catch(() => {
   sourceFailed('ris');
-  $('ris-kpis').replaceChildren(el('p', 'Die RIS-Kennzahlen konnten nicht geladen werden. Bitte die Datenquelle prüfen oder die Seite erneut laden.', 'empty'));
+  $('ris-kpis').replaceChildren(el('p', 'Die RIS-Kennzahlen konnten nicht geladen werden.', 'empty'));
 });
 
+/* ==================== PRESSE / PRESSESPIEGEL / INSTAGRAM ==================== */
 function parsePresse(text) {
   const data = JSON.parse(text);
   const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -823,16 +1379,15 @@ function parsePresse(text) {
 }
 
 function renderPresseCards(summary) {
-  const o = summary.overview ?? {};
-  const range = summary.date_range ?? {};
+  const o = summary.overview ?? {}, range = summary.date_range ?? {};
   const periodHint = (range.min_date && range.max_date)
     ? date(range.min_date, fmtDate) + ' – ' + date(range.max_date, fmtDate) : 'Noch kein Zeitraum';
   renderCards($('presse-kpis'), [
     ['Erfasste Artikel', num(summary.article_count), periodHint],
     ['Mit Dezernent:in / OB', num(o.articles_with_any_dezernent),
       percent(summary.article_count ? o.articles_with_any_dezernent / summary.article_count : null) + ' aller Artikel'],
-    ['OB-Anteil (Dezernenten-Artikel)', percent(o.ob_share_of_dezernent_articles),
-      num(o.ob_articles) + ' OB-Artikel · ' + num(o.non_ob_articles) + ' mit übrigen Dezernent:innen'],
+    ['OB-Anteil (Dezernenten)', percent(o.ob_share_of_dezernent_articles),
+      num(o.ob_articles) + ' OB · ' + num(o.non_ob_articles) + ' übrige Dezernent:innen'],
     ['OB-Exklusiv-Artikel', num(o.ob_exclusive_articles),
       num(o.non_ob_exclusive_articles) + ' exklusiv übrige · ' + num(o.both_ob_and_non_ob_articles) + ' gemeinsam']
   ]);
@@ -869,17 +1424,6 @@ function renderComparisonChart(id, caption, rows, series, headers, tableRow, ann
   $(id).replaceChildren(seriesLegend(series), scroll, valueTable(caption, headers, tableRows));
 }
 
-function seriesLegend(series) {
-  const legend = el('p', undefined, 'legend');
-  for (const [, label, color] of series) {
-    const item = el('span'), swatch = el('i');
-    swatch.style.backgroundColor = color;
-    item.append(swatch, label);
-    legend.append(item);
-  }
-  return legend;
-}
-
 const obSeries = [
   ['ob_articles', 'OB', '#17695f'],
   ['non_ob_articles', 'Übrige Dezernent:innen', '#5267a0']
@@ -904,8 +1448,7 @@ function renderMonthlyChart(id, caption, byMonth, series, shareHint, headers, ta
       const val = row?.[key] ?? 0;
       const height = 128 * val / max;
       const group = svg('g', {});
-      group.append(svg('title', {}, month + ' · ' + label + ' · ' + num(val) +
-        shareHint(key, row)),
+      group.append(svg('title', {}, month + ' · ' + label + ' · ' + num(val) + shareHint(key, row)),
         svg('rect', {x: x + i * 16, y: 22, width: 15, height: 128, fill: 'transparent'}),
         svg('rect', {x: x + i * 16, y: 150 - height, width: 14, height, fill: color}));
       plot.append(group);
@@ -918,20 +1461,18 @@ function renderMonthlyChart(id, caption, byMonth, series, shareHint, headers, ta
 
 function renderObMonths(id, months, totalKey) {
   renderMonthlyChart(id, 'Monatlicher Vergleich OB gegen übrige Dezernent:innen', months, obSeries,
-    keyAndShare, ['Monat', 'Gesamt', 'Mit Dezernent:in', 'OB', 'Übrige', 'OB-Anteil (Dezernenten)'],
+    (key, row) => key === 'ob_articles' ? ' (OB-Anteil: ' + percent(row.ob_share_of_dezernent_articles) + ')' : '',
+    ['Monat', 'Gesamt', 'Mit Dezernent:in', 'OB', 'Übrige', 'OB-Anteil (Dezernenten)'],
     r => [num(r[totalKey]), num(r.articles_with_any_dezernent), num(r.ob_articles),
       num(r.non_ob_articles), percent(r.ob_share_of_dezernent_articles)]);
-  function keyAndShare(key, row) {
-    return key === 'ob_articles' ? ' (OB-Anteil: ' + percent(row.ob_share_of_dezernent_articles) + ')' : '';
-  }
 }
 
 const presseColumns = [
-    ['name', 'Name'], ['role', 'Funktion'], ['party', 'Partei'],
-    ['articles_mentioned', 'Artikel'], ['share_of_dezernent_articles', 'Anteil Dez.-Artikel'],
-    ['articles_quoted', 'Zitiert'], ['articles_in_title', 'Im Titel/Teaser'],
-    ['exclusive_articles', 'Exklusiv'], ['total_mentions', 'Nennungen gesamt']
-  ];
+  ['name', 'Name'], ['role', 'Funktion'], ['party', 'Partei'],
+  ['articles_mentioned', 'Artikel'], ['share_of_dezernent_articles', 'Anteil Dez.-Artikel'],
+  ['articles_quoted', 'Zitiert'], ['articles_in_title', 'Im Titel/Teaser'],
+  ['exclusive_articles', 'Exklusiv'], ['total_mentions', 'Nennungen gesamt']
+];
 
 function initPressePersons(prefix, all, columns, initialKey = 'articles_mentioned') {
   let key = initialKey, order = -1;
@@ -961,11 +1502,13 @@ function initPressePersons(prefix, all, columns, initialKey = 'articles_mentione
 
 async function startPresse() {
   const {base, data} = await load('presse_kpi/kpi_summary.json', parsePresse);
+  state.presse = data;
   const range = data.date_range ?? {};
-  $('presse-run').textContent = date(range.last_run_local);
-  $('presse-period').textContent = (range.min_date && range.max_date)
+  const periodText = (range.min_date && range.max_date)
     ? date(range.min_date, fmtDate) + ' – ' + date(range.max_date, fmtDate) : dash;
-  $('presse-export').textContent = date(data.generated_at_local);
+  $('presse-run').textContent = date(range.last_run_local);
+  $('presse-period').textContent = periodText;
+  $('strip-presse').textContent = periodText + ' · ' + num(data.article_count) + ' Artikel (OB-Anteil ' + percent(data.overview?.ob_share_of_dezernent_articles) + ')';
   renderPresseCards(data);
   const people = Object.values(data.by_person).sort((a, b) =>
     compareValues(a.articles_mentioned, b.articles_mentioned, -1) || collator.compare(a.name ?? '', b.name ?? ''));
@@ -979,7 +1522,8 @@ async function startPresse() {
 }
 startPresse().catch(() => {
   sourceFailed('presse');
-  $('presse-kpis').replaceChildren(el('p', 'Die Presseportal-Kennzahlen konnten nicht geladen werden. Bitte die Datenquelle prüfen oder die Seite erneut laden.', 'empty'));
+  $('strip-presse').textContent = 'Nicht verfügbar';
+  $('presse-kpis').replaceChildren(el('p', 'Die Presseportal-Kennzahlen konnten nicht geladen werden.', 'empty'));
 });
 
 const factionNames = {
@@ -1015,14 +1559,16 @@ function renderIgCharts(d) {
 async function initInstagram() {
   const file = 'presse_kpi/instagram_summary.json';
   const {base, data} = await load(file, parseInstagram);
+  state.instagram = data;
   const o = data.overview;
+  const periodText = data.post_count ? date(data.date_range.min, fmtDate) + ' – ' + date(data.date_range.max, fmtDate) : dash;
   $('ig-export').textContent = date(data.generated_at_local);
-  $('ig-period').textContent = data.post_count
-    ? date(data.date_range.min, fmtDate) + ' – ' + date(data.date_range.max, fmtDate) : dash;
+  $('ig-period').textContent = periodText;
   $('ig-posts').textContent = num(data.post_count);
   $('ig-source').textContent = base === live ? 'Live (GitHub main)' : 'Lokal';
   $('ig-raw').href = base + file;
   $('ig-raw').removeAttribute('aria-disabled');
+  $('strip-ig').textContent = periodText + ' · ' + num(data.post_count) + ' Beiträge (OB-Anteil ' + percent(o.ob_share_of_dezernent_posts) + ')';
   const cmp = data.ob_comparison;
   const cmpCards = [];
   if (cmp?.jochen_partsch?.post_count && cmp?.hanno_benz?.post_count) {
@@ -1037,7 +1583,7 @@ async function initInstagram() {
   renderCards($('ig-kpis'), [
     ['Beiträge mit Dezernent:innen', num(o.posts_with_any_dezernent),
       num(o.both_ob_and_non_ob_posts) + ' nennen sowohl OB als auch übrige Dezernent:innen'],
-    ['OB-Anteil an Beiträgen mit Dezernent:innen', percent(o.ob_share_of_dezernent_posts),
+    ['OB-Anteil (Dezernenten-Posts)', percent(o.ob_share_of_dezernent_posts),
       num(o.ob_posts) + ' Beiträge mit OB · ' + percent(o.ob_share_of_all_posts) + ' aller Beiträge'],
     ['Beiträge mit Volt-Nennung', num(o.volt_posts), num(o.volt_with_kloetzner_posts) +
       ' mit Klötzner · ' + num(o.volt_without_kloetzner_posts) + ' ohne Klötzner'],
@@ -1051,14 +1597,13 @@ async function initInstagram() {
   ], 'posts');
   $('ig-section').hidden = false;
 }
-initInstagram().catch(() => { /* Optional local export. */ });
+initInstagram().catch(() => { $('strip-ig').textContent = 'Nicht verfügbar'; });
 
 function parsePressespiegel(text) {
   const data = JSON.parse(text);
   const object = row => row !== null && typeof row === 'object' && !Array.isArray(row);
   const counts = (row, keys) => object(row) && keys.every(k => Number.isSafeInteger(row[k]) && row[k] >= 0);
-  const ratio = (value, denominator) => denominator === 0 ? value === null :
-    Number.isFinite(value) && value >= 0 && value <= 1;
+  const ratio = (value, denominator) => denominator === 0 ? value === null : Number.isFinite(value) && value >= 0 && value <= 1;
   const totals = ['pdf_count', 'article_count', 'articles_with_any_dezernent', 'ob_articles', 'non_ob_articles',
     'ob_exclusive_articles', 'non_ob_exclusive_articles', 'both_ob_and_non_ob_articles', 'articles_with_any_faction',
     'volt_with_kloetzner_articles', 'volt_without_kloetzner_articles', 'volt_articles', 'volt_mentions', 'volt_issues'];
@@ -1090,6 +1635,7 @@ function parsePressespiegel(text) {
 async function startPressespiegel() {
   const file = 'presse_kpi/pressespiegel_summary.json';
   const {base, data} = await load(file, parsePressespiegel);
+  state.pressespiegel = data;
   const o = data.overview;
   const namedRows = (group, labels) => Object.entries(group).map(([key, row]) =>
     ({...row, name: Object.hasOwn(labels, key) ? labels[key] : key})).sort((a, b) =>
@@ -1097,18 +1643,19 @@ async function startPressespiegel() {
   const factions = namedRows(data.by_faction, factionNames);
   const people = namedRows(data.by_person, personNames);
   const leaders = factions.filter(r => r.articles_mentioned && r.articles_mentioned === factions[0].articles_mentioned);
-  $('ps-period').textContent = data.pdf_count
-    ? date(data.date_range.min_date, fmtDate) + ' – ' + date(data.date_range.max_date, fmtDate) : dash;
+  const periodText = data.pdf_count ? date(data.date_range.min_date, fmtDate) + ' – ' + date(data.date_range.max_date, fmtDate) : dash;
+  $('ps-period').textContent = periodText;
   $('ps-issues').textContent = num(data.pdf_count);
   $('ps-export').textContent = date(data.generated_at_local);
+  $('strip-ps').textContent = periodText + ' · ' + num(data.article_count) + ' Artikel (OB-Anteil ' + percent(o.ob_share_of_dezernent_articles) + ')';
+
   renderCards($('ps-kpis'), [
     ['Ausgaben & Artikel', num(data.pdf_count) + ' Ausgaben', num(data.article_count) + ' Artikel im Zeitraum'],
     ['Volt-Erwähnungen', num(o.volt_articles) + ' Artikel', num(o.volt_issues) + ' Ausgaben · ' +
-      num(o.volt_without_kloetzner_articles) + ' Artikel ohne Klötzner · ' + percent(o.volt_share_of_faction_articles) + ' aller Fraktionsartikel'],
-    ['OB-Anteil an Dezernenten-Artikeln', percent(o.ob_share_of_dezernent_articles),
+      num(o.volt_without_kloetzner_articles) + ' ohne Klötzner · ' + percent(o.volt_share_of_faction_articles) + ' Fraktionsanteil'],
+    ['OB-Anteil (Dezernenten)', percent(o.ob_share_of_dezernent_articles),
       num(o.ob_articles) + ' mit OB · ' + num(o.non_ob_articles) + ' mit übrigen Dezernent:innen'],
-    ['Stärkste Fraktion', leaders.map(r => r.name).join(' / ') || dash, num(factions[0].articles_mentioned) + ' Artikel mit Nennung'],
-    ['OB-Exklusiv-Artikel', num(o.ob_exclusive_articles), 'Artikel mit OB und ohne weitere Dezernent:innen']
+    ['Stärkste Fraktion', leaders.map(r => r.name).join(' / ') || dash, num(factions[0].articles_mentioned) + ' Artikel mit Nennung']
   ]);
   renderMonthlyChart('ps-volt-chart', 'Volt-Fraktion im Monatsverlauf', data.by_month,
     [['volt_articles', 'Volt gesamt', '#502379'], ['volt_without_kloetzner_articles', 'Ohne Klötzner', '#9c7ec7']],
@@ -1137,13 +1684,11 @@ async function startPressespiegel() {
 }
 startPressespiegel().catch(() => {
   $('ps-source').textContent = 'Daten nicht verfügbar';
+  $('strip-ps').textContent = 'Nicht verfügbar';
   $('ps-kpis').replaceChildren(el('p', 'Die Pressespiegel-Kennzahlen konnten nicht geladen werden.', 'empty'));
 });
 
-function fmtVal(value, decimals = 1) {
-  return Number.isFinite(value)
-    ? value.toLocaleString('de-DE', {minimumFractionDigits: decimals, maximumFractionDigits: decimals}) : dash;
-}
+/* ==================== SDG ==================== */
 const sdgTrendLabels = new Map([
   ['improved', ['Verbessert', 'ok']], ['worsened', ['Verschlechtert', 'no_slots']],
   ['stable', ['Stabil', '']], ['neutral', ['Neutral', '']]
@@ -1152,6 +1697,7 @@ const sdgHessenLabels = new Map([
   ['better', ['Besser', 'ok']], ['worse', ['Schlechter', 'no_slots']],
   ['equal', ['Gleichauf', '']], ['neutral', ['Neutral', '']]
 ]);
+const bnkLabels = new Map([['kern', 'BNK-Kern'], ['empfohlen', 'BNK']]);
 
 function parseSdg(text) {
   const data = JSON.parse(text);
@@ -1164,30 +1710,33 @@ function parseSdg(text) {
   return data;
 }
 
-function renderSdgCards(data) {
-  const o = data.overview ?? {};
-  renderCards($('sdg-kpis'), [
-    ['Katalogabdeckung', (o.catalog_type_i_total == null ? num(o.indicator_count) :
-      num(o.catalog_type_i_live) + ' / ' + num(o.catalog_type_i_total)) + ' Typ I live', num(o.sdgs_covered_count) + ' von 17 SDGs abgedeckt · aktuell bis ' + (o.darmstadt_latest_year ?? dash)],
-    ['5-Jahres-Trend', num(o.improved_5y_count) + ' verbessert', num(o.worsened_5y_count) + ' verschlechtert · ' + num(o.stable_5y_count) + ' stabil'],
-    ['Vergleich mit Hessen', num(o.better_than_hessen_count) + ' besser', num(o.worse_than_hessen_count) + ' schlechter als Landesschnitt'],
-    ['Hessische Großstädte (Top 2)', num(o.hessian_cities_top2_count) + ' / ' + num(o.hessian_cities_ranked_count), 'Darmstadt unter den besten 2 von 5 kreisfreien Städten'],
-    ['Datenlücken', (o.catalog_type_i_missing == null ? '' : num(o.catalog_type_i_missing) + ' Typ I offen · ') +
-      num(o.catalog_type_ii_total ?? o.type_ii_gap_count) + ' Typ II lokal', 'Lokale Erhebung über Open Data oder Kleine Anfrage' +
-      (o.type_ii_local_filled_count == null ? '' : ' · ' + num(o.type_ii_local_filled_count) + ' Typ II lokal befüllt')],
-    ...(o.bnk_core_live_count == null ? [] : [['BNK-Kern live', num(o.bnk_core_live_count),
-      num(o.bnk_recommended_live_count) + ' empfohlene BNK-Indikatoren live']])
-  ]);
-}
-
-const bnkLabels = new Map([['kern', 'BNK-Kern'], ['empfohlen', 'BNK']]);
-
 function appendBnkBadge(node, status) {
   if (bnkLabels.has(status)) {
     const badge = el('span', bnkLabels.get(status), 'badge sdg-bnk');
     badge.title = status === 'empfohlen' ? 'BNK-Empfohlen' : 'BNK-Kern';
     node.append(badge);
   }
+}
+
+function renderSdgCards(data) {
+  const o = data.overview ?? {};
+  const years = (data.indicators ?? []).map(i => i.latest_year).filter(Number.isFinite);
+  const upTo2024 = years.filter(y => y <= 2024).length;
+  const newer = years.filter(y => y > 2024).length;
+  const standHint = upTo2024 + ' Indikatoren bis 2024' + (newer ? ' · ' + newer + ' Open-Data-Zusätze ' + (o.darmstadt_latest_year ?? '') : '');
+  renderCards($('sdg-kpis'), [
+    ['Katalogabdeckung (Typ I)', (o.catalog_type_i_total == null ? num(o.indicator_count) :
+      num(o.catalog_type_i_live) + ' / ' + num(o.catalog_type_i_total)) + ' live',
+      num(o.sdgs_covered_count) + ' von 17 SDGs mit Daten · ' + standHint],
+    ['5-Jahres-Trend', num(o.improved_5y_count) + ' verbessert',
+      num(o.worsened_5y_count) + ' verschlechtert · ' + num(o.stable_5y_count) + ' stabil'],
+    ['Vergleich mit Hessen', num(o.better_than_hessen_count) + ' besser',
+      num(o.worse_than_hessen_count) + ' schlechter als Landesschnitt'],
+    ['Hessische Großstädte (Top 2)', num(o.hessian_cities_top2_count) + ' / ' + num(o.hessian_cities_ranked_count),
+      'Darmstadt unter den besten 2 von 5 kreisfreien Städten'],
+    ...(o.bnk_core_live_count == null ? [] : [['BNK 2.0 (Berichtsrahmen)', num(o.bnk_core_live_count) + ' Kern live',
+      num(o.bnk_recommended_live_count) + ' empfohlene Indikatoren live']])
+  ]);
 }
 
 function renderSdgDetail(ind) {
@@ -1241,14 +1790,7 @@ function renderSdgDetail(ind) {
     }
     plot.append(svg('text', {x: 52, y: 140}, String(years[0])),
       svg('text', {x: 517, y: 140, 'text-anchor': 'end'}, String(years.at(-1))));
-    const legend = el('p', undefined, 'legend');
-    for (const [, label, color] of lines) {
-      const item = el('span'), swatch = el('i');
-      swatch.style.backgroundColor = color;
-      item.append(swatch, label);
-      legend.append(item);
-    }
-    wrap.append(legend, plot);
+    wrap.append(seriesLegend(lines), plot);
     panels.push(wrap);
   }
 
@@ -1263,9 +1805,7 @@ function renderSdgDetail(ind) {
     const span = hi - lo || 1;
     const zeroX = 175 + 230 * (0 - lo) / span;
     const plot = svg('svg', {class: 'chart', viewBox: '0 0 540 ' + (22 + cities.length * 28), role: 'img', 'aria-label': 'Städtevergleich'});
-    if (lo < 0 && hi > 0) {
-      plot.append(svg('line', {x1: zeroX, x2: zeroX, y1: 6, y2: cities.length * 28, stroke: '#d8e2de'}));
-    }
+    if (lo < 0 && hi > 0) plot.append(svg('line', {x1: zeroX, x2: zeroX, y1: 6, y2: cities.length * 28, stroke: '#d8e2de'}));
     cities.forEach(([city, v], i) => {
       const y = 20 + i * 28;
       const isDa = city === 'Darmstadt';
@@ -1280,35 +1820,83 @@ function renderSdgDetail(ind) {
   box.replaceChildren(...panels);
 }
 
+function renderGaps(entries, missingTypeI) {
+  const rows = entries.map(g => {
+    const tr = el('tr'), status = el('td');
+    appendBnkBadge(status, g.bnk_status);
+    if (g.v4_change_note) status.append(el('span', g.v4_change_note, 'sdg-change'));
+    const description = missingTypeI
+      ? [g.source_institution, g.source_spatial_level, g.source_period]
+      : [g.definition ?? g.note, g.is_index ? 'Index-Fragebogen' : 'Typ II'];
+    if (!missingTypeI && g.local_value != null) {
+      status.append(el('span', 'Lokal: ' + fmtVal(g.local_value, 2) + ' ' + (g.local_unit ?? '%') +
+        ' (' + g.local_year + ' ' + (g.local_stage ?? '') + ')', 'badge ok sdg-local'));
+      description.push(g.local_note, g.local_source);
+    }
+    if (missingTypeI && g.connector_hint && !description.join(' · ').includes(g.connector_hint)) {
+      description.push(g.connector_hint);
+    }
+    tr.append(el('td', 'SDG ' + g.sdg), el('td', g.nr ?? dash), el('td', g.name), status,
+      el('td', description.filter(Boolean).join(' · ')));
+    return tr;
+  });
+  $(missingTypeI ? 'sdg-missing-type-i' : 'sdg-gaps').replaceChildren(...rows);
+  $(missingTypeI ? 'sdg-missing-count' : 'sdg-gaps-count').textContent = num(rows.length) + ' Indikatoren';
+}
+
+function renderQuestionnaires(entries) {
+  $('sdg-questionnaires-box').hidden = !entries.length;
+  $('sdg-questionnaires').replaceChildren(...entries.map(q => {
+    const details = el('details');
+    const summary = el('summary', 'SDG ' + q.sdg + ' · Nr. ' + q.nr + ' · ' + q.title);
+    appendBnkBadge(summary, q.bnk_status);
+    summary.append(' · ' + num(q.items.length) + ' Fragen');
+    const list = el('ol');
+    for (const item of q.items) {
+      const li = el('li', item.text);
+      li.value = item.item_nr;
+      list.append(li);
+    }
+    details.append(summary, list);
+    return details;
+  }));
+}
+
 function initSdg(data) {
-  const live = data.indicators.length;
-  const missing = (data.missing_type_i ?? []).length;
-  const total = data.overview?.catalog_type_i_total ?? live + missing;
-  $('sdg-live-heading').textContent = live + ' von ' + total + ' Typ-I-Indikatoren mit Daten (Darmstadt vs. Hessen & kreisfreie Städte)';
-  $('sdg-missing-heading').textContent = missing + ' fehlende Typ-I-Indikatoren (4. Auflage, statistisch nachziehbar)';
+  const liveCount = data.indicators.length;
+  const missingCount = (data.missing_type_i ?? []).length;
+  const total = data.overview?.catalog_type_i_total ?? liveCount + missingCount;
+  $('sdg-live-heading').textContent = 'Ebene 3 · ' + liveCount + ' von ' + total + ' Typ-I-Indikatoren filtern & vergleichen';
+  $('sdg-missing-heading').textContent = missingCount + ' fehlende Typ-I-Indikatoren (4. Auflage, statistisch nachziehbar)';
   let activeId = (data.indicators.find(r => r.id === 96) ?? data.indicators[0])?.id;
 
   function renderGrid() {
     const nodes = data.by_sdg.map(s => {
-      const btn = el('button', undefined, 'sdg-tile');
+      const hasData = (s.type_i_count ?? 0) > 0;
+      const btn = el('button', undefined, 'sdg-tile' + (hasData ? '' : ' muted'));
       btn.type = 'button';
       btn.dataset.sdg = String(s.sdg);
       btn.style.borderTop = '4px solid ' + s.color;
+      btn.disabled = !hasData;
       btn.append(el('strong', 'SDG ' + s.sdg), el('span', s.title),
-        el('small', s.type_i_count + ' Typ I' +
-          (s.type_i_missing_count ? ' · ' + s.type_i_missing_count + ' Typ I offen' : '') +
-          (s.type_ii_gap_count ? ' · ' + s.type_ii_gap_count + ' Typ II' : '')));
-      btn.onclick = () => {
-        const filter = $('sdg-filter-sdg');
-        filter.value = filter.value === btn.dataset.sdg ? '' : btn.dataset.sdg;
-        renderTable();
-      };
+        el('small', hasData
+          ? (s.type_i_count + ' Typ I live' + (s.type_ii_gap_count ? ' · ' + s.type_ii_gap_count + ' Typ II' : ''))
+          : 'Keine Typ-I-Daten'));
+      if (hasData) {
+        btn.onclick = () => {
+          const filter = $('sdg-filter-sdg');
+          filter.value = filter.value === btn.dataset.sdg ? '' : btn.dataset.sdg;
+          renderTable();
+        };
+      }
       return btn;
     });
     $('sdg-grid').replaceChildren(...nodes);
   }
 
-  for (const s of data.by_sdg) option($('sdg-filter-sdg'), String(s.sdg), 'SDG ' + s.sdg + ' · ' + s.title);
+  for (const s of data.by_sdg) {
+    if ((s.type_i_count ?? 0) > 0) option($('sdg-filter-sdg'), String(s.sdg), 'SDG ' + s.sdg + ' · ' + s.title);
+  }
 
   const columns = [
     ['sdg', 'SDG'], ['name', 'Indikator'], ['latest_year', 'Jahr'],
@@ -1323,18 +1911,14 @@ function initSdg(data) {
     const fTrend = $('sdg-filter-trend').value;
     const fHessen = $('sdg-filter-hessen').value;
     const bnk = $('sdg-filter-bnk').value;
-    function matchesCatalog(r) {
+    const rows = data.indicators.filter(r => {
       if (fSdg && String(r.sdg) !== fSdg) return false;
       if (bnk && (bnk === 'any' ? !bnkLabels.has(r.bnk_status) : r.bnk_status !== bnk)) return false;
-      return [r.name, r.sdg_title, 'SDG ' + r.sdg, '#' + (r.catalog_nr ?? r.nr ?? ''),
-        r.source, r.source_institution, r.source_period, r.definition, r.note, r.v4_change_note]
-        .some(value => String(value ?? '').toLocaleLowerCase('de').includes(q));
-    }
-    renderGaps(data.missing_type_i ?? [], matchesCatalog, true);
-    renderGaps(data.type_ii_gaps, matchesCatalog, false);
-    const rows = data.indicators.filter(r => matchesCatalog(r) &&
-      (!fTrend || r.trend_5y === fTrend) && (!fHessen || r.vs_hessen === fHessen)
-    ).sort((a, b) => compareValues(a[sortKey], b[sortKey], order) || a.sdg - b.sdg || collator.compare(a.name, b.name));
+      if (fTrend && r.trend_5y !== fTrend) return false;
+      if (fHessen && r.vs_hessen !== fHessen) return false;
+      return [r.name, r.sdg_title, 'SDG ' + r.sdg, '#' + (r.catalog_nr ?? ''),
+        r.source, r.explanation].some(value => String(value ?? '').toLocaleLowerCase('de').includes(q));
+    }).sort((a, b) => compareValues(a[sortKey], b[sortKey], order) || a.sdg - b.sdg || collator.compare(a.name, b.name));
 
     for (const tile of $('sdg-grid').children) {
       const active = tile.dataset.sdg === fSdg;
@@ -1393,55 +1977,14 @@ function initSdg(data) {
   renderGrid();
   renderSdgDetail(data.indicators.find(r => r.id === activeId));
   renderTable();
-
+  renderGaps(data.missing_type_i ?? [], true);
+  renderGaps(data.type_ii_gaps ?? [], false);
   renderQuestionnaires(data.index_questionnaires ?? []);
-}
-
-function renderGaps(entries, matches, missingTypeI) {
-  const rows = entries.filter(matches).map(g => {
-    const tr = el('tr'), status = el('td');
-    appendBnkBadge(status, g.bnk_status);
-    if (g.v4_change_note) status.append(el('span', g.v4_change_note, 'sdg-change'));
-    const description = missingTypeI
-      ? [g.source_institution, g.source_spatial_level, g.source_period]
-      : [g.definition ?? g.note, g.is_index ? 'Index-Fragebogen' : 'Typ II'];
-    if (!missingTypeI && g.local_value != null) {
-      status.append(el('span', 'Lokal: ' + fmtVal(g.local_value, 2) + ' ' + (g.local_unit ?? '%') +
-        ' (' + g.local_year + ' ' + (g.local_stage ?? '') + ')', 'badge ok sdg-local'));
-      description.push(g.local_note, g.local_source);
-    }
-    if (missingTypeI && g.connector_hint && !description.join(' · ').includes(g.connector_hint)) {
-      description.push(g.connector_hint);
-    }
-    tr.append(el('td', 'SDG ' + g.sdg), el('td', g.nr ?? dash), el('td', g.name), status,
-      el('td', description.filter(Boolean).join(' · ')));
-    return tr;
-  });
-  $(missingTypeI ? 'sdg-missing-type-i' : 'sdg-gaps').replaceChildren(...rows);
-  $(missingTypeI ? 'sdg-missing-count' : 'sdg-gaps-count').textContent =
-    num(rows.length) + ' von ' + num(entries.length) + ' Indikatoren';
-}
-
-function renderQuestionnaires(entries) {
-  $('sdg-questionnaires-box').hidden = !entries.length;
-  $('sdg-questionnaires').replaceChildren(...entries.map(q => {
-    const details = el('details');
-    const summary = el('summary', 'SDG ' + q.sdg + ' · Nr. ' + q.nr + ' · ' + q.title);
-    appendBnkBadge(summary, q.bnk_status);
-    summary.append(' · ' + num(q.items.length) + ' Fragen');
-    const list = el('ol');
-    for (const item of q.items) {
-      const li = el('li', item.text);
-      li.value = item.item_nr;
-      list.append(li);
-    }
-    details.append(summary, list);
-    return details;
-  }));
 }
 
 async function startSdg() {
   const {base, data} = await load('sdg/kpi_summary.json', parseSdg);
+  state.sdg = data;
   $('sdg-run').textContent = date(data.last_run_local);
   $('sdg-period').textContent = data.years?.length ? data.years[0] + '–' + data.years.at(-1) : dash;
   $('sdg-export').textContent = date(data.generated_at_local);
@@ -1450,12 +1993,14 @@ async function startSdg() {
   setSource('sdg', base, true);
   $('sdg-catalog').href = base + 'sdg/catalog_v4.json';
   $('sdg-catalog').removeAttribute('aria-disabled');
+  renderExecutiveOverview();
 }
 startSdg().catch(() => {
   sourceFailed('sdg');
-  $('sdg-kpis').replaceChildren(el('p', 'Die SDG-Kennzahlen konnten nicht geladen werden. Bitte die Datenquelle prüfen oder die Seite erneut laden.', 'empty'));
+  $('sdg-kpis').replaceChildren(el('p', 'Die SDG-Kennzahlen konnten nicht geladen werden.', 'empty'));
 });
 
+/* ==================== HAUSHALT ==================== */
 function parseHaushalt(text) {
   const data = JSON.parse(text);
   if (!data?.overview || !data.series ||
@@ -1468,21 +2013,26 @@ function parseHaushalt(text) {
 }
 
 function renderHaushaltCards(o) {
-  const mio = value => Number.isFinite(value) ? fmtVal(value / 1e6, 2) + ' Mio. €' : dash;
   const pct = value => fmtVal(value, 2) + ' %';
   renderCards($('haushalt-kpis'), [
-    ['Ordentliches Ergebnis · Ist ' + o.latest_ist_year, mio(o.latest_ist_ordentliches_ergebnis),
-      'Ist ' + o.prev_ist_year + ' ' + mio(o.prev_ist_ordentliches_ergebnis) + ' · Ansatz ' + o.latest_ansatz_year + ' ' + mio(o.ansatz_ordentliches_ergebnis)],
-    ['Laufender Zahlungssaldo · vorl. Ist 2023', mio(o.laufender_zahlungssaldo_2023_vorl),
-      'Ansatz 2026 ' + mio(o.laufender_zahlungssaldo_2026_ansatz)],
-    ['Zinsaufwendungen · vorl. Ist 2023', mio(o.zinsen_2023_vorl),
-      'Ansatz 2026 ' + mio(o.zinsen_2026_ansatz) + ' · Planung 2029 ' + mio(o.zinsen_2029_plan)],
-    ['Investitionsauszahlungen · vorl. Ist 2023', mio(o.investitionsauszahlungen_2023_vorl),
-      'Investitionsquote ' + pct(o.investitionsquote_2023_vorl) + ' · Ansatz 2026 ' + mio(o.investitionsauszahlungen_2026_ansatz) + ' (' + pct(o.investitionsquote_2026_ansatz) + ')'],
-    ['Personalaufwandsquote · Controlling 2024', pct(o.personalaufwandsquote_2024_controlling),
-      'Aufwandsdeckungsgrad ' + pct(o.aufwanddeckungsgrad_2024_controlling)],
-    ['SDG 16 · vorl. Ist 2023', pct(o.kreditfinanzierungsquote_2023_vorl),
-      'Nr. 93 Kreditfinanzierungsquote · Nr. 94 Zins-Steuer-Quote ' + pct(o.zins_steuer_quote_2023_vorl)]
+    ['Ordentliches Ergebnis', mio(o.latest_ist_ordentliches_ergebnis),
+      'Ist ' + o.prev_ist_year + ': ' + mio(o.prev_ist_ordentliches_ergebnis) + ' · Ansatz ' + o.latest_ansatz_year + ': ' + mio(o.ansatz_ordentliches_ergebnis),
+      null, {text: 'IST ' + o.latest_ist_year, cls: 'stage-ist'}],
+    ['Ordentliches Ergebnis (Plan)', mio(o.ansatz_ordentliches_ergebnis),
+      'Erträge ' + mio(o.ansatz_ordentliche_ertraege) + ' · Aufwendungen ' + mio(o.ansatz_ordentliche_aufwendungen),
+      null, {text: 'ANSATZ ' + o.latest_ansatz_year, cls: 'stage-plan'}],
+    ['Laufender Zahlungssaldo', mio(o.laufender_zahlungssaldo_2023_vorl),
+      'Ansatz 2026: ' + mio(o.laufender_zahlungssaldo_2026_ansatz) + ' · Planung 2029: ' + mio(o.laufender_zahlungssaldo_2029_plan),
+      null, {text: 'VORL. IST 2023', cls: 'stage-ist'}],
+    ['Zinsaufwendungen', mio(o.zinsen_2023_vorl),
+      'Ansatz 2026: ' + mio(o.zinsen_2026_ansatz) + ' · Planung 2029: ' + mio(o.zinsen_2029_plan),
+      null, {text: 'VORL. IST 2023', cls: 'stage-ist'}],
+    ['Investitionsauszahlungen', mio(o.investitionsauszahlungen_2026_ansatz),
+      'Investitionsquote ' + pct(o.investitionsquote_2026_ansatz) + ' · Vorl. Ist 2023: ' + mio(o.investitionsauszahlungen_2023_vorl),
+      null, {text: 'ANSATZ 2026', cls: 'stage-plan'}],
+    ['Personalaufwand & SDG 16', pct(o.personalaufwandsquote_2024_controlling),
+      'Aufwandsdeckung ' + pct(o.aufwanddeckungsgrad_2024_controlling) + ' · SDG 16 Zins-Steuer ' + pct(o.zins_steuer_quote_2023_vorl),
+      null, {text: 'CONTROLLING 2024', cls: 'stage-ist'}]
   ]);
 }
 
@@ -1492,10 +2042,11 @@ function renderHaushaltCharts(series) {
   const charts = [
     ['Ordentliches Ergebnis', 'Mio. €', stages.map(stage => [stage, results.filter(p => p.stage === stage)])],
     ['Zinsen & Finanzierungssaldo', 'Mio. €', [['Zinsaufwendungen', series.zinsen], ['Finanzierungssaldo', series.finanzierungssaldo]]],
-    ['Finanzquoten', '%', [['SDG 16 Nr. 93 Kreditfinanzierungsquote', series.kreditfinanzierungsquote],
+    ['Finanzquoten (inkl. SDG 16)', '%', [['SDG 16 Nr. 93 Kreditfinanzierungsquote', series.kreditfinanzierungsquote],
       ['SDG 16 Nr. 94 Zins-Steuer-Quote', series.zins_steuer_quote], ['Investitionsquote', series.investitionsquote]]]
   ];
   const colors = ['#17695f', '#a84a1a', '#536ca4', '#784784', '#735a1b'];
+  $('haushalt-charts').replaceChildren();
   for (const [name, unit, groups] of charts) {
     const title = name + ' (' + unit + ')';
     const panel = el('section', undefined, 'panel');
@@ -1543,6 +2094,7 @@ function renderHaushaltCharts(series) {
 
 function initHaushalt(data) {
   const amount = value => el('td', fmtVal(value, 2), 'num');
+  $('haushalt-plan-ist').replaceChildren();
   for (const r of data.plan_vs_ist) {
     const tr = el('tr'), refs = el('td');
     for (const key of ['plan', 'ist']) {
@@ -1575,34 +2127,47 @@ function initHaushalt(data) {
     showAreas();
   });
   showAreas();
+
   const search = $('haushalt-invest-search');
+  const showAll = $('haushalt-invest-all');
+  $('haushalt-invest-total').textContent = num(data.investitionen.length) + ' Maßnahmen';
+  const sortedByVolume = [...data.investitionen].sort((a, b) =>
+    Math.abs(b.sum_2026_2029 ?? 0) - Math.abs(a.sum_2026_2029 ?? 0));
+
   function showProjects() {
     const query = search.value.trim().toLocaleLowerCase('de');
-    const rows = data.investitionen.filter(r => r.name.toLocaleLowerCase('de').includes(query));
-    $('haushalt-investitionen').replaceChildren(...rows.map(r => {
+    const filtered = sortedByVolume.filter(r => r.name.toLocaleLowerCase('de').includes(query));
+    const limited = !query && !showAll.checked ? filtered.slice(0, 15) : filtered;
+    $('haushalt-investitionen').replaceChildren(...limited.map(r => {
       const tr = el('tr');
       tr.append(el('td', r.name), ...[r.y2026, r.y2027, r.y2028, r.y2029, r.sum_2026_2029].map(amount));
       return tr;
     }));
-    $('haushalt-invest-count').textContent = rows.length + ' von ' + data.investitionen.length + ' Maßnahmen';
+    $('haushalt-invest-count').textContent = num(limited.length) + ' von ' + num(filtered.length) +
+      ' Maßnahmen angezeigt' + (!query && !showAll.checked && filtered.length > 15 ? ' (Top 15 nach Volumen)' : '');
   }
   search.oninput = showProjects;
+  showAll.onchange = showProjects;
+  $('haushalt-invest-form').onsubmit = event => event.preventDefault();
   showProjects();
 }
 
 async function startHaushalt() {
   const {base, data} = await load('haushalt/kpi_summary.json', parseHaushalt);
+  state.haushalt = data;
   renderHaushaltCards(data.overview);
   renderHaushaltCharts(data.series);
   initHaushalt(data);
   $('haushalt-export').textContent = date(data.generated_at_local);
   setSource('haushalt', base, true);
+  renderExecutiveOverview();
 }
 startHaushalt().catch(() => {
   sourceFailed('haushalt');
   $('haushalt-kpis').replaceChildren(el('p', 'Die Haushaltskennzahlen konnten nicht geladen werden.', 'empty'));
 });
 
+/* ==================== KLIMA ==================== */
 function parseKlima(text) {
   const data = JSON.parse(text);
   if (!data?.timestamp_utc || !data.temperature_kpis?.recent_10y_years?.length ||
@@ -1621,24 +2186,19 @@ function renderKlimaCards(data) {
   const t = data.temperature_kpis, a = data.air_latest, years = t.recent_10y_years;
   const {warmest_year: warm, hottest_day: hot, coldest_day: cold} = t;
   const reading = (component, station) => num(a[component].stations[station]?.value);
-  const traffic = data.api_audit.find(row => row.access_status === 'open_zip_inventory')?.coverage;
-  const year = Object.keys(traffic ?? {}).sort().at(-1);
   const road = a.NO2.stations['668'], ozone = a.O3.stations['629'];
-  const platform = data.api_audit.find(row => row.url === 'https://datenplattform.darmstadt.de');
   renderCards($('klima-kpis'), [
-    ['Erwärmung gegenüber 1961–1990', (t.warming_delta_c > 0 ? '+' : '') + fmtVal(t.warming_delta_c, 2) + ' °C',
+    ['Erwärmung vs. 1961–1990', (t.warming_delta_c > 0 ? '+' : '') + fmtVal(t.warming_delta_c, 2) + ' °C',
       years[0] + '–' + years.at(-1) + ' Ø ' + fmtVal(t.recent_10y_tmean, 2) + ' °C · Referenz Ø ' + fmtVal(t.ref_1961_1990_tmean, 2) + ' °C'],
-    ['Wärmstes Jahr', warm.year + ': ' + num(warm.tmean_c) + ' °C',
-      'Heißester Tag ' + num(hot.tmax_c) + ' °C am ' + hot.tmax_date + hot.year + ' · Kältester Tag ' + num(cold.tmin_c) + ' °C'],
+    ['Wärmstes Jahr & Extreme', warm.year + ': ' + num(warm.tmean_c) + ' °C',
+      'Heißester Tag ' + num(hot.tmax_c) + ' °C (' + hot.tmax_date + hot.year + ') · Kältester ' + num(cold.tmin_c) + ' °C (' + cold.year + ')'],
     ['Stickstoffdioxid NO₂ · ' + a.NO2.latest_year, reading('NO2', '668') + ' µg/m³',
-      'Hügelstraße · ' + klimaRating('EU', road?.eu_ok) + ' · ' + klimaRating('WHO (' + a.NO2.who_threshold + ' µg/m³)', road?.who_ok) +
-      ' · Hintergrund ' + reading('NO2', '629') + ' µg/m³'],
-    ['Feinstaub · Hügelstraße / Hintergrund', 'PM2.5 · ' + reading('PM2.5', '668') + ' / ' + reading('PM2.5', '629') + ' µg/m³',
-      'PM2.5 (' + a['PM2.5'].latest_year + ') · PM10 (' + a.PM10.latest_year + ') ' + reading('PM10', '668') + ' / ' + reading('PM10', '629') + ' µg/m³'],
+      'Hügelstraße · Hintergrund ' + reading('NO2', '629') + ' µg/m³ · ' +
+      klimaRating('EU (40)', road?.eu_ok) + ' · ' + klimaRating('WHO (' + a.NO2.who_threshold + ')', road?.who_ok)],
+    ['Feinstaub PM2.5 / PM10', reading('PM2.5', '668') + ' / ' + reading('PM10', '668') + ' µg/m³',
+      'Hügelstraße (' + a['PM2.5'].latest_year + ') · Hintergrund ' + reading('PM2.5', '629') + ' / ' + reading('PM10', '629') + ' µg/m³'],
     ['Ozon O₃ · ' + a.O3.latest_year, reading('O3', '629') + ' Tage > 120 µg/m³',
-      'DEHE001 · ' + klimaRating('EU-Zielwert im Dreijahresmittel', ozone?.eu_ok)],
-    ['Smart-City-Audit', num(traffic?.[year]?.zip_count) + ' Verkehrs-ZIPs ' + (year ?? dash),
-      'datenplattform.darmstadt.de · ' + (platform?.access_status === 'no_open_api' ? 'Keine offene API' : platform?.access_status ?? dash)]
+      '3-Jahresmittel: ' + fmtVal(ozone?.days_over_120_3y, 1) + ' Tage · ' + klimaRating('EU (≤ 25)', ozone?.eu_ok)]
   ]);
 }
 
@@ -1653,6 +2213,7 @@ function renderKlimaCharts(data) {
   const temperature = [['tmean_c', 'Jahresmittel'], ['tmax_c', 'Höchstwert'], ['tmin_c', 'Tiefstwert']]
     .map(([key, label]) => [label, data.temperature_series.map(row => ({year: row.year, value: row[key]}))]);
   const colors = ['#17695f', '#a04d17', '#435fa2', '#873973', '#735a1b', '#32373a'];
+  $('klima-charts').replaceChildren();
   for (const [title, groups] of [['Luftqualität Darmstadt (µg/m³)', air], ['Lufttemperatur Darmstadt (°C)', temperature]]) {
     const panel = el('section', undefined, 'panel');
     $('klima-charts').append(panel);
@@ -1672,7 +2233,7 @@ function renderKlimaCharts(data) {
         svg('text', {x: 41, y: y(tick) + 4, 'text-anchor': 'end'}, num(tick)));
     }
     const years = Array.from({length: last - first + 1}, (_, i) => first + i);
-    for (const year of years.filter(v => v === first || v === last || (v % 5 === 0 && v-first >= 4 && last-v >= 4))) {
+    for (const year of years.filter(v => v === first || v === last || (v % 5 === 0 && v - first >= 4 && last - v >= 4))) {
       plot.append(svg('text', {x: x(year), y: 201, 'text-anchor': 'middle'}, year));
     }
     const series = groups.map(([label, rows], i) => {
@@ -1688,17 +2249,19 @@ function renderKlimaCharts(data) {
       return [values, label, colors[i]];
     });
     const labels = series.map(([, label]) => label);
-    panel.append(scroll, seriesLegend(series), valueTable(title, ['Jahr', ...labels],
+    panel.append(seriesLegend(series), scroll, valueTable(title, ['Jahr', ...labels],
       years.map(year => [year, ...series.map(([values]) => num(values.get(year)))])));
   }
 }
 
 function initKlima(data) {
+  $('klima-air-table').replaceChildren();
   for (const [component, info] of Object.entries(data.air_latest)) {
     for (const row of Object.values(info.stations)) {
       const tr = el('tr'), ozone = component === 'O3';
       for (const cell of [component, row.station_code + ' · ' + row.station_name, row.year,
-        num(row.value) + ' ' + info.unit, num(info.eu_threshold) + ' ' + info.unit + (ozone ? ' (Zielwert, 3-Jahresmittel: ' + num(row.days_over_120_3y) + ')' : ''),
+        num(row.value) + ' ' + info.unit,
+        num(info.eu_threshold) + ' ' + info.unit + (ozone ? ' (3-Jahresmittel: ' + fmtVal(row.days_over_120_3y, 1) + ')' : ''),
         num(info.who_threshold) + ' ' + info.unit + (ozone ? ' (Näherung)' : '')]) tr.append(el('td', cell));
       const rating = el('td');
       for (const [label, ok] of [['EU', row.eu_ok], ['WHO', row.who_ok]]) {
@@ -1708,6 +2271,7 @@ function initKlima(data) {
       $('klima-air-table').append(tr);
     }
   }
+  $('klima-audit-table').replaceChildren();
   for (const row of data.api_audit) {
     const tr = el('tr'), coverage = el('td');
     if (row.access_status === 'open_zip_inventory') {
@@ -1717,18 +2281,23 @@ function initKlima(data) {
     } else {
       coverage.textContent = Array.isArray(row.coverage) ? row.coverage.join('–') : row.coverage;
     }
-    tr.append(el('td', row.source), el('td', row.access_status), coverage, el('td', row.sdg_relevance.join(', ')), el('td', row.finding));
+    const statusBadge = el('span', row.access_status, 'badge ' + (row.access_status === 'no_open_api' ? 'bad' : 'ok'));
+    const statusCell = el('td');
+    statusCell.append(statusBadge);
+    tr.append(el('td', row.source), statusCell, coverage, el('td', row.sdg_relevance.join(', ')), el('td', row.finding));
     $('klima-audit-table').append(tr);
   }
 }
 
 async function startKlima() {
   const {base, data} = await load('klima/kpi_summary.json', parseKlima);
+  state.klima = data;
   renderKlimaCards(data);
   renderKlimaCharts(data);
   initKlima(data);
   $('klima-run').textContent = $('klima-export').textContent = date(data.timestamp_utc);
   setSource('klima', base, true);
+  renderExecutiveOverview();
 }
 startKlima().catch(() => {
   sourceFailed('klima');

@@ -359,13 +359,31 @@ def export_kpi() -> None:
     service_history = defaultdict(list)
     office_history = defaultdict(list)
     hour_history = defaultdict(list)
+    runs_by_id = defaultdict(list)
     for row in rows:
         service_history[row["service_slug"]].append(row)
         office_history[row["office"]].append(row)
         hour_history[row["local_hour"]].append(row)
+        runs_by_id[row["run_id"]].append(row)
+
+    ordered_runs = sorted(runs_by_id.values(), key=lambda items: min(r["timestamp_utc"] for r in items))
+    latest_run = ordered_runs[-1] if ordered_runs else []
+    valid_runs = [items for items in ordered_runs if any(r["status"] in ("ok", "no_slots") for r in items)]
+    last_valid_run = valid_runs[-1] if valid_runs else []
+    last_valid_by_office = defaultdict(list)
+    for run_items in ordered_runs:
+        per_off = defaultdict(list)
+        for r in run_items:
+            off = catalog.get(r["service_slug"], r["office"])
+            if off:
+                per_off[off].append(r)
+        for off, items in per_off.items():
+            if any(r["status"] in ("ok", "no_slots") for r in items):
+                last_valid_by_office[off] = items
 
     latest_by_office = defaultdict(list)
     by_service = {}
+    measurable_slugs = set()
     fields = ("next_available_date", "days_until_next", "location", "timestamp_local",
               "slots_next_7d", "slots_next_14d", "slots_next_30d")
     for slug, office in catalog.items():
@@ -373,19 +391,35 @@ def export_kpi() -> None:
         latest = history[-1] if history else {}
         if latest:
             latest_by_office[office].append(latest)
+        if any(r["status"] in ("ok", "no_slots") for r in history):
+            measurable_slugs.add(slug)
         by_service[slug] = {**metrics(history), "status": latest.get("status", "unmeasured"),
                             **{key: latest.get(key) for key in fields}}
 
     historical = metrics(rows)
+    valid_metrics = metrics(last_valid_run)
     overview = {key: value for key, value in historical.items()
                 if key.endswith("_count") or key == "zero_slots_rate"}
     overview.update(latest_waits([r for group in latest_by_office.values() for r in group]))
     for key in ("median_days_until_next", "p90_days_until_next"):
         overview[f"all_ok_{key}"] = historical[key]
-    by_office = {
-        office: {**metrics(office_history[office]), **latest_waits(latest_by_office[office])}
-        for office in dict.fromkeys([*catalog.values(), *office_history])
-    }
+        overview[f"last_valid_{key}"] = valid_metrics[key]
+    overview.update(
+        latest_run_ok_count=sum(r["status"] == "ok" for r in latest_run),
+        latest_run_has_valid_data=any(r["status"] in ("ok", "no_slots") for r in latest_run),
+        last_valid_run_local=max((r["timestamp_local"] for r in last_valid_run), default=None),
+        measurable_service_count=len(measurable_slugs),
+    )
+    by_office = {}
+    for office in dict.fromkeys([*catalog.values(), *office_history]):
+        valid_off = metrics(last_valid_by_office[office])
+        by_office[office] = {
+            **metrics(office_history[office]),
+            **latest_waits(latest_by_office[office]),
+            "last_valid_median_days_until_next": valid_off["median_days_until_next"],
+            "last_valid_p90_days_until_next": valid_off["p90_days_until_next"],
+            "measurable_service_count": sum(1 for slug, off in catalog.items() if off == office and slug in measurable_slugs),
+        }
     hourly = {}
     for hour in range(24):
         summary = metrics(hour_history[hour])
