@@ -76,6 +76,64 @@ class ExtraTests(unittest.TestCase):
             session.post.return_value.content = fixture.encode("utf-8")
             self.assertEqual(mod.parse(7, mod.fetch(7, session)), ([2021], {"darmstadt": [20.0]}))
 
+    def test_genesis_flat_nr7_nr20_nr65(self):
+        def zip_csv(name, text):
+            buf = io.BytesIO()
+            with ZipFile(buf, "w") as archive:
+                archive.writestr(name, text.encode("utf-8"))
+            return buf.getvalue()
+
+        nr7 = zip_csv(
+            "41141-04-02-4_de_flat.csv",
+            "statistics_code;statistics_label;time_code;time_label;time;1_variable_code;1_variable_label;"
+            "1_variable_attribute_code;1_variable_attribute_label;value;value_unit;value_variable_code;value_variable_label\n"
+            "41141;Agrar;JAHR;Jahr;2020;KREISE;Kreise;06411;Darmstadt;3;Anzahl;BTR021;Landwirtschaftl. Betriebe mit ökolog. Viehhaltung\n"
+            "41141;Agrar;JAHR;Jahr;2020;KREISE;Kreise;06411;Darmstadt;15;Anzahl;BTR034;Landwirtschaftliche Betriebe mit Viehhaltung\n"
+            "41141;Agrar;JAHR;Jahr;2020;KREISE;Kreise;06411;Darmstadt;125;GV;VIE004;Ökologisch bewirtschafteter Viehbestand\n"
+            "41141;Agrar;JAHR;Jahr;2020;KREISE;Kreise;06411;Darmstadt;6;Anzahl;BTR020;Landwirtschaftl. Betriebe mit ökolog. Landbau\n"
+            "41141;Agrar;JAHR;Jahr;2020;KREISE;Kreise;06411;Darmstadt;30;Anzahl;BTR001;Landwirtschaftliche Betriebe\n",
+        )
+        self.assertEqual(mod.parse(7, nr7), ([2020], {"darmstadt": [20.0]}))
+
+        nr20 = zip_csv(
+            "22541-01-04-4_de_flat.csv",
+            "statistics_code;statistics_label;time_code;time_label;time;1_variable_code;1_variable_label;"
+            "1_variable_attribute_code;1_variable_attribute_label;2_variable_code;2_variable_label;"
+            "2_variable_attribute_code;2_variable_attribute_label;value;value_unit;value_variable_code;value_variable_label\n"
+            "22541;Kita;STAG;Stichtag;2026-03-01;KREISE;Kreise;06411;Darmstadt;;;;;75;Anzahl;KIN004;Einrichtungen\n"
+            "22541;Kita;STAG;Stichtag;2026-03-01;KREISE;Kreise;06411;Darmstadt;;;;;1374;Anzahl;RZVPB1;Rechn.Zahl d.Vollzeitstellen i.pädagogisch.Bereich\n"
+            "22541;Kita;STAG;Stichtag;2026-03-01;KREISE;Kreise;06411;Darmstadt;;;;;8470;Anzahl;PLZ005;Genehmigte Plätze\n",
+        )
+        self.assertEqual(mod.parse(20, nr20), ([2026], {"darmstadt": [6.16]}))
+
+        nr65 = zip_csv(
+            "43531-01-02-4_de_flat.csv",
+            "statistics_code;statistics_label;time_code;time_label;time;1_variable_code;1_variable_label;"
+            "1_variable_attribute_code;1_variable_attribute_label;2_variable_code;2_variable_label;"
+            "2_variable_attribute_code;2_variable_attribute_label;value;value_unit;value_variable_code;value_variable_label\n"
+            "43531;Energie;JAHR;Jahr;2024;KREISE;Kreise;06411;Darmstadt;ENRNW1;Energieträger;ENRGTRNW3;Erdgas;999;Tsd. MJ;VBR001;Energieverbrauch (insgesamt)\n"
+            "43531;Energie;JAHR;Jahr;2024;KREISE;Kreise;06411;Darmstadt;ENRNW1;Energieträger;ENRGTRNW0;insgesamt;2620338;Tsd. MJ;VBR001;Energieverbrauch (insgesamt)\n",
+        )
+        nr65_denom = zip_csv(
+            "13312-01-05-4_de_flat.csv",
+            "statistics_code;statistics_label;time_code;time_label;time;1_variable_code;1_variable_label;"
+            "1_variable_attribute_code;1_variable_attribute_label;2_variable_code;2_variable_label;"
+            "2_variable_attribute_code;2_variable_attribute_label;value;value_unit;value_variable_code;value_variable_label\n"
+            "13312;ETR;JAHR;Jahr;2024;KREISE;Kreise;06411;Darmstadt;WZ08S3;Wirtschaftszweige;WZ08-A;Landwirtschaft;1,0;1000;ERW012;Erwerbstätige am Arbeitsort\n"
+            "13312;ETR;JAHR;Jahr;2024;KREISE;Kreise;06411;Darmstadt;WZ08S3;Wirtschaftszweige;;Insgesamt;120,0;1000;ERW012;Erwerbstätige am Arbeitsort\n",
+        )
+        self.assertEqual(mod.parse(65, nr65, denom_data=nr65_denom), ([2024], {"darmstadt": [6.07]}))
+
+        nr46 = zip_csv(
+            "22311-01-02-4_de_flat.csv",
+            "statistics_code;statistics_label;time_code;time_label;time;1_variable_code;1_variable_label;"
+            "1_variable_attribute_code;1_variable_attribute_label;2_variable_code;2_variable_label;"
+            "2_variable_attribute_code;2_variable_attribute_label;value;value_unit;value_variable_code;value_variable_label\n"
+            "22311;Wohngeld;STAG;Stichtag;2025-12-31;REGBEZ;RegBez;064;Darmstadt;ADAWG2;Art;;Insgesamt;50150;Anzahl;WGS011;Reine Wohngeldhaushalte\n",
+        )
+        with self.assertRaisesRegex(ValueError, "Nenner"):
+            mod.parse(46, nr46)
+
     def test_genesis_credentials(self):
         env = {"REGIONALSTATISTIK_USER": "user", "REGIONALSTATISTIK_PASSWORD": "pass"}
         with patch.dict(os.environ, env, clear=True):

@@ -15,6 +15,7 @@ from collections import defaultdict
 import csv
 from datetime import datetime, timezone
 import io
+import itertools
 import json
 import math
 import os
@@ -32,6 +33,7 @@ from sync_sdg_kpi import BERLIN, CATALOG, OUT_DIR, write_json
 
 GENESIS = "https://www.regionalstatistik.de/genesisws/rest/2020/data/tablefile"
 TABLES = {7: "41141-04-02-4", 20: "22541-01-04-4", 46: "22311-01-02-4", 65: "43531-01-02-4"}
+DENOM_TABLES = {65: "13312-01-05-4"}
 URLS = {
     27: "https://gis.uba.de/daten/6911e5c7-1123-49aa-8ca9-8a9c57e627c2_csv.zip",
     53: "https://www.inkar.de/", 82: "https://geoportal.bafg.de/",
@@ -196,12 +198,107 @@ def read_rows(data):
     return csv.DictReader(io.StringIO(text), delimiter=";" if ";" in first else ",")
 
 
-def parse(nr, data):
+def parse_year(value):
+    text = str(value).strip() if value is not None else ""
+    if not text:
+        return None
+    match = re.fullmatch(r"(\d{4})(?:-\d{2}-\d{2})?", text)
+    if not match:
+        raise ValueError(f"Ungültiges Jahr {value!r}")
+    return int(match.group(1))
+
+
+def is_total_dim(nr, row, idx):
+    code = (row.get(f"{idx}_variable_attribute_code") or "").strip()
+    label = (row.get(f"{idx}_variable_attribute_label") or "").strip().lower()
+    return code == "" or label == "insgesamt" or (nr == 65 and code == "ENRGTRNW0")
+
+
+def parse_genesis_flat(nr, rows, denom_rows=None):
+    if nr == 46:
+        raise ValueError("Nr. 46: Tabelle 22311-01-02-4 enthält keinen Nenner (Haushalte insgesamt)")
+    nums = {}
+    dens = {}
+    for raw in rows:
+        row = {k.strip().lower().replace(" ", "_"): v for k, v in raw.items() if k}
+        slug = region(row.get("1_variable_attribute_code", ""))
+        year = parse_year(row.get("time") or row.get("zeit"))
+        if not (slug and year and is_total_dim(nr, row, 2) and is_total_dim(nr, row, 3)):
+            continue
+        val = number(row.get("value", ""))
+        if val is None:
+            continue
+        code = (row.get("value_variable_code") or "").strip()
+        label = (row.get("value_variable_label") or "").strip().lower()
+        unit = (row.get("value_unit") or "").strip().lower()
+        if nr == 7:
+            if unit and "anzahl" not in unit:
+                continue
+            if any(bad in label for bad in ("vieh", "fläche", "flaeche", "bestand", "arbeitskraft")):
+                continue
+            if "betriebe" in label and ("ökolog" in label or "oekolog" in label):
+                nums[(year, slug)] = val
+            elif "betriebe" in label:
+                dens[(year, slug)] = val
+        elif nr == 20:
+            if code == "PLZ005" or "genehmigte plätze" in label:
+                nums[(year, slug)] = val
+            elif code == "RZVPB1" or ("vollzeit" in label and "pädagog" in label):
+                dens[(year, slug)] = val
+        elif nr == 65 and (code == "VBR001" or "energieverbrauch" in label):
+            if unit in ("tsd. mj", "gj"):
+                val = val / 3.6
+            elif unit == "mj":
+                val = val / 3600
+            elif unit != "mwh":
+                raise ValueError(f"Nr. 65: unbekannte Energieeinheit {unit!r}")
+            nums[(year, slug)] = val
+    if nr == 65:
+        if denom_rows is None:
+            raise ValueError("Nr. 65: Nenner-Tabelle 13312-01-05-4 fehlt")
+        for raw in denom_rows:
+            row = {k.strip().lower().replace(" ", "_"): v for k, v in raw.items() if k}
+            slug = region(row.get("1_variable_attribute_code", ""))
+            year = parse_year(row.get("time") or row.get("zeit"))
+            if not (slug and year and is_total_dim(nr, row, 2) and is_total_dim(nr, row, 3)):
+                continue
+            val = number(row.get("value", ""))
+            if val is None:
+                continue
+            code = (row.get("value_variable_code") or "").strip()
+            label = (row.get("value_variable_label") or "").strip().lower()
+            unit = (row.get("value_unit") or "").strip().lower()
+            if "erwerbstätige" in label or "erwerbstaetige" in label or code.startswith("ERW"):
+                if "1000" in unit or "tsd" in unit:
+                    val = val * 1000
+                dens[(year, slug)] = val
+    scale = 100 if nr == 7 else 1
+    observations = {
+        key: round(nums[key] / dens[key] * scale, 2)
+        for key in sorted(set(nums) & set(dens))
+        if dens[key] > 0
+    }
+    regions = sorted({slug for _, slug in observations})
+    if "darmstadt" not in regions:
+        raise ValueError(f"Nr. {nr}: kein Darmstädter Wert")
+    years = sorted({year for year, _ in observations})
+    return years, {slug: [observations.get((year, slug)) for year in years] for slug in regions}
+
+
+def parse(nr, data, denom_data=None):
     if nr == 27 and data.startswith(b"PK"):
         with ZipFile(io.BytesIO(data)) as archive:
             names = archive.namelist()
             if any(p.endswith("GW_Stammdaten.csv") for p in names) and any(p.endswith("GW_Messwerte.csv") for p in names):
                 return parse_uba_zip(data)
+    rows_iter = iter(read_rows(data))
+    first = next(rows_iter, None)
+    if first is None:
+        raise ValueError(f"Nr. {nr}: kein Darmstädter Wert")
+    first_norm = {k.strip().lower().replace(" ", "_"): v for k, v in first.items() if k}
+    if nr in TABLES and "value_variable_code" in first_norm and "value" in first_norm:
+        denom_rows = read_rows(denom_data) if denom_data else None
+        return parse_genesis_flat(nr, itertools.chain([first], rows_iter), denom_rows)
     observations = {}
     sites = defaultdict(lambda: defaultdict(list))
     lengths = defaultdict(list)
@@ -214,9 +311,10 @@ def parse(nr, data):
             raise ValueError(f"Widersprüchliche Werte für {key}")
         observations[key] = value
 
-    for raw in read_rows(data):
+    for raw in itertools.chain([first], rows_iter):
         row = {k.strip().lower().replace(" ", "_"): v for k, v in raw.items() if k}
-        year = next((row[k] for k in ("year", "jahr", "zeit") if k in row), None)
+        year_raw = next((row[k] for k in ("year", "jahr", "zeit", "time") if k in row and row[k] not in (None, "")), None)
+        year = parse_year(year_raw)
         if nr == 96 and "waehler_innen" in row:
             put(year, "darmstadt", ratio(row["waehler_innen"], row["wahlberechtigte"], 100))
             continue
@@ -234,7 +332,7 @@ def parse(nr, data):
                 if re.fullmatch(r"\d{4}", field):
                     put(field, slug, number(value))
             continue
-        key = (int(year), slug)
+        key = (year, slug)
         if nr == 27 and "messstelle" in row:
             value = number(row["nitrat_mg_l"])
             if value is not None:
@@ -280,15 +378,21 @@ def genesis_headers():
     return None
 
 
+def fetch_table(table, session, regionalkey="06411,06412,06413,06414,06611,06,DG"):
+    payload = {
+        "name": table, "format": "ffcsv", "area": "all", "compress": "false", "language": "de",
+    }
+    if regionalkey:
+        payload["regionalkey"] = regionalkey
+    response = session.post(GENESIS, headers=genesis_headers(), data=payload, timeout=90, allow_redirects=False)
+    response.raise_for_status()
+    return response.content
+
+
 def fetch(nr, session, regionalkey="06411,06412,06413,06414,06611,06,DG"):
     if nr in TABLES:
-        payload = {
-            "name": TABLES[nr], "format": "ffcsv", "area": "all", "compress": "false", "language": "de",
-        }
-        if regionalkey:
-            payload["regionalkey"] = regionalkey
-        response = session.post(GENESIS, headers=genesis_headers(), data=payload, timeout=90, allow_redirects=False)
-    elif nr == 86:
+        return fetch_table(TABLES[nr], session, regionalkey=regionalkey)
+    if nr == 86:
         template = os.getenv("IOER_WFS_URL", "")
         host = urlsplit(template)
         if host.scheme != "https" or not (host.hostname or "").endswith(".ioer.de") or "{key}" not in template:
@@ -325,6 +429,11 @@ def debug_genesis_preview(nr, raw):
     da_count = 0
     matches = []
     fallback = []
+    da_vars = []
+    cols = header.split(";" if ";" in header else ",")
+    idx_code = cols.index("value_variable_code") if "value_variable_code" in cols else None
+    idx_label = cols.index("value_variable_label") if "value_variable_label" in cols else None
+    idx_unit = cols.index("value_unit") if "value_unit" in cols else None
     for line in lines:
         total += 1
         if len(fallback) < 3:
@@ -334,8 +443,16 @@ def debug_genesis_preview(nr, raw):
             da_count += 1
             if len(matches) < 3:
                 matches.append(line)
+            if idx_code is not None and idx_label is not None and idx_unit is not None and len(da_vars) < 12:
+                parts = line.split(";" if ";" in header else ",")
+                if len(parts) > max(idx_code, idx_label, idx_unit):
+                    tup = (parts[idx_code], parts[idx_label], parts[idx_unit])
+                    if tup not in da_vars:
+                        da_vars.append(tup)
     for row in (matches or fallback):
         print(f"DEBUG Nr. {nr} row: {row[:400]}", file=sys.stderr)
+    if da_vars:
+        print(f"DEBUG Nr. {nr} vars: {da_vars}", file=sys.stderr)
     print(f"DEBUG Nr. {nr} stats: total_lines={total} da_matches={da_count}", file=sys.stderr)
 
 
@@ -368,21 +485,31 @@ def sync(import_dir, overrides, dry_run):
             if not (path or enabled):
                 continue
             raw = None
+            denom_raw = None
             try:
                 if path:
                     years, values = parse(nr, path.read_bytes())
                 elif nr in TABLES:
+                    if nr in DENOM_TABLES:
+                        try:
+                            denom_raw = fetch_table(DENOM_TABLES[nr], session)
+                        except (requests.RequestException, ValueError, OSError, KeyError):
+                            denom_raw = fetch_table(DENOM_TABLES[nr], session, regionalkey=None)
                     try:
                         raw = fetch(nr, session)
-                        years, values = parse(nr, raw)
+                        years, values = parse(nr, raw, denom_data=denom_raw)
                     except (requests.RequestException, ValueError, OSError, KeyError):
                         raw = fetch(nr, session, regionalkey=None)
-                        years, values = parse(nr, raw)
+                        if nr in DENOM_TABLES:
+                            denom_raw = fetch_table(DENOM_TABLES[nr], session, regionalkey=None)
+                        years, values = parse(nr, raw, denom_data=denom_raw)
                 else:
                     years, values = parse(nr, fetch(nr, session))
             except (requests.RequestException, ValueError, OSError, KeyError) as exc:
                 if nr in TABLES and raw is not None:
                     debug_genesis_preview(nr, raw)
+                if nr in DENOM_TABLES and denom_raw is not None:
+                    debug_genesis_preview(f"{nr}-denom", denom_raw)
                 # Request exceptions may include the WFS key in the URL.
                 reason = type(exc).__name__ if isinstance(exc, requests.RequestException) else str(exc)
                 connector.update(status="import_available", hint=f"{reason}. {hint}")
