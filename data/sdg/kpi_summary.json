@@ -1,9 +1,9 @@
 {
-  "generated_at_utc": "2026-12-18T12:09:53.431250+00:00",
-  "generated_at_local": "2026-12-18T13:09:53.431250+01:00",
+  "generated_at_utc": "2026-12-18T12:13:48.410596+00:00",
+  "generated_at_local": "2026-12-18T13:13:48.410596+01:00",
   "source_url": "https://www.wegweiser-kommune.de/data-api/rest/export/nachhaltigkeit+darmstadt+wiesbaden+offenbach-am-main+kassel+frankfurt-am-main+hessen+deutschland+2006-2026+tabelle.json",
-  "run_count": 3,
-  "last_run_local": "2026-12-18T13:05:35.147926+01:00",
+  "run_count": 4,
+  "last_run_local": "2026-12-18T13:13:48.373556+01:00",
   "years": [
     2006,
     2007,
@@ -7236,8 +7236,8 @@
       "source_institution": "Statistische Ämter der Länder",
       "source_spatial_level": "Kreisfreie Städte, Kreise",
       "source_period": "2010 - 2020",
-      "connector_status": "token_required",
-      "connector_hint": "Regionaldatenbank: Import data/sdg/imports/nr_7.csv oder REGIONALSTATISTIK_TOKEN bzw. REGIONALSTATISTIK_USER und REGIONALSTATISTIK_PASSWORD setzen"
+      "connector_status": "import_available",
+      "connector_hint": "Nr. 7: kein Darmstädter Wert. Regionaldatenbank: Import data/sdg/imports/nr_7.csv oder REGIONALSTATISTIK_TOKEN bzw. REGIONALSTATISTIK_USER und REGIONALSTATISTIK_PASSWORD setzen"
     },
     {
       "nr": 20,
@@ -7252,8 +7252,8 @@
       "source_institution": "Statistische Ämter der Länder",
       "source_spatial_level": "Kreisfreie Städte, Kreise",
       "source_period": "2007 - 2023",
-      "connector_status": "token_required",
-      "connector_hint": "Regionaldatenbank: Import data/sdg/imports/nr_20.csv oder REGIONALSTATISTIK_TOKEN bzw. REGIONALSTATISTIK_USER und REGIONALSTATISTIK_PASSWORD setzen"
+      "connector_status": "import_available",
+      "connector_hint": "Nr. 20: kein Darmstädter Wert. Regionaldatenbank: Import data/sdg/imports/nr_20.csv oder REGIONALSTATISTIK_TOKEN bzw. REGIONALSTATISTIK_USER und REGIONALSTATISTIK_PASSWORD setzen"
     },
     {
       "nr": 46,
@@ -7268,8 +7268,8 @@
       "source_institution": "Statistische Ämter der Länder",
       "source_spatial_level": "Kreisfreie Städte, Kreise",
       "source_period": "2006 - 2023",
-      "connector_status": "token_required",
-      "connector_hint": "Regionaldatenbank: Import data/sdg/imports/nr_46.csv oder REGIONALSTATISTIK_TOKEN bzw. REGIONALSTATISTIK_USER und REGIONALSTATISTIK_PASSWORD setzen"
+      "connector_status": "import_available",
+      "connector_hint": "Nr. 46: kein Darmstädter Wert. Regionaldatenbank: Import data/sdg/imports/nr_46.csv oder REGIONALSTATISTIK_TOKEN bzw. REGIONALSTATISTIK_USER und REGIONALSTATISTIK_PASSWORD setzen"
     },
     {
       "nr": 53,
@@ -7300,8 +7300,8 @@
       "source_institution": "Statistische Ämter der Länder; Bundesagentur für Arbeit",
       "source_spatial_level": "Kreisfreie Städte, Kreise",
       "source_period": "2006 - 2023",
-      "connector_status": "token_required",
-      "connector_hint": "Regionaldatenbank: Import data/sdg/imports/nr_65.csv oder REGIONALSTATISTIK_TOKEN bzw. REGIONALSTATISTIK_USER und REGIONALSTATISTIK_PASSWORD setzen"
+      "connector_status": "import_available",
+      "connector_hint": "Nr. 65: kein Darmstädter Wert. Regionaldatenbank: Import data/sdg/imports/nr_65.csv oder REGIONALSTATISTIK_TOKEN bzw. REGIONALSTATISTIK_USER und REGIONALSTATISTIK_PASSWORD setzen"
     },
     {
       "nr": 82,
