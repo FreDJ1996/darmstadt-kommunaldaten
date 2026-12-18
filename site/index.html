@@ -143,11 +143,30 @@
         <div class="scroll service-scroll" tabindex="0" aria-label="Sortierbare Pressespiegel-Personen-Tabelle"><table><thead><tr id="ps-columns"></tr></thead><tbody id="ps-persons"></tbody></table></div>
       </section>
     </section>
+    <section class="instagram" id="ig-section" hidden>
+      <h2>Instagram (@wissenschaftsstadt_darmstadt · OB vs. Dezernent:innen)</h2>
+      <div class="meta">
+        <span>Auswertungsstand <b id="ig-export">–</b></span>
+        <span>Zeitraum <b id="ig-period">–</b></span>
+        <span>Beiträge <b id="ig-posts">–</b></span>
+        <span class="source">Quelle: <b id="ig-source">–</b></span>
+        <a id="ig-raw" aria-disabled="true">Instagram-Kennzahlen als JSON ↗</a>
+      </div>
+      <div class="cards" id="ig-kpis"></div>
+      <div class="charts">
+        <section class="panel"><h3>Beiträge mit Personennennung</h3><div id="ig-persons-chart"></div></section>
+        <section class="panel"><h3>OB und übrige Dezernent:innen im Monatsverlauf</h3><div id="ig-months-chart"></div></section>
+      </div>
+      <section class="panel"><h3>Personen im Detail</h3>
+        <div class="scroll service-scroll" tabindex="0" aria-label="Sortierbare Instagram-Personentabelle"><table><thead><tr id="ig-columns"></tr></thead><tbody id="ig-persons"></tbody></table></div>
+      </section>
+    </section>
     <footer><h2>Methodik &amp; Hinweise</h2>
       <p>Ausgewertet werden öffentliche Meldungen im Presseportal der Wissenschaftsstadt Darmstadt (<code>darmstadt.de/presseportal/pressemitteilungen</code>). Gezählt werden Namensnennungen (inkl. Amtstitel) sowie unmittelbar dem Zitat zugeordnete wörtliche Reden (<code>quoted</code>).</p>
       <p>Ein Artikel kann sowohl den Oberbürgermeister als auch weitere Dezernent:innen nennen (Schnittmenge). Der Datenbestand wird inkrementell bis mindestens <code>2023-01-01</code> zurück aufgebaut; die Laufzeitbegrenzung (<code>max_articles</code>) steuert den schrittweisen Backfill.</p>
       <p>Strikte Namens- und Titelprüfungen verhindern Verwechslungen (z. B. Stadtverordnetenvorsteher Yücel Akdeniz vs. Bürgermeisterin Barbara Akdeniz).</p>
       <p>Der Pressespiegel ist eine rein statistische Auswertung lokaler Medienspiegel-PDFs. Artikeltexte und Überschriften werden nicht gespeichert. Wortgrenzen und zusätzliche Filter schließen Falschtreffer wie „Photovoltaik“ und „230 Volt“ aus.</p>
+      <p>Liegt eine lokale Instagram-Auswertung vor, werden ausschließlich aggregierte Zählungen ohne Post-Texte veröffentlicht.</p>
     </footer>
   </section>
   <section role="tabpanel" id="panel-sdg" aria-labelledby="tab-sdg" tabindex="0" hidden>

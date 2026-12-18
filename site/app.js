@@ -933,8 +933,8 @@ const presseColumns = [
     ['exclusive_articles', 'Exklusiv'], ['total_mentions', 'Nennungen gesamt']
   ];
 
-function initPressePersons(prefix, all, columns) {
-  let key = 'articles_mentioned', order = -1;
+function initPressePersons(prefix, all, columns, initialKey = 'articles_mentioned') {
+  let key = initialKey, order = -1;
   function render() {
     const rows = [...all].sort((a, b) => compareValues(a?.[key], b?.[key], order) || collator.compare(a?.name ?? '', b?.name ?? ''));
     const body = document.createDocumentFragment();
@@ -991,6 +991,67 @@ const personNames = {
   michael_kolmer: 'Michael Kolmer', holger_kloetzner: 'Holger Klötzner',
   paul_georg_wandrey: 'Paul Georg Wandrey', jochen_partsch: 'Jochen Partsch'
 };
+
+function parseInstagram(text) {
+  const d = JSON.parse(text);
+  if (d?.account !== '@wissenschaftsstadt_darmstadt' || !Number.isInteger(d.post_count) ||
+      !d.date_range || !d.overview || !Array.isArray(d.by_person) || !Array.isArray(d.by_month)) {
+    throw new Error('Ungültiger Instagram-Export');
+  }
+  return d;
+}
+
+function renderIgCharts(d) {
+  const people = [...d.by_person].sort((a, b) => b.posts - a.posts || collator.compare(a.name, b.name));
+  renderComparisonChart('ig-persons-chart', 'Beiträge mit Personennennung', people,
+    [['posts', 'Beiträge', '#17695f'], ['exclusive_posts', 'Allein genannt', '#5267a0']],
+    ['Name', 'Beiträge', 'Allein genannt'], r => [r.name, num(r.posts), num(r.exclusive_posts)], r => num(r.posts));
+  renderMonthlyChart('ig-months-chart', 'Instagram-Beiträge mit OB und übrigen Dezernent:innen',
+    Object.fromEntries(d.by_month.map(r => [r.month, r])),
+    [['ob_posts', 'OB', '#17695f'], ['non_ob_posts', 'Übrige Dezernent:innen', '#5267a0']],
+    () => '', ['Monat', 'Beiträge', 'OB', 'Übrige'], r => [num(r.post_count), num(r.ob_posts), num(r.non_ob_posts)]);
+}
+
+async function initInstagram() {
+  const file = 'presse_kpi/instagram_summary.json';
+  const {base, data} = await load(file, parseInstagram);
+  const o = data.overview;
+  $('ig-export').textContent = date(data.generated_at_local);
+  $('ig-period').textContent = data.post_count
+    ? date(data.date_range.min, fmtDate) + ' – ' + date(data.date_range.max, fmtDate) : dash;
+  $('ig-posts').textContent = num(data.post_count);
+  $('ig-source').textContent = base === live ? 'Live (GitHub main)' : 'Lokal';
+  $('ig-raw').href = base + file;
+  $('ig-raw').removeAttribute('aria-disabled');
+  const cmp = data.ob_comparison;
+  const cmpCards = [];
+  if (cmp?.jochen_partsch?.post_count && cmp?.hanno_benz?.post_count) {
+    const jp = cmp.jochen_partsch, hb = cmp.hanno_benz;
+    cmpCards.push([
+      'Amtszeit-Vergleich OB',
+      'Benz ' + percent(hb.ob_share_of_all_posts) + ' vs. Partsch ' + percent(jp.ob_share_of_all_posts),
+      'Benz (ab 24.06.2023): ' + num(hb.ob_posts) + ' / ' + num(hb.post_count) + ' (' + fmtVal(hb.ob_posts_per_month, 1) + '/Monat)' +
+        ' · Partsch (bis 23.06.2023): ' + num(jp.ob_posts) + ' / ' + num(jp.post_count) + ' (' + fmtVal(jp.ob_posts_per_month, 1) + '/Monat)'
+    ]);
+  }
+  renderCards($('ig-kpis'), [
+    ['Beiträge mit Dezernent:innen', num(o.posts_with_any_dezernent),
+      num(o.both_ob_and_non_ob_posts) + ' nennen sowohl OB als auch übrige Dezernent:innen'],
+    ['OB-Anteil an Beiträgen mit Dezernent:innen', percent(o.ob_share_of_dezernent_posts),
+      num(o.ob_posts) + ' Beiträge mit OB · ' + percent(o.ob_share_of_all_posts) + ' aller Beiträge'],
+    ['Beiträge mit Volt-Nennung', num(o.volt_posts), num(o.volt_with_kloetzner_posts) +
+      ' mit Klötzner · ' + num(o.volt_without_kloetzner_posts) + ' ohne Klötzner'],
+    ...cmpCards
+  ]);
+  renderIgCharts(data);
+  initPressePersons('ig', data.by_person, [
+    ['name', 'Name'], ['role', 'Funktion'], ['party', 'Partei'], ['posts', 'Beiträge'],
+    ['exclusive_posts', 'Allein genannt'], ['mentions', 'Nennungen'],
+    ['share_of_dezernent_posts', 'Anteil an Beiträgen mit Dezernent:innen']
+  ], 'posts');
+  $('ig-section').hidden = false;
+}
+initInstagram().catch(() => { /* Optional local export. */ });
 
 function parsePressespiegel(text) {
   const data = JSON.parse(text);

@@ -434,9 +434,9 @@ footer p {
 .ris-note p {margin:.3rem 0 0;}
 #ris-kpis {grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));}
 #ris-kpis small {line-height:1.55;}
-.pressespiegel {border-top:2px solid var(--line);padding-top:1rem;}
-#presse-kpis,#ps-kpis {grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));}
-#presse-kpis small,#ps-kpis small {line-height:1.55;}
+.pressespiegel,.instagram {border-top:2px solid var(--line);padding-top:1rem;}
+#presse-kpis,#ps-kpis,#ig-kpis {grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));}
+#presse-kpis small,#ps-kpis small,#ig-kpis small {line-height:1.55;}
 .target {margin-top:auto;align-self:flex-start;}
 .target.warn {background:#ffedc7;color:#714500;}
 .target.bad {background:#f8dfdc;color:#80342c;}
