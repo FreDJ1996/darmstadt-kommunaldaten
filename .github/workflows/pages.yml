@@ -47,6 +47,11 @@ jobs:
         run: |
           mkdir -p _site/data/termine
           cp -R site/. _site/
+          SHA="${GITHUB_SHA::8}"
+          sed -i -e "s|href=\"./styles.css\"|href=\"./styles.css?v=${SHA}\"|g" \
+                 -e "s|src=\"./app.js\"|src=\"./app.js?v=${SHA}\"|g" _site/index.html
+          grep -q "./styles.css?v=${SHA}" _site/index.html
+          grep -q "./app.js?v=${SHA}" _site/index.html
           cp data/termine/kpi_summary.json data/termine/services.json _site/data/termine/
           if [ -f data/termine/snapshots.jsonl ]; then
             cp data/termine/snapshots.jsonl _site/data/termine/
