@@ -1,28 +1,28 @@
 {
-  "generated_at_utc": "2026-12-18T11:38:59.410516+00:00",
-  "generated_at_local": "2026-12-18T12:38:59.410516+01:00",
-  "run_count": 4,
+  "generated_at_utc": "2026-12-19T11:02:51.467394+00:00",
+  "generated_at_local": "2026-12-19T12:02:51.467394+01:00",
+  "run_count": 5,
   "report_count": 3632,
   "date_range": {
     "min_created_date": "2023-01-04",
     "max_created_date": "2026-12-18",
-    "last_run_local": "2026-12-18T12:33:57.618008+01:00"
+    "last_run_local": "2026-12-19T11:57:32.021837+01:00"
   },
   "overview": {
-    "open_count": 768,
-    "in_progress_count": 347,
+    "open_count": 764,
+    "in_progress_count": 351,
     "resolved_count": 2279,
     "other_count": 238,
     "rejected_count": 0,
     "resolution_rate": 0.6274779735682819,
-    "archived_count": 9,
-    "resolved_undated_count": 1881,
-    "details_fetched_count": 709,
-    "resolution_sample_count": 398,
-    "median_resolution_days": 6.282986111111111,
-    "p90_resolution_days": 34.58125,
-    "open_gt_30d": 994,
-    "open_gt_90d": 825,
+    "archived_count": 11,
+    "resolved_undated_count": 1750,
+    "details_fetched_count": 905,
+    "resolution_sample_count": 529,
+    "median_resolution_days": 6.901388888888889,
+    "p90_resolution_days": 36.75138888888889,
+    "open_gt_30d": 996,
+    "open_gt_90d": 827,
     "open_gt_180d": 601
   },
   "by_category": {
@@ -34,9 +34,9 @@
       "rejected_count": 0,
       "resolution_rate": 0.6273504273504273,
       "report_count": 585,
-      "resolution_sample_count": 113,
-      "median_resolution_days": 5.73125,
-      "p90_resolution_days": 18.979861111111113,
+      "resolution_sample_count": 137,
+      "median_resolution_days": 5.718055555555556,
+      "p90_resolution_days": 14.677083333333334,
       "open_gt_30d": 186,
       "open_gt_90d": 177
     },
@@ -48,11 +48,11 @@
       "rejected_count": 0,
       "resolution_rate": 0.4536082474226804,
       "report_count": 97,
-      "resolution_sample_count": 12,
-      "median_resolution_days": 14.472569444444444,
-      "p90_resolution_days": 41.69722222222222,
+      "resolution_sample_count": 18,
+      "median_resolution_days": 22.56597222222222,
+      "p90_resolution_days": 72.06805555555556,
       "open_gt_30d": 34,
-      "open_gt_90d": 18
+      "open_gt_90d": 19
     },
     "Defekte & Störungen > Störung öffentlicher Uhren": {
       "open_count": 3,
@@ -90,11 +90,11 @@
       "rejected_count": 0,
       "resolution_rate": 0.7758620689655172,
       "report_count": 174,
-      "resolution_sample_count": 15,
-      "median_resolution_days": 2.5944444444444446,
+      "resolution_sample_count": 26,
+      "median_resolution_days": 6.1819444444444445,
       "p90_resolution_days": 18.729861111111113,
-      "open_gt_30d": 28,
-      "open_gt_90d": 16
+      "open_gt_30d": 29,
+      "open_gt_90d": 17
     },
     "Gehwegschäden > Kleinere Gehwegschäden": {
       "open_count": 128,
@@ -104,8 +104,8 @@
       "rejected_count": 0,
       "resolution_rate": 0.5966587112171837,
       "report_count": 419,
-      "resolution_sample_count": 44,
-      "median_resolution_days": 8.88923611111111,
+      "resolution_sample_count": 53,
+      "median_resolution_days": 5.9840277777777775,
       "p90_resolution_days": 53.886805555555554,
       "open_gt_30d": 135,
       "open_gt_90d": 121
@@ -132,9 +132,9 @@
       "rejected_count": 0,
       "resolution_rate": 0.43956043956043955,
       "report_count": 91,
-      "resolution_sample_count": 5,
+      "resolution_sample_count": 7,
       "median_resolution_days": 21.146527777777777,
-      "p90_resolution_days": 31.863194444444446,
+      "p90_resolution_days": 90.37291666666667,
       "open_gt_30d": 38,
       "open_gt_90d": 31
     },
@@ -146,8 +146,8 @@
       "rejected_count": 0,
       "resolution_rate": 0.5238095238095238,
       "report_count": 21,
-      "resolution_sample_count": 1,
-      "median_resolution_days": 10.83125,
+      "resolution_sample_count": 2,
+      "median_resolution_days": 9.431944444444444,
       "p90_resolution_days": 10.83125,
       "open_gt_30d": 7,
       "open_gt_90d": 6
@@ -160,9 +160,9 @@
       "rejected_count": 0,
       "resolution_rate": 0.38461538461538464,
       "report_count": 91,
-      "resolution_sample_count": 3,
-      "median_resolution_days": 14.146527777777777,
-      "p90_resolution_days": 15.86736111111111,
+      "resolution_sample_count": 6,
+      "median_resolution_days": 14.419791666666667,
+      "p90_resolution_days": 26.961805555555557,
       "open_gt_30d": 44,
       "open_gt_90d": 41
     },
@@ -174,8 +174,8 @@
       "rejected_count": 0,
       "resolution_rate": 0.5,
       "report_count": 144,
-      "resolution_sample_count": 5,
-      "median_resolution_days": 3.6819444444444445,
+      "resolution_sample_count": 15,
+      "median_resolution_days": 3.0972222222222223,
       "p90_resolution_days": 10.9375,
       "open_gt_30d": 54,
       "open_gt_90d": 47
@@ -202,8 +202,8 @@
       "rejected_count": 0,
       "resolution_rate": 0.5135135135135135,
       "report_count": 37,
-      "resolution_sample_count": 3,
-      "median_resolution_days": 10.850694444444445,
+      "resolution_sample_count": 4,
+      "median_resolution_days": 25.00798611111111,
       "p90_resolution_days": 52.12986111111111,
       "open_gt_30d": 10,
       "open_gt_90d": 10
@@ -216,9 +216,9 @@
       "rejected_count": 0,
       "resolution_rate": 0.7563025210084033,
       "report_count": 119,
-      "resolution_sample_count": 11,
-      "median_resolution_days": 15.341666666666667,
-      "p90_resolution_days": 38.80555555555556,
+      "resolution_sample_count": 16,
+      "median_resolution_days": 15.588888888888889,
+      "p90_resolution_days": 44.09861111111111,
       "open_gt_30d": 9,
       "open_gt_90d": 6
     },
@@ -230,9 +230,9 @@
       "rejected_count": 0,
       "resolution_rate": 0.6412213740458015,
       "report_count": 131,
-      "resolution_sample_count": 8,
+      "resolution_sample_count": 12,
       "median_resolution_days": 4.525,
-      "p90_resolution_days": 16.006944444444443,
+      "p90_resolution_days": 23.786805555555556,
       "open_gt_30d": 42,
       "open_gt_90d": 38
     },
@@ -258,10 +258,10 @@
       "rejected_count": 0,
       "resolution_rate": 0.8,
       "report_count": 120,
-      "resolution_sample_count": 18,
-      "median_resolution_days": 4.017708333333333,
-      "p90_resolution_days": 24.332638888888887,
-      "open_gt_30d": 7,
+      "resolution_sample_count": 23,
+      "median_resolution_days": 5.936805555555556,
+      "p90_resolution_days": 22.413194444444443,
+      "open_gt_30d": 8,
       "open_gt_90d": 4
     },
     "Straßenschilder > Straßenschilder": {
@@ -272,23 +272,23 @@
       "rejected_count": 0,
       "resolution_rate": 0.5949367088607594,
       "report_count": 474,
-      "resolution_sample_count": 44,
-      "median_resolution_days": 6.238888888888889,
+      "resolution_sample_count": 57,
+      "median_resolution_days": 6.617361111111111,
       "p90_resolution_days": 49.04097222222222,
       "open_gt_30d": 139,
       "open_gt_90d": 114
     },
     "Verschmutzungen": {
-      "open_count": 187,
-      "in_progress_count": 64,
+      "open_count": 183,
+      "in_progress_count": 68,
       "resolved_count": 667,
       "other_count": 60,
       "rejected_count": 0,
       "resolution_rate": 0.6820040899795501,
       "report_count": 978,
-      "resolution_sample_count": 108,
-      "median_resolution_days": 5.907638888888889,
-      "p90_resolution_days": 20.524305555555557,
+      "resolution_sample_count": 145,
+      "median_resolution_days": 6.821527777777778,
+      "p90_resolution_days": 33.98888888888889,
       "open_gt_30d": 215,
       "open_gt_90d": 165
     },
@@ -530,36 +530,36 @@
     },
     "2026-09": {
       "created_count": 288,
-      "resolved_count": 2,
+      "resolved_count": 69,
       "open_still_count": 79
     },
     "2026-10": {
       "created_count": 264,
-      "resolved_count": 114,
+      "resolved_count": 169,
       "open_still_count": 85
     },
     "2026-11": {
       "created_count": 235,
-      "resolved_count": 160,
+      "resolved_count": 167,
       "open_still_count": 87
     },
     "2026-12": {
       "created_count": 158,
-      "resolved_count": 122,
+      "resolved_count": 124,
       "open_still_count": 88
     }
   },
   "by_district": {
     "Arheilgen": {
-      "open_count": 31,
-      "in_progress_count": 21,
+      "open_count": 30,
+      "in_progress_count": 22,
       "resolved_count": 101,
       "other_count": 7,
       "rejected_count": 0,
       "resolution_rate": 0.63125,
       "report_count": 160,
       "open_gt_30d": 46,
-      "open_gt_90d": 26
+      "open_gt_90d": 27
     },
     "Bessungen": {
       "open_count": 45,
@@ -581,7 +581,7 @@
       "resolution_rate": 0.6453488372093024,
       "report_count": 172,
       "open_gt_30d": 43,
-      "open_gt_90d": 28
+      "open_gt_90d": 29
     },
     "Kranichstein": {
       "open_count": 6,
@@ -613,18 +613,18 @@
       "rejected_count": 0,
       "resolution_rate": 0.6165413533834586,
       "report_count": 133,
-      "open_gt_30d": 34,
+      "open_gt_30d": 35,
       "open_gt_90d": 22
     },
     "Unbekannt": {
-      "open_count": 539,
-      "in_progress_count": 248,
+      "open_count": 536,
+      "in_progress_count": 251,
       "resolved_count": 1595,
       "other_count": 184,
       "rejected_count": 0,
       "resolution_rate": 0.6215900233826968,
       "report_count": 2566,
-      "open_gt_30d": 733,
+      "open_gt_30d": 734,
       "open_gt_90d": 678
     },
     "West": {
