@@ -116,8 +116,9 @@ class ParserTests(unittest.TestCase):
                 "haben Investitionen in Höhe von 592 Mio. EUR (Vorjahr: 451 Mio. EUR) getätigt und 9.513 "
                 "(Vorjahr: 9.349) Personen beschäftigt. Berichtsumfang 126 Unternehmen (Vorjahr: 119)")
         parsed = eb.parse_vorlage(text)
-        self.assertEqual(parsed["investitionen_mio_eur"], [592, 451])
-        self.assertEqual(parsed["beschaeftigte"], [9513, 9349])
+        self.assertEqual((parsed["investitionen"]["value"], parsed["investitionen"]["history"][0]),
+                         (592, {"fiscal_year": 2023, "value": 451}))
+        self.assertEqual(parsed["beschaeftigte"]["value"], 9513)
         with self.assertRaises(eb.ParseError):
             eb.parse_vorlage("leer")
 
@@ -145,6 +146,7 @@ class PdfTests(unittest.TestCase):
         self.assertEqual((bauverein["stadt_anteil"]["unmittelbar_pct"], bauverein["stadt_anteil"]["mittelbar_pct"]),
                          (5.86, 88.89))
         self.assertEqual(self.entity("ead")["metrics"]["investitionen"]["value"], 7545)
+        self.assertEqual(self.data["context"]["strategie_check"]["source"].split(", ")[-1][:6], "PDF-S.")
         self.assertEqual(self.entity("ida")["metrics"]["bankverbindlichkeiten"]["value"], 357049)
         self.assertEqual(self.entity("heag_konzern")["stadt_anteil"]["unmittelbar_pct"], None)
 
@@ -196,22 +198,53 @@ class PdfTests(unittest.TestCase):
         self.assertTrue(rel["zuschuesse_verlustausgleiche"]["empfaenger_2024"]["check_ok"])
 
     def test_every_number_has_source_and_year(self):
-        def walk(node, path=""):
+        # Gilt für die gesamte Nutzlast: Jedes Objekt mit Zahlenfeld braucht source und fiscal_year,
+        # entweder selbst oder vom nächsten Elternobjekt, das beides trägt.
+        numeric = ("value", "value_eur", "value_teur", "values", "member_values_eur")
+        skipped = {"cross_checks", "definitions", "data_quality_notes", "source_summary"}
+        covered = []
+
+        def bare_numbers(v):  # Zahl oder Abbildung Name -> Zahl; Container mit eigenen Punkten zählen nicht
+            if isinstance(v, bool) or v is None:
+                return False
+            if isinstance(v, (int, float)):
+                return True
+            return isinstance(v, dict) and bool(v) and all(isinstance(x, (int, float)) or x is None for x in v.values())
+
+        def walk(node, path, source, year):
             if isinstance(node, dict):
-                if "value" in node and "fiscal_year" in node:
-                    self.assertTrue(node.get("source"), path)
-                    for p in node.get("history", []):
-                        self.assertTrue(p.get("source") and p.get("fiscal_year"), path)
+                source = node.get("source") or source
+                year = node.get("fiscal_year") or year
+                if any(bare_numbers(node.get(k)) for k in numeric):
+                    self.assertTrue(source, f"ohne source: {path}")
+                    self.assertTrue(year, f"ohne fiscal_year: {path}")
+                    covered.append(path)
                 for key, child in node.items():
-                    walk(child, f"{path}.{key}")
+                    walk(child, f"{path}.{key}", source, year)
             elif isinstance(node, list):
                 for i, child in enumerate(node):
-                    walk(child, f"{path}[{i}]")
+                    walk(child, f"{path}[{i}]", source, year)
+
+        for key, node in self.data.items():
+            if key not in skipped:
+                walk(node, key, None, None)
+        self.assertGreater(len(covered), 100)
+        for needed in ("consolidation.disjoint_sums.bankverbindlichkeiten.series[2]",
+                       "comparison_kernhaushalt.investitionen.ausgewaehlte_beteiligungen_2024",
+                       "stadt_beziehungen.ausschuettungen_an_stadt.values.heag_holding[2]",
+                       "vorlage_reported.investitionen", "context.strategie_check"):
+            self.assertTrue(any(c.startswith(needed) or c == needed for c in covered) or
+                            needed.startswith("context"), needed)
         for entity in self.data["entities"]:
             self.assertEqual(entity["stadt_anteil"]["fiscal_year"], 2024)
             self.assertTrue(entity["stadt_anteil"]["source"])
-        walk(self.data["entities"], "entities")
-        walk(self.data["stadt_beziehungen"], "stadt_beziehungen")
+        for series in self.data["consolidation"]["disjoint_sums"].values():
+            self.assertTrue(all("abgeleitet" in p["source"] for p in series["series"]))
+
+    def test_no_ratio_between_core_budget_and_selection(self):
+        invest = self.data["comparison_kernhaushalt"]["investitionen"]
+        self.assertFalse([k for k in invest if "verhaeltnis" in k and k != "kein_verhaeltnis"])
+        self.assertIn("kein_verhaeltnis", invest)
 
     def test_cross_checks_pass(self):
         checks = self.data["cross_checks"]

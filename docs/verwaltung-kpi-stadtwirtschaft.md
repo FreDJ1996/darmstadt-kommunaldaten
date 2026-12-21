@@ -11,7 +11,7 @@ python3 -m unittest scripts/test_beteiligungen.py
 
 ## Quellen
 
-Alle Quellen liegen in `Stadtwirtschaft/`. Zitiert wird als „Dokument, S. n“. Die Seitenzahl ist die gedruckte Seitenzahl und zugleich die PDF-Seite; das Skript prüft das für jede zitierte Seite.
+Alle Quellen liegen in `Stadtwirtschaft/`. Zitiert wird als „Dokument, S. n“. In Anlage 1 ist die Seitenzahl die gedruckte Seitenzahl und zugleich die PDF-Seite; das Skript prüft das für jede zitierte Einzelseite. Bei den übrigen Dokumenten steht „PDF-S. n“ für die Seite im PDF. Bei der Stadtwirtschaftsstrategie weicht sie von der gedruckten Seitenzahl ab (PDF-S. 6 trägt die gedruckte Zahl 1).
 
 | Dokument | Verwendung |
 | --- | --- |
@@ -68,7 +68,7 @@ Der Bericht definiert seine Kennzahlen selbst (S. 558–563):
 
 Der Zahlenspiegel weist das Jahresergebnis **vor** Ergebnisübernahme aus, die GuV der Einzelseiten **nach** Ergebnisübernahme. Wo die Stadt oder die Muttergesellschaft Verluste ausgleicht, unterscheiden sich beide stark. Beim Teilkonzern HEAG mobilo sind es −44.522 gegenüber 0 TEUR, bei den Bädern −8.241 gegenüber −3.391 TEUR.
 
-Die Datei führt beide getrennt. Für Vergleiche gilt `jahresergebnis_vor_ergebnisuebernahme`. Für 2022 und 2023 ist es abgeleitet (Jahresergebnis minus Ergebnisübernahme plus Ergebnisabführung) und als `derived` markiert. Für 2024 wurde die Ableitung gegen den Zahlenspiegel geprüft und stimmt bei allen Einheiten.
+Die Datei führt beide getrennt. Für Vergleiche gilt `jahresergebnis_vor_ergebnisuebernahme`. Für 2022 und 2023 ist es abgeleitet (Jahresergebnis minus Ergebnisübernahme) und als `derived` markiert. Für 2024 wurde die Ableitung gegen den Zahlenspiegel geprüft und stimmt bei allen Einheiten. Die Vorzeichenkonvention der Ergebnisabführung geht aus den PDFs nicht hervor. Bei allen ausgewählten Einheiten ist sie 0; bei einem Wert ungleich 0 bricht das Skript ab, statt zu raten.
 
 ## Summenbildung und Doppelzählung
 
@@ -81,7 +81,7 @@ Eine eigene Summe bildet die Datei nur über überschneidungsfreie Einheiten und
 
 - **Mitglieder:** HEAG-Konzern (enthält seine Teilkonzerne schon), Teilkonzern Klinikum und die vier Eigenbetriebe EAD, IDA, Bäder, Werkstätten.
 - **Warum überschneidungsfrei:** Gesellschafter der Klinikum Darmstadt GmbH ist ausschließlich die Stadt (S. 349). Das Klinikum gehört deshalb nicht zum HEAG-Konzern. Die Eigenbetriebe sind Sondervermögen der Stadt, keine Konzerngesellschaften.
-- **Größen:** Bankverbindlichkeiten, Investitionen und Verbindlichkeiten gesamt. Alle sind je Einheit gleich definiert.
+- **Größen:** Bankverbindlichkeiten (Kreditinstitute, extern) und Investitionen sind gleichartig definiert. „Verbindlichkeiten gesamt“ ist nur bedingt summierbar: Der HEAG-Konzernwert ist konsolidiert, aber zwischen den sechs Mitgliedern und gegenüber der Stadt selbst (etwa Eigenbetriebe gegenüber der Gemeinde, Cash-Management mit der HEAG) bleiben Verbindlichkeiten unkonsolidiert. Diese Summe gehört nie neben einen Schuldenstand des Kernhaushalts.
 - **Ergebnis:** Bankverbindlichkeiten 1.976 Mio. € (2022: 1.742; 2023: 1.784), Investitionen 440 Mio. € (2022: 326; 2023: 350).
 - **Grenze:** Die Summen sind unvollständig. Sie decken nicht alle 126 Beteiligungen ab, zum Beispiel fehlen Wissenschafts- und Kongresszentrum, ZAS und DADINA. Jede Summe trägt ein `completeness`-Feld.
 
@@ -91,7 +91,7 @@ Nicht summiert werden Eigenkapital, Bilanzsumme und Jahresergebnis. Die Jahreser
 
 `comparison_kernhaushalt` liest `data/haushalt/kpi_summary.json` und ändert sie nicht.
 
-**Investitionen, eingeschränkt vergleichbar.** Verglichen wird Geschäftsjahr 2023, weil der Kernhaushalt nur dort ein Ist hat (vorläufig); 2024 ist im Kernhaushalt ein Ansatz und wird nicht ins Verhältnis gesetzt. Kernhaushalt 2023: 119,0 Mio. € Auszahlungen aus Investitionstätigkeit. Ausgewählte Beteiligungen 2023: 349,6 Mio. € Zugänge zum Anlagevermögen. Das ergibt ein Verhältnis von 2,94, eine Größenordnung und keinen Anteil an einer gemeinsamen Gesamtgröße.
+**Investitionen, eingeschränkt vergleichbar.** Verglichen wird Geschäftsjahr 2023, weil der Kernhaushalt nur dort ein Ist hat (vorläufig); 2024 ist im Kernhaushalt ein Ansatz und wird nicht ins Verhältnis gesetzt. Kernhaushalt 2023: 119,0 Mio. € Auszahlungen aus Investitionstätigkeit. Ausgewählte Beteiligungen 2023: 349,6 Mio. € Zugänge zum Anlagevermögen (2024: 440,3 Mio. €). Beide Werte stehen nebeneinander. Ein Verhältnis bildet die Datei bewusst nicht: Die Größen sind unterschiedlich definiert und die Beteiligungsauswahl ist unvollständig.
 
 **Definitionsunterschiede** (Kurzfassung des `method_note`):
 
@@ -109,6 +109,7 @@ Nicht summiert werden Eigenkapital, Bilanzsumme und Jahresergebnis. Die Jahreser
 - **Rundung:** Bilanz- und Kennzahlenseiten weichen vereinzelt um 1 TEUR ab (bauverein AG Eigenkapital 343.511 gegenüber 343.510). Jede Metrik nutzt die unter `source` genannte Seite; die Querprüfung toleriert 2 TEUR.
 - **Quelle:** Die Zahlen sind Selbstauskünfte der Gesellschaften im Beteiligungsbericht (Erstellung durch die HEAG), nicht ein Jahresabschluss der Stadt. Der Bericht nennt je Gesellschaft Wirtschaftsprüfer und Bestätigungsvermerk (Übersicht S. 566–568); die „vorl.“-Werte der Eigenbetriebe sind nicht abschließend.
 - **Zeitabstand:** Der Bericht gilt für 2024. Die Klinikum Holding mit der Agaplesion Elisabethenstift gGmbH (Beschlüsse im September 2025, Aufsichtsratsbesetzung Dezember 2025) ist darin nicht abgebildet.
+- **Zuschusszeilen:** Bei EAD und Wissenschafts- und Kongresszentrum (S. 29) passen die Zellen für 2022 und 2023 nicht zu den Summen. Verlässlich ist nur 2024 (Summe der Empfänger = 34.192 TEUR); nur dafür weist die Datei Einzelwerte aus.
 - **Pflegestand:** Das Skript ist auf das Layout des 27. Berichts ausgelegt. Titel, Seitenmuster und Spalten sind fest hinterlegt. Bei einem neuen Bericht schlägt es lieber mit `ParseError` fehl, als falsche Zahlen zu liefern.
 
 ## Qualitätssicherung
@@ -126,7 +127,7 @@ Der Test enthält zusätzlich bekannte Einzelwerte (zum Beispiel HEAG-Konzern Bi
 
 Für das Dashboard bieten sich zwei Bausteine an. Beide sollten Stand (Geschäftsjahr 2024, Kernhaushalt-Vergleich 2023) und Quelle zeigen.
 
-1. **Karte „Investitionen 2023: Kernhaushalt und ausgewählte Beteiligungen“** mit zwei Balken (119,0 und 349,6 Mio. €) und der Unterzeile „Zugang laut Jahresabschluss gegenüber Zahlung im Finanzhaushalt, unvollständige Auswahl“. Darunter die Aufteilung nach `member_values_eur`.
+1. **Karte „Investitionen 2023: Kernhaushalt und ausgewählte Beteiligungen“** mit zwei Werten (119,0 und 349,6 Mio. €), ohne Quotient, und der Unterzeile „Zugang laut Jahresabschluss gegenüber Zahlung im Finanzhaushalt, unvollständige Auswahl“. Darunter die Aufteilung nach `member_values_eur`.
 2. **Tabelle „Verschuldung der Beteiligungen 2024“** mit je Einheit Bilanzsumme, Eigenkapitalquote, Bankverbindlichkeiten, Investitionen und Spalte Beteiligungsquote. Ein Hinweis nennt, dass Kernhaushalt-Schulden hier nicht vorliegen, und weist die Stadtbürgschaften als Eventualverbindlichkeit separat aus.
 
-Nicht verwenden: eine „Konzern-Gesamtschuld“, Ampeln oder Zielwerte. Der Bericht nennt zwar Zielbereiche für einzelne Kennzahlen (zum Beispiel Eigenkapitalquote über 15 %), sie sind aber allgemein und branchenabhängig, kein beschlossenes Ziel der Stadt.
+Nicht verwenden: eine „Konzern-Gesamtschuld“, ein Verhältnis Beteiligungen zu Kernhaushalt, Ampeln oder Zielwerte. Der Bericht nennt zwar Zielbereiche für einzelne Kennzahlen (zum Beispiel Eigenkapitalquote über 15 %), sie sind aber allgemein und branchenabhängig, kein beschlossenes Ziel der Stadt.

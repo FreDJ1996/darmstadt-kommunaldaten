@@ -59,7 +59,7 @@ DEFINITIONS = {
     "ergebnisuebernahme": "Ergebnisübernahme laut GuV (positiv = Verlust/Zuschuss wurde übernommen).",
     "jahresergebnis_vor_ergebnisuebernahme": "Jahresergebnis vor Ergebnisübernahme bzw. -abführung "
                                              "(Spaltendefinition des Zahlenspiegels, S. 33). Für 2022 und "
-                                             "2023 abgeleitet: Jahresergebnis − Ergebnisübernahme.",
+                                             "2023 abgeleitet: Jahresergebnis − Ergebnisübernahme (nur bei Ergebnisabführung 0).",
     "beschaeftigte_durchschnitt_inkl_azubis": "Arbeitnehmer + Auszubildende im Jahresdurchschnitt (S. 563). "
                                               "Kein Vollzeitäquivalent.",
 }
@@ -291,11 +291,13 @@ def extract_entity(pages: list[str], spec: dict, zs_lines: list[dict]) -> tuple[
     guv = series_row(b_text, "Jahresergebnis")
     uebernahme = series_row(b_text, "Ergebnisübernahme")
     abfuehrung = series_row(b_text, "Ergebnisabführung")
+    if any(abfuehrung):  # Vorzeichenkonvention im Bericht nicht belegt -> nicht raten
+        raise ParseError(f"{spec['id']}: Ergebnisabführung ≠ 0 {abfuehrung}; Vorzeichen nicht belegt")
     result["jahresergebnis_guv"] = teur("jahresergebnis_guv", guv, src_b)
     result["ergebnisuebernahme"] = teur("ergebnisuebernahme", uebernahme, src_b)
-    before = [g - u + a for g, u, a in zip(guv, uebernahme, abfuehrung)]
+    before = [g - u for g, u in zip(guv, uebernahme)]
     before_points = [point(y, v, src_b, status=status[y],
-                           derived="Jahresergebnis − Ergebnisübernahme + Ergebnisabführung")
+                           derived="Jahresergebnis − Ergebnisübernahme (Ergebnisabführung ist 0)")
                      for y, v in zip(YEARS[:-1], before[:-1])]
     before_points.append(point(LATEST, zs["jahresergebnis_vor_uebernahme"], src_z, status=status[LATEST]))
     result["jahresergebnis_vor_ergebnisuebernahme"] = metric("TEUR", "jahresergebnis_vor_ergebnisuebernahme",
@@ -434,8 +436,13 @@ def parse_vorlage(text: str) -> dict:
     inv = pair(r"Investitionen in Höhe von ([\d.]+) Mio\. EUR \(Vorjahr: ([\d.]+) Mio")
     staff = pair(r"([\d.]+) \(Vorjahr: ([\d.]+)\) Personen beschäftigt")
     count = pair(r"Berichtsumfang (\d+) Unternehmen \(Vorjahr: (\d+)\)")
-    return {"gesamtleistung_mio_eur": gl, "bilanzsumme_mio_eur": bs, "investitionen_mio_eur": inv,
-            "beschaeftigte": staff, "anzahl_unternehmen": count}
+    def block(pair, unit):
+        return {"unit": unit, "fiscal_year": LATEST, "value": pair[0],
+                "history": [{"fiscal_year": LATEST - 1, "value": pair[1]}]}
+
+    return {"gesamtleistung": block(gl, "Mio. EUR"), "bilanzsumme": block(bs, "Mio. EUR"),
+            "investitionen": block(inv, "Mio. EUR"), "beschaeftigte": block(staff, "Personen"),
+            "anzahl_unternehmen": block(count, "Anzahl")}
 
 
 # ----------------------------------------------------------------------------- Stadt <-> Beteiligungen
@@ -471,12 +478,13 @@ def parse_beziehungen(pages: list[str]) -> dict:
         line = next((ln for ln in t28.splitlines() if ln.strip().startswith(label)), None)
         if line is None:
             raise ParseError(f"Ausschüttungen: Zeile '{label}' fehlt")
-        payouts[key] = [to_number(v) for v in re.findall(r"-?\d[\d.]*", line.strip()[len(label):])][-3:]
+        values = [to_number(v) for v in re.findall(r"-?\d[\d.]*", line.strip()[len(label):])][-3:]
+        payouts[key] = [point(y, v, s28) for y, v in zip(YEARS, values)]
     return {
         "buergschaften": {"fiscal_year": LATEST, "stichtag": "31.12.2024", "unit": "TEUR",
                           "value": to_number(guarantee.group(1)), "source": s28,
                           "definition": "Von der Stadt insgesamt verbürgte Darlehen an verbundene Unternehmen.",
-                          "begünstigte": ["bauverein AG", "BVD Gewerbe GmbH", "HEAG Holding AG", "HEAG mobilo GmbH",
+                          "beguenstigte": ["bauverein AG", "BVD Gewerbe GmbH", "HEAG Holding AG", "HEAG mobilo GmbH",
                                           "Klinikum Darmstadt GmbH",
                                           "Wissenschafts- und Kongresszentrum Darmstadt GmbH & Co. KG"]},
         "zuschuesse_verlustausgleiche": {
@@ -488,8 +496,8 @@ def parse_beziehungen(pages: list[str]) -> dict:
                                 "check_ok": recipients_sum == total_2024},
         },
         "ausschuettungen_an_stadt": {
-            "unit": "TEUR", "source": s28, "fiscal_years": list(YEARS),
-            "definition": "Ausschüttungen für die Geschäftsjahre 2022, 2023, 2024; Reihenfolge wie fiscal_years.",
+            "unit": "TEUR", "source": s28,
+            "definition": "Ausschüttungen an die Stadt für die Geschäftsjahre 2022–2024 (Sparkasse nach Kapitalertragsteuer-Fußnote 2 im Bericht).",
             "values": payouts},
         "konzessionsabgaben_entega": {"unit": "TEUR", "source": s28,
                                        "points": [point(y, v, s28) for y, v in zip(YEARS, concession)]},
@@ -508,6 +516,15 @@ def entity_value(entities: dict, entity_id: str, key: str, year: int):
     return None
 
 
+PAGE_KIND = {"bankverbindlichkeiten": "kennzahlen_page", "investitionen": "kennzahlen_page",
+             "verbindlichkeiten_gesamt": "bilanz_guv_page"}
+
+
+def derived_source(entities: dict, key: str, ids: list[str]) -> str:
+    pages = ", ".join(str(entities[i]["sources"][PAGE_KIND[key]]) for i in ids)
+    return f"abgeleitet (Summe) aus {BB}, S. {pages}"
+
+
 def consolidation(entities: dict) -> dict:
     overlap = []
     for key in ("bilanzsumme", "eigenkapital", "verbindlichkeiten_gesamt", "bankverbindlichkeiten", "investitionen"):
@@ -521,14 +538,15 @@ def consolidation(entities: dict) -> dict:
                         "source": f"{BB}, Bilanz-/Kennzahlenseiten (pages)"})
     disjoint = {}
     for key in ("bankverbindlichkeiten", "investitionen", "verbindlichkeiten_gesamt"):
+        source = derived_source(entities, key, DISJOINT_IDS)
         series = []
         for year in YEARS:
             parts = {i: entity_value(entities, i, key, year) for i in DISJOINT_IDS}
-            series.append({"fiscal_year": year, "value": sum(parts.values()), "parts": parts,
+            series.append({"fiscal_year": year, "value": sum(parts.values()), "source": source, "parts": parts,
                            "parts_status": {i: entities[i]["status_by_year"][str(year)] for i in DISJOINT_IDS}})
         disjoint[key] = {"unit": "TEUR", "members": DISJOINT_IDS, "series": series,
-                         "latest": {"fiscal_year": LATEST, "value": series[-1]["value"]},
-                         "derived": "Summe der Einzelwerte der Mitglieder (je Einzelseite im Bericht)",
+                         "latest": {"fiscal_year": LATEST, "value": series[-1]["value"], "source": source},
+                         "source": source, "derived": "Summe der Einzelwerte der Mitglieder (je Einzelseite im Bericht)",
                          "completeness": "unvollständig – nur ausgewählte Einheiten, nicht alle 126 Beteiligungen"}
     return {
         "rule": "Summen nur über Einheiten, die (a) gleichartig definiert sind und (b) einander nicht enthalten.",
@@ -550,8 +568,11 @@ def consolidation(entities: dict) -> dict:
             "Überschneidungsfrei sind: HEAG-Konzern (enthält seine Teilkonzerne bereits), Teilkonzern Klinikum "
             "(Gesellschafter der Klinikum Darmstadt GmbH ist ausschließlich die Stadt, S. 349 – daher nicht im "
             "HEAG-Konzern) und die vier Eigenbetriebe (Sondervermögen der Stadt, keine Konzerngesellschaften). "
-            "Gleichartig sind Bankverbindlichkeiten (Kreditinstitute, extern), Investitionen (Anlagenzugänge) und "
-            "Verbindlichkeiten gesamt (alle Gläubiger, enthält Verbindlichkeiten innerhalb des HEAG-Konzerns)."),
+            "Gleichartig sind Bankverbindlichkeiten (Kreditinstitute, extern) und Investitionen (Anlagenzugänge). "
+            "'Verbindlichkeiten gesamt' (alle Gläubiger) ist nur bedingt summierbar: Der HEAG-Konzernwert ist "
+            "konsolidiert, aber zwischen den sechs Mitgliedern und gegenüber der Stadt selbst (z. B. Eigenbetriebe "
+            "gegenüber der Gemeinde, Cash-Management mit der HEAG) bleiben Verbindlichkeiten unkonsolidiert. "
+            "Diese Summe darf deshalb nie neben einen Schuldenstand des Kernhaushalts gestellt werden."),
         "excluded": {
             "stadt_und_kreis_sparkasse": "Träger-, keine Beteiligungsstellung; der Bericht schließt sie aus den "
                                          "Grafiken aus (S. 18).",
@@ -594,14 +615,16 @@ def compare_kernhaushalt(haushalt: dict, cons: dict, entities: dict) -> dict:
                 "metric": "investitionen", "value_eur": selection_2023, "fiscal_year": 2023,
                 "members": DISJOINT_IDS, "member_values_eur": members,
                 "member_status": {i: entities[i]["status_by_year"]["2023"] for i in DISJOINT_IDS},
-                "source": f"{BB}, Kennzahlen-Seiten der Mitglieder (Spalte 2023); Summe abgeleitet",
+                "source": derived_source(entities, "investitionen", DISJOINT_IDS) + " (Spalte 2023)",
                 "completeness": "ausgewählte Einheiten, nicht alle Beteiligungen"},
-            "verhaeltnis_beteiligungen_zu_kernhaushalt_2023": round(selection_2023 / ist["value"], 2),
-            "verhaeltnis_note": "Abgeleitet. Zähler und Nenner sind unterschiedlich definiert (siehe method_note); "
-                                "das Verhältnis ist eine Größenordnung, kein Anteil an einer gemeinsamen Gesamtgröße.",
             "kernhaushalt_ansatz_2024": kern(plan, "investitionsauszahlungen"),
-            "ausgewaehlte_beteiligungen_2024": {"value_eur": selection_2024, "fiscal_year": 2024,
-                                                "members": DISJOINT_IDS, "stage": "Jahresabschluss (Ist)"},
+            "ausgewaehlte_beteiligungen_2024": {
+                "metric": "investitionen", "value_eur": selection_2024, "fiscal_year": 2024, "members": DISJOINT_IDS,
+                "source": derived_source(entities, "investitionen", DISJOINT_IDS) + " (Spalte 2024)",
+                "stage": "Jahresabschluss laut Bericht; Eigenbetriebe teils vorläufig (member_status)",
+                "member_status": {i: entities[i]["status_by_year"]["2024"] for i in DISJOINT_IDS}},
+            "kein_verhaeltnis": "Zwischen Kernhaushalt und Beteiligungen wird absichtlich kein Verhältnis gebildet: "
+                                "die Größen sind nicht gleichartig definiert und die Auswahl ist unvollständig.",
         },
         "schulden": {
             "vergleichbar": False,
@@ -614,7 +637,7 @@ def compare_kernhaushalt(haushalt: dict, cons: dict, entities: dict) -> dict:
             "beteiligungen_bankverbindlichkeiten_2024": {
                 "value_teur": cons["disjoint_sums"]["bankverbindlichkeiten"]["latest"]["value"],
                 "fiscal_year": LATEST, "members": DISJOINT_IDS, "unit": "TEUR",
-                "source": f"{BB}, Kennzahlen-Seiten der Mitglieder; Summe abgeleitet",
+                "source": derived_source(entities, "bankverbindlichkeiten", DISJOINT_IDS),
                 "completeness": "ausgewählte Einheiten, nicht alle Beteiligungen"},
             "stadt_buergschaften_2024": {"value_teur": None, "see": "stadt_beziehungen.buergschaften"},
         },
@@ -628,7 +651,7 @@ def compare_kernhaushalt(haushalt: dict, cons: dict, entities: dict) -> dict:
             "Sondervermögen Sonderrechnungen (§ 115 Abs. 1 Nr. 3 HGO); die IKVS-Quelldateien enthalten keine Zeilen "
             "zu Eigenbetrieben. Zuschüsse der Stadt an Beteiligungen (S. 29: 34.192 TEUR in 2024) stammen aus dem "
             "Kernhaushalt; ob und wie weit sie in den Investitionen der Beteiligungen stecken, weist der Bericht nicht "
-            "aus. Das Verhältnis ist daher eine Größenordnung und keine überschneidungsfreie Summe. "
+            "aus. Beide Werte stehen deshalb nebeneinander; ein Verhältnis wird nicht gebildet. "
             "Schulden: Die Kernhaushalt-Datei hat keinen Bestand. Bankverbindlichkeiten der Beteiligungen "
             "(Kreditinstitute) und 'Veränderung Verschuldung' (alle Verbindlichkeiten) sind mit dem Saldo aus "
             "Finanzierungstätigkeit (Netto-Zahlungsgröße) nicht gleichartig. Stadtbürgschaften (357.253 TEUR, "
@@ -651,7 +674,7 @@ def parse_klinikum_holding(text: str) -> dict:
         out[key] = m.group(1) if m else None
     gesellschafter = ('„Wissenschaftsstadt Darmstadt“' in flat and "AGAPLESION gemeinnützige AG" in flat)
     return {
-        "source": f"{KLINIKUM_DOC}, S. 1–4", **out,
+        "source": f"{KLINIKUM_DOC}, PDF-S. 1–4", **out,
         "gesellschafter": ["Wissenschaftsstadt Darmstadt", "AGAPLESION gemeinnützige AG"] if gesellschafter else None,
         "stadt_anteil_pct": None,
         "stadt_anteil_note": "Die Vorlage nennt keine Beteiligungsquote (nur: zwei Gesellschafter, je ein Drittel "
@@ -667,7 +690,7 @@ def parse_strategie_check(pages: list[str]) -> dict:
     ok_gl = "Gesamtleistung von 4.035 Mio. EUR" in flat
     ok_bs = "Bilanzsumme von 6.465 Mio. EUR" in flat
     page = next((i + 1 for i, t in enumerate(pages) if "6.465 Mio" in norm(t)), None)
-    return {"source": f"{STRATEGIE}, S. {page}", "gesamtleistung_2024_mio_eur": 4035 if ok_gl else None,
+    return {"source": f"{STRATEGIE}, PDF-S. {page}", "fiscal_year": LATEST, "gesamtleistung_2024_mio_eur": 4035 if ok_gl else None,
             "bilanzsumme_2024_mio_eur": 6465 if ok_bs else None,
             "note": "Bestätigt die Berichtssummen (S. 20); kein eigener Datenstand."}
 
@@ -689,7 +712,13 @@ def build(haushalt: dict | None = None) -> dict:
     bad = [c for c in stadtkonzern["checks"] if not c["ok"]]
     if bad:
         raise ParseError(f"Seite 20: Summe der Geschäftsfelder ≠ ausgewiesene Summe: {bad}")
-    vorlage = parse_vorlage("\n".join(pdf_pages(VORLAGE_PDF)))
+    vorlage_pages = pdf_pages(VORLAGE_PDF)
+    vorlage = parse_vorlage("\n".join(vorlage_pages))
+    vorlage_page = next(i + 1 for i, t in enumerate(vorlage_pages) if "Gesamtleistung von" in norm(t))
+    vorlage_source = f"{VORLAGE}, PDF-S. {vorlage_page}"
+    for entry in vorlage.values():
+        entry["source"] = vorlage_source
+        entry["history"][0]["source"] = vorlage_source
     relations = parse_beziehungen(pages)
     if not relations["zuschuesse_verlustausgleiche"]["empfaenger_2024"]["check_ok"]:
         raise ParseError("Zuschüsse 2024: Summe der Empfänger ≠ ausgewiesene Summe (S. 29)")
@@ -703,12 +732,12 @@ def build(haushalt: dict | None = None) -> dict:
     reported_2023 = stadtkonzern["metrics"]["investitionen"]["history"][1]["value"]
     notes = [
         {"id": "Q1", "topic": "Investitionen Vorjahr",
-         "text": f"Die Magistratsvorlage nennt für das Vorjahr Investitionen von {vorlage['investitionen_mio_eur'][1]} Mio. EUR; "
+         "text": f"Die Magistratsvorlage nennt für das Vorjahr Investitionen von {vorlage['investitionen']['history'][0]['value']} Mio. EUR; "
                  f"die Tabelle auf S. 20 weist für 2023 {reported_2023} Mio. EUR aus. Beide Werte stehen im selben "
                  "Berichtspaket; der Unterschied ist im Bericht nicht erklärt. Für 2023 werden die Einzelseiten "
                  "verwendet, die Konzernsumme von S. 20 nur als Berichtswert.",
-         "conflict": vorlage["investitionen_mio_eur"][1] != reported_2023,
-         "sources": [f"{VORLAGE}, S. 4", stadtkonzern["source"]]},
+         "conflict": vorlage["investitionen"]["history"][0]["value"] != reported_2023,
+         "sources": [vorlage_source, stadtkonzern["source"]]},
         {"id": "Q2", "topic": "Jahresergebnis",
          "text": "Der Zahlenspiegel weist das Jahresergebnis vor Ergebnisübernahme aus, die GuV der Einzelseiten nach "
                  "Ergebnisübernahme (z. B. HEAG mobilo: −44.522 vs. 0 TEUR). Diese Datei führt beide getrennt; für "
@@ -739,7 +768,8 @@ def build(haushalt: dict | None = None) -> dict:
         "status_legend": "ausgewiesen = ohne Zusatz im Bericht; vorläufig = Spaltenkopf 'vorl.' (nur Eigenbetriebe)",
         "source_summary": {
             "primary": f"{BB} ({REPORT_PDF.name}, {len(pages)} Seiten)",
-            "page_convention": "Seitenzahl = gedruckte Seitenzahl = PDF-Seite (je zitierter Seite geprüft)",
+            "page_convention": ("Anlage 1: gedruckte Seitenzahl = PDF-Seite (für jede zitierte Einzelseite geprüft). "
+                            "Übrige Dokumente: 'PDF-S.' = Seite im PDF, nicht die gedruckte Seitenzahl."),
             "documents": [
                 {"id": "beteiligungsbericht_anlage_1", "file": f"Stadtwirtschaft/{REPORT_PDF.name}",
                  "used_for": "Zahlenspiegel, Einzelseiten, Konzernsummen, Leistungsbeziehungen, Kennzahlendefinitionen"},
@@ -756,8 +786,7 @@ def build(haushalt: dict | None = None) -> dict:
             "zahlenspiegel_pages": zs_pages,
         },
         "stadtkonzern_reported": {k: v for k, v in stadtkonzern.items() if k != "checks"},
-        "vorlage_reported": {**vorlage, "source": f"{VORLAGE}, S. 4", "fiscal_year": LATEST,
-                             "note": "Reihenfolge: [2024, Vorjahr]"},
+        "vorlage_reported": vorlage,
         "entities": list(entities.values()),
         "stadt_beziehungen": relations,
         "consolidation": cons,

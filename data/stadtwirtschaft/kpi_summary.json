@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-21T08:03:35.160841+00:00",
+  "generated_at_utc": "2026-12-21T08:09:12.086188+00:00",
   "schema_version": 1,
   "fiscal_year_latest": 2024,
   "units": "TEUR, sofern nicht anders angegeben; Prozentwerte als Zahl (z. B. 12.3 = 12,3 %)",
@@ -14,13 +14,13 @@
     "veraenderung_verschuldung": "Verbindlichkeiten des Geschäftsjahres minus Verbindlichkeiten des Vorjahres (S. 560); bezieht sich auf alle Verbindlichkeiten.",
     "jahresergebnis_guv": "Jahresergebnis laut GuV der Einzelseite, nach Ergebnisübernahme/-abführung.",
     "ergebnisuebernahme": "Ergebnisübernahme laut GuV (positiv = Verlust/Zuschuss wurde übernommen).",
-    "jahresergebnis_vor_ergebnisuebernahme": "Jahresergebnis vor Ergebnisübernahme bzw. -abführung (Spaltendefinition des Zahlenspiegels, S. 33). Für 2022 und 2023 abgeleitet: Jahresergebnis − Ergebnisübernahme.",
+    "jahresergebnis_vor_ergebnisuebernahme": "Jahresergebnis vor Ergebnisübernahme bzw. -abführung (Spaltendefinition des Zahlenspiegels, S. 33). Für 2022 und 2023 abgeleitet: Jahresergebnis − Ergebnisübernahme (nur bei Ergebnisabführung 0).",
     "beschaeftigte_durchschnitt_inkl_azubis": "Arbeitnehmer + Auszubildende im Jahresdurchschnitt (S. 563). Kein Vollzeitäquivalent."
   },
   "status_legend": "ausgewiesen = ohne Zusatz im Bericht; vorläufig = Spaltenkopf 'vorl.' (nur Eigenbetriebe)",
   "source_summary": {
     "primary": "27. Beteiligungsbericht 2024, Anlage 1 (2025-0263_27_Beteiligungsbericht_2024_anlage_1.pdf, 576 Seiten)",
-    "page_convention": "Seitenzahl = gedruckte Seitenzahl = PDF-Seite (je zitierter Seite geprüft)",
+    "page_convention": "Anlage 1: gedruckte Seitenzahl = PDF-Seite (für jede zitierte Einzelseite geprüft). Übrige Dokumente: 'PDF-S.' = Seite im PDF, nicht die gedruckte Seitenzahl.",
     "documents": [
       {
         "id": "beteiligungsbericht_anlage_1",
@@ -369,29 +369,71 @@
     }
   },
   "vorlage_reported": {
-    "gesamtleistung_mio_eur": [
-      4035,
-      4927
-    ],
-    "bilanzsumme_mio_eur": [
-      6465,
-      6226
-    ],
-    "investitionen_mio_eur": [
-      592,
-      451
-    ],
-    "beschaeftigte": [
-      9513,
-      9349
-    ],
-    "anzahl_unternehmen": [
-      126,
-      119
-    ],
-    "source": "27. Beteiligungsbericht 2024, Magistratsvorlage 2025/0263, S. 4",
-    "fiscal_year": 2024,
-    "note": "Reihenfolge: [2024, Vorjahr]"
+    "gesamtleistung": {
+      "unit": "Mio. EUR",
+      "fiscal_year": 2024,
+      "value": 4035,
+      "history": [
+        {
+          "fiscal_year": 2023,
+          "value": 4927,
+          "source": "27. Beteiligungsbericht 2024, Magistratsvorlage 2025/0263, PDF-S. 4"
+        }
+      ],
+      "source": "27. Beteiligungsbericht 2024, Magistratsvorlage 2025/0263, PDF-S. 4"
+    },
+    "bilanzsumme": {
+      "unit": "Mio. EUR",
+      "fiscal_year": 2024,
+      "value": 6465,
+      "history": [
+        {
+          "fiscal_year": 2023,
+          "value": 6226,
+          "source": "27. Beteiligungsbericht 2024, Magistratsvorlage 2025/0263, PDF-S. 4"
+        }
+      ],
+      "source": "27. Beteiligungsbericht 2024, Magistratsvorlage 2025/0263, PDF-S. 4"
+    },
+    "investitionen": {
+      "unit": "Mio. EUR",
+      "fiscal_year": 2024,
+      "value": 592,
+      "history": [
+        {
+          "fiscal_year": 2023,
+          "value": 451,
+          "source": "27. Beteiligungsbericht 2024, Magistratsvorlage 2025/0263, PDF-S. 4"
+        }
+      ],
+      "source": "27. Beteiligungsbericht 2024, Magistratsvorlage 2025/0263, PDF-S. 4"
+    },
+    "beschaeftigte": {
+      "unit": "Personen",
+      "fiscal_year": 2024,
+      "value": 9513,
+      "history": [
+        {
+          "fiscal_year": 2023,
+          "value": 9349,
+          "source": "27. Beteiligungsbericht 2024, Magistratsvorlage 2025/0263, PDF-S. 4"
+        }
+      ],
+      "source": "27. Beteiligungsbericht 2024, Magistratsvorlage 2025/0263, PDF-S. 4"
+    },
+    "anzahl_unternehmen": {
+      "unit": "Anzahl",
+      "fiscal_year": 2024,
+      "value": 126,
+      "history": [
+        {
+          "fiscal_year": 2023,
+          "value": 119,
+          "source": "27. Beteiligungsbericht 2024, Magistratsvorlage 2025/0263, PDF-S. 4"
+        }
+      ],
+      "source": "27. Beteiligungsbericht 2024, Magistratsvorlage 2025/0263, PDF-S. 4"
+    }
   },
   "entities": [
     {
@@ -639,14 +681,14 @@
               "value": -6045,
               "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 41",
               "status": "ausgewiesen",
-              "derived": "Jahresergebnis − Ergebnisübernahme + Ergebnisabführung"
+              "derived": "Jahresergebnis − Ergebnisübernahme (Ergebnisabführung ist 0)"
             },
             {
               "fiscal_year": 2023,
               "value": 63461,
               "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 41",
               "status": "ausgewiesen",
-              "derived": "Jahresergebnis − Ergebnisübernahme + Ergebnisabführung"
+              "derived": "Jahresergebnis − Ergebnisübernahme (Ergebnisabführung ist 0)"
             }
           ]
         },
@@ -921,14 +963,14 @@
               "value": 35809,
               "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 49",
               "status": "ausgewiesen",
-              "derived": "Jahresergebnis − Ergebnisübernahme + Ergebnisabführung"
+              "derived": "Jahresergebnis − Ergebnisübernahme (Ergebnisabführung ist 0)"
             },
             {
               "fiscal_year": 2023,
               "value": 128802,
               "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 49",
               "status": "ausgewiesen",
-              "derived": "Jahresergebnis − Ergebnisübernahme + Ergebnisabführung"
+              "derived": "Jahresergebnis − Ergebnisübernahme (Ergebnisabführung ist 0)"
             }
           ]
         },
@@ -1203,14 +1245,14 @@
               "value": 15655,
               "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 45",
               "status": "ausgewiesen",
-              "derived": "Jahresergebnis − Ergebnisübernahme + Ergebnisabführung"
+              "derived": "Jahresergebnis − Ergebnisübernahme (Ergebnisabführung ist 0)"
             },
             {
               "fiscal_year": 2023,
               "value": 17972,
               "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 45",
               "status": "ausgewiesen",
-              "derived": "Jahresergebnis − Ergebnisübernahme + Ergebnisabführung"
+              "derived": "Jahresergebnis − Ergebnisübernahme (Ergebnisabführung ist 0)"
             }
           ]
         },
@@ -1485,14 +1527,14 @@
               "value": -39097,
               "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 53",
               "status": "ausgewiesen",
-              "derived": "Jahresergebnis − Ergebnisübernahme + Ergebnisabführung"
+              "derived": "Jahresergebnis − Ergebnisübernahme (Ergebnisabführung ist 0)"
             },
             {
               "fiscal_year": 2023,
               "value": -43147,
               "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 53",
               "status": "ausgewiesen",
-              "derived": "Jahresergebnis − Ergebnisübernahme + Ergebnisabführung"
+              "derived": "Jahresergebnis − Ergebnisübernahme (Ergebnisabführung ist 0)"
             }
           ]
         },
@@ -1767,14 +1809,14 @@
               "value": 6379,
               "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 485",
               "status": "ausgewiesen",
-              "derived": "Jahresergebnis − Ergebnisübernahme + Ergebnisabführung"
+              "derived": "Jahresergebnis − Ergebnisübernahme (Ergebnisabführung ist 0)"
             },
             {
               "fiscal_year": 2023,
               "value": 8650,
               "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 485",
               "status": "ausgewiesen",
-              "derived": "Jahresergebnis − Ergebnisübernahme + Ergebnisabführung"
+              "derived": "Jahresergebnis − Ergebnisübernahme (Ergebnisabführung ist 0)"
             }
           ]
         },
@@ -2049,14 +2091,14 @@
               "value": -796,
               "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 57",
               "status": "ausgewiesen",
-              "derived": "Jahresergebnis − Ergebnisübernahme + Ergebnisabführung"
+              "derived": "Jahresergebnis − Ergebnisübernahme (Ergebnisabführung ist 0)"
             },
             {
               "fiscal_year": 2023,
               "value": -17835,
               "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 57",
               "status": "ausgewiesen",
-              "derived": "Jahresergebnis − Ergebnisübernahme + Ergebnisabführung"
+              "derived": "Jahresergebnis − Ergebnisübernahme (Ergebnisabführung ist 0)"
             }
           ]
         },
@@ -2331,14 +2373,14 @@
               "value": -6399,
               "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 351",
               "status": "ausgewiesen",
-              "derived": "Jahresergebnis − Ergebnisübernahme + Ergebnisabführung"
+              "derived": "Jahresergebnis − Ergebnisübernahme (Ergebnisabführung ist 0)"
             },
             {
               "fiscal_year": 2023,
               "value": -30159,
               "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 351",
               "status": "ausgewiesen",
-              "derived": "Jahresergebnis − Ergebnisübernahme + Ergebnisabführung"
+              "derived": "Jahresergebnis − Ergebnisübernahme (Ergebnisabführung ist 0)"
             }
           ]
         },
@@ -2613,14 +2655,14 @@
               "value": 10799,
               "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 205",
               "status": "ausgewiesen",
-              "derived": "Jahresergebnis − Ergebnisübernahme + Ergebnisabführung"
+              "derived": "Jahresergebnis − Ergebnisübernahme (Ergebnisabführung ist 0)"
             },
             {
               "fiscal_year": 2023,
               "value": 8139,
               "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 205",
               "status": "ausgewiesen",
-              "derived": "Jahresergebnis − Ergebnisübernahme + Ergebnisabführung"
+              "derived": "Jahresergebnis − Ergebnisübernahme (Ergebnisabführung ist 0)"
             }
           ]
         },
@@ -2895,14 +2937,14 @@
               "value": 125,
               "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 443",
               "status": "ausgewiesen",
-              "derived": "Jahresergebnis − Ergebnisübernahme + Ergebnisabführung"
+              "derived": "Jahresergebnis − Ergebnisübernahme (Ergebnisabführung ist 0)"
             },
             {
               "fiscal_year": 2023,
               "value": -986,
               "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 443",
               "status": "ausgewiesen",
-              "derived": "Jahresergebnis − Ergebnisübernahme + Ergebnisabführung"
+              "derived": "Jahresergebnis − Ergebnisübernahme (Ergebnisabführung ist 0)"
             }
           ]
         },
@@ -3177,14 +3219,14 @@
               "value": -8759,
               "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 263",
               "status": "ausgewiesen",
-              "derived": "Jahresergebnis − Ergebnisübernahme + Ergebnisabführung"
+              "derived": "Jahresergebnis − Ergebnisübernahme (Ergebnisabführung ist 0)"
             },
             {
               "fiscal_year": 2023,
               "value": -4833,
               "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 263",
               "status": "ausgewiesen",
-              "derived": "Jahresergebnis − Ergebnisübernahme + Ergebnisabführung"
+              "derived": "Jahresergebnis − Ergebnisübernahme (Ergebnisabführung ist 0)"
             }
           ]
         },
@@ -3459,14 +3501,14 @@
               "value": -7590,
               "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 386",
               "status": "ausgewiesen",
-              "derived": "Jahresergebnis − Ergebnisübernahme + Ergebnisabführung"
+              "derived": "Jahresergebnis − Ergebnisübernahme (Ergebnisabführung ist 0)"
             },
             {
               "fiscal_year": 2023,
               "value": -8865,
               "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 386",
               "status": "vorläufig",
-              "derived": "Jahresergebnis − Ergebnisübernahme + Ergebnisabführung"
+              "derived": "Jahresergebnis − Ergebnisübernahme (Ergebnisabführung ist 0)"
             }
           ]
         },
@@ -3741,14 +3783,14 @@
               "value": -326,
               "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 334",
               "status": "vorläufig",
-              "derived": "Jahresergebnis − Ergebnisübernahme + Ergebnisabführung"
+              "derived": "Jahresergebnis − Ergebnisübernahme (Ergebnisabführung ist 0)"
             },
             {
               "fiscal_year": 2023,
               "value": -464,
               "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 334",
               "status": "vorläufig",
-              "derived": "Jahresergebnis − Ergebnisübernahme + Ergebnisabführung"
+              "derived": "Jahresergebnis − Ergebnisübernahme (Ergebnisabführung ist 0)"
             }
           ]
         },
@@ -3787,7 +3829,7 @@
       "value": 357253,
       "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 28",
       "definition": "Von der Stadt insgesamt verbürgte Darlehen an verbundene Unternehmen.",
-      "begünstigte": [
+      "beguenstigte": [
         "bauverein AG",
         "BVD Gewerbe GmbH",
         "HEAG Holding AG",
@@ -3836,27 +3878,58 @@
     "ausschuettungen_an_stadt": {
       "unit": "TEUR",
       "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 28",
-      "fiscal_years": [
-        2022,
-        2023,
-        2024
-      ],
-      "definition": "Ausschüttungen für die Geschäftsjahre 2022, 2023, 2024; Reihenfolge wie fiscal_years.",
+      "definition": "Ausschüttungen an die Stadt für die Geschäftsjahre 2022–2024 (Sparkasse nach Kapitalertragsteuer-Fußnote 2 im Bericht).",
       "values": {
         "bauverein_ag": [
-          385,
-          385,
-          0
+          {
+            "fiscal_year": 2022,
+            "value": 385,
+            "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 28"
+          },
+          {
+            "fiscal_year": 2023,
+            "value": 385,
+            "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 28"
+          },
+          {
+            "fiscal_year": 2024,
+            "value": 0,
+            "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 28"
+          }
         ],
         "heag_holding": [
-          0,
-          0,
-          5004
+          {
+            "fiscal_year": 2022,
+            "value": 0,
+            "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 28"
+          },
+          {
+            "fiscal_year": 2023,
+            "value": 0,
+            "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 28"
+          },
+          {
+            "fiscal_year": 2024,
+            "value": 5004,
+            "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 28"
+          }
         ],
         "sparkasse": [
-          1515,
-          0,
-          4080
+          {
+            "fiscal_year": 2022,
+            "value": 1515,
+            "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 28"
+          },
+          {
+            "fiscal_year": 2023,
+            "value": 0,
+            "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 28"
+          },
+          {
+            "fiscal_year": 2024,
+            "value": 4080,
+            "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 28"
+          }
         ]
       }
     },
@@ -4094,6 +4167,7 @@
           {
             "fiscal_year": 2022,
             "value": 1741515,
+            "source": "abgeleitet (Summe) aus 27. Beteiligungsbericht 2024, Anlage 1, S. 42, 58, 444, 264, 387, 335",
             "parts": {
               "heag_konzern": 1317862,
               "teilkonzern_klinikum": 145234,
@@ -4114,6 +4188,7 @@
           {
             "fiscal_year": 2023,
             "value": 1783930,
+            "source": "abgeleitet (Summe) aus 27. Beteiligungsbericht 2024, Anlage 1, S. 42, 58, 444, 264, 387, 335",
             "parts": {
               "heag_konzern": 1302638,
               "teilkonzern_klinikum": 148643,
@@ -4134,6 +4209,7 @@
           {
             "fiscal_year": 2024,
             "value": 1976383,
+            "source": "abgeleitet (Summe) aus 27. Beteiligungsbericht 2024, Anlage 1, S. 42, 58, 444, 264, 387, 335",
             "parts": {
               "heag_konzern": 1375296,
               "teilkonzern_klinikum": 122887,
@@ -4154,8 +4230,10 @@
         ],
         "latest": {
           "fiscal_year": 2024,
-          "value": 1976383
+          "value": 1976383,
+          "source": "abgeleitet (Summe) aus 27. Beteiligungsbericht 2024, Anlage 1, S. 42, 58, 444, 264, 387, 335"
         },
+        "source": "abgeleitet (Summe) aus 27. Beteiligungsbericht 2024, Anlage 1, S. 42, 58, 444, 264, 387, 335",
         "derived": "Summe der Einzelwerte der Mitglieder (je Einzelseite im Bericht)",
         "completeness": "unvollständig – nur ausgewählte Einheiten, nicht alle 126 Beteiligungen"
       },
@@ -4173,6 +4251,7 @@
           {
             "fiscal_year": 2022,
             "value": 325574,
+            "source": "abgeleitet (Summe) aus 27. Beteiligungsbericht 2024, Anlage 1, S. 42, 58, 444, 264, 387, 335",
             "parts": {
               "heag_konzern": 257597,
               "teilkonzern_klinikum": 13567,
@@ -4193,6 +4272,7 @@
           {
             "fiscal_year": 2023,
             "value": 349560,
+            "source": "abgeleitet (Summe) aus 27. Beteiligungsbericht 2024, Anlage 1, S. 42, 58, 444, 264, 387, 335",
             "parts": {
               "heag_konzern": 245224,
               "teilkonzern_klinikum": 21189,
@@ -4213,6 +4293,7 @@
           {
             "fiscal_year": 2024,
             "value": 440300,
+            "source": "abgeleitet (Summe) aus 27. Beteiligungsbericht 2024, Anlage 1, S. 42, 58, 444, 264, 387, 335",
             "parts": {
               "heag_konzern": 367089,
               "teilkonzern_klinikum": 10324,
@@ -4233,8 +4314,10 @@
         ],
         "latest": {
           "fiscal_year": 2024,
-          "value": 440300
+          "value": 440300,
+          "source": "abgeleitet (Summe) aus 27. Beteiligungsbericht 2024, Anlage 1, S. 42, 58, 444, 264, 387, 335"
         },
+        "source": "abgeleitet (Summe) aus 27. Beteiligungsbericht 2024, Anlage 1, S. 42, 58, 444, 264, 387, 335",
         "derived": "Summe der Einzelwerte der Mitglieder (je Einzelseite im Bericht)",
         "completeness": "unvollständig – nur ausgewählte Einheiten, nicht alle 126 Beteiligungen"
       },
@@ -4252,6 +4335,7 @@
           {
             "fiscal_year": 2022,
             "value": 2764069,
+            "source": "abgeleitet (Summe) aus 27. Beteiligungsbericht 2024, Anlage 1, S. 41, 57, 443, 263, 386, 334",
             "parts": {
               "heag_konzern": 2197395,
               "teilkonzern_klinikum": 244434,
@@ -4272,6 +4356,7 @@
           {
             "fiscal_year": 2023,
             "value": 2845029,
+            "source": "abgeleitet (Summe) aus 27. Beteiligungsbericht 2024, Anlage 1, S. 41, 57, 443, 263, 386, 334",
             "parts": {
               "heag_konzern": 2246807,
               "teilkonzern_klinikum": 220303,
@@ -4292,6 +4377,7 @@
           {
             "fiscal_year": 2024,
             "value": 3091296,
+            "source": "abgeleitet (Summe) aus 27. Beteiligungsbericht 2024, Anlage 1, S. 41, 57, 443, 263, 386, 334",
             "parts": {
               "heag_konzern": 2342241,
               "teilkonzern_klinikum": 206773,
@@ -4312,13 +4398,15 @@
         ],
         "latest": {
           "fiscal_year": 2024,
-          "value": 3091296
+          "value": 3091296,
+          "source": "abgeleitet (Summe) aus 27. Beteiligungsbericht 2024, Anlage 1, S. 41, 57, 443, 263, 386, 334"
         },
+        "source": "abgeleitet (Summe) aus 27. Beteiligungsbericht 2024, Anlage 1, S. 41, 57, 443, 263, 386, 334",
         "derived": "Summe der Einzelwerte der Mitglieder (je Einzelseite im Bericht)",
         "completeness": "unvollständig – nur ausgewählte Einheiten, nicht alle 126 Beteiligungen"
       }
     },
-    "disjoint_basis": "Überschneidungsfrei sind: HEAG-Konzern (enthält seine Teilkonzerne bereits), Teilkonzern Klinikum (Gesellschafter der Klinikum Darmstadt GmbH ist ausschließlich die Stadt, S. 349 – daher nicht im HEAG-Konzern) und die vier Eigenbetriebe (Sondervermögen der Stadt, keine Konzerngesellschaften). Gleichartig sind Bankverbindlichkeiten (Kreditinstitute, extern), Investitionen (Anlagenzugänge) und Verbindlichkeiten gesamt (alle Gläubiger, enthält Verbindlichkeiten innerhalb des HEAG-Konzerns).",
+    "disjoint_basis": "Überschneidungsfrei sind: HEAG-Konzern (enthält seine Teilkonzerne bereits), Teilkonzern Klinikum (Gesellschafter der Klinikum Darmstadt GmbH ist ausschließlich die Stadt, S. 349 – daher nicht im HEAG-Konzern) und die vier Eigenbetriebe (Sondervermögen der Stadt, keine Konzerngesellschaften). Gleichartig sind Bankverbindlichkeiten (Kreditinstitute, extern) und Investitionen (Anlagenzugänge). 'Verbindlichkeiten gesamt' (alle Gläubiger) ist nur bedingt summierbar: Der HEAG-Konzernwert ist konsolidiert, aber zwischen den sechs Mitgliedern und gegenüber der Stadt selbst (z. B. Eigenbetriebe gegenüber der Gemeinde, Cash-Management mit der HEAG) bleiben Verbindlichkeiten unkonsolidiert. Diese Summe darf deshalb nie neben einen Schuldenstand des Kernhaushalts gestellt werden.",
     "excluded": {
       "stadt_und_kreis_sparkasse": "Träger-, keine Beteiligungsstellung; der Bericht schließt sie aus den Grafiken aus (S. 18)."
     }
@@ -4363,11 +4451,9 @@
           "baeder": "vorläufig",
           "werkstaetten": "vorläufig"
         },
-        "source": "27. Beteiligungsbericht 2024, Anlage 1, Kennzahlen-Seiten der Mitglieder (Spalte 2023); Summe abgeleitet",
+        "source": "abgeleitet (Summe) aus 27. Beteiligungsbericht 2024, Anlage 1, S. 42, 58, 444, 264, 387, 335 (Spalte 2023)",
         "completeness": "ausgewählte Einheiten, nicht alle Beteiligungen"
       },
-      "verhaeltnis_beteiligungen_zu_kernhaushalt_2023": 2.94,
-      "verhaeltnis_note": "Abgeleitet. Zähler und Nenner sind unterschiedlich definiert (siehe method_note); das Verhältnis ist eine Größenordnung, kein Anteil an einer gemeinsamen Gesamtgröße.",
       "kernhaushalt_ansatz_2024": {
         "metric": "investitionsauszahlungen",
         "value_eur": 184878224.0,
@@ -4377,6 +4463,7 @@
         "source": "data/haushalt/kpi_summary.json#series.investitionsauszahlungen"
       },
       "ausgewaehlte_beteiligungen_2024": {
+        "metric": "investitionen",
         "value_eur": 440300000,
         "fiscal_year": 2024,
         "members": [
@@ -4387,8 +4474,18 @@
           "baeder",
           "werkstaetten"
         ],
-        "stage": "Jahresabschluss (Ist)"
-      }
+        "source": "abgeleitet (Summe) aus 27. Beteiligungsbericht 2024, Anlage 1, S. 42, 58, 444, 264, 387, 335 (Spalte 2024)",
+        "stage": "Jahresabschluss laut Bericht; Eigenbetriebe teils vorläufig (member_status)",
+        "member_status": {
+          "heag_konzern": "ausgewiesen",
+          "teilkonzern_klinikum": "ausgewiesen",
+          "ead": "ausgewiesen",
+          "ida": "vorläufig",
+          "baeder": "vorläufig",
+          "werkstaetten": "vorläufig"
+        }
+      },
+      "kein_verhaeltnis": "Zwischen Kernhaushalt und Beteiligungen wird absichtlich kein Verhältnis gebildet: die Größen sind nicht gleichartig definiert und die Auswahl ist unvollständig."
     },
     "schulden": {
       "vergleichbar": false,
@@ -4414,7 +4511,7 @@
           "werkstaetten"
         ],
         "unit": "TEUR",
-        "source": "27. Beteiligungsbericht 2024, Anlage 1, Kennzahlen-Seiten der Mitglieder; Summe abgeleitet",
+        "source": "abgeleitet (Summe) aus 27. Beteiligungsbericht 2024, Anlage 1, S. 42, 58, 444, 264, 387, 335",
         "completeness": "ausgewählte Einheiten, nicht alle Beteiligungen"
       },
       "stadt_buergschaften_2024": {
@@ -4424,11 +4521,11 @@
         "note": "Eventualverbindlichkeit, kein Bilanzposten."
       }
     },
-    "method_note": "Investitionen Beteiligungen: Zugänge zu immateriellen Vermögensgegenständen, Sachanlagen und Finanzanlagen laut Jahresabschluss (HGB, Bericht S. 559), brutto vor Zuschüssen und Fördermitteln. Investitionen Kernhaushalt: 'Auszahlungen aus Investitionstätigkeit' im Finanzhaushalt des IKVS (Zahlungsgröße; hier das vorläufige Ist 2023, die Zusammensetzung ist im Datensatz nicht aufgeschlüsselt). Beide sind Bruttogrößen, aber bilanzieller Zugang vs. Zahlung: Zeitpunkt (Bauzeit, Anzahlungen) und Umfang (z. B. Finanzanlagen, aktivierte Eigenleistungen) können abweichen. Die Eigenbetriebe führen als Sondervermögen Sonderrechnungen (§ 115 Abs. 1 Nr. 3 HGO); die IKVS-Quelldateien enthalten keine Zeilen zu Eigenbetrieben. Zuschüsse der Stadt an Beteiligungen (S. 29: 34.192 TEUR in 2024) stammen aus dem Kernhaushalt; ob und wie weit sie in den Investitionen der Beteiligungen stecken, weist der Bericht nicht aus. Das Verhältnis ist daher eine Größenordnung und keine überschneidungsfreie Summe. Schulden: Die Kernhaushalt-Datei hat keinen Bestand. Bankverbindlichkeiten der Beteiligungen (Kreditinstitute) und 'Veränderung Verschuldung' (alle Verbindlichkeiten) sind mit dem Saldo aus Finanzierungstätigkeit (Netto-Zahlungsgröße) nicht gleichartig. Stadtbürgschaften (357.253 TEUR, Stand 31.12.2024) sind Eventual-, keine Bilanzverbindlichkeiten und überschneiden sich mit den Bankverbindlichkeiten der verbürgten Unternehmen; sie dürfen nicht addiert werden. Die Werte der Eigenbetriebe sind teils als 'vorl.' (vorläufig) gekennzeichnet; siehe member_status."
+    "method_note": "Investitionen Beteiligungen: Zugänge zu immateriellen Vermögensgegenständen, Sachanlagen und Finanzanlagen laut Jahresabschluss (HGB, Bericht S. 559), brutto vor Zuschüssen und Fördermitteln. Investitionen Kernhaushalt: 'Auszahlungen aus Investitionstätigkeit' im Finanzhaushalt des IKVS (Zahlungsgröße; hier das vorläufige Ist 2023, die Zusammensetzung ist im Datensatz nicht aufgeschlüsselt). Beide sind Bruttogrößen, aber bilanzieller Zugang vs. Zahlung: Zeitpunkt (Bauzeit, Anzahlungen) und Umfang (z. B. Finanzanlagen, aktivierte Eigenleistungen) können abweichen. Die Eigenbetriebe führen als Sondervermögen Sonderrechnungen (§ 115 Abs. 1 Nr. 3 HGO); die IKVS-Quelldateien enthalten keine Zeilen zu Eigenbetrieben. Zuschüsse der Stadt an Beteiligungen (S. 29: 34.192 TEUR in 2024) stammen aus dem Kernhaushalt; ob und wie weit sie in den Investitionen der Beteiligungen stecken, weist der Bericht nicht aus. Beide Werte stehen deshalb nebeneinander; ein Verhältnis wird nicht gebildet. Schulden: Die Kernhaushalt-Datei hat keinen Bestand. Bankverbindlichkeiten der Beteiligungen (Kreditinstitute) und 'Veränderung Verschuldung' (alle Verbindlichkeiten) sind mit dem Saldo aus Finanzierungstätigkeit (Netto-Zahlungsgröße) nicht gleichartig. Stadtbürgschaften (357.253 TEUR, Stand 31.12.2024) sind Eventual-, keine Bilanzverbindlichkeiten und überschneiden sich mit den Bankverbindlichkeiten der verbürgten Unternehmen; sie dürfen nicht addiert werden. Die Werte der Eigenbetriebe sind teils als 'vorl.' (vorläufig) gekennzeichnet; siehe member_status."
   },
   "context": {
     "klinikum_holding": {
-      "source": "Magistratsvorlage 2025/0325 (Aufsichtsrat Klinikum Holding GmbH), S. 1–4",
+      "source": "Magistratsvorlage 2025/0325 (Aufsichtsrat Klinikum Holding GmbH), PDF-S. 1–4",
       "vorlage_nr": "2025/0325",
       "vorlage_vom": "16.12.2025",
       "zusammenschluss_vorlage": "2025/0251",
@@ -4444,7 +4541,8 @@
       "kpi_effekt": "Geplanter Zusammenschluss der Klinikum Darmstadt GmbH mit der Agaplesion Elisabethenstift gGmbH in einer Holding (Beschluss 2025). Die Kennzahlen im Bericht (GJ 2024) betreffen die Klinikum Darmstadt GmbH vor dem Zusammenschluss; Zahlen der Holding liegen in den lokalen PDFs nicht vor."
     },
     "strategie_check": {
-      "source": "Stadtwirtschaftsstrategie 2030, S. 6",
+      "source": "Stadtwirtschaftsstrategie 2030, PDF-S. 6",
+      "fiscal_year": 2024,
       "gesamtleistung_2024_mio_eur": 4035,
       "bilanzsumme_2024_mio_eur": 6465,
       "note": "Bestätigt die Berichtssummen (S. 20); kein eigener Datenstand."
@@ -5009,7 +5107,7 @@
       "text": "Die Magistratsvorlage nennt für das Vorjahr Investitionen von 451 Mio. EUR; die Tabelle auf S. 20 weist für 2023 522 Mio. EUR aus. Beide Werte stehen im selben Berichtspaket; der Unterschied ist im Bericht nicht erklärt. Für 2023 werden die Einzelseiten verwendet, die Konzernsumme von S. 20 nur als Berichtswert.",
       "conflict": true,
       "sources": [
-        "27. Beteiligungsbericht 2024, Magistratsvorlage 2025/0263, S. 4",
+        "27. Beteiligungsbericht 2024, Magistratsvorlage 2025/0263, PDF-S. 4",
         "27. Beteiligungsbericht 2024, Anlage 1, S. 20"
       ]
     },
