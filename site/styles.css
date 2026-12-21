@@ -973,3 +973,86 @@ abbr[title] {
 #klima-kpis {grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));}
 #klima-charts > section {min-width:0;}
 #klima-air-table .badge {margin:.15em;white-space:nowrap;}
+
+/* Trend (Sparkline) und Herkunft des Maßstabs auf den Ebene-1-Karten */
+.exec-trend {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:var(--green);
+  font-size:.8rem;
+}
+
+.exec-trend:empty { display:none; }
+
+.exec-trend .sparkline { flex:none; }
+
+.exec-trend .trend-text {
+  color:var(--muted);
+  line-height:1.35;
+}
+
+.exec-trend .trend-text strong { color:var(--ink); }
+
+.exec-basis {
+  margin:0;
+  font-size:.78rem;
+  color:var(--muted);
+  line-height:1.4;
+}
+
+.basis-kind {
+  display:inline-block;
+  padding:1px 7px;
+  border-radius:99px;
+  font-size:.72rem;
+  font-weight:700;
+  background:#e7ecee;
+  color:#364b4f;
+}
+
+.basis-legal { background:#d9f1e4; color:#17553c; }
+.basis-science { background:#e6eef4; color:#2b4c65; }
+.basis-own { background:#fff; color:#714500; border:1px dashed #b06318; }
+
+/* Druckansicht der Überblick-Seite (Executive Brief, 1–2 Seiten A4) */
+.print-only { display:none; }
+
+.print-actions { display:flex; justify-content:flex-end; margin:0 0 10px; }
+
+.print-actions button {
+  border:1px solid var(--line);
+  background:#fff;
+  color:var(--green);
+  font-weight:700;
+  font-size:.84rem;
+  padding:6px 12px;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+@media print {
+  @page { size:A4; margin:14mm; }
+  html,body { background:#fff !important; }
+  header,footer,.subtabs,.exec-cta,.guide,.skip,button { display:none !important; }
+  a[href]::after { content:none !important; }
+  /* Executive Brief: Verdichtung nur für die Überblick-Seite; andere Tabs drucken unverändert ihren Inhalt */
+  #panel-ueberblick .print-actions { display:none !important; }
+  #panel-ueberblick .print-only { display:block; margin:0 0 10px; font-size:.85rem; color:#333; }
+  #panel-ueberblick .section-head p { display:none !important; }
+  #panel-ueberblick > section.panel { display:none !important; } /* Dezernats-Matrix bleibt der Bildschirmansicht vorbehalten */
+  #panel-ueberblick .exec-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
+  #panel-ueberblick .synthesis-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:6px; }
+  #panel-ueberblick .exec-card,#panel-ueberblick .synthesis-card { break-inside:avoid; page-break-inside:avoid; box-shadow:none !important; padding:8px 10px; gap:4px; }
+  #panel-ueberblick .exec-value { font-size:1.3rem; }
+  #panel-ueberblick .synthesis-card p,#panel-ueberblick .synthesis-card li { font-size:.72rem; line-height:1.3; }
+  #panel-ueberblick .synthesis-card h3 { font-size:.85rem; margin:0 0 3px; }
+  #panel-ueberblick .exec-context,#panel-ueberblick .exec-basis,#panel-ueberblick .exec-meta,#panel-ueberblick .trend-text { font-size:.72rem; }
+  #panel-ueberblick .exec-trend { flex-direction:column; align-items:flex-start; gap:2px; }
+  #panel-ueberblick h2 { font-size:1.05rem; margin:6px 0; }
+  #panel-ueberblick .section-block { margin-bottom:10px; }
+  #panel-ueberblick .global-legend { gap:2px 10px; padding:4px 8px; font-size:.72rem; margin-bottom:8px; }
+  table,tr { break-inside:avoid; page-break-inside:avoid; }
+}
+
+.exec-top .badge { white-space:normal; text-align:right; }

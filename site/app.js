@@ -50,7 +50,7 @@ const bases = liveFirst ? [live, ...local] : [...local, live];
 const primaryTabs = ['ueberblick', 'buergerservice', 'finanzen', 'klima', 'politik', 'datenqualitaet'];
 const subtabsByPrimary = {
   buergerservice: ['termine', 'maengelmelder'],
-  finanzen: ['haushalt', 'sdg'],
+  finanzen: ['haushalt', 'sdg', 'stadtwirtschaft'],
   politik: ['ris', 'presse']
 };
 const routeAliases = {
@@ -62,6 +62,7 @@ const routeAliases = {
   finanzen: {tab: 'finanzen', sub: 'haushalt'},
   haushalt: {tab: 'finanzen', sub: 'haushalt'},
   sdg: {tab: 'finanzen', sub: 'sdg'},
+  stadtwirtschaft: {tab: 'finanzen', sub: 'stadtwirtschaft'},
   klima: {tab: 'klima'},
   politik: {tab: 'politik', sub: 'ris'},
   ris: {tab: 'politik', sub: 'ris'},
@@ -70,14 +71,15 @@ const routeAliases = {
   roadmap: {tab: 'datenqualitaet'}
 };
 
-const sourcePrefix = {termine: '', maengelmelder: 'report-', ris: 'ris-', presse: 'presse-', sdg: 'sdg-', haushalt: 'haushalt-', klima: 'klima-'};
-const tabDataDir = {termine: 'termine', maengelmelder: 'maengelmelder', ris: 'ris', presse: 'presse_kpi', sdg: 'sdg', haushalt: 'haushalt', klima: 'klima'};
+const sourcePrefix = {termine: '', maengelmelder: 'report-', ris: 'ris-', presse: 'presse-', sdg: 'sdg-', haushalt: 'haushalt-', stadtwirtschaft: 'stadtwirtschaft-', klima: 'klima-'};
+const tabDataDir = {termine: 'termine', maengelmelder: 'maengelmelder', ris: 'ris', presse: 'presse_kpi', sdg: 'sdg', haushalt: 'haushalt', stadtwirtschaft: 'stadtwirtschaft', klima: 'klima'};
 
 const state = {
   termine: null,
   termineServices: null,
   maengelmelder: null,
   haushalt: null,
+  stadtwirtschaft: null,
   sdg: null,
   klima: null,
   ris: null,
@@ -385,8 +387,51 @@ function makeExecCard(cfg) {
   btn.onclick = () => navigateTo(cfg.target, true);
   const footer = el('div', undefined, 'exec-footer');
   footer.append(el('span', cfg.meta + (cfg.asOf ? ' · Stand ' + cfg.asOf : ''), 'exec-meta'), btn);
-  card.append(top, el('div', cfg.value, 'exec-value'), el('p', cfg.context, 'exec-context'), ...flags, footer);
+  const extras = [];
+  if (cfg.trend) extras.push(makeTrend(cfg.trend));
+  for (const b of [].concat(cfg.basis ?? [])) {
+    const basis = el('p', undefined, 'exec-basis');
+    basis.append(el('span', BASIS_KINDS[b.kind] ?? BASIS_KINDS.none, 'basis-kind basis-' + b.kind), ' ' + b.text);
+    extras.push(basis);
+  }
+  card.append(top, el('div', cfg.value, 'exec-value'), el('p', cfg.context, 'exec-context'), ...extras, ...flags, footer);
   return card;
+}
+
+/* Herkunft des Maßstabs je Kennzahl: nur belegte Normen als „Gesetz/Frist“ ausweisen (vgl. docs/dashboard-audit.md). */
+const BASIS_KINDS = {
+  legal: 'Rechtliche Frist / Grenzwert',
+  science: 'Wissenschaftliche Empfehlung',
+  own: 'Eigene Setzung',
+  none: 'Kein Richtwert'
+};
+
+/* Kompakter Verlauf (Sparkline) mit ausgewiesenem Zeitraum und Einheit; bewusst ohne Farbwertung. */
+function makeTrend({points, label, unit, digits = 1, note, delta: showDelta = true, summary}) {
+  const valid = points.filter(p => Number.isFinite(p.value));
+  const wrap = el('div', undefined, 'exec-trend');
+  if (valid.length < 3) return wrap;
+  const first = valid[0], last = valid[valid.length - 1];
+  const min = Math.min(...valid.map(p => p.value)), max = Math.max(...valid.map(p => p.value));
+  const w = 120, h = 28, pad = 3, span = max - min || 1;
+  const x = i => pad + i * (w - 2 * pad) / (valid.length - 1);
+  const y = v => h - pad - (v - min) * (h - 2 * pad) / span;
+  const chart = svg('svg', {viewBox: '0 0 ' + w + ' ' + h, width: w, height: h, class: 'sparkline', role: 'img',
+    'aria-label': label + ': ' + valid.map(p => p.label + ' ' + fmtVal(p.value, digits)).join(', ') + ' ' + unit});
+  chart.append(svg('polyline', {points: valid.map((p, i) => x(i).toFixed(1) + ',' + y(p.value).toFixed(1)).join(' '), fill: 'none', stroke: 'currentColor', 'stroke-width': 1.6, 'stroke-linejoin': 'round'}));
+  chart.append(svg('circle', {cx: x(valid.length - 1).toFixed(1), cy: y(last.value).toFixed(1), r: 2.6, fill: 'currentColor'}));
+  const delta = last.value - first.value;
+  const arrow = Math.abs(delta) < Math.pow(10, -digits) / 2 ? '→' : delta > 0 ? '↗' : '↘';
+  const text = el('span', undefined, 'trend-text');
+  if (showDelta) {
+    text.append(el('strong', arrow + ' ' + (delta > 0 ? '+' : '') + fmtVal(delta, digits) + ' ' + unit), ' ' + first.label + ' → ' + last.label + ' · ' + label + (note ? ' · ' + note : ''));
+  } else {
+    // Ohne Differenz Anfang/Ende (saisonal bzw. Einzeljahr-Rauschen): nur Zeitraum und Einheit; optional Kennzahl im Klartext.
+    if (summary) text.append(el('strong', summary), ' · ');
+    text.append(label + ' (' + unit + ') ' + first.label + '–' + last.label + (note ? ' · ' + note : ''));
+  }
+  wrap.append(chart, text);
+  return wrap;
 }
 
 function makeSynthesisCard(title, body, links) {
@@ -529,6 +574,9 @@ function renderReportDepartments(data) {
 
 function renderExecutiveOverview() {
   renderDepartments();
+  $('print-meta').textContent = 'Darmstadt · Kommunaldaten – Lagebild · Ausdruck vom ' + date(new Date().toISOString(), fmtDate) +
+    ' · Stand der Daten je Karte angegeben · ' + window.location.origin + window.location.pathname;
+  $('print-brief').onclick = () => window.print();
   const cards = [];
 
   if (state.termine) {
@@ -546,6 +594,7 @@ function renderExecutiveOverview() {
       state: 'neutral',
       context: 'Median über ' + num(measurable) + ' messbare Dienste (P90: ' + num(p90) + ' Tage), gemessen als Tage bis zum frühesten freien Termin. ' +
         (valid ? 'Aktueller Lauf.' : 'Letzter gültiger Lauf (der jüngste Abruf lieferte keine Terminvorschau).'),
+      basis: {kind: 'own', text: 'Orientierung ≤ 14 Tage ist keine amtliche Frist – daher keine Ampel. Kein Verlauf: erst ' + num(t.run_count) + ' Messläufe.'},
       limited: num(t.run_count) + ' Läufe seit ' + date(t.date_range?.min_timestamp_local, fmtDate) + (valid ? '' : ', die jüngsten ohne Terminvorschau'),
       meta: num(measurableOffices) + ' Ämter · ' + num(measurable) + '/' + num(totalServices) + ' Dienste messbar',
       asOf: date(valid ? t.date_range?.max_timestamp_local : o.last_valid_run_local, fmtDate),
@@ -555,7 +604,14 @@ function renderExecutiveOverview() {
 
   if (state.maengelmelder) {
     const m = state.maengelmelder, o = m.overview ?? {};
+    // Nur vollständige Kalendermonate (laufender Monat ausgeschlossen), letzte 12.
+    const nowMonth = String(m.generated_at_local ?? '').slice(0, 7);
+    const months = Object.entries(m.by_month ?? {}).filter(([k]) => k < nowMonth).sort(([a], [b]) => collator.compare(a, b)).slice(-12);
     cards.push(makeExecCard({
+      trend: {points: months.map(([k, v]) => ({label: k, value: v.created_count})), label: 'neue Meldungen pro Monat', unit: 'Meldungen', digits: 0, delta: false,
+        summary: months.length ? months[months.length - 1][0] + ': ' + num(months[months.length - 1][1].created_count) + ' · Ø 12 Monate: ' +
+          num(Math.round(months.reduce((a, [, v]) => a + v.created_count, 0) / months.length)) : undefined, note: 'ohne laufenden Monat'},
+      basis: {kind: 'own', text: 'Richtwerte von 3–5 Tagen sind keine amtlichen Fristen – daher keine Ampel.'},
       topic: 'Mängelmelder („DA ist was!“)',
       value: num(o.open_count + o.in_progress_count) + ' offen / in Arbeit',
       badge: 'Lösungsquote ' + percent(o.resolution_rate),
@@ -573,7 +629,14 @@ function renderExecutiveOverview() {
   if (state.haushalt) {
     const h = state.haushalt, o = h.overview ?? {};
     const defizit = (o.latest_ist_ordentliches_ergebnis ?? 0) < 0;
+    // Je Jahr endgültiges Ist, nur ohne Ist das vorläufige Ist; nur gleichartige Größe.
+    const istByYear = new Map();
+    const istRows = h.series?.ordentliches_ergebnis_ist ?? [];
+    for (const r of istRows) if (r.stage !== 'Ist') istByYear.set(r.year, r.value);   // vorläufiges Ist nur als Rückfall
+    for (const r of istRows) if (r.stage === 'Ist') istByYear.set(r.year, r.value);   // endgültiges Ist hat Vorrang
     cards.push(makeExecCard({
+      trend: {points: [...istByYear].sort(([a], [b]) => a - b).map(([y, v]) => ({label: String(y), value: v / 1e6})), label: 'ordentliches Ergebnis (Ist)', unit: 'Mio. €', digits: 1},
+      basis: {kind: 'none', text: 'Defizit/Überschuss ist beschreibend; es gibt keine belegte Zielvorgabe.'},
       topic: 'Kernhaushalt',
       value: mio(o.latest_ist_ordentliches_ergebnis),
       badge: (defizit ? 'Defizit' : 'Überschuss') + ' · IST ' + o.latest_ist_year,
@@ -587,10 +650,29 @@ function renderExecutiveOverview() {
     }));
   }
 
+  if (state.stadtwirtschaft) {
+    const sw = state.stadtwirtschaft, h = stadtwirtschaftHeadline(sw);
+    cards.push(makeExecCard({
+      topic: 'Stadtwirtschaft & Beteiligungen',
+      value: teurMioRound(h.bank?.value) + ' Mio. € Bankverbindlichkeiten',
+      badge: 'Geschäftsjahr ' + h.year,
+      state: 'neutral',
+      context: 'Ausgewählte Beteiligungen und Eigenbetriebe (überschneidungsfrei summiert); Investitionen dort ' + teurMioRound(h.inv?.value) +
+        ' Mio. €. Zusätzlich Stadtbürgschaften von ' + teurMioRound(h.bondsTeur) + ' Mio. €. Der Kernhaushalt (Investitionen 2023: ' +
+        mio(sw.comparison_kernhaushalt?.investitionen?.kernhaushalt_2023?.value_eur) + ') bildet nur einen Teil der städtischen Wirtschaft ab.',
+      basis: {kind: 'none', text: 'Beschreibend; weder Gesamtbilanz noch Schuldenstand der Stadt, kein Verhältnis zum Kernhaushalt.'},
+      limited: 'Auswahl von ' + num(h.n) + ' Einheiten laut Beteiligungsbericht, ohne Kernhaushalt-Schuldenstand',
+      meta: '27. Beteiligungsbericht 2024 · Seitenbelege in der JSON',
+      asOf: date(sw.generated_at_utc, fmtDate),
+      target: 'stadtwirtschaft'
+    }));
+  }
+
   if (state.sdg) {
     const s = state.sdg, o = s.overview ?? {};
     const totalTrend = (o.improved_5y_count ?? 0) + (o.worsened_5y_count ?? 0) + (o.stable_5y_count ?? 0);
     cards.push(makeExecCard({
+      basis: {kind: 'none', text: 'Rang unter 5 Großstädten und 5-Jahres-Trend (1-%-Schwelle) sind Vergleiche, keine Ziele.'},
       topic: 'Nachhaltigkeit (SDG)',
       value: num(o.improved_5y_count) + ' / ' + num(totalTrend) + ' verbessert',
       badge: 'Platz 1–2 von 5 Großstädten bei ' + num(o.hessian_cities_top2_count) + ' / ' + num(o.hessian_cities_ranked_count),
@@ -612,7 +694,13 @@ function renderExecutiveOverview() {
     const anyWhoFail = Object.entries(a).some(([name, comp]) => name !== 'O3' &&
       Object.values(comp.stations).some(st => st.who_ok === false));
     const anyEuFail = Object.values(a).some(comp => Object.values(comp.stations).some(st => st.eu_ok === false));
+    const recentTemps = (k.temperature_series ?? []).filter(r => Number.isFinite(r.tmean_c)).slice(-20);
     cards.push(makeExecCard({
+      trend: {points: recentTemps.map(r => ({label: String(r.year), value: r.tmean_c})), label: 'Jahresmitteltemperatur', unit: '°C', delta: false},
+      basis: [
+        {kind: 'legal', text: 'EU-Grenzwerte bestimmen die Farbe der Karte.'},
+        {kind: 'science', text: 'WHO-Richtwerte 2021 (strenger) nur zur Einordnung, ohne Farbwertung.'}
+      ],
       topic: 'Klima & Luftqualität',
       value: '+' + fmtVal(t.warming_delta_c, 1) + ' °C',
       badge: (anyEuFail ? 'EU-Grenzwert überschritten' : 'EU-Grenzwerte eingehalten') +
@@ -631,6 +719,7 @@ function renderExecutiveOverview() {
     const nInq = (inq.kleine_anfragen?.total ?? 0) + (inq.grosse_anfragen?.total ?? 0);
     const unknown = m.by_motion_status?.unknown ?? 0;
     cards.push(makeExecCard({
+      basis: {kind: 'legal', text: 'Antwortfristen für Anfragen nach GO Stavo (§§ 21, 23); wegen Proxy-Antwortdatum nicht farbig gewertet. Anträge ohne Frist.'},
       topic: 'Rathaus & Stavo',
       value: num(m.open_motions_total) + ' offene Vorlagen',
       badge: num(m.open_or_referred_gt_365d) + ' älter als 1 Jahr',
@@ -638,7 +727,7 @@ function renderExecutiveOverview() {
       context: 'Offene bzw. verwiesene Anträge sowie angenommene Prüfaufträge ohne Folgebericht (' + num(m.open_or_referred_gt_90d) +
         ' > 90 Tage). Bei ' + num(unknown) + ' von ' + num(m.total) + ' Anträgen (' + percent(m.total ? unknown / m.total : null) +
         ') ist der Status in der OParl-Schnittstelle unklar.',
-      limited: 'Anfragen nur n = ' + num(nInq) + ' seit 2021; Status unklar bei ' + percent(m.total ? unknown / m.total : null),
+      limited: 'Anfragen nur n = ' + num(nInq) + ' seit 2021 (nur über RIS/OParl auffindbare Fälle, nicht alle gestellten Anfragen); Status unklar bei ' + percent(m.total ? unknown / m.total : null),
       meta: num(r.paper_count) + ' OParl-Vorlagen',
       asOf: date(r.generated_at_local, fmtDate),
       target: 'ris'
@@ -2286,6 +2375,130 @@ async function startHaushalt() {
   setSource('haushalt', base, true);
   renderExecutiveOverview();
 }
+/* ==================== STADTWIRTSCHAFT & BETEILIGUNGEN ==================== */
+const teurMio = value => Number.isFinite(value) ? fmtVal(value / 1000, 1) : dash;
+const teurMioRound = value => Number.isFinite(value) ? fmtVal(value / 1000, 0) : dash;
+
+function parseStadtwirtschaft(text) {
+  const data = JSON.parse(text);
+  if (!Array.isArray(data?.entities) || !data.entities.length || !data.consolidation?.disjoint_sums ||
+      !data.comparison_kernhaushalt || !data.stadt_beziehungen) {
+    throw new Error('Ungültiger Stadtwirtschaftsexport');
+  }
+  return data;
+}
+
+const swMetric = (entity, key) => entity.metrics?.[key];
+const swValue = (entity, key) => swMetric(entity, key)?.value;
+const swSeriesLast = series => series?.series?.[series.series.length - 1];
+
+function stadtwirtschaftHeadline(data) {
+  const c = data.consolidation.disjoint_sums;
+  const bank = swSeriesLast(c.bankverbindlichkeiten);
+  const inv = swSeriesLast(c.investitionen);
+  return {bank, inv, year: data.fiscal_year_latest, n: data.entities.length,
+    bondsTeur: data.stadt_beziehungen.buergschaften?.value,
+    zuschuss: swSeriesLast({series: data.stadt_beziehungen.zuschuesse_verlustausgleiche?.summe}),
+    reported: data.vorlage_reported?.bilanzsumme};
+}
+
+function renderStadtwirtschaftCards(data) {
+  const h = stadtwirtschaftHeadline(data);
+  const k = data.comparison_kernhaushalt?.investitionen;
+  renderCards($('stadtwirtschaft-kpis'), [
+    ['Bankverbindlichkeiten ' + h.year, teurMioRound(h.bank?.value) + ' Mio. €',
+      'Summe über 6 überschneidungsfreie Einheiten (HEAG-Konzern, Teilkonzern Klinikum, 4 Eigenbetriebe) · kein Schuldenstand der Stadt',
+      {text: 'ausgewählte Einheiten', state: '', cls: 'limited'}],
+    ['Investitionen ' + h.year, teurMioRound(h.inv?.value) + ' Mio. €',
+      'Anlagenzugänge der gleichen 6 Einheiten' + (k?.ausgewaehlte_beteiligungen_2023 ? ' · 2023: ' + teurMioRound(k.ausgewaehlte_beteiligungen_2023.value_eur / 1000) + ' Mio. €' : '')],
+    ['Kernhaushalt Investitionen 2023', k?.kernhaushalt_2023 ? mio(k.kernhaushalt_2023.value_eur) : dash,
+      'Auszahlungen im Finanzhaushalt (' + (k?.kernhaushalt_2023?.stage ?? '') + ') – andere Definition, daher kein Verhältnis zu den Beteiligungen'],
+    ['Stadtbürgschaften ' + h.year, teurMioRound(h.bondsTeur) + ' Mio. €',
+      'Eventualverbindlichkeit der Stadt für Darlehen verbundener Unternehmen (Stichtag 31.12.' + h.year + ')'],
+    ['Zuschüsse & Verlustausgleiche ' + (h.zuschuss?.fiscal_year ?? ''), teurMio(h.zuschuss?.value) + ' Mio. €',
+      'Zweckgebundene Zuweisungen der Stadt an verbundene Unternehmen (insb. HEAG mobilo)'],
+    ['Bilanzsumme Stadtkonzern (Bericht)', Number.isFinite(h.reported?.value) ? num(h.reported.value) + ' Mio. €' : dash,
+      '„teilkonsolidiert“ laut Bericht, nicht nachrechenbar – als Berichtswert übernommen, keine eigene Summe']
+  ]);
+}
+
+function renderStadtwirtschaftEntities(data) {
+  const kindLabel = {konzern: 'Konzern', teilkonzern: 'Teilkonzern', gesellschaft: 'Gesellschaft', eigenbetrieb: 'Eigenbetrieb'};
+  const rows = data.entities.map(e => {
+    const prelim = Object.values(e.metrics ?? {}).some(m => m.status === 'vorläufig');
+    const share = e.stadt_anteil ?? {};
+    const shareText = [Number.isFinite(share.unmittelbar_pct) ? fmtVal(share.unmittelbar_pct, 2) + ' % unmittelbar' : null,
+      Number.isFinite(share.mittelbar_pct) ? fmtVal(share.mittelbar_pct, 2) + ' % mittelbar' : null].filter(Boolean).join(' · ') || 'nicht ausgewiesen';
+    const tr = el('tr');
+    const name = el('td'); name.append(el('strong', e.name));
+    if (prelim) name.append(' ', el('span', 'vorl.', 'badge warn'));
+    name.title = e.scope_note ?? '';
+    tr.append(name, el('td', kindLabel[e.kind] ?? e.kind), el('td', shareText),
+      el('td', teurMio(swValue(e, 'bilanzsumme'))),
+      el('td', Number.isFinite(swValue(e, 'eigenkapitalquote_pct')) ? fmtVal(swValue(e, 'eigenkapitalquote_pct'), 1) + ' %' : dash),
+      el('td', teurMio(swValue(e, 'bankverbindlichkeiten'))),
+      el('td', teurMio(swValue(e, 'investitionen'))),
+      el('td', teurMio(swValue(e, 'jahresergebnis_vor_ergebnisuebernahme'))),
+      el('td', num(swValue(e, 'beschaeftigte_durchschnitt_inkl_azubis'))));
+    return tr;
+  });
+  $('stadtwirtschaft-entities').replaceChildren(...rows);
+  const check = data.consolidation.overlap_check?.find(r => r.metric === 'bilanzsumme');
+  $('stadtwirtschaft-table-note').textContent = 'Geschäftsjahr ' + data.fiscal_year_latest + ', Beträge in Mio. €. Die Zeilen überschneiden sich und dürfen nicht addiert werden' +
+    (check ? ' (Summe der Teilkonzerne und der Holding läge bei der Bilanzsumme um ' + teurMioRound(check.differenz) + ' Mio. € über dem HEAG-Konzern).' : '.');
+}
+
+function renderStadtwirtschaftCompare(data) {
+  const k = data.comparison_kernhaushalt, inv = k.investitionen ?? {};
+  const rows = [
+    ['Investitionen 2023', 'Kernhaushalt (Auszahlungen, ' + (inv.kernhaushalt_2023?.stage ?? '') + ')', inv.kernhaushalt_2023 ? mio(inv.kernhaushalt_2023.value_eur) : dash],
+    ['Investitionen 2023', 'Ausgewählte Beteiligungen (Anlagenzugänge)', inv.ausgewaehlte_beteiligungen_2023 ? mio(inv.ausgewaehlte_beteiligungen_2023.value_eur) : dash],
+    ['Investitionen 2024', 'Kernhaushalt (Ansatz, keine Ist-Zahl)', inv.kernhaushalt_ansatz_2024 ? mio(inv.kernhaushalt_ansatz_2024.value_eur) : dash],
+    ['Investitionen 2024', 'Ausgewählte Beteiligungen (Anlagenzugänge)', inv.ausgewaehlte_beteiligungen_2024 ? mio(inv.ausgewaehlte_beteiligungen_2024.value_eur) : dash],
+    ['Schulden 2024', 'Bankverbindlichkeiten ausgewählter Beteiligungen', Number.isFinite(k.schulden?.beteiligungen_bankverbindlichkeiten_2024?.value_teur) ? mio(k.schulden.beteiligungen_bankverbindlichkeiten_2024.value_teur * 1000) : dash],
+    ['Schulden', 'Schuldenstand Kernhaushalt', 'nicht in den Daten – keine Schätzung']
+  ];
+  const table = el('table'), head = el('thead'), body = el('tbody');
+  const hr = el('tr'); for (const h of ['Größe', 'Bereich', 'Wert']) hr.append(el('th', h)); head.append(hr);
+  for (const r of rows) { const tr = el('tr'); for (const c of r) tr.append(el('td', c)); body.append(tr); }
+  table.append(head, body);
+  const wrap = el('div', undefined, 'scroll'); wrap.append(table);
+  $('stadtwirtschaft-compare').replaceChildren(wrap, el('p', (inv.kein_verhaeltnis ?? '') + ' ' + (k.year_alignment ?? ''), 'hint'));
+}
+
+function renderStadtwirtschaftRelations(data) {
+  const r = data.stadt_beziehungen, items = [];
+  if (r.buergschaften) items.push(['Bürgschaften ' + r.buergschaften.fiscal_year, mio(r.buergschaften.value * 1000), r.buergschaften.definition + ' Begünstigte: ' + (r.buergschaften.beguenstigte ?? []).join(', ') + '.', r.buergschaften.source]);
+  const z = r.zuschuesse_verlustausgleiche;
+  if (z) for (const row of z.summe ?? []) items.push(['Zuschüsse & Verlustausgleiche ' + row.fiscal_year, mio(row.value * 1000), z.definition, row.source]);
+  const table = el('table'), head = el('thead'), body = el('tbody');
+  const hr = el('tr'); for (const h of ['Beziehung', 'Betrag', 'Erläuterung', 'Quelle']) hr.append(el('th', h)); head.append(hr);
+  for (const row of items) { const tr = el('tr'); for (const c of row) tr.append(el('td', c)); body.append(tr); }
+  table.append(head, body);
+  const wrap = el('div', undefined, 'scroll'); wrap.append(table);
+  $('stadtwirtschaft-relations').replaceChildren(wrap);
+}
+
+async function startStadtwirtschaft() {
+  const {base, data} = await load('stadtwirtschaft/kpi_summary.json', parseStadtwirtschaft);
+  state.stadtwirtschaft = data;
+  renderStadtwirtschaftCards(data);
+  renderStadtwirtschaftEntities(data);
+  renderStadtwirtschaftCompare(data);
+  renderStadtwirtschaftRelations(data);
+  $('stadtwirtschaft-notes').replaceChildren(...(data.data_quality_notes ?? []).map(n => {
+    const li = el('li'); li.append(el('strong', n.topic + ': '), n.text); return li;
+  }));
+  $('stadtwirtschaft-year').textContent = String(data.fiscal_year_latest ?? dash);
+  $('stadtwirtschaft-export').textContent = date(data.generated_at_utc);
+  setSource('stadtwirtschaft', base, true);
+  renderExecutiveOverview();
+}
+startStadtwirtschaft().catch(() => {
+  sourceFailed('stadtwirtschaft');
+  $('stadtwirtschaft-kpis').replaceChildren(el('p', 'Die Stadtwirtschaftskennzahlen konnten nicht geladen werden.', 'empty'));
+});
+
 startHaushalt().catch(() => {
   sourceFailed('haushalt');
   $('haushalt-kpis').replaceChildren(el('p', 'Die Haushaltskennzahlen konnten nicht geladen werden.', 'empty'));

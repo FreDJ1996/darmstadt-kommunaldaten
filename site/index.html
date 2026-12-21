@@ -39,19 +39,23 @@
 
   <!-- ==================== EBENE 1: ÜBERBLICK ==================== -->
   <section role="tabpanel" id="panel-ueberblick" aria-labelledby="tab-ueberblick" tabindex="0">
+    <p class="print-only" id="print-meta"></p>
+    <div class="print-actions"><button type="button" id="print-brief">Lagebild drucken / als PDF speichern</button></div>
     <div class="global-legend" aria-label="Orientierungslegende">
       <strong>Lesehilfe (Farben der Kennzahlen-Karten):</strong>
       <span class="legend-item"><span class="badge ok">Grün</span> belegter Grenz-/Fristwert (Gesetz, Satzung, EU-Recht) eingehalten</span>
       <span class="legend-item"><span class="badge bad">Rot</span> belegter Grenz-/Fristwert überschritten</span>
       <span class="legend-item"><span class="badge neutral">Grau</span> Kennzahl ohne amtlichen Richtwert – nur beschreibend</span>
       <span class="legend-item"><span class="badge limited">Basis begrenzt</span> kurze Messreihe, Stichprobe oder Datenlücke – Zahl mit Vorbehalt lesen</span>
+      <span class="legend-item"><span class="basis-kind basis-legal">Rechtliche Frist / Grenzwert (Gesetz, GO, EU-Recht)</span> <span class="basis-kind basis-science">Wissenschaftliche Empfehlung</span> <span class="basis-kind basis-own">Eigene Setzung</span> <span class="basis-kind basis-none">Kein Richtwert</span> Herkunft des Maßstabs je Karte</span>
+      <span class="legend-item"><strong>Verlauf:</strong> Kleine Liniengrafik nur dort, wo eine gleichartige, ausreichend lange Reihe existiert; Zeitraum und Einheit stehen daneben, ohne Farbwertung.</span>
     </div>
 
     <section class="section-block">
       <div class="section-head">
         <div>
           <h2>Darmstadt auf einen Blick</h2>
-          <p>Sechs zentrale Leitkennzahlen mit aktuellem Status. Klicken Sie auf eine Karte, um Verläufe, Vergleiche und Detailtabellen zu öffnen.</p>
+          <p>Zentrale Leitkennzahlen mit aktuellem Status. Klicken Sie auf eine Karte, um Verläufe, Vergleiche und Detailtabellen zu öffnen.</p>
         </div>
       </div>
       <div id="exec-cards" class="exec-grid" aria-live="polite">
@@ -272,6 +276,7 @@
     <div class="subtabs" role="tablist" aria-label="Finanzen und Nachhaltigkeit Unterbereiche">
       <button type="button" role="tab" id="subtab-haushalt" aria-selected="true" aria-controls="subpanel-haushalt">Kernhaushalt &amp; Investitionen</button>
       <button type="button" role="tab" id="subtab-sdg" aria-selected="false" aria-controls="subpanel-sdg" tabindex="-1">SDG &amp; Städtevergleich</button>
+      <button type="button" role="tab" id="subtab-stadtwirtschaft" aria-selected="false" aria-controls="subpanel-stadtwirtschaft" tabindex="-1">Stadtwirtschaft &amp; Beteiligungen</button>
     </div>
 
     <!-- Unterbereich: Haushalt -->
@@ -413,6 +418,64 @@
       <footer>
         <h2>Methodik &amp; Quellen</h2>
         <p>Grundlage ist die offizielle Daten-API des <a href="https://www.wegweiser-kommune.de/kommunen/darmstadt">Wegweiser Kommune</a> der Bertelsmann Stiftung (2006–2024), ergänzt um öffentliche Open-Data-Zusatzquellen, im Abgleich mit dem Katalog „SDG-Indikatoren für Kommunen“ (4. Auflage, Dezember 2024; 62 Typ I und 38 Typ II).</p>
+      </footer>
+    </div>
+
+    <!-- Unterbereich: Stadtwirtschaft & Beteiligungen -->
+    <div role="tabpanel" id="subpanel-stadtwirtschaft" aria-labelledby="subtab-stadtwirtschaft" tabindex="0" hidden>
+      <div class="meta">
+        <span>Berichtsjahr <b id="stadtwirtschaft-year">–</b></span>
+        <span>Export <b id="stadtwirtschaft-export">–</b></span>
+        <span class="source">Stand: <b id="stadtwirtschaft-source">Lädt…</b></span>
+        <a id="stadtwirtschaft-switch" href="?source=live&amp;tab=stadtwirtschaft#stadtwirtschaft">Quelle wechseln</a>
+        <a id="stadtwirtschaft-raw" aria-disabled="true">KPI-JSON ↗</a>
+      </div>
+
+      <details class="guide">
+        <summary>Legende &amp; Einordnung: Was diese Zahlen sind – und was nicht</summary>
+        <div class="guide-body">
+          <ul>
+            <li><strong>Quelle:</strong> 27. Beteiligungsbericht 2024 der Wissenschaftsstadt Darmstadt (Anlage 1). Jede Zahl ist in der JSON-Datei mit Seitenangabe belegt. Beträge sind Jahresabschlusswerte der Unternehmen nach HGB, keine Haushaltszahlen der Stadt.</li>
+            <li><strong>Keine Gesamtsumme:</strong> Teilkonzerne, Holding und Einzelabschlüsse enthalten sich teilweise gegenseitig. Die Zeilen der Tabelle dürfen deshalb <em>nicht</em> addiert werden. Summen gibt es nur über überschneidungsfreie Einheiten (HEAG-Konzern, Teilkonzern Klinikum, vier Eigenbetriebe).</li>
+            <li><strong>Auswahl:</strong> 12 Einheiten, nicht alle Beteiligungen. Die Stadt- und Kreis-Sparkasse ist nicht enthalten.</li>
+            <li><strong>Investitionen</strong> sind hier Anlagenzugänge laut Jahresabschluss, im Kernhaushalt dagegen Auszahlungen im Finanzhaushalt – deshalb wird bewusst kein Verhältnis gebildet.</li>
+            <li><strong>Kein Zielwert, keine Ampel:</strong> Die Darstellung ist beschreibend. Vorläufige Werte der Eigenbetriebe sind mit „vorl.“ markiert.</li>
+          </ul>
+        </div>
+      </details>
+
+      <section class="cards" id="stadtwirtschaft-kpis" aria-label="Kennzahlen Stadtwirtschaft"></section>
+
+      <section class="panel">
+        <h2>Einheiten im Vergleich</h2>
+        <p id="stadtwirtschaft-table-note">Jahresabschlüsse laut Beteiligungsbericht.</p>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>Einheit</th><th>Art</th><th>Anteil der Stadt</th><th>Bilanzsumme (Mio. €)</th><th>Eigenkapitalquote</th><th>Bankverbindlichkeiten (Mio. €)</th><th>Investitionen (Mio. €)</th><th>Jahresergebnis vor Ergebnisübernahme (Mio. €)</th><th>Beschäftigte Ø</th></tr></thead>
+            <tbody id="stadtwirtschaft-entities"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Kernhaushalt und Beteiligungen nebeneinander</h2>
+        <p>Nur gleichartige Größen, kein Verhältnis. Der Kernhaushalt hat als jüngstes Ist das Jahr 2023.</p>
+        <div id="stadtwirtschaft-compare"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Beziehungen zwischen Stadt und Beteiligungen</h2>
+        <div id="stadtwirtschaft-relations"></div>
+      </section>
+
+      <details class="guide">
+        <summary>Datenqualität: Widersprüche und Grenzen im Bericht selbst</summary>
+        <div class="guide-body"><ul id="stadtwirtschaft-notes"></ul></div>
+      </details>
+
+      <footer>
+        <h2>Methodik &amp; Quellen</h2>
+        <p>Extraktion per <code>scripts/extract_beteiligungen.py</code> aus den lokalen PDFs in <code>Stadtwirtschaft/</code>; das Skript bricht bei Widersprüchen zwischen Zahlenspiegel und Einzelseiten ab. Dokumentation: <code>docs/verwaltung-kpi-stadtwirtschaft.md</code>.</p>
       </footer>
     </div>
   </section>
