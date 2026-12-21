@@ -41,6 +41,28 @@ USER_AGENT = "darmstadt-kommunaldaten/1.0 (+https://github.com/FreDJ1996/darmsta
 BERLIN = ZoneInfo("Europe/Berlin")
 
 
+STATUSES = ("ok", "no_slots", "error", "blocked", "maintenance")
+
+# docs/magistrat-und-dezernate.md, Stand 08.07.2026
+OFFICE_METADATA = {
+    office: {"amt": amt, "dezernat": "Dezernat VI", "dezernent": "Paul Georg Wandrey (CDU)"}
+    for office, amt in {
+        "Meldewesen": "32 Bürger- und Ordnungsamt",
+        "Zulassungsbehörde": "32 Bürger- und Ordnungsamt",
+        "Sicherheitswesen und Bußgeld": "32 Bürger- und Ordnungsamt",
+        "Fahrerlaubnisbehörde": "32 Bürger- und Ordnungsamt",
+        "Standesamt": "34 Standesamt",
+    }.items()
+}
+OFFICE_METADATA["Meldewesen"]["hinweis"] = (
+    "Bezirksverwaltungen organisatorisch Dez. I, Fachaufgabe Einwohnerwesen Dez. VI"
+)
+
+
+class Maintenance(RuntimeError):
+    """Das Terminportal meldet Wartungsarbeiten."""
+
+
 class Barrier(RuntimeError):
     """Zugangssperre: gesamten Abruf sofort beenden."""
 
@@ -72,6 +94,8 @@ class Client:
             reason = marker.group() if marker else f"HTTP {r.status_code}"
             raise Barrier(f"{r.url} — {reason}")
         if r.is_redirect:
+            if re.search(r"maintenance|wartung", target, re.I):
+                raise Maintenance(f"{r.url} → {target} — Wartungsmodus")
             if re.search(r"bundid|id\.bund\.de|login|anmeld", target, re.I):
                 raise Barrier(f"{r.url} → {target} — Anmeldung")
             raise ValueError(f"{r.url} — unerwartete Weiterleitung auf {target}")
@@ -252,6 +276,8 @@ def snapshot(client: Client, services: list[dict], dry_run: bool) -> int:
         stop = False
         try:
             measure(client, service, row)
+        except Maintenance as exc:
+            row.update(status="maintenance", error_message=str(exc))
         except (Barrier, ValueError, requests.RequestException) as exc:
             stop = isinstance(exc, Barrier)
             row.update(status="blocked" if stop else "error", error_message=str(exc))
@@ -285,7 +311,11 @@ def build_db() -> None:
                     for field in ("run_id", "service_slug", "timestamp_utc", "status"):
                         if not isinstance(row.get(field), str) or not row[field].strip():
                             raise ValueError(f"{field} fehlt oder ist leer")
-                    if row["status"] not in {"ok", "no_slots", "error", "blocked"}:
+                    if row["status"] == "error" and re.search(
+                        r"maintenance\.html|maintenance|wartung", str(row.get("error_message") or ""), re.I
+                    ):
+                        row["status"] = "maintenance"
+                    if row["status"] not in STATUSES:
                         raise ValueError(f"Unbekannter Status {row['status']!r}")
                     timestamp = datetime.fromisoformat(row["timestamp_utc"])
                     if timestamp.tzinfo is None:
@@ -305,7 +335,7 @@ def build_db() -> None:
     try:
         with sqlite3.connect(temp) as conn:
             conn.executescript("""CREATE TABLE services(service_slug TEXT PRIMARY KEY, service_id TEXT, office_id TEXT, office TEXT, service_name TEXT, portal_type TEXT, url TEXT, locations_json TEXT);
-            CREATE TABLE runs(run_id TEXT PRIMARY KEY, started_at_utc TEXT, started_at_local TEXT, total_services INTEGER, ok_count INTEGER, no_slots_count INTEGER, error_count INTEGER, blocked_count INTEGER);
+            CREATE TABLE runs(run_id TEXT PRIMARY KEY, started_at_utc TEXT, started_at_local TEXT, total_services INTEGER, ok_count INTEGER, no_slots_count INTEGER, error_count INTEGER, blocked_count INTEGER, maintenance_count INTEGER DEFAULT 0);
             CREATE TABLE snapshots(id INTEGER PRIMARY KEY, run_id TEXT, service_slug TEXT, office TEXT, service_name TEXT, timestamp_utc TEXT, timestamp_local TEXT, local_date TEXT, local_hour INTEGER, location TEXT, status TEXT, next_available_date TEXT, days_until_next REAL, slots_next_7d INTEGER, slots_next_14d INTEGER, slots_next_30d INTEGER, available_dates_json TEXT, raw_note TEXT, error_message TEXT);
             CREATE INDEX snapshots_service_time ON snapshots(service_slug,timestamp_utc); CREATE INDEX snapshots_office ON snapshots(office); CREATE INDEX snapshots_status ON snapshots(status); CREATE INDEX snapshots_hour ON snapshots(local_hour);""")
             conn.executemany("INSERT INTO services VALUES(?,?,?,?,?,?,?,?)", [(s["service_slug"], s.get("service_id"), s.get("office_id"), s.get("office"), s.get("service_name"), s.get("portal_type"), s.get("url"), json.dumps(s.get("locations", []), ensure_ascii=False)) for s in catalog])
@@ -316,8 +346,8 @@ def build_db() -> None:
                 conn.execute("INSERT INTO snapshots(run_id,service_slug,office,service_name,timestamp_utc,timestamp_local,local_date,local_hour,location,status,next_available_date,days_until_next,slots_next_7d,slots_next_14d,slots_next_30d,available_dates_json,raw_note,error_message) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", (r.get("run_id"), r.get("service_slug"), r.get("office"), r.get("service_name"), r.get("timestamp_utc"), r.get("timestamp_local"), local.date().isoformat(), local.hour, r.get("location"), r.get("status"), r.get("next_available_date"), r.get("days_until_next"), r.get("slots_next_7d"), r.get("slots_next_14d"), r.get("slots_next_30d"), json.dumps(r.get("available_dates", []), ensure_ascii=False), r.get("raw_note"), r.get("error_message")))
             for run_id, items in groups.items():
                 first = min(items, key=lambda row: row["timestamp_utc"])
-                counts = {status: sum(x.get("status") == status for x in items) for status in ("ok", "no_slots", "error", "blocked")}
-                conn.execute("INSERT INTO runs VALUES(?,?,?,?,?,?,?,?)", (run_id, first.get("timestamp_utc"), first.get("timestamp_local"), len(items), counts["ok"], counts["no_slots"], counts["error"], counts["blocked"]))
+                counts = {status: sum(x.get("status") == status for x in items) for status in STATUSES}
+                conn.execute("INSERT INTO runs VALUES(?,?,?,?,?,?,?,?,?)", (run_id, first.get("timestamp_utc"), first.get("timestamp_local"), len(items), counts["ok"], counts["no_slots"], counts["error"], counts["blocked"], counts["maintenance"]))
         temp.replace(target)
     finally:
         temp.unlink(missing_ok=True)
@@ -341,7 +371,7 @@ def export_kpi() -> None:
 
     def metrics(items):
         counts = {f"{status}_count": sum(r["status"] == status for r in items)
-                  for status in ("ok", "no_slots", "error", "blocked")}
+                  for status in STATUSES}
         available = counts["ok_count"] + counts["no_slots_count"]
         values = [r["days_until_next"] for r in items
                   if r["status"] == "ok" and r["days_until_next"] is not None]
@@ -414,6 +444,7 @@ def export_kpi() -> None:
     for office in dict.fromkeys([*catalog.values(), *office_history]):
         valid_off = metrics(last_valid_by_office[office])
         by_office[office] = {
+            **OFFICE_METADATA.get(office, {}),
             **metrics(office_history[office]),
             **latest_waits(latest_by_office[office]),
             "last_valid_median_days_until_next": valid_off["median_days_until_next"],
@@ -498,7 +529,7 @@ def main() -> int:
         if not (args.snapshot or args.build_db or args.export_kpi):
             parser.error("Mindestens eine Aktion angeben: --discover, --snapshot, --build-db oder --export-kpi")
         return result
-    except (OSError, ValueError, Barrier, requests.RequestException) as exc:
+    except (OSError, ValueError, Barrier, Maintenance, requests.RequestException) as exc:
         print(exc, file=sys.stderr)
         return 2
 

@@ -86,7 +86,7 @@ class KlimaTests(unittest.TestCase):
         ozone = latest["O3"]["stations"]["629"]
         self.assertEqual((ozone["year"], ozone["value"], ozone["days_over_120_3y"]), (2025, 2, 26.0))
         self.assertIs(ozone["eu_ok"], False)
-        self.assertIs(ozone["who_ok"], True)
+        self.assertIsNone(ozone["who_ok"])
         session.get.side_effect = None
         session.get.return_value = response({})
         with self.assertRaises(klima.Incomplete):

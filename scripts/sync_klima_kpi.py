@@ -197,15 +197,14 @@ def latest_air(series):
             if row["year"] == year:
                 eu_measure = row["days_over_120_3y"] if ozone else row["value"]
                 stations[row["station_id"]] = dict(**row, eu_ok=None if eu_measure is None else eu_measure <= eu,
-                                                   who_ok=row["value"] <= who)
+                                                   who_ok=None if ozone else row["value"] <= who)
         latest[component] = dict(latest_year=year, stations=stations, eu_threshold=eu,
                                  who_threshold=who, unit="Tage" if ozone else "µg/m³")
         if ozone:
             latest[component]["method"] = ("value = Tage über 120 µg/m³ im Kalenderjahr (UBA row[3]). "
                                             "EU-Zielwert-Abgleich nutzt das aus den Jahreswerten (y-2..y) "
                                             "berechnete Dreijahresmittel (≤ 25 Tage). "
-                                            "who_ok vergleicht die Jahrestage mit der vorgegebenen "
-                                            "Schwelle 3, als Näherung für den WHO-Abgleich.")
+                                            "Für O3 erfolgt keine WHO-Bewertung (Jahresdaten reichen dafür nicht aus), who_ok bleibt leer.")
     return latest
 
 

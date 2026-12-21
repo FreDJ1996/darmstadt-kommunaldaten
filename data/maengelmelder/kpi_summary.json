@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-12-20T11:08:54.557381+00:00",
-  "generated_at_local": "2026-12-20T12:08:54.557381+01:00",
+  "generated_at_utc": "2026-12-21T07:30:55.149867+00:00",
+  "generated_at_local": "2026-12-21T08:30:55.149867+01:00",
   "run_count": 6,
   "report_count": 3632,
   "date_range": {
@@ -23,7 +23,300 @@
     "p90_resolution_days": 36.75416666666667,
     "open_gt_30d": 997,
     "open_gt_90d": 828,
-    "open_gt_180d": 603
+    "open_gt_180d": 603,
+    "district_geo_resolved_count": 380
+  },
+  "by_dezernat": {
+    "Dezernat III": {
+      "open_count": 8,
+      "in_progress_count": 34,
+      "resolved_count": 84,
+      "other_count": 5,
+      "rejected_count": 0,
+      "resolution_rate": 0.6412213740458015,
+      "report_count": 131,
+      "resolution_sample_count": 17,
+      "median_resolution_days": 7.79375,
+      "p90_resolution_days": 45.7875,
+      "open_gt_30d": 42,
+      "open_gt_90d": 38,
+      "open_gt_180d": 26,
+      "categories": [
+        "Spielplätze > Defekte an Spielgeräten"
+      ],
+      "dezernat": "Dezernat III",
+      "dezernent": "Michael Kolmer (Bündnis 90/Die Grünen)",
+      "zuordnung_status": "eindeutig"
+    },
+    "Dezernat IV": {
+      "open_count": 400,
+      "in_progress_count": 103,
+      "resolved_count": 1045,
+      "other_count": 111,
+      "rejected_count": 0,
+      "resolution_rate": 0.6298975286317059,
+      "report_count": 1659,
+      "resolution_sample_count": 275,
+      "median_resolution_days": 6.944444444444445,
+      "p90_resolution_days": 35.922916666666666,
+      "open_gt_30d": 452,
+      "open_gt_90d": 377,
+      "open_gt_180d": 274,
+      "categories": [
+        "Gehwegschäden > Kleinere Gehwegschäden",
+        "Radverkehr > Oberflächenschäden",
+        "Radverkehr > Scherben, Müll und Äste auf Radwegen",
+        "Radverkehr > Winterdienst auf Radwegen",
+        "Verschmutzungen",
+        "Überfüllte Mülleimer in öffentlichen Parkanlagen > Überfüllte Mülleimer in öffentlichen Parkanlagen"
+      ],
+      "dezernat": "Dezernat IV",
+      "dezernent": "André Schellenberg (CDU)",
+      "zuordnung_status": "eindeutig"
+    },
+    "Dezernat VI": {
+      "open_count": 300,
+      "in_progress_count": 195,
+      "resolved_count": 1047,
+      "other_count": 104,
+      "rejected_count": 0,
+      "resolution_rate": 0.6360874848116647,
+      "report_count": 1646,
+      "resolution_sample_count": 314,
+      "median_resolution_days": 7.753125,
+      "p90_resolution_days": 34.545833333333334,
+      "open_gt_30d": 439,
+      "open_gt_90d": 369,
+      "open_gt_180d": 289,
+      "categories": [
+        "Beleuchtung > Beleuchtung",
+        "E-Roller",
+        "Fahrzeuge ohne Zulassung > Fahrzeuge ohne Zulassung",
+        "Meldungen vom Kompass-Mängelmelder > Meldungen vom Kompass-Mängelmelder",
+        "Radverkehr > Defekte Verkehrsschilder und Wegweiser",
+        "Radverkehr > Fahrradständer: beschädigt, verschoben oder verschwunden",
+        "Schrottfahrräder > Schrottfahrräder",
+        "Straßenschilder > Ampeln",
+        "Straßenschilder > Straßenschilder"
+      ],
+      "dezernat": "Dezernat VI",
+      "dezernent": "Paul Georg Wandrey (CDU)",
+      "zuordnung_status": "eindeutig"
+    },
+    "Querschnitt": {
+      "open_count": 56,
+      "in_progress_count": 19,
+      "resolved_count": 103,
+      "other_count": 18,
+      "rejected_count": 0,
+      "resolution_rate": 0.5255102040816326,
+      "report_count": 196,
+      "resolution_sample_count": 36,
+      "median_resolution_days": 8.714236111111111,
+      "p90_resolution_days": 52.12986111111111,
+      "open_gt_30d": 64,
+      "open_gt_90d": 44,
+      "open_gt_180d": 14,
+      "categories": [
+        "Defekte & Störungen > Schäden an öffentlichen Einrichtungen",
+        "Defekte & Störungen > Störung öffentlicher Uhren",
+        "Sauberkeit & Stadtbild > Entfernung von Graffiti im öffentlichen Raum",
+        "Spielplätze > Müll auf Spielplätzen"
+      ],
+      "dezernat": "Querschnitt",
+      "dezernent": "Mehrere Dezernate",
+      "zuordnung_status": "querschnitt"
+    }
+  },
+  "by_amt": {
+    "Amt 32 (Bürger- und Ordnungsamt)": {
+      "open_count": 45,
+      "in_progress_count": 31,
+      "resolved_count": 251,
+      "other_count": 28,
+      "rejected_count": 0,
+      "resolution_rate": 0.7070422535211267,
+      "report_count": 355,
+      "resolution_sample_count": 55,
+      "median_resolution_days": 9.561111111111112,
+      "p90_resolution_days": 42.886805555555554,
+      "open_gt_30d": 61,
+      "open_gt_90d": 37,
+      "open_gt_180d": 19,
+      "categories": [
+        "E-Roller",
+        "Fahrzeuge ohne Zulassung > Fahrzeuge ohne Zulassung",
+        "Meldungen vom Kompass-Mängelmelder > Meldungen vom Kompass-Mängelmelder",
+        "Schrottfahrräder > Schrottfahrräder"
+      ],
+      "dezernat": "Dezernat VI",
+      "dezernent": "Paul Georg Wandrey (CDU)",
+      "amt": "Amt 32 (Bürger- und Ordnungsamt)",
+      "zuordnung_status": "eindeutig"
+    },
+    "Amt 66 (Mobilitäts- und Tiefbauamt)": {
+      "open_count": 255,
+      "in_progress_count": 164,
+      "resolved_count": 796,
+      "other_count": 76,
+      "rejected_count": 0,
+      "resolution_rate": 0.616576297443842,
+      "report_count": 1291,
+      "resolution_sample_count": 259,
+      "median_resolution_days": 7.2652777777777775,
+      "p90_resolution_days": 32.92916666666667,
+      "open_gt_30d": 378,
+      "open_gt_90d": 332,
+      "open_gt_180d": 270,
+      "categories": [
+        "Beleuchtung > Beleuchtung",
+        "Radverkehr > Defekte Verkehrsschilder und Wegweiser",
+        "Radverkehr > Fahrradständer: beschädigt, verschoben oder verschwunden",
+        "Straßenschilder > Ampeln",
+        "Straßenschilder > Straßenschilder"
+      ],
+      "dezernat": "Dezernat VI",
+      "dezernent": "Paul Georg Wandrey (CDU)",
+      "amt": "Amt 66 (Mobilitäts- und Tiefbauamt)",
+      "zuordnung_status": "eindeutig"
+    },
+    "Amt 67 (Grünflächenamt)": {
+      "open_count": 8,
+      "in_progress_count": 34,
+      "resolved_count": 84,
+      "other_count": 5,
+      "rejected_count": 0,
+      "resolution_rate": 0.6412213740458015,
+      "report_count": 131,
+      "resolution_sample_count": 17,
+      "median_resolution_days": 7.79375,
+      "p90_resolution_days": 45.7875,
+      "open_gt_30d": 42,
+      "open_gt_90d": 38,
+      "open_gt_180d": 26,
+      "categories": [
+        "Spielplätze > Defekte an Spielgeräten"
+      ],
+      "dezernat": "Dezernat III",
+      "dezernent": "Michael Kolmer (Bündnis 90/Die Grünen)",
+      "amt": "Amt 67 (Grünflächenamt)",
+      "zuordnung_status": "eindeutig"
+    },
+    "EB EAD (70)": {
+      "open_count": 400,
+      "in_progress_count": 103,
+      "resolved_count": 1045,
+      "other_count": 111,
+      "rejected_count": 0,
+      "resolution_rate": 0.6298975286317059,
+      "report_count": 1659,
+      "resolution_sample_count": 275,
+      "median_resolution_days": 6.944444444444445,
+      "p90_resolution_days": 35.922916666666666,
+      "open_gt_30d": 452,
+      "open_gt_90d": 377,
+      "open_gt_180d": 274,
+      "categories": [
+        "Gehwegschäden > Kleinere Gehwegschäden",
+        "Radverkehr > Oberflächenschäden",
+        "Radverkehr > Scherben, Müll und Äste auf Radwegen",
+        "Radverkehr > Winterdienst auf Radwegen",
+        "Verschmutzungen",
+        "Überfüllte Mülleimer in öffentlichen Parkanlagen > Überfüllte Mülleimer in öffentlichen Parkanlagen"
+      ],
+      "dezernat": "Dezernat IV",
+      "dezernent": "André Schellenberg (CDU)",
+      "amt": "EB EAD (70)",
+      "zuordnung_status": "eindeutig"
+    },
+    "Querschnitt (Amt 67 / EB EAD 70)": {
+      "open_count": 10,
+      "in_progress_count": 7,
+      "resolved_count": 39,
+      "other_count": 2,
+      "rejected_count": 0,
+      "resolution_rate": 0.6724137931034483,
+      "report_count": 58,
+      "resolution_sample_count": 5,
+      "median_resolution_days": 7.772222222222222,
+      "p90_resolution_days": 37.793055555555554,
+      "open_gt_30d": 17,
+      "open_gt_90d": 14,
+      "open_gt_180d": 11,
+      "categories": [
+        "Spielplätze > Müll auf Spielplätzen"
+      ],
+      "dezernat": "Querschnitt",
+      "dezernent": "Mehrere Dezernate",
+      "amt": "Querschnitt (Amt 67 / EB EAD 70)",
+      "zuordnung_status": "querschnitt"
+    },
+    "Querschnitt (EB IDA 65 / Amt 66)": {
+      "open_count": 3,
+      "in_progress_count": 0,
+      "resolved_count": 1,
+      "other_count": 0,
+      "rejected_count": 0,
+      "resolution_rate": 0.25,
+      "report_count": 4,
+      "resolution_sample_count": 0,
+      "median_resolution_days": null,
+      "p90_resolution_days": null,
+      "open_gt_30d": 3,
+      "open_gt_90d": 1,
+      "open_gt_180d": 0,
+      "categories": [
+        "Defekte & Störungen > Störung öffentlicher Uhren"
+      ],
+      "dezernat": "Querschnitt",
+      "dezernent": "Mehrere Dezernate",
+      "amt": "Querschnitt (EB IDA 65 / Amt 66)",
+      "zuordnung_status": "querschnitt"
+    },
+    "Querschnitt (EB IDA 65 / EAD 70 / Amt 66 / Privat)": {
+      "open_count": 8,
+      "in_progress_count": 3,
+      "resolved_count": 19,
+      "other_count": 7,
+      "rejected_count": 0,
+      "resolution_rate": 0.5135135135135135,
+      "report_count": 37,
+      "resolution_sample_count": 9,
+      "median_resolution_days": 6.909722222222222,
+      "p90_resolution_days": 52.12986111111111,
+      "open_gt_30d": 10,
+      "open_gt_90d": 10,
+      "open_gt_180d": 1,
+      "categories": [
+        "Sauberkeit & Stadtbild > Entfernung von Graffiti im öffentlichen Raum"
+      ],
+      "dezernat": "Querschnitt",
+      "dezernent": "Mehrere Dezernate",
+      "amt": "Querschnitt (EB IDA 65 / EAD 70 / Amt 66 / Privat)",
+      "zuordnung_status": "querschnitt"
+    },
+    "Querschnitt (mehrere Fachämter / EB IDA 65)": {
+      "open_count": 35,
+      "in_progress_count": 9,
+      "resolved_count": 44,
+      "other_count": 9,
+      "rejected_count": 0,
+      "resolution_rate": 0.4536082474226804,
+      "report_count": 97,
+      "resolution_sample_count": 22,
+      "median_resolution_days": 22.56597222222222,
+      "p90_resolution_days": 72.06805555555556,
+      "open_gt_30d": 34,
+      "open_gt_90d": 19,
+      "open_gt_180d": 2,
+      "categories": [
+        "Defekte & Störungen > Schäden an öffentlichen Einrichtungen"
+      ],
+      "dezernat": "Querschnitt",
+      "dezernent": "Mehrere Dezernate",
+      "amt": "Querschnitt (mehrere Fachämter / EB IDA 65)",
+      "zuordnung_status": "querschnitt"
+    }
   },
   "by_category": {
     "Beleuchtung > Beleuchtung": {
@@ -38,7 +331,12 @@
       "median_resolution_days": 6.1819444444444445,
       "p90_resolution_days": 20.31388888888889,
       "open_gt_30d": 186,
-      "open_gt_90d": 177
+      "open_gt_90d": 177,
+      "open_gt_180d": 159,
+      "dezernat": "Dezernat VI",
+      "dezernent": "Paul Georg Wandrey (CDU)",
+      "amt": "Amt 66 (Mobilitäts- und Tiefbauamt)",
+      "zuordnung_status": "eindeutig"
     },
     "Defekte & Störungen > Schäden an öffentlichen Einrichtungen": {
       "open_count": 35,
@@ -52,7 +350,12 @@
       "median_resolution_days": 22.56597222222222,
       "p90_resolution_days": 72.06805555555556,
       "open_gt_30d": 34,
-      "open_gt_90d": 19
+      "open_gt_90d": 19,
+      "open_gt_180d": 2,
+      "dezernat": "Querschnitt",
+      "dezernent": "Mehrere Dezernate",
+      "amt": "Querschnitt (mehrere Fachämter / EB IDA 65)",
+      "zuordnung_status": "querschnitt"
     },
     "Defekte & Störungen > Störung öffentlicher Uhren": {
       "open_count": 3,
@@ -66,7 +369,12 @@
       "median_resolution_days": null,
       "p90_resolution_days": null,
       "open_gt_30d": 3,
-      "open_gt_90d": 1
+      "open_gt_90d": 1,
+      "open_gt_180d": 0,
+      "dezernat": "Querschnitt",
+      "dezernent": "Mehrere Dezernate",
+      "amt": "Querschnitt (EB IDA 65 / Amt 66)",
+      "zuordnung_status": "querschnitt"
     },
     "E-Roller": {
       "open_count": 3,
@@ -80,7 +388,12 @@
       "median_resolution_days": null,
       "p90_resolution_days": null,
       "open_gt_30d": 2,
-      "open_gt_90d": 2
+      "open_gt_90d": 2,
+      "open_gt_180d": 2,
+      "dezernat": "Dezernat VI",
+      "dezernent": "Paul Georg Wandrey (CDU)",
+      "amt": "Amt 32 (Bürger- und Ordnungsamt)",
+      "zuordnung_status": "eindeutig"
     },
     "Fahrzeuge ohne Zulassung > Fahrzeuge ohne Zulassung": {
       "open_count": 15,
@@ -94,7 +407,12 @@
       "median_resolution_days": 4.60625,
       "p90_resolution_days": 17.139583333333334,
       "open_gt_30d": 29,
-      "open_gt_90d": 17
+      "open_gt_90d": 17,
+      "open_gt_180d": 7,
+      "dezernat": "Dezernat VI",
+      "dezernent": "Paul Georg Wandrey (CDU)",
+      "amt": "Amt 32 (Bürger- und Ordnungsamt)",
+      "zuordnung_status": "eindeutig"
     },
     "Gehwegschäden > Kleinere Gehwegschäden": {
       "open_count": 128,
@@ -108,7 +426,12 @@
       "median_resolution_days": 6.799305555555556,
       "p90_resolution_days": 38.90902777777778,
       "open_gt_30d": 135,
-      "open_gt_90d": 121
+      "open_gt_90d": 121,
+      "open_gt_180d": 118,
+      "dezernat": "Dezernat IV",
+      "dezernent": "André Schellenberg (CDU)",
+      "amt": "EB EAD (70)",
+      "zuordnung_status": "eindeutig"
     },
     "Meldungen vom Kompass-Mängelmelder > Meldungen vom Kompass-Mängelmelder": {
       "open_count": 20,
@@ -122,7 +445,12 @@
       "median_resolution_days": 22.412847222222222,
       "p90_resolution_days": 47.56458333333333,
       "open_gt_30d": 21,
-      "open_gt_90d": 12
+      "open_gt_90d": 12,
+      "open_gt_180d": 6,
+      "dezernat": "Dezernat VI",
+      "dezernent": "Paul Georg Wandrey (CDU)",
+      "amt": "Amt 32 (Bürger- und Ordnungsamt)",
+      "zuordnung_status": "eindeutig"
     },
     "Radverkehr > Defekte Verkehrsschilder und Wegweiser": {
       "open_count": 28,
@@ -136,7 +464,12 @@
       "median_resolution_days": 15.014930555555555,
       "p90_resolution_days": 90.37291666666667,
       "open_gt_30d": 38,
-      "open_gt_90d": 31
+      "open_gt_90d": 31,
+      "open_gt_180d": 25,
+      "dezernat": "Dezernat VI",
+      "dezernent": "Paul Georg Wandrey (CDU)",
+      "amt": "Amt 66 (Mobilitäts- und Tiefbauamt)",
+      "zuordnung_status": "eindeutig"
     },
     "Radverkehr > Fahrradständer: beschädigt, verschoben oder verschwunden": {
       "open_count": 6,
@@ -150,7 +483,12 @@
       "median_resolution_days": 10.83125,
       "p90_resolution_days": 34.01111111111111,
       "open_gt_30d": 7,
-      "open_gt_90d": 6
+      "open_gt_90d": 6,
+      "open_gt_180d": 6,
+      "dezernat": "Dezernat VI",
+      "dezernent": "Paul Georg Wandrey (CDU)",
+      "amt": "Amt 66 (Mobilitäts- und Tiefbauamt)",
+      "zuordnung_status": "eindeutig"
     },
     "Radverkehr > Oberflächenschäden": {
       "open_count": 39,
@@ -164,7 +502,12 @@
       "median_resolution_days": 14.419791666666667,
       "p90_resolution_days": 26.961805555555557,
       "open_gt_30d": 44,
-      "open_gt_90d": 41
+      "open_gt_90d": 41,
+      "open_gt_180d": 33,
+      "dezernat": "Dezernat IV",
+      "dezernent": "André Schellenberg (CDU)",
+      "amt": "EB EAD (70)",
+      "zuordnung_status": "eindeutig"
     },
     "Radverkehr > Scherben, Müll und Äste auf Radwegen": {
       "open_count": 47,
@@ -178,7 +521,12 @@
       "median_resolution_days": 3.0277777777777777,
       "p90_resolution_days": 10.9375,
       "open_gt_30d": 54,
-      "open_gt_90d": 47
+      "open_gt_90d": 47,
+      "open_gt_180d": 35,
+      "dezernat": "Dezernat IV",
+      "dezernent": "André Schellenberg (CDU)",
+      "amt": "EB EAD (70)",
+      "zuordnung_status": "eindeutig"
     },
     "Radverkehr > Winterdienst auf Radwegen": {
       "open_count": 1,
@@ -192,7 +540,12 @@
       "median_resolution_days": 0.8618055555555556,
       "p90_resolution_days": 0.8618055555555556,
       "open_gt_30d": 1,
-      "open_gt_90d": 1
+      "open_gt_90d": 1,
+      "open_gt_180d": 0,
+      "dezernat": "Dezernat IV",
+      "dezernent": "André Schellenberg (CDU)",
+      "amt": "EB EAD (70)",
+      "zuordnung_status": "eindeutig"
     },
     "Sauberkeit & Stadtbild > Entfernung von Graffiti im öffentlichen Raum": {
       "open_count": 8,
@@ -206,7 +559,12 @@
       "median_resolution_days": 6.909722222222222,
       "p90_resolution_days": 52.12986111111111,
       "open_gt_30d": 10,
-      "open_gt_90d": 10
+      "open_gt_90d": 10,
+      "open_gt_180d": 1,
+      "dezernat": "Querschnitt",
+      "dezernent": "Mehrere Dezernate",
+      "amt": "Querschnitt (EB IDA 65 / EAD 70 / Amt 66 / Privat)",
+      "zuordnung_status": "querschnitt"
     },
     "Schrottfahrräder > Schrottfahrräder": {
       "open_count": 7,
@@ -220,7 +578,12 @@
       "median_resolution_days": 18.427777777777777,
       "p90_resolution_days": 44.09861111111111,
       "open_gt_30d": 9,
-      "open_gt_90d": 6
+      "open_gt_90d": 6,
+      "open_gt_180d": 4,
+      "dezernat": "Dezernat VI",
+      "dezernent": "Paul Georg Wandrey (CDU)",
+      "amt": "Amt 32 (Bürger- und Ordnungsamt)",
+      "zuordnung_status": "eindeutig"
     },
     "Spielplätze > Defekte an Spielgeräten": {
       "open_count": 8,
@@ -234,7 +597,12 @@
       "median_resolution_days": 7.79375,
       "p90_resolution_days": 45.7875,
       "open_gt_30d": 42,
-      "open_gt_90d": 38
+      "open_gt_90d": 38,
+      "open_gt_180d": 26,
+      "dezernat": "Dezernat III",
+      "dezernent": "Michael Kolmer (Bündnis 90/Die Grünen)",
+      "amt": "Amt 67 (Grünflächenamt)",
+      "zuordnung_status": "eindeutig"
     },
     "Spielplätze > Müll auf Spielplätzen": {
       "open_count": 10,
@@ -248,7 +616,12 @@
       "median_resolution_days": 7.772222222222222,
       "p90_resolution_days": 37.793055555555554,
       "open_gt_30d": 17,
-      "open_gt_90d": 14
+      "open_gt_90d": 14,
+      "open_gt_180d": 11,
+      "dezernat": "Querschnitt",
+      "dezernent": "Mehrere Dezernate",
+      "amt": "Querschnitt (Amt 67 / EB EAD 70)",
+      "zuordnung_status": "querschnitt"
     },
     "Straßenschilder > Ampeln": {
       "open_count": 9,
@@ -262,7 +635,12 @@
       "median_resolution_days": 5.440277777777778,
       "p90_resolution_days": 22.413194444444443,
       "open_gt_30d": 8,
-      "open_gt_90d": 4
+      "open_gt_90d": 4,
+      "open_gt_180d": 3,
+      "dezernat": "Dezernat VI",
+      "dezernent": "Paul Georg Wandrey (CDU)",
+      "amt": "Amt 66 (Mobilitäts- und Tiefbauamt)",
+      "zuordnung_status": "eindeutig"
     },
     "Straßenschilder > Straßenschilder": {
       "open_count": 88,
@@ -276,7 +654,12 @@
       "median_resolution_days": 9.855902777777779,
       "p90_resolution_days": 47.854166666666664,
       "open_gt_30d": 139,
-      "open_gt_90d": 114
+      "open_gt_90d": 114,
+      "open_gt_180d": 77,
+      "dezernat": "Dezernat VI",
+      "dezernent": "Paul Georg Wandrey (CDU)",
+      "amt": "Amt 66 (Mobilitäts- und Tiefbauamt)",
+      "zuordnung_status": "eindeutig"
     },
     "Verschmutzungen": {
       "open_count": 183,
@@ -290,7 +673,12 @@
       "median_resolution_days": 7.551388888888889,
       "p90_resolution_days": 35.922916666666666,
       "open_gt_30d": 216,
-      "open_gt_90d": 165
+      "open_gt_90d": 165,
+      "open_gt_180d": 86,
+      "dezernat": "Dezernat IV",
+      "dezernent": "André Schellenberg (CDU)",
+      "amt": "EB EAD (70)",
+      "zuordnung_status": "eindeutig"
     },
     "Überfüllte Mülleimer in öffentlichen Parkanlagen > Überfüllte Mülleimer in öffentlichen Parkanlagen": {
       "open_count": 2,
@@ -304,7 +692,12 @@
       "median_resolution_days": null,
       "p90_resolution_days": null,
       "open_gt_30d": 2,
-      "open_gt_90d": 2
+      "open_gt_90d": 2,
+      "open_gt_180d": 2,
+      "dezernat": "Dezernat IV",
+      "dezernent": "André Schellenberg (CDU)",
+      "amt": "EB EAD (70)",
+      "zuordnung_status": "eindeutig"
     }
   },
   "by_month": {
@@ -551,103 +944,114 @@
   },
   "by_district": {
     "Arheilgen": {
-      "open_count": 30,
-      "in_progress_count": 22,
-      "resolved_count": 101,
-      "other_count": 7,
+      "open_count": 40,
+      "in_progress_count": 25,
+      "resolved_count": 114,
+      "other_count": 10,
       "rejected_count": 0,
-      "resolution_rate": 0.63125,
-      "report_count": 160,
-      "open_gt_30d": 46,
-      "open_gt_90d": 27
+      "resolution_rate": 0.6031746031746031,
+      "report_count": 189,
+      "open_gt_30d": 56,
+      "open_gt_90d": 30
     },
     "Bessungen": {
-      "open_count": 45,
-      "in_progress_count": 12,
-      "resolved_count": 86,
-      "other_count": 7,
+      "open_count": 55,
+      "in_progress_count": 15,
+      "resolved_count": 107,
+      "other_count": 8,
       "rejected_count": 0,
-      "resolution_rate": 0.5733333333333334,
-      "report_count": 150,
-      "open_gt_30d": 39,
-      "open_gt_90d": 18
-    },
-    "Eberstadt": {
-      "open_count": 39,
-      "in_progress_count": 13,
-      "resolved_count": 111,
-      "other_count": 9,
-      "rejected_count": 0,
-      "resolution_rate": 0.6453488372093024,
-      "report_count": 172,
-      "open_gt_30d": 44,
-      "open_gt_90d": 29
-    },
-    "Kranichstein": {
-      "open_count": 6,
-      "in_progress_count": 3,
-      "resolved_count": 26,
-      "other_count": 4,
-      "rejected_count": 0,
-      "resolution_rate": 0.6666666666666666,
-      "report_count": 39,
-      "open_gt_30d": 6,
-      "open_gt_90d": 4
-    },
-    "Nord": {
-      "open_count": 36,
-      "in_progress_count": 22,
-      "resolved_count": 141,
-      "other_count": 6,
-      "rejected_count": 0,
-      "resolution_rate": 0.6878048780487804,
-      "report_count": 205,
-      "open_gt_30d": 47,
-      "open_gt_90d": 25
-    },
-    "Ost": {
-      "open_count": 29,
-      "in_progress_count": 11,
-      "resolved_count": 82,
-      "other_count": 11,
-      "rejected_count": 0,
-      "resolution_rate": 0.6165413533834586,
-      "report_count": 133,
-      "open_gt_30d": 35,
+      "resolution_rate": 0.5783783783783784,
+      "report_count": 185,
+      "open_gt_30d": 45,
       "open_gt_90d": 22
     },
-    "Unbekannt": {
-      "open_count": 536,
-      "in_progress_count": 251,
-      "resolved_count": 1595,
-      "other_count": 184,
+    "Eberstadt": {
+      "open_count": 47,
+      "in_progress_count": 14,
+      "resolved_count": 121,
+      "other_count": 11,
       "rejected_count": 0,
-      "resolution_rate": 0.6215900233826968,
-      "report_count": 2566,
-      "open_gt_30d": 734,
-      "open_gt_90d": 679
+      "resolution_rate": 0.6269430051813472,
+      "report_count": 193,
+      "open_gt_30d": 52,
+      "open_gt_90d": 30
+    },
+    "Kranichstein": {
+      "open_count": 9,
+      "in_progress_count": 4,
+      "resolved_count": 31,
+      "other_count": 4,
+      "rejected_count": 0,
+      "resolution_rate": 0.6458333333333334,
+      "report_count": 48,
+      "open_gt_30d": 8,
+      "open_gt_90d": 6
+    },
+    "Mitte": {
+      "open_count": 34,
+      "in_progress_count": 9,
+      "resolved_count": 54,
+      "other_count": 8,
+      "rejected_count": 0,
+      "resolution_rate": 0.5142857142857142,
+      "report_count": 105,
+      "open_gt_30d": 22,
+      "open_gt_90d": 8
+    },
+    "Nord": {
+      "open_count": 59,
+      "in_progress_count": 29,
+      "resolved_count": 198,
+      "other_count": 13,
+      "rejected_count": 0,
+      "resolution_rate": 0.6622073578595318,
+      "report_count": 299,
+      "open_gt_30d": 63,
+      "open_gt_90d": 32
+    },
+    "Ost": {
+      "open_count": 37,
+      "in_progress_count": 14,
+      "resolved_count": 101,
+      "other_count": 19,
+      "rejected_count": 0,
+      "resolution_rate": 0.5906432748538012,
+      "report_count": 171,
+      "open_gt_30d": 45,
+      "open_gt_90d": 24
+    },
+    "Unbekannt": {
+      "open_count": 431,
+      "in_progress_count": 218,
+      "resolved_count": 1384,
+      "other_count": 153,
+      "rejected_count": 0,
+      "resolution_rate": 0.6331198536139067,
+      "report_count": 2186,
+      "open_gt_30d": 649,
+      "open_gt_90d": 648
     },
     "West": {
-      "open_count": 36,
-      "in_progress_count": 15,
-      "resolved_count": 110,
-      "other_count": 9,
+      "open_count": 45,
+      "in_progress_count": 17,
+      "resolved_count": 135,
+      "other_count": 11,
       "rejected_count": 0,
-      "resolution_rate": 0.6470588235294118,
-      "report_count": 170,
-      "open_gt_30d": 39,
-      "open_gt_90d": 19
+      "resolution_rate": 0.6490384615384616,
+      "report_count": 208,
+      "open_gt_30d": 47,
+      "open_gt_90d": 21
     },
     "Wixhausen": {
       "open_count": 7,
-      "in_progress_count": 2,
-      "resolved_count": 27,
+      "in_progress_count": 6,
+      "resolved_count": 34,
       "other_count": 1,
       "rejected_count": 0,
-      "resolution_rate": 0.7297297297297297,
-      "report_count": 37,
-      "open_gt_30d": 7,
-      "open_gt_90d": 5
+      "resolution_rate": 0.7083333333333334,
+      "report_count": 48,
+      "open_gt_30d": 10,
+      "open_gt_90d": 7
     }
   }
 }

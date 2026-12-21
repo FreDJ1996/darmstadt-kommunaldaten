@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-12-18T11:26:03.272321+00:00",
-  "generated_at_local": "2026-12-18T12:26:03.272321+01:00",
+  "generated_at_utc": "2026-12-19T15:40:04.415379+00:00",
+  "generated_at_local": "2026-12-19T16:40:04.415379+01:00",
   "account": "@wissenschaftsstadt_darmstadt",
   "post_count": 1361,
   "date_range": {
@@ -15,42 +15,8 @@
     "ob_exclusive_posts": 435,
     "non_ob_exclusive_posts": 106,
     "both_ob_and_non_ob_posts": 69,
-    "volt_posts": 5,
-    "volt_with_kloetzner_posts": 0,
-    "volt_without_kloetzner_posts": 5,
-    "volt_mentions": 5,
     "ob_share_of_dezernent_posts": 0.8262295081967214,
     "ob_share_of_all_posts": 0.37031594415870683
-  },
-  "ob_comparison": {
-    "jochen_partsch": {
-      "from_date": "2020-01-01",
-      "to_date": "2023-06-14",
-      "post_count": 152,
-      "months_covered": 34,
-      "posts_with_any_dezernent": 11,
-      "ob_posts": 6,
-      "ob_exclusive_posts": 5,
-      "jochen_partsch_posts": 6,
-      "hanno_benz_posts": 0,
-      "ob_share_of_all_posts": 0.039473684210526314,
-      "ob_share_of_dezernent_posts": 0.5454545454545454,
-      "ob_posts_per_month": 0.18
-    },
-    "hanno_benz": {
-      "from_date": "2023-06-24",
-      "to_date": "2026-12-17",
-      "post_count": 1203,
-      "months_covered": 43,
-      "posts_with_any_dezernent": 599,
-      "ob_posts": 498,
-      "ob_exclusive_posts": 430,
-      "jochen_partsch_posts": 2,
-      "hanno_benz_posts": 498,
-      "ob_share_of_all_posts": 0.4139650872817955,
-      "ob_share_of_dezernent_posts": 0.8313856427378965,
-      "ob_posts_per_month": 11.58
-    }
   },
   "by_person": [
     {
@@ -136,625 +102,469 @@
       "month": "2019-11",
       "post_count": 3,
       "ob_posts": 0,
-      "non_ob_posts": 0,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 0
     },
     {
       "month": "2019-12",
       "post_count": 3,
       "ob_posts": 0,
-      "non_ob_posts": 0,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 0
     },
     {
       "month": "2020-01",
       "post_count": 2,
       "ob_posts": 0,
-      "non_ob_posts": 0,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 0
     },
     {
       "month": "2020-06",
       "post_count": 2,
       "ob_posts": 0,
-      "non_ob_posts": 0,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 0
     },
     {
       "month": "2020-07",
       "post_count": 3,
       "ob_posts": 0,
-      "non_ob_posts": 0,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 0
     },
     {
       "month": "2020-08",
       "post_count": 2,
       "ob_posts": 0,
-      "non_ob_posts": 0,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 0
     },
     {
       "month": "2020-09",
       "post_count": 6,
       "ob_posts": 1,
-      "non_ob_posts": 0,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 0
     },
     {
       "month": "2020-12",
       "post_count": 2,
       "ob_posts": 0,
-      "non_ob_posts": 0,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 0
     },
     {
       "month": "2021-01",
       "post_count": 1,
       "ob_posts": 0,
-      "non_ob_posts": 0,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 0
     },
     {
       "month": "2021-02",
       "post_count": 4,
       "ob_posts": 1,
-      "non_ob_posts": 1,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 1
     },
     {
       "month": "2021-03",
       "post_count": 1,
       "ob_posts": 0,
-      "non_ob_posts": 0,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 0
     },
     {
       "month": "2021-04",
       "post_count": 3,
       "ob_posts": 0,
-      "non_ob_posts": 0,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 0
     },
     {
       "month": "2021-05",
       "post_count": 2,
       "ob_posts": 0,
-      "non_ob_posts": 1,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 1
     },
     {
       "month": "2021-06",
       "post_count": 6,
       "ob_posts": 0,
-      "non_ob_posts": 0,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 0
     },
     {
       "month": "2021-07",
       "post_count": 9,
       "ob_posts": 1,
-      "non_ob_posts": 0,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 0
     },
     {
       "month": "2021-08",
       "post_count": 1,
       "ob_posts": 0,
-      "non_ob_posts": 0,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 0
     },
     {
       "month": "2021-09",
       "post_count": 2,
       "ob_posts": 0,
-      "non_ob_posts": 0,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 0
     },
     {
       "month": "2021-10",
       "post_count": 1,
       "ob_posts": 0,
-      "non_ob_posts": 0,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 0
     },
     {
       "month": "2021-11",
       "post_count": 5,
       "ob_posts": 1,
-      "non_ob_posts": 2,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 2
     },
     {
       "month": "2021-12",
       "post_count": 2,
       "ob_posts": 0,
-      "non_ob_posts": 0,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 0
     },
     {
       "month": "2022-03",
       "post_count": 2,
       "ob_posts": 0,
-      "non_ob_posts": 0,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 0
     },
     {
       "month": "2022-04",
       "post_count": 2,
       "ob_posts": 0,
-      "non_ob_posts": 0,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 0
     },
     {
       "month": "2022-05",
       "post_count": 7,
       "ob_posts": 1,
-      "non_ob_posts": 0,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 0
     },
     {
       "month": "2022-06",
       "post_count": 8,
       "ob_posts": 0,
-      "non_ob_posts": 0,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 0
     },
     {
       "month": "2022-07",
       "post_count": 11,
       "ob_posts": 0,
-      "non_ob_posts": 0,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 0
     },
     {
       "month": "2022-08",
       "post_count": 9,
       "ob_posts": 0,
-      "non_ob_posts": 0,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 0
     },
     {
       "month": "2022-09",
       "post_count": 17,
       "ob_posts": 1,
-      "non_ob_posts": 1,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 1
     },
     {
       "month": "2022-10",
       "post_count": 9,
       "ob_posts": 0,
-      "non_ob_posts": 0,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 0
     },
     {
       "month": "2022-11",
       "post_count": 9,
       "ob_posts": 0,
-      "non_ob_posts": 1,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 1
     },
     {
       "month": "2022-12",
       "post_count": 2,
       "ob_posts": 0,
-      "non_ob_posts": 0,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 0
     },
     {
       "month": "2023-01",
       "post_count": 5,
       "ob_posts": 0,
-      "non_ob_posts": 0,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 0
     },
     {
       "month": "2023-02",
       "post_count": 2,
       "ob_posts": 0,
-      "non_ob_posts": 0,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 0
     },
     {
       "month": "2023-03",
       "post_count": 4,
       "ob_posts": 0,
-      "non_ob_posts": 0,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 0
     },
     {
       "month": "2023-04",
       "post_count": 4,
       "ob_posts": 0,
-      "non_ob_posts": 0,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 0
     },
     {
       "month": "2023-05",
       "post_count": 6,
       "ob_posts": 0,
-      "non_ob_posts": 0,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 0
     },
     {
       "month": "2023-06",
       "post_count": 6,
       "ob_posts": 3,
-      "non_ob_posts": 0,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 0
     },
     {
       "month": "2023-07",
       "post_count": 14,
       "ob_posts": 7,
-      "non_ob_posts": 3,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 3
     },
     {
       "month": "2023-08",
       "post_count": 24,
       "ob_posts": 7,
-      "non_ob_posts": 1,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 1
     },
     {
       "month": "2023-09",
       "post_count": 34,
       "ob_posts": 19,
-      "non_ob_posts": 3,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 3
     },
     {
       "month": "2023-10",
       "post_count": 28,
       "ob_posts": 16,
-      "non_ob_posts": 6,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 6
     },
     {
       "month": "2023-11",
       "post_count": 18,
       "ob_posts": 9,
-      "non_ob_posts": 5,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 5
     },
     {
       "month": "2023-12",
       "post_count": 13,
       "ob_posts": 7,
-      "non_ob_posts": 1,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 1
     },
     {
       "month": "2024-01",
       "post_count": 15,
       "ob_posts": 7,
-      "non_ob_posts": 0,
-      "volt_posts": 1,
-      "volt_without_kloetzner_posts": 1
+      "non_ob_posts": 0
     },
     {
       "month": "2024-02",
       "post_count": 20,
       "ob_posts": 9,
-      "non_ob_posts": 2,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 2
     },
     {
       "month": "2024-03",
       "post_count": 25,
       "ob_posts": 12,
-      "non_ob_posts": 3,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 3
     },
     {
       "month": "2024-04",
       "post_count": 28,
       "ob_posts": 16,
-      "non_ob_posts": 5,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 5
     },
     {
       "month": "2024-05",
       "post_count": 34,
       "ob_posts": 16,
-      "non_ob_posts": 9,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 9
     },
     {
       "month": "2024-06",
       "post_count": 35,
       "ob_posts": 18,
-      "non_ob_posts": 4,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 4
     },
     {
       "month": "2024-07",
       "post_count": 12,
       "ob_posts": 8,
-      "non_ob_posts": 4,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 4
     },
     {
       "month": "2024-08",
       "post_count": 15,
       "ob_posts": 4,
-      "non_ob_posts": 1,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 1
     },
     {
       "month": "2024-09",
       "post_count": 43,
       "ob_posts": 21,
-      "non_ob_posts": 6,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 6
     },
     {
       "month": "2024-10",
       "post_count": 22,
       "ob_posts": 12,
-      "non_ob_posts": 6,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 6
     },
     {
       "month": "2024-11",
       "post_count": 19,
       "ob_posts": 3,
-      "non_ob_posts": 3,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 3
     },
     {
       "month": "2024-12",
       "post_count": 18,
       "ob_posts": 11,
-      "non_ob_posts": 2,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 2
     },
     {
       "month": "2025-01",
       "post_count": 24,
       "ob_posts": 16,
-      "non_ob_posts": 8,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 8
     },
     {
       "month": "2025-02",
       "post_count": 22,
       "ob_posts": 10,
-      "non_ob_posts": 4,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 4
     },
     {
       "month": "2025-03",
       "post_count": 27,
       "ob_posts": 11,
-      "non_ob_posts": 4,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 4
     },
     {
       "month": "2025-04",
       "post_count": 29,
       "ob_posts": 10,
-      "non_ob_posts": 4,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 4
     },
     {
       "month": "2025-05",
       "post_count": 40,
       "ob_posts": 19,
-      "non_ob_posts": 7,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 7
     },
     {
       "month": "2025-06",
       "post_count": 24,
       "ob_posts": 11,
-      "non_ob_posts": 1,
-      "volt_posts": 1,
-      "volt_without_kloetzner_posts": 1
+      "non_ob_posts": 1
     },
     {
       "month": "2025-07",
       "post_count": 25,
       "ob_posts": 6,
-      "non_ob_posts": 0,
-      "volt_posts": 1,
-      "volt_without_kloetzner_posts": 1
+      "non_ob_posts": 0
     },
     {
       "month": "2025-08",
       "post_count": 41,
       "ob_posts": 19,
-      "non_ob_posts": 6,
-      "volt_posts": 1,
-      "volt_without_kloetzner_posts": 1
+      "non_ob_posts": 6
     },
     {
       "month": "2025-09",
       "post_count": 46,
       "ob_posts": 24,
-      "non_ob_posts": 6,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 6
     },
     {
       "month": "2025-10",
       "post_count": 27,
       "ob_posts": 9,
-      "non_ob_posts": 4,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 4
     },
     {
       "month": "2025-11",
       "post_count": 32,
       "ob_posts": 14,
-      "non_ob_posts": 3,
-      "volt_posts": 1,
-      "volt_without_kloetzner_posts": 1
+      "non_ob_posts": 3
     },
     {
       "month": "2025-12",
       "post_count": 46,
       "ob_posts": 10,
-      "non_ob_posts": 2,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 2
     },
     {
       "month": "2026-01",
       "post_count": 22,
       "ob_posts": 15,
-      "non_ob_posts": 5,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 5
     },
     {
       "month": "2026-02",
       "post_count": 39,
       "ob_posts": 9,
-      "non_ob_posts": 4,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 4
     },
     {
       "month": "2026-03",
       "post_count": 30,
       "ob_posts": 6,
-      "non_ob_posts": 2,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 2
     },
     {
       "month": "2026-04",
       "post_count": 32,
       "ob_posts": 10,
-      "non_ob_posts": 3,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 3
     },
     {
       "month": "2026-05",
       "post_count": 34,
       "ob_posts": 12,
-      "non_ob_posts": 4,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 4
     },
     {
       "month": "2026-06",
       "post_count": 31,
       "ob_posts": 6,
-      "non_ob_posts": 7,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 7
     },
     {
       "month": "2026-07",
       "post_count": 25,
       "ob_posts": 5,
-      "non_ob_posts": 4,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 4
     },
     {
       "month": "2026-08",
       "post_count": 47,
       "ob_posts": 7,
-      "non_ob_posts": 7,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 7
     },
     {
       "month": "2026-09",
       "post_count": 34,
       "ob_posts": 17,
-      "non_ob_posts": 6,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 6
     },
     {
       "month": "2026-10",
       "post_count": 42,
       "ob_posts": 21,
-      "non_ob_posts": 6,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 6
     },
     {
       "month": "2026-11",
       "post_count": 37,
       "ob_posts": 17,
-      "non_ob_posts": 5,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 5
     },
     {
       "month": "2026-12",
       "post_count": 25,
       "ob_posts": 9,
-      "non_ob_posts": 3,
-      "volt_posts": 0,
-      "volt_without_kloetzner_posts": 0
+      "non_ob_posts": 3
     }
   ],
   "by_year": [
@@ -762,57 +572,49 @@
       "year": "2019",
       "post_count": 6,
       "ob_posts": 0,
-      "non_ob_posts": 0,
-      "volt_posts": 0
+      "non_ob_posts": 0
     },
     {
       "year": "2020",
       "post_count": 17,
       "ob_posts": 1,
-      "non_ob_posts": 0,
-      "volt_posts": 0
+      "non_ob_posts": 0
     },
     {
       "year": "2021",
       "post_count": 37,
       "ob_posts": 3,
-      "non_ob_posts": 4,
-      "volt_posts": 0
+      "non_ob_posts": 4
     },
     {
       "year": "2022",
       "post_count": 76,
       "ob_posts": 2,
-      "non_ob_posts": 2,
-      "volt_posts": 0
+      "non_ob_posts": 2
     },
     {
       "year": "2023",
       "post_count": 158,
       "ob_posts": 68,
-      "non_ob_posts": 19,
-      "volt_posts": 0
+      "non_ob_posts": 19
     },
     {
       "year": "2024",
       "post_count": 286,
       "ob_posts": 137,
-      "non_ob_posts": 45,
-      "volt_posts": 1
+      "non_ob_posts": 45
     },
     {
       "year": "2025",
       "post_count": 383,
       "ob_posts": 159,
-      "non_ob_posts": 49,
-      "volt_posts": 4
+      "non_ob_posts": 49
     },
     {
       "year": "2026",
       "post_count": 398,
       "ob_posts": 134,
-      "non_ob_posts": 56,
-      "volt_posts": 0
+      "non_ob_posts": 56
     }
   ]
 }

@@ -7,7 +7,7 @@ on:
       max_details:
         description: Maximale Detailabrufe je Lauf (0 = unbegrenzt)
         required: false
-        default: '200'
+        default: '400'
 permissions:
   contents: write
 concurrency:
@@ -31,7 +31,7 @@ jobs:
         env:
           MAX_DETAILS_INPUT: ${{ inputs.max_details }}
         run: |
-          MAX_DETAILS="${MAX_DETAILS_INPUT:-200}"
+          MAX_DETAILS="${MAX_DETAILS_INPUT:-400}"
           if ! [[ "$MAX_DETAILS" =~ ^[0-9]+$ ]]; then
             echo "max_details muss eine nichtnegative Ganzzahl sein" >&2
             exit 2

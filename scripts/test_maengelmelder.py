@@ -32,6 +32,33 @@ def page(name):
     return BeautifulSoup((FIXTURES / name).read_text(encoding="utf-8"), "lxml")
 
 
+GEOJSON = sm.OUT_DIR / "stadtteile.geojson"
+
+
+class DistrictTests(unittest.TestCase):
+    def test_real_districts(self):
+        self.assertEqual(sm.wgs84_to_utm32n(0, 9), (500000, 0))
+        self.assertEqual(sm.resolve_district(49.8728, 8.6512), "Mitte")
+        self.assertEqual(sm.resolve_district(49.913, 8.659), "Arheilgen")
+        self.assertIsNone(sm.resolve_district(50.11, 8.68))
+        self.assertIsNone(sm.resolve_district(float("nan"), 8.65))
+        self.assertIsNone(sm.resolve_district(49.8728, 8.6512, FIXTURES / "missing.geojson"))
+
+    def test_hole(self):
+        rings = [[[0, 0], [5, 0], [5, 5], [0, 5]], [[1, 1], [3, 1], [3, 3], [1, 3]]]
+        self.assertTrue(sm.point_in_polygon(4, 4, rings))
+        self.assertFalse(sm.point_in_polygon(2, 2, rings))
+        self.assertFalse(sm.point_in_polygon(-1, 2, rings))
+
+    def test_responsibilities(self):
+        self.assertEqual(len(sm.CATEGORIES), 20)
+        self.assertEqual(set(sm.CATEGORY_RESPONSIBILITY), sm.CATEGORIES)
+        for category, info in sm.CATEGORY_RESPONSIBILITY.items():
+            self.assertEqual(set(info), {"dezernat", "dezernent", "amt", "zuordnung_status"})
+            self.assertEqual(info["zuordnung_status"],
+                             "querschnitt" if info["dezernat"] == "Querschnitt" else "eindeutig", category)
+
+
 class ParseTests(unittest.TestCase):
     def test_tiles_are_normalized_without_details(self):
         rows, total, errors = sm.fetch(self.client(), 0, NOW, details="none")
@@ -221,6 +248,33 @@ class ExportTests(unittest.TestCase):
         self.tmp=tempfile.TemporaryDirectory(); self.addCleanup(self.tmp.cleanup)
         self.out=Path(self.tmp.name)/"data"/"maengelmelder"; self.out.mkdir(parents=True)
         p=patch.object(sm,"OUT_DIR",self.out); p.start(); self.addCleanup(p.stop)
+
+    def test_geo_and_responsibility_export(self):
+        (self.out / GEOJSON.name).write_bytes(GEOJSON.read_bytes())
+        tile = sm.tile_record(page("list.html").select_one("#message1"), "1", NOW)
+        row = sm.with_details(dict(tile, district=None), page("in_progress.html"))
+        self.assertEqual((row["district"], row["district_source"]), ("Mitte", "geo"))
+        current = sm.project("reports", row)
+        self.assertEqual(set(current), set(sm.REPORT_KEYS))
+        self.assertIsNone(current["district"])
+        rows = [dict(current, category="E-Roller"),
+                dict(current, report_id="2", district="Nord", category="Beleuchtung > Beleuchtung"),
+                dict(current, report_id="3", district="", category="Spielplätze > Müll auf Spielplätzen")]
+        (self.out / "reports_current.json").write_text(json.dumps(rows))
+        sm.export_kpi()
+        summary = json.loads((self.out / "kpi_summary.json").read_text())
+        self.assertEqual(summary["overview"]["district_geo_resolved_count"], 2)
+        self.assertEqual(summary["by_district"]["Nord"]["report_count"], 1)
+        category = summary["by_category"]["E-Roller"]
+        for key, value in sm.CATEGORY_RESPONSIBILITY["E-Roller"].items():
+            self.assertEqual(category[key], value)
+        dept = summary["by_dezernat"]["Dezernat VI"]
+        self.assertEqual(dept["categories"], ["Beleuchtung > Beleuchtung", "E-Roller"])
+        self.assertEqual(dept["report_count"], 2)
+        self.assertEqual(summary["by_dezernat"]["Querschnitt"]["zuordnung_status"], "querschnitt")
+        office = summary["by_amt"]["Amt 32 (Bürger- und Ordnungsamt)"]
+        self.assertEqual(office, dict(category, categories=["E-Roller"]))
+        self.assertIn("open_gt_180d", dept)
 
     def test_missing_category_does_not_publish_reporter(self):
         sentinel = "Max Mustermann"

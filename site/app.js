@@ -35,6 +35,7 @@ const statusLabels = new Map(Object.entries({
   ok: 'Verfügbar',
   no_slots: 'Keine Termine',
   error: 'Ohne Vorschau (error)',
+  maintenance: 'Wartung',
   blocked: 'Gesperrt (blocked)',
   unmeasured: 'Unbemessen'
 }));
@@ -81,7 +82,6 @@ const state = {
   klima: null,
   ris: null,
   presse: null,
-  pressespiegel: null,
   instagram: null
 };
 
@@ -247,13 +247,18 @@ async function load(file, parse, candidates = bases) {
 }
 
 /* ==================== SHARED UI HELPERS ==================== */
-function targetBadge(value, limit, unit, note = '') {
+/* Ampel nur bei belegtem Richtwert (official = true: Gesetz, Satzung, EU-Recht).
+   Eigene Orientierungswerte werden ohne Farbwertung ausgewiesen. */
+function targetBadge(value, limit, unit, note = '', official = false, colored = true) {
   const suffix = note ? ' · ' + note : '';
-  if (!Number.isFinite(value)) return {text: 'Ziel ≤ ' + num(limit) + ' ' + unit + ' · offen' + suffix, state: ''};
+  if (!official) {
+    return {text: 'Orientierungswert ≤ ' + num(limit) + ' ' + unit + ' (eigene Setzung, nicht amtlich)' + suffix, state: ''};
+  }
+  if (!Number.isFinite(value)) return {text: 'Frist ≤ ' + num(limit) + ' ' + unit + ' · offen' + suffix, state: ''};
   const ok = value <= limit;
   return {
-    text: 'Ziel ≤ ' + num(limit) + ' ' + unit + ' · ' + (ok ? 'im Ziel' : 'über Ziel') + suffix,
-    state: ok ? 'ok' : (value <= limit * 1.5 ? 'warn' : 'bad')
+    text: 'Frist ≤ ' + num(limit) + ' ' + unit + ' · ' + (ok ? 'eingehalten (Median)' : 'überschritten (Median)') + suffix,
+    state: colored ? (ok ? 'ok' : 'bad') : ''
   };
 }
 
@@ -270,7 +275,7 @@ function renderCards(container, items) {
       card.append(el('h3', label));
     }
     card.append(el('strong', value), el('small', hint));
-    if (badge) card.append(el('span', badge.text, 'badge target' + (badge.state ? ' ' + badge.state : '')));
+    if (badge) card.append(el('span', badge.text, 'badge target' + (badge.state ? ' ' + badge.state : '') + (badge.cls ? ' ' + badge.cls : '')));
     container.append(card);
   }
 }
@@ -373,12 +378,14 @@ function makeExecCard(cfg) {
   const card = el('article', undefined, 'exec-card state-' + (cfg.state || 'neutral'));
   const top = el('div', undefined, 'exec-top');
   top.append(el('span', cfg.topic, 'exec-label'), el('span', cfg.badge, 'badge ' + (cfg.state || 'neutral')));
+  const flags = [];
+  if (cfg.limited) flags.push(el('span', 'Basis begrenzt: ' + cfg.limited, 'badge limited'));
   const btn = el('button', 'Details & Verlauf →', 'exec-cta');
   btn.type = 'button';
   btn.onclick = () => navigateTo(cfg.target, true);
   const footer = el('div', undefined, 'exec-footer');
-  footer.append(el('span', cfg.meta, 'exec-meta'), btn);
-  card.append(top, el('div', cfg.value, 'exec-value'), el('p', cfg.context, 'exec-context'), footer);
+  footer.append(el('span', cfg.meta + (cfg.asOf ? ' · Stand ' + cfg.asOf : ''), 'exec-meta'), btn);
+  card.append(top, el('div', cfg.value, 'exec-value'), el('p', cfg.context, 'exec-context'), ...flags, footer);
   return card;
 }
 
@@ -396,7 +403,132 @@ function makeSynthesisCard(title, body, links) {
   return card;
 }
 
+// Dezernatsverteilungsplan vom 08.07.2026
+const leadership = {
+  'Dezernat I': 'OB Hanno Benz (SPD)',
+  'Dezernat II': 'BM Barbara Akdeniz (Bündnis 90/Die Grünen)',
+  'Dezernat III': 'StR Michael Kolmer (Bündnis 90/Die Grünen)',
+  'Dezernat IV': 'StK André Schellenberg (CDU)',
+  'Dezernat V': 'StR Holger Klötzner (Volt)',
+  'Dezernat VI': 'StR Paul Georg Wandrey (CDU)',
+  Querschnitt: 'mehrere Dezernate'
+};
+
+const PRODUCT_AREA_DEZERNAT = {
+  '01': 'Querschnitt', '02': 'Dezernat VI', '03': 'Dezernat V', '04': 'Querschnitt',
+  '05': 'Dezernat II', '06': 'Dezernat II', '07': 'Dezernat IV', '08': 'Dezernat I',
+  '09': 'Dezernat VI', '10': 'Querschnitt', '11': 'Dezernat IV', '12': 'Querschnitt',
+  '13': 'Dezernat III', '14': 'Dezernat III', '15': 'Dezernat I', '16': 'Dezernat IV'
+};
+const sharedAreas = {
+  '01': 'Dez. I / V (Personal, Recht, IT)',
+  '04': 'Dez. I / V (Kultur, Mathildenhöhe, VHS, Bibliothek)',
+  '10': 'Dez. II / IV / VI (Wohnen, IDA, Bauaufsicht)',
+  '12': 'Dez. VI / IV (Mobilitätsamt 66, Straßenunterhaltung EAD 70)'
+};
+
+function assignmentBadge(status) {
+  return el('span', status ?? dash, 'badge ' + (status === 'eindeutig' ? 'ok' : status ?? ''));
+}
+
+function responsibilityTable(label, headers, rows) {
+  const scroll = el('div', undefined, 'scroll responsibilities');
+  scroll.tabIndex = 0;
+  scroll.setAttribute('role', 'region');
+  scroll.setAttribute('aria-label', label);
+  const table = el('table'), head = table.createTHead().insertRow(), body = table.createTBody();
+  for (const title of headers) {
+    const th = el('th', title);
+    th.scope = 'col';
+    head.append(th);
+  }
+  for (const {shared, cells} of rows) {
+    const tr = body.insertRow();
+    if (shared) tr.className = 'shared';
+    cells.forEach((value, i) => {
+      const cell = el(i ? 'td' : 'th');
+      if (!i) cell.scope = 'row';
+      cell.append(value ?? dash);
+      tr.append(cell);
+    });
+  }
+  scroll.append(table);
+  return scroll;
+}
+
+function renderDepartments() {
+  const o = state.termine?.overview;
+  const offices = Object.entries(state.termine?.by_office ?? {});
+  const areas = state.haushalt?.produktbereiche ?? [];
+  const rows = Object.entries(leadership).map(([name, lead]) => {
+    const shared = name === 'Querschnitt';
+    const title = el('div', name);
+    title.append(el('small', lead));
+    const waits = el('div');
+    for (const [office, info] of offices) {
+      if (info.dezernat !== name || !info.measurable_service_count) continue;
+      const median = o?.latest_run_has_valid_data ? info.latest_median_days_until_next : info.last_valid_median_days_until_next;
+      if (Number.isFinite(median)) waits.append(el('div', office + ' · ' + num(median) + ' T.'));
+    }
+    const report = state.maengelmelder?.by_dezernat?.[name];
+    const metrics = report ? [num(report.report_count), percent(report.resolution_rate),
+      num(report.open_gt_90d), decimal(report.median_resolution_days)].join(' / ') : dash;
+    const items = areas.filter(a => PRODUCT_AREA_DEZERNAT[a.code] === name);
+    const budget = el('div', dash);
+    if (items.length) {
+      if (items.every(a => Number.isFinite(a.ergebnis_2026_ansatz))) {
+        budget.textContent = mio(items.reduce((sum, a) => sum + a.ergebnis_2026_ansatz, 0));
+      }
+      budget.append(el('small', 'PB ' + items.map(a => a.code).join(', ')));
+    }
+    const warming = state.klima?.temperature_kpis?.warming_delta_c;
+    let note = dash;
+    if (name === 'Dezernat III' && Number.isFinite(warming)) {
+      note = 'Erwärmung gegenüber 1961–1990 · ' + decimal(warming) + ' °C';
+    } else if (!report && !waits.childElementCount) note = '– (keine direkte Live-KPI)';
+    return {shared, cells: [title, waits.childElementCount ? waits : dash, metrics, budget, note]};
+  });
+  const stand = o?.latest_run_has_valid_data ? state.termine.date_range?.max_timestamp_local : o?.last_valid_run_local;
+  $('exec-dezernate').replaceChildren(responsibilityTable('Kennzahlen nach Dezernat', [
+    'Dezernat / Leitung', 'Termine (Median je Amt)', 'Mängelmelder (Meldungen / Lösungsquote / >90 T. offen / Median in Tagen)',
+    'Haushalt 2026 Ansatz (Ergebnis)', 'Weitere Kennzahlen / Hinweis'
+  ], rows), el('p', (stand ? 'Termine vom ' + date(stand) + '. ' : '') +
+    'Pro Dezernat sind nur eindeutige Produktbereiche (PB) summiert. Gemeinsame PB stehen unter Querschnitt.', 'caption'));
+}
+
+function renderReportDepartments(data) {
+  const entries = Object.entries(data.by_dezernat ?? {});
+  const shared = r => r.zuordnung_status === 'querschnitt';
+  function table(groups, byOffice) {
+    const headers = byOffice ? ['Amt', 'Dezernat'] : ['Dezernat'];
+    const rows = groups.sort(([a, x], [b, y]) => shared(x) - shared(y) || collator.compare(a, b))
+      .map(([name, r]) => ({
+        shared: shared(r),
+        cells: [name, ...(byOffice ? [r.dezernat] : []), num(r.report_count), percent(r.resolution_rate),
+          num(r.open_gt_90d), decimal(r.median_resolution_days), num(r.resolution_sample_count),
+          assignmentBadge(r.zuordnung_status)]
+      }));
+    return responsibilityTable('Mängel nach ' + headers[0], [...headers, 'Meldungen', 'Lösungsquote',
+      '>90 Tage offen', 'Median (Tage)', 'Stichprobe', 'Status'], rows);
+  }
+  const details = el('details');
+  details.append(el('summary', 'Nach Amt aufschlüsseln'), table(Object.entries(data.by_amt ?? {}), true));
+  const box = $('maengel-dezernate');
+  box.replaceChildren(table(entries, false));
+  const medians = entries.filter(([, r]) => r.zuordnung_status === 'eindeutig')
+    .map(([, r]) => r.median_resolution_days).filter(Number.isFinite);
+  const cross = data.by_dezernat?.Querschnitt?.median_resolution_days;
+  if (medians.length && Number.isFinite(cross)) {
+    const low = Math.min(...medians), high = Math.max(...medians);
+    box.append(el('p', 'Bei datierten Erledigungen liegt der Median je eindeutig zugeordnetem Dezernat bei ' +
+      decimal(low) + (low === high ? '' : ' bis ' + decimal(high)) + ' Tagen, bei Querschnittsaufgaben bei ' +
+      decimal(cross) + ' Tagen.', 'caption'));
+  }
+  box.append(details);
+}
+
 function renderExecutiveOverview() {
+  renderDepartments();
   const cards = [];
 
   if (state.termine) {
@@ -406,30 +538,34 @@ function renderExecutiveOverview() {
     const p90 = valid ? o.latest_p90_days_until_next : (o.last_valid_p90_days_until_next ?? o.all_ok_p90_days_until_next);
     const totalServices = Object.keys(t.by_service ?? {}).length;
     const measurable = o.measurable_service_count ?? Object.values(t.by_service ?? {}).filter(s => (s.ok_count + s.no_slots_count) > 0).length;
-    const ok = Number.isFinite(med) && med <= 14;
+    const measurableOffices = Object.values(t.by_office ?? {}).filter(x => (x.measurable_service_count ?? 0) > 0).length;
     cards.push(makeExecCard({
       topic: 'Bürgertermine (TEVIS)',
       value: num(med) + ' Tage',
-      badge: ok ? 'Ziel ≤ 14 T. · Im Ziel' : 'Über 14 Tagen',
-      state: !Number.isFinite(med) ? 'warn' : (ok ? 'ok' : 'bad'),
-      context: 'Typische Wartezeit (Median) über ' + num(measurable) + ' messbare Dienste (P90: ' + num(p90) + ' Tage). ' +
-        (valid ? 'Aktueller Lauf.' : 'Letzter gültiger Stand (TEVIS zuletzt im Wartungsmodus).'),
-      meta: 'Basis: 3 messbare Ämter (' + num(measurable) + '/' + num(totalServices) + ' Dienste)',
+      badge: 'Median bis frühester Termin',
+      state: 'neutral',
+      context: 'Median über ' + num(measurable) + ' messbare Dienste (P90: ' + num(p90) + ' Tage), gemessen als Tage bis zum frühesten freien Termin. ' +
+        (valid ? 'Aktueller Lauf.' : 'Letzter gültiger Lauf (der jüngste Abruf lieferte keine Terminvorschau).'),
+      limited: num(t.run_count) + ' Läufe seit ' + date(t.date_range?.min_timestamp_local, fmtDate) + (valid ? '' : ', die jüngsten ohne Terminvorschau'),
+      meta: num(measurableOffices) + ' Ämter · ' + num(measurable) + '/' + num(totalServices) + ' Dienste messbar',
+      asOf: date(valid ? t.date_range?.max_timestamp_local : o.last_valid_run_local, fmtDate),
       target: 'termine'
     }));
   }
 
   if (state.maengelmelder) {
     const m = state.maengelmelder, o = m.overview ?? {};
-    const ok = o.median_resolution_days <= 5;
     cards.push(makeExecCard({
       topic: 'Mängelmelder („DA ist was!“)',
-      value: decimal(o.median_resolution_days) + ' Tage',
-      badge: ok ? 'Ziel ≤ 5 T. · Im Ziel' : 'Über 5-Tage-Ziel',
-      state: ok ? 'ok' : (o.median_resolution_days <= 7.5 ? 'warn' : 'bad'),
-      context: 'Median-Bearbeitungsdauer · Lösungsquote ' + percent(o.resolution_rate) +
-        ' bei ' + num(o.open_gt_90d) + ' aktiven Rückständen > 90 Tage.',
-      meta: 'Stichprobe: ' + num(o.resolution_sample_count) + ' datierte von ' + num(o.resolved_count) + ' erledigten',
+      value: num(o.open_count + o.in_progress_count) + ' offen / in Arbeit',
+      badge: 'Lösungsquote ' + percent(o.resolution_rate),
+      state: 'neutral',
+      context: num(o.open_gt_90d) + ' davon seit mehr als 90 Tagen im Portal. Median-Bearbeitungsdauer ' +
+        decimal(o.median_resolution_days) + ' Tage – nur für die datierten Erledigungen.',
+      limited: 'Bearbeitungsdauer nur für ' + num(o.resolution_sample_count) + ' von ' + num(o.resolved_count) + ' Erledigungen (' +
+        percent(o.resolved_count ? o.resolution_sample_count / o.resolved_count : null) + ')',
+      meta: num(m.report_count) + ' Meldungen seit ' + date(m.date_range?.min_created_date, fmtDate),
+      asOf: date(m.date_range?.last_run_local, fmtDate),
       target: 'maengelmelder'
     }));
   }
@@ -441,11 +577,12 @@ function renderExecutiveOverview() {
       topic: 'Kernhaushalt',
       value: mio(o.latest_ist_ordentliches_ergebnis),
       badge: (defizit ? 'Defizit' : 'Überschuss') + ' · IST ' + o.latest_ist_year,
-      state: defizit ? 'bad' : 'ok',
+      state: 'neutral',
       context: 'Ordentliches Ergebnis im Jahresabschluss ' + o.latest_ist_year + '. Ansatz ' +
         o.latest_ansatz_year + ': ' + mio(o.ansatz_ordentliches_ergebnis) + ' · Investitionen ' +
         mio(o.investitionsauszahlungen_2026_ansatz) + '.',
-      meta: 'IST ' + o.latest_ist_year + ' vs. ANSATZ ' + o.latest_ansatz_year,
+      meta: 'IST ' + o.latest_ist_year + ' vs. ANSATZ ' + o.latest_ansatz_year + ' (jüngster verfügbarer Abschluss)',
+      asOf: date(h.generated_at_local, fmtDate),
       target: 'haushalt'
     }));
   }
@@ -456,11 +593,14 @@ function renderExecutiveOverview() {
     cards.push(makeExecCard({
       topic: 'Nachhaltigkeit (SDG)',
       value: num(o.improved_5y_count) + ' / ' + num(totalTrend) + ' verbessert',
-      badge: num(o.hessian_cities_top2_count) + '× Top 2 in Hessen',
-      state: (o.improved_5y_count ?? 0) >= (o.worsened_5y_count ?? 0) ? 'ok' : 'warn',
-      context: '5-Jahres-Trend der messbaren Typ-I-Indikatoren (' + num(o.worsened_5y_count) + ' verschlechtert, ' +
-        num(o.stable_5y_count) + ' stabil). ' + num(o.better_than_hessen_count) + ' besser als Hessenschnitt.',
+      badge: 'Platz 1–2 von 5 Großstädten bei ' + num(o.hessian_cities_top2_count) + ' / ' + num(o.hessian_cities_ranked_count),
+      state: 'neutral',
+      context: '5-Jahres-Trend der bewertbaren Typ-I-Indikatoren (' + num(o.worsened_5y_count) + ' verschlechtert, ' +
+        num(o.stable_5y_count) + ' stabil; alle Indikatoren zählen gleich). ' + num(o.better_than_hessen_count) + ' besser, ' +
+        num(o.worse_than_hessen_count) + ' schlechter als Hessen-Schnitt.',
+      limited: 'Stichjahre 2021–' + (o.darmstadt_latest_year ?? '') + ' gemischt',
       meta: num(o.catalog_type_i_live) + '/' + num(o.catalog_type_i_total) + ' Typ-I-Indikatoren live',
+      asOf: date(s.generated_at_local, fmtDate),
       target: 'sdg'
     }));
   }
@@ -469,15 +609,19 @@ function renderExecutiveOverview() {
     const k = state.klima, t = k.temperature_kpis, a = k.air_latest;
     const roadNo2 = a.NO2.stations['668']?.value;
     const o3Mean = a.O3.stations['629']?.days_over_120_3y;
-    const anyWhoFail = Object.values(a).some(comp => Object.values(comp.stations).some(st => st.who_ok === false));
+    const anyWhoFail = Object.entries(a).some(([name, comp]) => name !== 'O3' &&
+      Object.values(comp.stations).some(st => st.who_ok === false));
+    const anyEuFail = Object.values(a).some(comp => Object.values(comp.stations).some(st => st.eu_ok === false));
     cards.push(makeExecCard({
       topic: 'Klima & Luftqualität',
       value: '+' + fmtVal(t.warming_delta_c, 1) + ' °C',
-      badge: anyWhoFail ? 'EU ok · WHO überschritten' : 'EU & WHO eingehalten',
-      state: anyWhoFail ? 'warn' : 'ok',
+      badge: (anyEuFail ? 'EU-Grenzwert überschritten' : 'EU-Grenzwerte eingehalten') +
+        (anyWhoFail ? ' · WHO-Richtwerte teils überschritten' : ''),
+      state: anyEuFail ? 'bad' : 'ok',
       context: 'Erwärmung 2016–2025 gegenüber 1961–1990. NO₂ Hügelstraße: ' + num(roadNo2) +
         ' µg/m³ (EU ≤ 40, WHO ≤ 10) · O₃ 3J-Mittel: ' + fmtVal(o3Mean, 1) + ' Tage.',
       meta: 'Luft-Bilanzjahr ' + a.NO2.latest_year + ' · Open Data + UBA',
+      asOf: date(k.timestamp_utc, fmtDate),
       target: 'klima'
     }));
   }
@@ -485,14 +629,18 @@ function renderExecutiveOverview() {
   if (state.ris) {
     const r = state.ris, m = r.motions_overview, inq = r.inquiries_overview;
     const nInq = (inq.kleine_anfragen?.total ?? 0) + (inq.grosse_anfragen?.total ?? 0);
+    const unknown = m.by_motion_status?.unknown ?? 0;
     cards.push(makeExecCard({
       topic: 'Rathaus & Stavo',
       value: num(m.open_motions_total) + ' offene Vorlagen',
       badge: num(m.open_or_referred_gt_365d) + ' älter als 1 Jahr',
-      state: 'warn',
-      context: 'Unerledigte Anträge & Prüfaufträge (' + num(m.open_or_referred_gt_90d) + ' > 90 Tage). ' +
-        'Anfragen-Stichprobe wegen OParl-Lücke stark eingeschränkt (nur n = ' + num(nInq) + ' seit 2021).',
-      meta: num(r.paper_count) + ' OParl-Vorlagen · Stichprobe lückenhaft',
+      state: 'neutral',
+      context: 'Offene bzw. verwiesene Anträge sowie angenommene Prüfaufträge ohne Folgebericht (' + num(m.open_or_referred_gt_90d) +
+        ' > 90 Tage). Bei ' + num(unknown) + ' von ' + num(m.total) + ' Anträgen (' + percent(m.total ? unknown / m.total : null) +
+        ') ist der Status in der OParl-Schnittstelle unklar.',
+      limited: 'Anfragen nur n = ' + num(nInq) + ' seit 2021; Status unklar bei ' + percent(m.total ? unknown / m.total : null),
+      meta: num(r.paper_count) + ' OParl-Vorlagen',
+      asOf: date(r.generated_at_local, fmtDate),
       target: 'ris'
     }));
   }
@@ -506,12 +654,12 @@ function renderExecutiveOverview() {
     const medT = to.latest_run_has_valid_data ? to.latest_median_days_until_next : (to.last_valid_median_days_until_next ?? to.all_ok_median_days_until_next);
     const meldeOffen = (mo.open_count ?? 0) + (mo.in_progress_count ?? 0);
     synth.push(makeSynthesisCard(
-      'Bürgerservice: Schnelle Termine, aber großer Mängel-Rückstand',
-      'Wer einen Termin im Melde- oder Zulassungswesen braucht, wartet im Median nur ' + num(medT) +
-      ' Tage. Gleichzeitig stauen sich im Mängelmelder ' + num(meldeOffen) + ' offene Meldungen – davon ' +
-      num(mo.open_gt_90d) + ' länger als 90 Tage. Bei erledigten Meldungen (datierte Stichprobe ' +
-      percent(mo.resolution_sample_count / mo.resolved_count) + ') liegt der Median bei ' +
-      decimal(mo.median_resolution_days) + ' Tagen.',
+      'Bürgerservice: Terminlage und Mängelmelder im Überblick',
+      'Im Melde-, Zulassungs- und Sicherheitswesen liegt der Median bis zum frühesten freien Termin bei ' + num(medT) +
+      ' Tagen (kurze Messreihe, siehe Basis). Im Mängelmelder sind ' + num(meldeOffen) + ' Meldungen offen oder in Arbeit, ' +
+      num(mo.open_gt_90d) + ' davon seit mehr als 90 Tagen im Portal. Die Bearbeitungsdauer (Median ' +
+      decimal(mo.median_resolution_days) + ' Tage) gilt nur für datierte Erledigungen (' +
+      percent(mo.resolution_sample_count / mo.resolved_count) + ' der erledigten Meldungen).',
       [['Terminlage prüfen', 'termine'], ['Mängelmelder öffnen', 'maengelmelder']]
     ));
   }
@@ -519,48 +667,105 @@ function renderExecutiveOverview() {
   if (state.haushalt && state.sdg) {
     const ho = state.haushalt.overview ?? {};
     synth.push(makeSynthesisCard(
-      'Finanzspielraum & SDG 16: Steigende Zinslast bei Haushaltsdefizit',
-      'Das ordentliche Ergebnis rutschte im Ist ' + ho.latest_ist_year + ' auf ' +
-      mio(ho.latest_ist_ordentliches_ergebnis) + ' und bleibt auch im Ansatz 2026 negativ (' +
-      mio(ho.ansatz_ordentliches_ergebnis) + '). Parallel steigt die Zins-Steuer-Quote (SDG 16 Nr. 94) von ' +
-      fmtVal(ho.zins_steuer_quote_2023_vorl, 2) + ' % (vorl. Ist 2023) auf geplante ' +
-      fmtVal(ho.zins_steuer_quote_2026_ansatz, 2) + ' % bei Zinsaufwendungen von ' +
-      mio(ho.zinsen_2026_ansatz) + '.',
+      'Finanzen: Ergebnis, Zinsaufwand und Investitionen',
+      'Das ordentliche Ergebnis lag im Ist ' + ho.latest_ist_year + ' bei ' + mio(ho.latest_ist_ordentliches_ergebnis) +
+      ' (Vorjahr ' + mio(ho.prev_ist_ordentliches_ergebnis) + '); der Ansatz ' + ho.latest_ansatz_year + ' sieht ' +
+      mio(ho.ansatz_ordentliches_ergebnis) + ' vor. Die Zinsaufwendungen werden von ' + mio(ho.zinsen_2023_vorl) +
+      ' (vorl. Ist 2023) auf ' + mio(ho.zinsen_2026_ansatz) + ' (Ansatz 2026) veranschlagt, die Investitionsauszahlungen auf ' +
+      mio(ho.investitionsauszahlungen_2026_ansatz) + '. Die abgeleitete Zins-Steuer-Quote (SDG 16 Nr. 94) wird nicht verglichen, weil sich ihre Datenbasis zwischen 2023 und 2026 unterscheidet.',
       [['Kernhaushalt & Investitionen', 'haushalt'], ['SDG-Vergleich', 'sdg']]
     ));
   }
 
   if (state.klima) {
     const k = state.klima, t = k.temperature_kpis, a = k.air_latest;
+    const stations = Object.entries(a).flatMap(([name, comp]) => Object.values(comp.stations).map(st => ({name, st})));
+    const euFail = stations.filter(x => x.st.eu_ok === false), euOk = stations.every(x => x.st.eu_ok !== false);
+    const whoFail = [...new Set(stations.filter(x => x.name !== 'O3' && x.st.who_ok === false).map(x => x.name))];
+    const peak = name => Math.max(...Object.values(a[name].stations).map(st => st.value));
     synth.push(makeSynthesisCard(
-      'Stadtklima & Luftgesundheit: EU-konform, aber unter WHO-Anspruch',
-      'Das Darmstädter Jahrzehnt 2016–2025 ist im Mittel ' + fmtVal(t.warming_delta_c, 2) +
-      ' °C wärmer als 1961–1990 (wärmstes Jahr ' + t.warmest_year.year + ' mit ' +
-      num(t.warmest_year.tmean_c) + ' °C). Bei der Luftqualität hält Darmstadt alle rechtlichen EU-Grenzwerte ein ' +
-      '(O₃-Dreijahresmittel ' + fmtVal(a.O3.stations['629']?.days_over_120_3y, 1) + ' ≤ 25 Tage), überschreitet aber bei NO₂ (' +
-      num(a.NO2.stations['668']?.value) + ' vs. 10 µg/m³) und PM2.5 (' +
-      num(a['PM2.5'].stations['668']?.value) + ' vs. 5 µg/m³) die gesundheitlichen WHO-2021-Richtwerte.',
+      'Klima & Luft: Temperaturentwicklung und Schadstoffwerte',
+      'Das Jahrzehnt ' + t.recent_10y_years[0] + '–' + t.recent_10y_years.at(-1) + ' ist im Mittel ' + fmtVal(t.warming_delta_c, 2) +
+      ' °C wärmer als 1961–1990 (wärmstes Jahr ' + t.warmest_year.year + ' mit ' + fmtVal(t.warmest_year.tmean_c, 1) + ' °C). ' +
+      (euOk ? 'Alle geprüften EU-Grenz- bzw. -Zielwerte werden eingehalten.'
+        : 'EU-Grenz- bzw. -Zielwert überschritten bei: ' + [...new Set(euFail.map(x => x.name))].join(', ') + '.') +
+      (whoFail.length ? ' Die WHO-2021-Richtwerte liegen unter den gemessenen Höchstwerten bei ' +
+        whoFail.map(n => n + ' (' + num(peak(n)) + ' vs. ' + num(a[n].who_threshold) + ' µg/m³)').join(', ') + '.' : ' Die WHO-2021-Richtwerte werden eingehalten.') +
+      ' Für Ozon erfolgt keine WHO-Bewertung.',
       [['Klima & Messstellen ansehen', 'klima']]
     ));
   }
 
   if (state.termine || state.sdg || state.ris) {
-    const totalServices = state.termine ? Object.keys(state.termine.by_service ?? {}).length : 97;
-    const measurable = state.termine?.overview?.measurable_service_count ?? 73;
-    const sdgLive = state.sdg?.overview?.catalog_type_i_live ?? 58;
-    const sdgTot = state.sdg?.overview?.catalog_type_i_total ?? 62;
-    const nInq = state.ris ? (state.ris.inquiries_overview.kleine_anfragen.total + state.ris.inquiries_overview.grosse_anfragen.total) : 14;
+    const parts = [];
+    if (state.termine) {
+      const total = Object.keys(state.termine.by_service ?? {}).length, measurable = state.termine.overview?.measurable_service_count ?? 0;
+      parts.push(num(measurable) + ' von ' + num(total) + ' Termin-Diensten sind automatisiert auswertbar (' +
+        num(total - measurable) + ' nicht: Fahrerlaubnisbehörde ohne Terminvorschau, Standesamt verlangt Personendaten)');
+    }
+    if (state.sdg) {
+      const o = state.sdg.overview ?? {};
+      parts.push(num(o.catalog_type_i_live) + ' von ' + num(o.catalog_type_i_total) + ' Typ-I-SDG-Indikatoren liegen vor');
+    }
+    if (state.ris) {
+      const inq = state.ris.inquiries_overview;
+      parts.push('im OParl-Bestand sind nur ' + num((inq.kleine_anfragen?.total ?? 0) + (inq.grosse_anfragen?.total ?? 0)) + ' Anfragen seit 2021 erfasst');
+    }
+    if (state.maengelmelder) {
+      const m = state.maengelmelder;
+      const unk = m.by_district?.Unbekannt?.report_count ?? 0;
+      parts.push('bei ' + percent(m.report_count ? unk / m.report_count : null) + ' der Mängelmeldungen fehlt der Stadtteil');
+    }
     synth.push(makeSynthesisCard(
-      'Transparenz & Datenlücken: Was heute messbar ist – und was fehlt',
-      num(measurable) + ' von ' + num(totalServices) + ' Termin-Diensten und ' + num(sdgLive) + ' von ' + num(sdgTot) +
-      ' Typ-I-SDG-Indikatoren sind automatisiert auswertbar. Größte Lücken: OParl-Anfragen (nur ' + num(nInq) +
-      ' Vorgänge seit 2021), fehlende Stadtteilzuordnung bei 71 % der Mängel, 24 technisch blockierte Termin-Dienste sowie fehlende APIs auf datenplattform.darmstadt.de.',
+      'Datenabdeckung: Was heute messbar ist – und was nicht',
+      parts.join('; ').replace(/^./, c => c.toUpperCase()) + '. Weitere Lücken (fehlende APIs auf datenplattform.darmstadt.de) sind unter Datenqualität & Roadmap dokumentiert.',
       [['Alle Datenlücken & Roadmap', 'datenqualitaet']]
     ));
   }
 
   if (synth.length) $('exec-synthesis').replaceChildren(...synth);
   renderDataQualitySummary();
+  renderBindings();
+}
+
+/* Zahlen in Legenden/Hinweisen werden aus den Daten berechnet statt fest im HTML zu stehen. */
+function bindText(id, text) {
+  const node = $(id);
+  if (node && text != null) node.textContent = text;
+}
+
+function renderBindings() {
+  if (state.termine) {
+    const names = Object.entries(state.termine.by_office ?? {})
+      .filter(([, x]) => (x.measurable_service_count ?? 0) > 0).map(([name]) => name);
+    bindText('bind-termine-offices', names.join(', '));
+  }
+  if (state.maengelmelder) {
+    const m = state.maengelmelder, unk = m.by_district?.Unbekannt?.report_count ?? 0;
+    if (m.report_count) bindText('bind-unk-pct', percent(unk / m.report_count));
+  }
+  if (state.ris) {
+    const inq = state.ris.inquiries_overview;
+    bindText('bind-ris-k', num(inq.kleine_anfragen?.total));
+    bindText('bind-ris-g', num(inq.grosse_anfragen?.total));
+  }
+  if (state.sdg) {
+    const o = state.sdg.overview ?? {};
+    bindText('bind-sdg-live', num(o.catalog_type_i_live));
+    bindText('bind-sdg-ii', num(o.catalog_type_ii_total));
+    bindText('bind-sdg-ii2', num(o.catalog_type_ii_total));
+    bindText('bind-sdg-ii-filled', num(o.type_ii_local_filled_count));
+    bindText('bind-sdg-missing', num(o.catalog_type_i_missing));
+    bindText('bind-sdg-missing2', num(o.catalog_type_i_missing));
+    bindText('bind-bnk', num(o.bnk_core_live_count) + ' Kern- und ' + num(o.bnk_recommended_live_count) + ' empfohlene Indikatoren mit Daten');
+    const bnk = $('sdg-filter-bnk');
+    if (bnk) {
+      const labels = {kern: 'BNK-Kern (' + num(o.bnk_core_live_count) + ' mit Daten)',
+        empfohlen: 'BNK-Empfohlen (' + num(o.bnk_recommended_live_count) + ' mit Daten)',
+        any: 'Alle BNK (' + num((o.bnk_core_live_count ?? 0) + (o.bnk_recommended_live_count ?? 0)) + ' mit Daten)'};
+      for (const opt of bnk.options) if (labels[opt.value]) opt.textContent = labels[opt.value];
+    }
+  }
 }
 
 function renderDataQualitySummary() {
@@ -572,7 +777,7 @@ function renderDataQualitySummary() {
       'Termin-Dienste messbar',
       num(measurable) + ' / ' + num(total),
       num(total - measurable) + ' Dienste (Fahrerlaubnis & Standesamt) technisch nicht messbar',
-      {text: percent(total ? measurable / total : null) + ' abgedeckt', state: 'warn'}
+      {text: percent(total ? measurable / total : null) + ' abgedeckt', cls: 'limited'}
     ]);
     const unmRows = [];
     for (const [office, info] of Object.entries(state.termine.by_office ?? {})) {
@@ -606,7 +811,7 @@ function renderDataQualitySummary() {
       percent(o.resolved_count ? o.resolution_sample_count / o.resolved_count : null),
       num(o.resolution_sample_count) + ' datiert von ' + num(o.resolved_count) + ' gelösten · ' +
         percent(m.report_count ? unk / m.report_count : null) + ' ohne Stadtteil',
-      {text: 'Teilweise datiert', state: 'warn'}
+      {text: 'Teilweise datiert', cls: 'limited'}
     ]);
   }
   if (state.ris) {
@@ -616,7 +821,7 @@ function renderDataQualitySummary() {
       'OParl-Anfragen-Abdeckung',
       'n = ' + num(total),
       'Seit 2021 nur ' + num(inq.kleine_anfragen?.total) + ' Kleine und ' + num(inq.grosse_anfragen?.total) + ' Große Anfragen veröffentlicht',
-      {text: 'OParl-Schnittstellenlücke', state: 'bad'}
+      {text: 'OParl-Schnittstellenlücke', cls: 'limited'}
     ]);
   }
   if (state.sdg) {
@@ -625,7 +830,7 @@ function renderDataQualitySummary() {
       'SDG-Katalogabdeckung',
       num(o.catalog_type_i_live) + ' / ' + num(o.catalog_type_i_total) + ' Typ I',
       num(o.catalog_type_i_missing) + ' Typ I statistisch offen · ' + num(o.catalog_type_ii_total) + ' Typ II nur lokal erhebbar',
-      {text: num(o.type_ii_local_filled_count ?? 0) + ' Typ II lokal befüllt', state: 'ok'}
+      {text: num(o.type_ii_local_filled_count ?? 0) + ' Typ II aus Haushaltsdaten abgeleitet', cls: 'limited'}
     ]);
   }
   if (dqCards.length) renderCards($('dq-summary-cards'), dqCards);
@@ -638,7 +843,7 @@ let direction = 1;
 const columns = [
   ['office', 'Amt'], ['service_name', 'Dienst'], ['status', 'Status'],
   ['next_available_date', 'Nächster Termin'], ['days_until_next', 'Wartezeit (Tage)'],
-  ['median_days_until_next', 'Hist. Median'], ['p90_days_until_next', 'Hist. P90'], ['location', 'Standort']
+  ['median_days_until_next', 'Hist. Median'], ['p90_days_until_next', 'Hist. P90'], ['maintenance_count', 'Wartung'], ['location', 'Standort']
 ];
 
 function isMeasurableService(s) {
@@ -704,14 +909,16 @@ function renderOverview(summary) {
   const standLabel = valid ? 'Letzter Lauf' : 'Letzter gültiger Lauf (' + date(o.last_valid_run_local, fmtDate) + ')';
 
   const notice = $('termine-notice');
-  if (!valid && o.last_valid_run_local) {
+  if (!valid || current.maintenance || current.error || o.maintenance_count) {
     notice.hidden = false;
     notice.replaceChildren(
-      el('strong', 'TEVIS-Wartungsmodus / Abruffehler im jüngsten Lauf:'),
-      document.createTextNode('Am ' + date(summary.date_range?.max_timestamp_local) +
-        ' lieferte das Terminportal für alle ' + num(current.error) +
-        ' TEVIS-Dienste keine Terminvorschau. Damit keine leeren Werte („–“) erscheinen, zeigen die KPIs den letzten gültigen Lauf vom ' +
-        date(o.last_valid_run_local) + '.')
+      el('strong', current.maintenance ? 'Portal-Wartung' : 'Abrufstatus'),
+      document.createTextNode(' · Letzter Lauf vom ' + date(summary.date_range?.max_timestamp_local) +
+        ' · ' + num(current.maintenance) + ' Dienste in Wartung, ' + num(current.error) + ' Abruffehler, ' +
+        num(current.blocked) + ' gesperrte Dienste. Insgesamt ' + num(o.maintenance_count) +
+        ' Messungen in Wartung und ' + num(o.error_count) + ' Abruffehler.' +
+        (!valid && o.last_valid_run_local ? ' Die Wartezeiten stammen aus dem letzten gültigen Lauf vom ' +
+          date(o.last_valid_run_local) + '.' : ''))
     );
   } else {
     notice.hidden = true;
@@ -719,14 +926,14 @@ function renderOverview(summary) {
 
   renderCards($('kpis'), [
     ['Median-Wartezeit', num(med) + ' Tage',
-      standLabel + ' · Gesamthistorie: ' + num(o.all_ok_median_days_until_next) + ' Tage',
+      standLabel + ' · Gesamthistorie: ' + num(o.all_ok_median_days_until_next) + ' Tage · Tage bis zum frühesten freien Termin, nicht Wartezeit realer Buchungen',
       targetBadge(med, 14, 'Tage')],
     ['P90-Wartezeit', num(p90) + ' Tage',
       '90 % aller messbaren Dienste liegen innerhalb dieser Frist · Historie: ' + num(o.all_ok_p90_days_until_next) + ' Tage'],
     ['Messbare Dienste', num(measurable.length) + ' / ' + num(services.length),
-      num(unmeasurableCount) + ' nicht messbare Dienste (Fahrerlaubnis & Standesamt) ausgelagert'],
-    ['0-Termine-Quote¹', percent(o.zero_slots_rate),
-      'Über ' + num((o.ok_count ?? 0) + (o.no_slots_count ?? 0)) + ' auswertbare Messungen in ' + num(summary.run_count) + ' Läufen']
+      num(unmeasurableCount) + ' nicht messbare Dienste (Fahrerlaubnisbehörde, Standesamt) ausgelagert'],
+    ['0-Termine-Quote¹', (o.no_slots_count ?? 0) === 0 ? 'nicht beobachtet' : percent(o.zero_slots_rate),
+      num(o.no_slots_count ?? 0) + ' ausdrückliche Ausbuchungsmeldungen in ' + num((o.ok_count ?? 0) + (o.no_slots_count ?? 0)) + ' auswertbaren Messungen (' + num(summary.run_count) + ' Läufe). Ausgebuchte Dienste ohne Meldung zählen als „ohne Vorschau“.']
   ]);
 }
 
@@ -770,15 +977,18 @@ function renderOffices(data, summary) {
     if (Number.isFinite(medianVal)) bar.append(svg('rect', {width: 70 * medianVal / max, height: 7, fill: '#298371', rx: 3}));
     cell.append(bar, num(medianVal));
     const totals = counts(services.filter(s => s.office === name && isMeasurableService(s)));
-    const mCount = office.measurable_service_count ?? totals.ok + totals.no_slots + totals.error;
+    const mCount = office.measurable_service_count ?? totals.ok + totals.no_slots + totals.error + totals.maintenance;
+    const owner = el('td', [office.amt, office.dezernat].filter(Boolean).join(' · ') || dash);
+    if (office.hinweis) owner.append(el('small', office.hinweis));
     tr.append(
-      th,
+      th, owner,
       cell,
       el('td', num(p90Of(office))),
       el('td', percent(office.zero_slots_rate)),
       el('td', num(mCount)),
       el('td', num(office.ok_count)),
       el('td', num(office.no_slots_count)),
+      el('td', num(office.maintenance_count)),
       el('td', num(office.error_count))
     );
     $('offices').append(tr);
@@ -956,7 +1166,7 @@ function openCount(row) {
   return Number.isFinite(row.open_count) && Number.isFinite(row.in_progress_count)
     ? row.open_count + row.in_progress_count : null;
 }
-const DARMSTADT_POP = 169948;
+const DARMSTADT_POP = 169948; // Melderegister, Stand 30.09.2026 (Dadabla-10-2026, siehe data/statistik/kennzahlen_darmstadt.md)
 
 function reportOverview(summary) {
   const o = summary.overview ?? {};
@@ -992,12 +1202,12 @@ function reportOverview(summary) {
     ['Bearbeitungsdauer', decimal(o.median_resolution_days) + ' Tage',
       'Median · P90 ' + decimal(o.p90_resolution_days) + ' Tage · Stichprobe: ' +
       num(o.resolution_sample_count) + ' / ' + num(o.resolved_count) + ' (' + samplePct + ')',
-      targetBadge(o.median_resolution_days, 5, 'Tage')],
+      targetBadge(o.median_resolution_days, 5, 'Tage', 'Stichprobe ' + samplePct + ' der Erledigungen')],
     ['Meldungen / 1.000 EW', decimal(per1000Latest),
       (latestMonth ? latestMonth[0] + ' (' + num(latestMonth[1].created_count) + ' Eingänge) · Ø 12M: ' + decimal(per1000Avg) : 'Keine Monatsdaten')],
     ['Oberflächenschäden (Geh-/Radweg)', Number.isFinite(surfaceMedian) ? decimal(surfaceMedian) + ' Tage' : dash,
       num(surfaceCount) + ' Meldungen (' + num(surfaceOpen) + ' offen) · Stichprobe ' + num(surfaceSample),
-      targetBadge(surfaceMedian, 3, 'Tage', surfaceSample > 0 && surfaceSample < 10 ? 'kleine Stichprobe' : '')]
+      targetBadge(surfaceMedian, 3, 'Tage', surfaceSample > 0 && surfaceSample < 10 ? 'kleine Stichprobe (n = ' + surfaceSample + ')' : '')]
   ]);
 }
 
@@ -1045,7 +1255,7 @@ function renderMonths(data, lastRun) {
     rows.map(([month, row]) => [month, ...monthSeries.map(([key]) => num(row[key]))])));
 }
 
-function renderDistricts(data, totalReports) {
+function renderDistricts(data, totalReports, geoCount) {
   const unknown = data.Unbekannt;
   const unknownBox = $('district-unknown-note');
   if (unknown && unknown.report_count > 0) {
@@ -1059,6 +1269,13 @@ function renderDistricts(data, totalReports) {
     );
   } else {
     unknownBox.hidden = true;
+  }
+
+  if (Number.isFinite(geoCount)) {
+    if (unknownBox.hidden) unknownBox.replaceChildren();
+    unknownBox.hidden = false;
+    unknownBox.append(' Insgesamt wurden ' + num(geoCount) +
+      ' Meldungen per Geokoordinaten automatisch zugeordnet (Open Data Stadtteilgrenzen).');
   }
 
   const rows = Object.entries(data)
@@ -1086,7 +1303,7 @@ function renderDistricts(data, totalReports) {
 }
 
 function initCategories(data) {
-  const fields = [['name', 'Kategorie'], ['report_count', 'Meldungen'], ['active', 'Offen / In Bearb.'],
+  const fields = [['name', 'Kategorie'], ['amt', 'Amt / Dezernat'], ['report_count', 'Meldungen'], ['active', 'Offen / In Bearb.'],
     ['resolved_count', 'Gelöst'], ['resolution_rate', 'Lösungsquote'], ['open_gt_30d', '> 30 Tage'],
     ['open_gt_90d', '> 90 Tage'], ['median_resolution_days', 'Median (Tage)'],
     ['p90_resolution_days', 'P90 (Tage)'], ['resolution_sample_count', 'Stichprobe']];
@@ -1102,6 +1319,13 @@ function initCategories(data) {
       const hasSample = (row.resolution_sample_count ?? 0) > 0;
       for (const [field] of fields) {
         let value = num(row[field]);
+        if (field === 'amt') {
+          const owner = el('td');
+          owner.append(row.zuordnung_status === 'querschnitt' ? assignmentBadge(row.zuordnung_status)
+            : [row.amt, row.dezernat].filter(Boolean).join(' · ') || dash);
+          tr.append(owner);
+          continue;
+        }
         if (field === 'name') value = row.name;
         else if (field === 'active') value = num(row.open_count) + ' / ' + num(row.in_progress_count);
         else if (field === 'resolution_rate') value = percent(row[field]);
@@ -1137,7 +1361,8 @@ async function startReports() {
   const updateMonths = () => renderMonths(data.by_month ?? {}, range.last_run_local);
   $('month-range').onchange = updateMonths;
   updateMonths();
-  renderDistricts(data.by_district ?? {}, data.report_count);
+  renderReportDepartments(data);
+  renderDistricts(data.by_district ?? {}, data.report_count, data.overview?.district_geo_resolved_count);
   initCategories(data.by_category ?? {});
   renderExecutiveOverview();
 }
@@ -1158,11 +1383,11 @@ function renderRisCards(inquiries, motions) {
     return [
       label,
       num(row?.median_answer_days) + ' Tage',
-      'Median · P90 ' + num(row?.p90_answer_days) + ' Tage · ' + percent(row?.on_time_rate) + ' fristgerecht · ' +
+      'Median · P90 ' + num(row?.p90_answer_days) + ' Tage · ' + percent(row?.on_time_rate) + ' fristgerecht (Antwortdatum teils = Sitzungsdatum der Kenntnisnahme) · ' +
         num(row?.answered_count) + ' von ' + num(row?.total) + ' beantwortet · ' +
         num(row?.overdue_open_count) + ' offen und überfällig' + (showOpen ? ' · ' + num(row?.open_count) + ' insgesamt offen' : ''),
-      targetBadge(row?.median_answer_days, limitDays, 'Tage', 'n = ' + num(row?.total) + ' OParl'),
-      {text: 'OParl-Stichprobe n=' + num(row?.total), cls: 'warn'}
+      targetBadge(row?.median_answer_days, limitDays, 'Tage', 'n = ' + num(row?.total) + ' OParl', true, false),
+      {text: 'Basis begrenzt: OParl-Stichprobe n = ' + num(row?.total), cls: 'limited'}
     ];
   }
   renderCards($('ris-kpis'), [
@@ -1173,7 +1398,7 @@ function renderRisCards(inquiries, motions) {
       num(motions.with_followup_report_count) + ' mit Folgebericht · ' + num(motions.by_motion_status?.withdrawn) + ' zurückgezogen'],
     ['Offener Rückstand', num(motions.open_motions_total),
       [90, 180, 365].map(days => num(motions['open_or_referred_gt_' + days + 'd']) + ' älter als ' + days + ' Tage').join(' · '),
-      {text: 'Rückstand > 365 Tage: ' + num(motions.open_or_referred_gt_365d), cls: 'warn'}]
+      {text: 'Rückstand > 365 Tage: ' + num(motions.open_or_referred_gt_365d) + ' · Status unklar bei ' + num(motions.by_motion_status?.unknown) + ' von ' + num(motions.total), cls: 'limited'}]
   ]);
 }
 
@@ -1367,7 +1592,7 @@ startRis().catch(() => {
   $('ris-kpis').replaceChildren(el('p', 'Die RIS-Kennzahlen konnten nicht geladen werden.', 'empty'));
 });
 
-/* ==================== PRESSE / PRESSESPIEGEL / INSTAGRAM ==================== */
+/* ==================== PRESSE / INSTAGRAM ==================== */
 function parsePresse(text) {
   const data = JSON.parse(text);
   const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -1384,12 +1609,12 @@ function renderPresseCards(summary) {
     ? date(range.min_date, fmtDate) + ' – ' + date(range.max_date, fmtDate) : 'Noch kein Zeitraum';
   renderCards($('presse-kpis'), [
     ['Erfasste Artikel', num(summary.article_count), periodHint],
-    ['Mit Dezernent:in / OB', num(o.articles_with_any_dezernent),
+    ['Artikel mit Magistratsnennung', num(o.articles_with_any_dezernent),
       percent(summary.article_count ? o.articles_with_any_dezernent / summary.article_count : null) + ' aller Artikel'],
-    ['OB-Anteil (Dezernenten)', percent(o.ob_share_of_dezernent_articles),
-      num(o.ob_articles) + ' OB · ' + num(o.non_ob_articles) + ' übrige Dezernent:innen'],
-    ['OB-Exklusiv-Artikel', num(o.ob_exclusive_articles),
-      num(o.non_ob_exclusive_articles) + ' exklusiv übrige · ' + num(o.both_ob_and_non_ob_articles) + ' gemeinsam']
+    ['Artikel mit Nennung des OB', num(o.ob_articles),
+      percent(o.ob_share_of_all_articles) + ' aller Artikel · ' + num(o.ob_exclusive_articles) + ' ohne weitere Mitglieder'],
+    ['Artikel mit weiteren Mitgliedern', num(o.non_ob_articles),
+      num(o.non_ob_exclusive_articles) + ' ohne OB · ' + num(o.both_ob_and_non_ob_articles) + ' mit OB gemeinsam']
   ]);
 }
 
@@ -1425,8 +1650,8 @@ function renderComparisonChart(id, caption, rows, series, headers, tableRow, ann
 }
 
 const obSeries = [
-  ['ob_articles', 'OB', '#17695f'],
-  ['non_ob_articles', 'Übrige Dezernent:innen', '#5267a0']
+  ['ob_articles', 'Nennung des OB', '#17695f'],
+  ['non_ob_articles', 'Nennung weiterer Magistratsmitglieder', '#5267a0']
 ];
 
 function renderMonthlyChart(id, caption, byMonth, series, shareHint, headers, tableRow) {
@@ -1460,11 +1685,10 @@ function renderMonthlyChart(id, caption, byMonth, series, shareHint, headers, ta
 }
 
 function renderObMonths(id, months, totalKey) {
-  renderMonthlyChart(id, 'Monatlicher Vergleich OB gegen übrige Dezernent:innen', months, obSeries,
-    (key, row) => key === 'ob_articles' ? ' (OB-Anteil: ' + percent(row.ob_share_of_dezernent_articles) + ')' : '',
-    ['Monat', 'Gesamt', 'Mit Dezernent:in', 'OB', 'Übrige', 'OB-Anteil (Dezernenten)'],
-    r => [num(r[totalKey]), num(r.articles_with_any_dezernent), num(r.ob_articles),
-      num(r.non_ob_articles), percent(r.ob_share_of_dezernent_articles)]);
+  renderMonthlyChart(id, 'Artikel je Monat mit Nennung des OB bzw. weiterer Magistratsmitglieder', months, obSeries,
+    () => '',
+    ['Monat', 'Gesamt', 'Mit Magistratsnennung', 'Nennung OB', 'Nennung weitere Mitglieder'],
+    r => [num(r[totalKey]), num(r.articles_with_any_dezernent), num(r.ob_articles), num(r.non_ob_articles)]);
 }
 
 const presseColumns = [
@@ -1508,7 +1732,7 @@ async function startPresse() {
     ? date(range.min_date, fmtDate) + ' – ' + date(range.max_date, fmtDate) : dash;
   $('presse-run').textContent = date(range.last_run_local);
   $('presse-period').textContent = periodText;
-  $('strip-presse').textContent = periodText + ' · ' + num(data.article_count) + ' Artikel (OB-Anteil ' + percent(data.overview?.ob_share_of_dezernent_articles) + ')';
+  $('strip-presse').textContent = periodText + ' · ' + num(data.article_count) + ' Artikel';
   renderPresseCards(data);
   const people = Object.values(data.by_person).sort((a, b) =>
     compareValues(a.articles_mentioned, b.articles_mentioned, -1) || collator.compare(a.name ?? '', b.name ?? ''));
@@ -1526,16 +1750,6 @@ startPresse().catch(() => {
   $('presse-kpis').replaceChildren(el('p', 'Die Presseportal-Kennzahlen konnten nicht geladen werden.', 'empty'));
 });
 
-const factionNames = {
-  volt: 'Volt', cdu: 'CDU', spd: 'SPD', gruene: 'Grüne', uffbasse: 'UFFBASSE',
-  fdp: 'FDP', afd: 'AfD', linke: 'Die Linke', uwiga_wgd: 'UWIGA/WGD'
-};
-const personNames = {
-  hanno_benz: 'Hanno Benz', barbara_akdeniz: 'Barbara Akdeniz', andre_schellenberg: 'André Schellenberg',
-  michael_kolmer: 'Michael Kolmer', holger_kloetzner: 'Holger Klötzner',
-  paul_georg_wandrey: 'Paul Georg Wandrey', jochen_partsch: 'Jochen Partsch'
-};
-
 function parseInstagram(text) {
   const d = JSON.parse(text);
   if (d?.account !== '@wissenschaftsstadt_darmstadt' || !Number.isInteger(d.post_count) ||
@@ -1550,10 +1764,10 @@ function renderIgCharts(d) {
   renderComparisonChart('ig-persons-chart', 'Beiträge mit Personennennung', people,
     [['posts', 'Beiträge', '#17695f'], ['exclusive_posts', 'Allein genannt', '#5267a0']],
     ['Name', 'Beiträge', 'Allein genannt'], r => [r.name, num(r.posts), num(r.exclusive_posts)], r => num(r.posts));
-  renderMonthlyChart('ig-months-chart', 'Instagram-Beiträge mit OB und übrigen Dezernent:innen',
+  renderMonthlyChart('ig-months-chart', 'Instagram-Beiträge je Monat mit Nennung des OB bzw. weiterer Magistratsmitglieder',
     Object.fromEntries(d.by_month.map(r => [r.month, r])),
-    [['ob_posts', 'OB', '#17695f'], ['non_ob_posts', 'Übrige Dezernent:innen', '#5267a0']],
-    () => '', ['Monat', 'Beiträge', 'OB', 'Übrige'], r => [num(r.post_count), num(r.ob_posts), num(r.non_ob_posts)]);
+    [['ob_posts', 'Nennung des OB', '#17695f'], ['non_ob_posts', 'Nennung weiterer Magistratsmitglieder', '#5267a0']],
+    () => '', ['Monat', 'Beiträge', 'Nennung OB', 'Nennung weitere Mitglieder'], r => [num(r.post_count), num(r.ob_posts), num(r.non_ob_posts)]);
 }
 
 async function initInstagram() {
@@ -1568,125 +1782,25 @@ async function initInstagram() {
   $('ig-source').textContent = base === live ? 'Live (GitHub main)' : 'Lokal';
   $('ig-raw').href = base + file;
   $('ig-raw').removeAttribute('aria-disabled');
-  $('strip-ig').textContent = periodText + ' · ' + num(data.post_count) + ' Beiträge (OB-Anteil ' + percent(o.ob_share_of_dezernent_posts) + ')';
-  const cmp = data.ob_comparison;
-  const cmpCards = [];
-  if (cmp?.jochen_partsch?.post_count && cmp?.hanno_benz?.post_count) {
-    const jp = cmp.jochen_partsch, hb = cmp.hanno_benz;
-    cmpCards.push([
-      'Amtszeit-Vergleich OB',
-      'Benz ' + percent(hb.ob_share_of_all_posts) + ' vs. Partsch ' + percent(jp.ob_share_of_all_posts),
-      'Benz (ab 24.06.2023): ' + num(hb.ob_posts) + ' / ' + num(hb.post_count) + ' (' + fmtVal(hb.ob_posts_per_month, 1) + '/Monat)' +
-        ' · Partsch (bis 23.06.2023): ' + num(jp.ob_posts) + ' / ' + num(jp.post_count) + ' (' + fmtVal(jp.ob_posts_per_month, 1) + '/Monat)'
-    ]);
-  }
+  $('strip-ig').textContent = periodText + ' · ' + num(data.post_count) + ' Beiträge';
   renderCards($('ig-kpis'), [
-    ['Beiträge mit Dezernent:innen', num(o.posts_with_any_dezernent),
-      num(o.both_ob_and_non_ob_posts) + ' nennen sowohl OB als auch übrige Dezernent:innen'],
-    ['OB-Anteil (Dezernenten-Posts)', percent(o.ob_share_of_dezernent_posts),
-      num(o.ob_posts) + ' Beiträge mit OB · ' + percent(o.ob_share_of_all_posts) + ' aller Beiträge'],
-    ['Beiträge mit Volt-Nennung', num(o.volt_posts), num(o.volt_with_kloetzner_posts) +
-      ' mit Klötzner · ' + num(o.volt_without_kloetzner_posts) + ' ohne Klötzner'],
-    ...cmpCards
+    ['Beiträge mit Magistratsnennung', num(o.posts_with_any_dezernent),
+      percent(data.post_count ? o.posts_with_any_dezernent / data.post_count : null) + ' aller ' + num(data.post_count) + ' Beiträge · ' +
+        num(o.both_ob_and_non_ob_posts) + ' nennen OB und weitere Mitglieder'],
+    ['Beiträge mit Nennung des OB', num(o.ob_posts),
+      percent(o.ob_share_of_all_posts) + ' aller Beiträge · ' + percent(o.ob_share_of_dezernent_posts) + ' der Beiträge mit Magistratsnennung'],
+    ['Beiträge mit weiteren Mitgliedern', num(o.non_ob_posts),
+      num(o.non_ob_exclusive_posts) + ' nennen ausschließlich weitere Magistratsmitglieder']
   ]);
   renderIgCharts(data);
   initPressePersons('ig', data.by_person, [
     ['name', 'Name'], ['role', 'Funktion'], ['party', 'Partei'], ['posts', 'Beiträge'],
     ['exclusive_posts', 'Allein genannt'], ['mentions', 'Nennungen'],
-    ['share_of_dezernent_posts', 'Anteil an Beiträgen mit Dezernent:innen']
+    ['share_of_dezernent_posts', 'Anteil an Beiträgen mit Magistratsnennung']
   ], 'posts');
   $('ig-section').hidden = false;
 }
 initInstagram().catch(() => { $('strip-ig').textContent = 'Nicht verfügbar'; });
-
-function parsePressespiegel(text) {
-  const data = JSON.parse(text);
-  const object = row => row !== null && typeof row === 'object' && !Array.isArray(row);
-  const counts = (row, keys) => object(row) && keys.every(k => Number.isSafeInteger(row[k]) && row[k] >= 0);
-  const ratio = (value, denominator) => denominator === 0 ? value === null : Number.isFinite(value) && value >= 0 && value <= 1;
-  const totals = ['pdf_count', 'article_count', 'articles_with_any_dezernent', 'ob_articles', 'non_ob_articles',
-    'ob_exclusive_articles', 'non_ob_exclusive_articles', 'both_ob_and_non_ob_articles', 'articles_with_any_faction',
-    'volt_with_kloetzner_articles', 'volt_without_kloetzner_articles', 'volt_articles', 'volt_mentions', 'volt_issues'];
-  const overview = row => counts(row, totals) &&
-    ratio(row.volt_share_of_faction_articles, row.articles_with_any_faction) &&
-    ratio(row.ob_share_of_dezernent_articles, row.articles_with_any_dezernent) &&
-    ratio(row.ob_share_of_all_articles, row.article_count) && ratio(row.volt_share_of_all_articles, row.article_count);
-  function entities(groups, names, kind, period) {
-    return object(groups) && Object.keys(names).every(k => Object.hasOwn(groups, k)) &&
-      Object.values(groups).every(row => counts(row, ['articles_mentioned', 'issues_mentioned', 'exclusive_articles', 'total_mentions']) &&
-        ratio(row.share_of_all_articles, period.article_count) && ratio(row.share_of_issues, period.pdf_count) &&
-        ratio(row['share_of_' + kind + '_articles'], period['articles_with_any_' + kind]));
-  }
-  const validGroups = (container, period) => entities(container.by_person, personNames, 'dezernent', period) &&
-    entities(container.by_faction, factionNames, 'faction', period);
-  const periods = (group, pattern) => object(group) && Object.entries(group).every(([key, row]) =>
-    pattern.test(key) && overview(row) && validGroups(row, row));
-  const day = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(Date.parse(value));
-  if (!counts(data, ['pdf_count', 'article_count']) || typeof data.generated_at_local !== 'string' ||
-      !Number.isFinite(Date.parse(data.generated_at_local)) || !object(data.date_range) ||
-      !['min_date', 'max_date'].every(k => data.pdf_count ? day(data.date_range[k]) : data.date_range[k] === null) ||
-      !overview(data.overview) || !validGroups(data, data.overview) ||
-      !periods(data.by_month, /^\d{4}-(0[1-9]|1[0-2])$/) || !periods(data.by_year, /^\d{4}$/)) {
-    throw new Error('Ungültiger Pressespiegel-Export');
-  }
-  return data;
-}
-
-async function startPressespiegel() {
-  const file = 'presse_kpi/pressespiegel_summary.json';
-  const {base, data} = await load(file, parsePressespiegel);
-  state.pressespiegel = data;
-  const o = data.overview;
-  const namedRows = (group, labels) => Object.entries(group).map(([key, row]) =>
-    ({...row, name: Object.hasOwn(labels, key) ? labels[key] : key})).sort((a, b) =>
-    b.articles_mentioned - a.articles_mentioned || collator.compare(a.name, b.name));
-  const factions = namedRows(data.by_faction, factionNames);
-  const people = namedRows(data.by_person, personNames);
-  const leaders = factions.filter(r => r.articles_mentioned && r.articles_mentioned === factions[0].articles_mentioned);
-  const periodText = data.pdf_count ? date(data.date_range.min_date, fmtDate) + ' – ' + date(data.date_range.max_date, fmtDate) : dash;
-  $('ps-period').textContent = periodText;
-  $('ps-issues').textContent = num(data.pdf_count);
-  $('ps-export').textContent = date(data.generated_at_local);
-  $('strip-ps').textContent = periodText + ' · ' + num(data.article_count) + ' Artikel (OB-Anteil ' + percent(o.ob_share_of_dezernent_articles) + ')';
-
-  renderCards($('ps-kpis'), [
-    ['Ausgaben & Artikel', num(data.pdf_count) + ' Ausgaben', num(data.article_count) + ' Artikel im Zeitraum'],
-    ['Volt-Erwähnungen', num(o.volt_articles) + ' Artikel', num(o.volt_issues) + ' Ausgaben · ' +
-      num(o.volt_without_kloetzner_articles) + ' ohne Klötzner · ' + percent(o.volt_share_of_faction_articles) + ' Fraktionsanteil'],
-    ['OB-Anteil (Dezernenten)', percent(o.ob_share_of_dezernent_articles),
-      num(o.ob_articles) + ' mit OB · ' + num(o.non_ob_articles) + ' mit übrigen Dezernent:innen'],
-    ['Stärkste Fraktion', leaders.map(r => r.name).join(' / ') || dash, num(factions[0].articles_mentioned) + ' Artikel mit Nennung']
-  ]);
-  renderMonthlyChart('ps-volt-chart', 'Volt-Fraktion im Monatsverlauf', data.by_month,
-    [['volt_articles', 'Volt gesamt', '#502379'], ['volt_without_kloetzner_articles', 'Ohne Klötzner', '#9c7ec7']],
-    (_, r) => ' · Volt-Anteil an Fraktionsartikeln: ' + percent(r.volt_share_of_faction_articles),
-    ['Monat', 'Ausgaben', 'Artikel', 'Volt gesamt', 'Ohne Klötzner', 'Anteil Fraktionsartikel', 'OB-Anteil'],
-    r => [num(r.pdf_count), num(r.article_count), num(r.volt_articles), num(r.volt_without_kloetzner_articles),
-      percent(r.volt_share_of_faction_articles), percent(r.ob_share_of_dezernent_articles)]);
-  renderComparisonChart('ps-factions-chart', 'Fraktionen im Vergleich', factions,
-    [['articles_mentioned', 'Artikel', '#502379'], ['issues_mentioned', 'Ausgaben', '#9c7ec7']],
-    ['Fraktion', 'Artikel', 'Ausgaben'], r => [r.name, num(r.articles_mentioned), num(r.issues_mentioned)],
-    r => num(r.articles_mentioned));
-  renderComparisonChart('ps-persons-chart', 'Personen im Pressespiegel', people,
-    [['articles_mentioned', 'Artikel', '#17695f'], ['exclusive_articles', 'Exklusiv', '#5267a0']],
-    ['Name', 'Artikel', 'Exklusiv'], r => [r.name, num(r.articles_mentioned), num(r.exclusive_articles)],
-    r => num(r.articles_mentioned));
-  renderObMonths('ps-months-chart', data.by_month, 'article_count');
-  initPressePersons('ps', people, [
-    ['name', 'Name'], ['articles_mentioned', 'Artikel'], ['issues_mentioned', 'Ausgaben'],
-    ['exclusive_articles', 'Exklusiv'], ['total_mentions', 'Nennungen gesamt'],
-    ['share_of_all_articles', 'Anteil aller Artikel'], ['share_of_dezernent_articles', 'Anteil Dez.-Artikel'],
-    ['share_of_issues', 'Anteil aller Ausgaben']
-  ]);
-  $('ps-source').textContent = base === live ? 'Live (GitHub main)' : 'Lokal';
-  $('ps-raw').href = base + file;
-  $('ps-raw').removeAttribute('aria-disabled');
-}
-startPressespiegel().catch(() => {
-  $('ps-source').textContent = 'Daten nicht verfügbar';
-  $('strip-ps').textContent = 'Nicht verfügbar';
-  $('ps-kpis').replaceChildren(el('p', 'Die Pressespiegel-Kennzahlen konnten nicht geladen werden.', 'empty'));
-});
 
 /* ==================== SDG ==================== */
 const sdgTrendLabels = new Map([
@@ -1731,9 +1845,10 @@ function renderSdgCards(data) {
     ['5-Jahres-Trend', num(o.improved_5y_count) + ' verbessert',
       num(o.worsened_5y_count) + ' verschlechtert · ' + num(o.stable_5y_count) + ' stabil'],
     ['Vergleich mit Hessen', num(o.better_than_hessen_count) + ' besser',
-      num(o.worse_than_hessen_count) + ' schlechter als Landesschnitt'],
-    ['Hessische Großstädte (Top 2)', num(o.hessian_cities_top2_count) + ' / ' + num(o.hessian_cities_ranked_count),
-      'Darmstadt unter den besten 2 von 5 kreisfreien Städten'],
+      num(o.worse_than_hessen_count) + ' schlechter als Landesschnitt · ' +
+      num((o.indicator_count ?? 0) - (o.better_than_hessen_count ?? 0) - (o.worse_than_hessen_count ?? 0)) + ' ohne Wertung (kein Hessen-Wert, neutral oder gleich) · Großstadt vs. Flächenland nur bedingt vergleichbar'],
+    ['Vergleich mit 4 Großstädten', num(o.hessian_cities_top2_count) + ' von ' + num(o.hessian_cities_ranked_count) + ' auf Platz 1–2',
+      'Rang unter Darmstadt, Frankfurt, Wiesbaden, Kassel und Offenbach; gezählt werden nur die ' + num(o.hessian_cities_ranked_count) + ' Indikatoren mit Werten aller 5 Städte (nicht: Rang in Hessen)'],
     ...(o.bnk_core_live_count == null ? [] : [['BNK 2.0 (Berichtsrahmen)', num(o.bnk_core_live_count) + ' Kern live',
       num(o.bnk_recommended_live_count) + ' empfohlene Indikatoren live']])
   ]);
@@ -2031,7 +2146,7 @@ function renderHaushaltCards(o) {
       'Investitionsquote ' + pct(o.investitionsquote_2026_ansatz) + ' · Vorl. Ist 2023: ' + mio(o.investitionsauszahlungen_2023_vorl),
       null, {text: 'ANSATZ 2026', cls: 'stage-plan'}],
     ['Personalaufwand & SDG 16', pct(o.personalaufwandsquote_2024_controlling),
-      'Aufwandsdeckung ' + pct(o.aufwanddeckungsgrad_2024_controlling) + ' · SDG 16 Zins-Steuer ' + pct(o.zins_steuer_quote_2023_vorl),
+      'Aufwandsdeckung ' + pct(o.aufwanddeckungsgrad_2024_controlling) + ' (Controlling 2024) · Abgeleitete Zins-Steuer-Quote (SDG 16 Nr. 94, vorl. Ist 2023): ' + pct(o.zins_steuer_quote_2023_vorl),
       null, {text: 'CONTROLLING 2024', cls: 'stage-ist'}]
   ]);
 }
@@ -2106,17 +2221,26 @@ function initHaushalt(data) {
     tr.append(el('td', r.year), amount(r.plan_value), amount(r.ist_value), amount(r.diff_eur), refs);
     $('haushalt-plan-ist').append(tr);
   }
-  const fields = [['code', 'Code'], ['title', 'Bezeichnung'], ['ertraege_2023_vorl', 'Erträge 2023 vorl. Ist'],
+  const fields = [['code', 'Code'], ['title', 'Bezeichnung'],
+    ['dezernat', 'Dezernat (Stand 08.07.2026)'], ['ertraege_2023_vorl', 'Erträge 2023 vorl. Ist'],
     ['aufwendungen_2023_vorl', 'Aufwendungen 2023 vorl. Ist'], ['ergebnis_2023_vorl', 'Ergebnis 2023 vorl. Ist'],
     ['ergebnis_2026_ansatz', 'Ergebnis 2026 Ansatz'], ['ergebnis_2029_plan', 'Ergebnis 2029 Planung'],
     ['invest_2026_ansatz', 'Investitionen 2026 Ansatz']];
   const header = $('haushalt-bereiche-columns');
   let sort = 'code', order = 1;
   function showAreas() {
-    const rows = [...data.produktbereiche].sort((a, b) => compareValues(a[sort], b[sort], order));
+    const rows = data.produktbereiche.map(r => ({...r, dezernat: PRODUCT_AREA_DEZERNAT[r.code]}))
+      .sort((a, b) => compareValues(a[sort], b[sort], order));
     $('haushalt-bereiche').replaceChildren(...rows.map(r => {
       const tr = el('tr');
-      for (const [key] of fields) tr.append(key === 'code' || key === 'title' ? el('td', r[key]) : amount(r[key]));
+      for (const [key] of fields) {
+        if (key === 'dezernat' && r.dezernat) {
+          const shared = r.dezernat === 'Querschnitt';
+          const owner = el('td', shared ? sharedAreas[r.code] : r.dezernat + ' · ' + leadership[r.dezernat]);
+          owner.append(' ', assignmentBadge(shared ? 'querschnitt' : 'eindeutig'));
+          tr.append(owner);
+        } else tr.append(['code', 'title', 'dezernat'].includes(key) ? el('td', r[key]) : amount(r[key]));
+      }
       return tr;
     }));
     markSort(header, fields, sort, order);
@@ -2262,10 +2386,12 @@ function initKlima(data) {
       for (const cell of [component, row.station_code + ' · ' + row.station_name, row.year,
         num(row.value) + ' ' + info.unit,
         num(info.eu_threshold) + ' ' + info.unit + (ozone ? ' (3-Jahresmittel: ' + fmtVal(row.days_over_120_3y, 1) + ')' : ''),
-        num(info.who_threshold) + ' ' + info.unit + (ozone ? ' (Näherung)' : '')]) tr.append(el('td', cell));
+        ozone ? 'keine Bewertung (WHO: 100 µg/m³ als 8-h-Mittel, nicht prüfbar)' : num(info.who_threshold) + ' ' + info.unit]) tr.append(el('td', cell));
       const rating = el('td');
       for (const [label, ok] of [['EU', row.eu_ok], ['WHO', row.who_ok]]) {
-        rating.append(el('span', klimaRating(label, ok), 'badge' + (ok == null ? '' : ok ? ' ok' : ' no_slots')));
+        if (ozone && label === 'WHO') continue;
+        // Farbe nur für rechtlich verbindliche EU-Werte; WHO-Richtwerte sind eine Empfehlung.
+        rating.append(el('span', klimaRating(label, ok), 'badge' + (label !== 'EU' || ok == null ? ' neutral' : ok ? ' ok' : ' bad')));
       }
       tr.append(rating);
       $('klima-air-table').append(tr);

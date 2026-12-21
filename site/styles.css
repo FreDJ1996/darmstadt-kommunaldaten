@@ -434,7 +434,14 @@ h2+p,.section-head p {
   display:flex;
   justify-content:space-between;
   align-items:flex-start;
+  flex-wrap:wrap;
   gap:6px;
+}
+
+.card .badge {
+  white-space:normal;
+  line-height:1.3;
+  max-width:100%;
 }
 
 .card h3 {
@@ -516,7 +523,7 @@ button {
   text-decoration:underline;
 }
 
-.offices td:nth-child(2) {
+.offices td:nth-child(3) {
   min-width:125px;
 }
 
@@ -774,6 +781,22 @@ form button {
   min-width:190px;
 }
 
+/* Zuständigkeiten */
+.responsibilities table {min-width:800px;}
+.responsibilities th[scope="row"] {min-width:145px;}
+.responsibilities tr.shared {background:#f2f5f7;}
+.responsibilities small,.offices small {
+  display:block;
+  margin-top:.25rem;
+  color:#496060;
+  font-weight:400;
+  font-size:.78rem;
+}
+.offices td:nth-child(2) {min-width:195px;}
+#maengel-dezernate details {margin-top:.75rem;}
+#exec-dezernate td {min-width:135px;}
+#exec-dezernate td:nth-child(2) {min-width:205px;}
+
 /* Badges */
 .badge {
   font-size:.75rem;
@@ -785,6 +808,11 @@ form button {
 .ok {
   background:#d9f1e4;
   color:#17553c;
+}
+
+.badge.maintenance,.badge.querschnitt {
+  background:#e6eef4;
+  color:#2b4c65;
 }
 
 .warn,.error {
@@ -805,6 +833,19 @@ form button {
 .neutral {
   background:#e7ecee;
   color:#364b4f;
+}
+
+.limited {
+  background:#fff;
+  color:#714500;
+  border:1px dashed #b06318;
+  white-space:normal;
+}
+
+.exec-card > .badge.limited {
+  display:block;
+  margin:.1rem 0 .5rem;
+  align-self:flex-start;
 }
 
 .stage-ist {
@@ -871,7 +912,7 @@ abbr[title] {
   }
 }
 
-#month-range {width:auto;}
+#month-range {width:auto;min-width:175px;}
 #report-kpis {grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));}
 .legend {display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.84rem;margin:0 0 10px;}
 .legend span {display:inline-flex;align-items:center;gap:6px;}
@@ -882,7 +923,7 @@ abbr[title] {
 
 #ris-kpis {grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));}
 #ris-kpis small {line-height:1.5;}
-.pressespiegel,.instagram {border-top:2px solid var(--line);padding-top:1.4rem;margin-top:1.6rem;}
+.instagram {border-top:2px solid var(--line);padding-top:1.4rem;margin-top:1.6rem;}
 #presse-kpis,#ps-kpis,#ig-kpis {grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));}
 #presse-kpis small,#ps-kpis small,#ig-kpis small {line-height:1.5;}
 
@@ -928,7 +969,7 @@ abbr[title] {
 .sdg-local {margin:.2em;white-space:normal;}
 .num {text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
 #haushalt-charts > section {min-width:0;}
-#haushalt-kpis {grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));}
+#haushalt-kpis {grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));}
 #klima-kpis {grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));}
 #klima-charts > section {min-width:0;}
 #klima-air-table .badge {margin:.15em;white-space:nowrap;}

@@ -10,7 +10,6 @@ name: Dashboard auf GitHub Pages bereitstellen
       - 'data/maengelmelder/kpi_summary.json'
       - 'data/ris/kpi_summary.json'
       - 'data/presse_kpi/kpi_summary.json'
-      - 'data/presse_kpi/pressespiegel_summary.json'
       - 'data/presse_kpi/instagram_summary.json'
       - 'data/klima/kpi_summary.json'
       - 'data/haushalt/kpi_summary.json'
@@ -69,10 +68,6 @@ jobs:
           if [ -f data/presse_kpi/kpi_summary.json ]; then
             mkdir -p _site/data/presse_kpi
             cp data/presse_kpi/kpi_summary.json _site/data/presse_kpi/
-          fi
-          if [ -f data/presse_kpi/pressespiegel_summary.json ]; then
-            mkdir -p _site/data/presse_kpi
-            cp data/presse_kpi/pressespiegel_summary.json _site/data/presse_kpi/
           fi
           if [ -f data/presse_kpi/instagram_summary.json ]; then
             mkdir -p _site/data/presse_kpi

@@ -14,7 +14,10 @@ from unittest.mock import Mock, patch
 import requests
 from bs4 import BeautifulSoup
 
-import sync_termine as st
+if __package__:
+    from . import sync_termine as st
+else:
+    import sync_termine as st
 
 FIXTURES = Path(__file__).parent / "fixtures" / "termine"
 
@@ -152,6 +155,49 @@ class PipelineTests(unittest.TestCase):
         with patch.object(sys, "argv", ["sync_termine.py", "--export-kpi"]):
             self.assertEqual(st.main(), 0)
         return json.loads((self.out / "kpi_summary.json").read_text())
+
+    def test_maintenance_redirect(self):
+        client = st.Client()
+        service = ParseTests.service()
+        response = requests.Response()
+        response.url = service["url"]
+        response.status_code = 302
+        response.headers["Location"] = "/maintenance.html"
+        response._content = b""
+        with patch.object(client.session, "get", return_value=response), patch.object(st.time, "sleep"):
+            with self.assertRaisesRegex(st.Maintenance, "Wartungsmodus") as caught:
+                client.get(service["url"])
+            self.assertEqual(st.snapshot(client, [service], False), 0)
+        row = json.loads(self.source.read_text())
+        self.assertEqual(row["status"], "maintenance")
+        self.assertEqual(row["error_message"], str(caught.exception))
+
+    def test_historical_maintenance(self):
+        self.append(dict(self.row("error", "2026-12-14T08:00:00+01:00", None),
+                         error_message="Weiterleitung auf /maintenance.html"))
+        original = self.source.read_bytes()
+        data = self.export()
+        self.assertEqual(self.source.read_bytes(), original)
+        with sqlite3.connect(self.out.parent / "termine.sqlite") as conn:
+            self.assertEqual(conn.execute("SELECT status FROM snapshots").fetchall(), [("maintenance",)])
+            self.assertEqual(conn.execute("SELECT maintenance_count, error_count FROM runs").fetchall(), [(1, 0)])
+        for group in (data["overview"], data["by_office"]["Amt"], data["by_service"]["svc"]):
+            self.assertEqual(group["maintenance_count"], 1)
+            self.assertEqual(group["error_count"], 0)
+
+    def test_office_metadata(self):
+        self.catalog.write_text(json.dumps([
+            {"service_slug": "m", "office": "Meldewesen"},
+            {"service_slug": "s", "office": "Standesamt"},
+        ]))
+        offices = self.export()["by_office"]
+        for office, amt in (("Meldewesen", "32 Bürger- und Ordnungsamt"), ("Standesamt", "34 Standesamt")):
+            self.assertEqual(offices[office]["amt"], amt)
+            self.assertEqual(offices[office]["dezernat"], "Dezernat VI")
+            self.assertEqual(offices[office]["dezernent"], "Paul Georg Wandrey (CDU)")
+        self.assertEqual(offices["Meldewesen"]["hinweis"],
+                         "Bezirksverwaltungen organisatorisch Dez. I, Fachaufgabe Einwohnerwesen Dez. VI")
+        self.assertNotIn("hinweis", offices["Standesamt"])
 
     def test_snapshot_appender_and_partial_exit(self):
         service = ParseTests.service()

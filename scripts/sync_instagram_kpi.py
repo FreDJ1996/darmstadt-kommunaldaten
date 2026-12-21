@@ -20,7 +20,6 @@ from urllib.parse import urlsplit
 from urllib.request import urlopen
 
 from sync_presse_kpi import BERLIN, PEOPLE, mentions, share
-from sync_pressespiegel_kpi import FACTIONS, UNIT
 
 ACCOUNT = "wissenschaftsstadt_darmstadt"
 PROFILE_URL = f"https://www.instagram.com/{ACCOUNT}/"
@@ -32,7 +31,6 @@ HANDLES = {
 }
 HANDLE = re.compile(r"(?<![\w@])@([a-z0-9_]+(?:\.[a-z0-9_]+)*)", re.I)
 HANDLE_OWNER = {alias: key for key, aliases in HANDLES.items() for alias in aliases}
-VOLT_TAG = re.compile(r"(?<!\w)[@#]voltdarmstadt\b(?!\.\w)", re.I)
 
 
 def count_caption(caption):
@@ -40,8 +38,7 @@ def count_caption(caption):
     for alias in HANDLE.findall(caption):
         if key := HANDLE_OWNER.get(alias.lower()):
             people[key] += 1
-    volts = len(VOLT_TAG.findall(caption)) + len(FACTIONS["volt"].findall(UNIT.sub(" ", caption)))
-    return people, volts
+    return people
 
 
 def merge_posts(index, rows):
@@ -87,8 +84,7 @@ def build_summary(rows):
     posts = {}
     merge_posts(posts, rows)
     overview = dict.fromkeys(("post_count posts_with_any_dezernent ob_posts non_ob_posts ob_exclusive_posts "
-                              "non_ob_exclusive_posts both_ob_and_non_ob_posts volt_posts volt_with_kloetzner_posts "
-                              "volt_without_kloetzner_posts volt_mentions").split(), 0)
+                              "non_ob_exclusive_posts both_ob_and_non_ob_posts").split(), 0)
     people = {key: dict(person_id=key, **{k: info[k] for k in ("name", "role", "party", "is_ob")},
                         posts=0, mentions=0, exclusive_posts=0) for key, info in PEOPLE.items()}
     years, months = defaultdict(Counter), defaultdict(Counter)
@@ -96,22 +92,18 @@ def build_summary(rows):
     for row in posts.values():
         day = date.fromisoformat(row["date"]).isoformat()
         days.append(day)
-        counts, volt = count_caption(row["caption"])
+        counts = count_caption(row["caption"])
         ob = any(PEOPLE[key]["is_ob"] for key in counts)
         other = any(not PEOPLE[key]["is_ob"] for key in counts)
-        with_holger = "holger_kloetzner" in counts
-        common = dict(post_count=1, ob_posts=int(ob), non_ob_posts=int(other), volt_posts=int(bool(volt)))
+        common = dict(post_count=1, ob_posts=int(ob), non_ob_posts=int(other))
         years[day[:4]].update(common)
-        months[day[:7]].update(common, volt_without_kloetzner_posts=int(bool(volt) and not with_holger))
+        months[day[:7]].update(common)
         for key, value in common.items():
             overview[key] += value
         overview["posts_with_any_dezernent"] += bool(counts)
         overview["both_ob_and_non_ob_posts"] += ob and other
         overview["ob_exclusive_posts"] += ob and not other
         overview["non_ob_exclusive_posts"] += other and not ob
-        overview["volt_mentions"] += volt
-        if volt:
-            overview["volt_with_kloetzner_posts" if with_holger else "volt_without_kloetzner_posts"] += 1
         for key, n in counts.items():
             people[key]["posts"] += 1
             people[key]["mentions"] += n
@@ -122,46 +114,10 @@ def build_summary(rows):
     for p in people.values():
         p["share_of_dezernent_posts"] = share(p["posts"], named)
 
-    def era_stats(start_day, end_day):
-        subset = [r for r in posts.values() if start_day <= date.fromisoformat(r["date"]).isoformat() <= end_day]
-        era_months = {r["date"][:7] for r in subset}
-        c = Counter()
-        for r in subset:
-            counts, _ = count_caption(r["caption"])
-            ob = any(PEOPLE[k]["is_ob"] for k in counts)
-            other = any(not PEOPLE[k]["is_ob"] for k in counts)
-            c["posts_with_any_dezernent"] += int(bool(counts))
-            c["ob_posts"] += int(ob)
-            c["ob_exclusive_posts"] += int(ob and not other)
-            c["jochen_partsch_posts"] += int("jochen_partsch" in counts)
-            c["hanno_benz_posts"] += int("hanno_benz" in counts)
-        m_count = len(era_months)
-        d_count = c["posts_with_any_dezernent"]
-        dates = [r["date"] for r in subset]
-        return dict(
-            from_date=start_day,
-            to_date=max(dates, default=end_day) if subset else end_day,
-            post_count=len(subset),
-            months_covered=m_count,
-            posts_with_any_dezernent=d_count,
-            ob_posts=c["ob_posts"],
-            ob_exclusive_posts=c["ob_exclusive_posts"],
-            jochen_partsch_posts=c["jochen_partsch_posts"],
-            hanno_benz_posts=c["hanno_benz_posts"],
-            ob_share_of_all_posts=share(c["ob_posts"], len(subset)),
-            ob_share_of_dezernent_posts=share(c["ob_posts"], d_count),
-            ob_posts_per_month=round(c["ob_posts"] / m_count, 2) if m_count else None,
-        )
-
     now = datetime.now(timezone.utc)
-    max_day = max(days, default=now.astimezone(BERLIN).date().isoformat())
     return dict(generated_at_utc=now.isoformat(), generated_at_local=now.astimezone(BERLIN).isoformat(),
                 account="@" + ACCOUNT, post_count=len(posts), date_range=dict(min=min(days, default=None),
                 max=max(days, default=None)), overview=overview,
-                ob_comparison=dict(
-                    jochen_partsch=era_stats("2020-01-01", "2023-06-23"),
-                    hanno_benz=era_stats("2023-06-24", max_day),
-                ),
                 by_person=list(people.values()),
                 by_month=[dict(month=k, **v) for k, v in sorted(months.items())],
                 by_year=[dict(year=k, **v) for k, v in sorted(years.items())])

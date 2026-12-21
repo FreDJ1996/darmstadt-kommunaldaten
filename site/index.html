@@ -40,11 +40,11 @@
   <!-- ==================== EBENE 1: ÜBERBLICK ==================== -->
   <section role="tabpanel" id="panel-ueberblick" aria-labelledby="tab-ueberblick" tabindex="0">
     <div class="global-legend" aria-label="Orientierungslegende">
-      <strong>Lesehilfe (Ebene 1 · Lagebild):</strong>
-      <span class="legend-item"><span class="badge ok">Im Ziel / Verbessert</span> Richtwert erreicht</span>
-      <span class="legend-item"><span class="badge warn">Beobachtung / Planwert</span> Eingeschränkte Basis oder Entwurf</span>
-      <span class="legend-item"><span class="badge bad">Handlungsbedarf</span> Ziel verfehlt / Rückstand</span>
-      <span class="legend-item"><span class="badge neutral">Referenz / Ist</span> Historischer oder faktischer Stand</span>
+      <strong>Lesehilfe (Farben der Kennzahlen-Karten):</strong>
+      <span class="legend-item"><span class="badge ok">Grün</span> belegter Grenz-/Fristwert (Gesetz, Satzung, EU-Recht) eingehalten</span>
+      <span class="legend-item"><span class="badge bad">Rot</span> belegter Grenz-/Fristwert überschritten</span>
+      <span class="legend-item"><span class="badge neutral">Grau</span> Kennzahl ohne amtlichen Richtwert – nur beschreibend</span>
+      <span class="legend-item"><span class="badge limited">Basis begrenzt</span> kurze Messreihe, Stichprobe oder Datenlücke – Zahl mit Vorbehalt lesen</span>
     </div>
 
     <section class="section-block">
@@ -67,6 +67,12 @@
         </div>
       </div>
       <div id="exec-synthesis" class="synthesis-grid" aria-live="polite"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Zuständigkeiten nach Dezernat (Stand 08.07.2026)</h2>
+      <p>Nur eindeutig zuordenbare Kennzahlen werden einzelnen Dezernaten zugerechnet; Querschnittsaufgaben bleiben getrennt ausgewiesen.</p>
+      <div id="exec-dezernate"></div>
     </section>
 
     <details class="guide">
@@ -107,9 +113,10 @@
         <summary>Legende &amp; Einordnung: So liest man die Termin-Kennzahlen</summary>
         <div class="guide-body">
           <ul>
-            <li><strong>Messbare Ämter im Fokus:</strong> Standardmäßig werden nur die <span id="termine-measurable-count">3</span> Ämter angezeigt, die eine öffentliche Terminvorschau liefern (Meldewesen, Zulassungsbehörde, Sicherheitswesen). <em>Fahrerlaubnisbehörde</em> und <em>Standesamt</em> sind technisch nicht automatisiert messbar und deshalb in <a href="#datenqualitaet" data-nav="datenqualitaet">Datenqualität &amp; Roadmap</a> ausgelagert.</li>
-            <li><strong>Median &amp; P90:</strong> Wartezeit in Kalendertagen bis zum frühesten angebotenen Termin (Ziel-Richtwert: ≤ 14 Tage im Median).</li>
-            <li><strong>0-Termine-Quote¹:</strong> Anteil von Messungen mit ausdrücklicher Ausbuchungsmeldung („Keine Termine verfügbar“) an allen auswertbaren Messungen.</li>
+            <li><strong>Messbare Ämter im Fokus:</strong> Standardmäßig werden nur die <span id="termine-measurable-count">3</span> Ämter angezeigt, die eine öffentliche Terminvorschau liefern (<span id="bind-termine-offices">Meldewesen, Zulassungsbehörde, Sicherheitswesen</span>). <em>Fahrerlaubnisbehörde</em> (Portal liefert keine Terminvorschau, Status „error“) und <em>Standesamt</em> (Traukalender verlangt Personendaten, Status „blocked“) sind technisch nicht automatisiert messbar und deshalb in <a href="#datenqualitaet" data-nav="datenqualitaet">Datenqualität &amp; Roadmap</a> ausgelagert.</li>
+            <li><strong>Median &amp; P90:</strong> Kalendertage bis zum frühesten angebotenen Termin am Messtag – nicht die Wartezeit realer Buchungen. Der Orientierungswert „≤ 14 Tage“ ist eine eigene Setzung ohne amtliche Quelle und wird deshalb nicht farblich bewertet. Der Median wird über alle messbaren Dienste gebildet und hängt von der Zahl der Dienste je Amt ab.</li>
+            <li><strong>0-Termine-Quote¹:</strong> Anteil von Messungen mit ausdrücklicher Ausbuchungsmeldung („Keine Termine verfügbar“) an allen auswertbaren Messungen. „nicht beobachtet“ bedeutet: bisher keine ausdrückliche Ausbuchungsmeldung erkannt – ausgebuchte Dienste ohne Meldung erscheinen als „ohne Vorschau“ und fließen nicht in die Quote ein.</li>
+            <li><strong>Messreihe:</strong> Gemessen wird erst seit Dezember 2026 (Mo–Fr, mehrmals täglich). Zeitverlauf und Tageszeit-Profil sind bei so wenigen Läufen keine Trends.</li>
           </ul>
         </div>
       </details>
@@ -127,12 +134,14 @@
             <thead>
               <tr>
                 <th>Amt</th>
+                <th>Zuständiges Amt / Dezernat</th>
                 <th>Median · Tage</th>
                 <th>P90</th>
                 <th>0-Termine-Quote¹</th>
                 <th>Messbare Dienste</th>
                 <th>Verfügbar</th>
                 <th>Keine Termine</th>
+                <th>Wartung</th>
                 <th>Ohne Vorschau</th>
               </tr>
             </thead>
@@ -195,8 +204,10 @@
         <div class="guide-body">
           <ul>
             <li><strong>Stichprobe Bearbeitungsdauer:</strong> Nicht jede erledigte Meldung enthält ein Abschlussdatum. Median und P90 basieren ausschließlich auf den datierten Erledigungen (der genaue Stichprobenanteil steht direkt auf der Karte).</li>
-            <li><strong>Stadtteil-Diagramm ohne „Unbekannt“:</strong> Rund 71 % der Portal-Meldungen haben keine Stadtteil-Zuordnung. Damit diese Größe das Balkendiagramm nicht verzerrt, wird „Unbekannt“ separat als Hinweiszeile genannt und nur die zugeordneten Stadtteile skaliert.</li>
-            <li><strong>Kommunale 311-Benchmarks:</strong> Ziel ≤ 5 Tage Bearbeitungsdauer gesamt bzw. ≤ 3 Tage für Geh- und Radweg-Oberflächenschäden.</li>
+            <li><strong>Stadtteil-Diagramm ohne „Unbekannt“:</strong> Rund <span id="bind-unk-pct">70 %</span> der Portal-Meldungen haben keine Stadtteil-Zuordnung. Damit diese Größe das Balkendiagramm nicht verzerrt, wird „Unbekannt“ separat als Hinweiszeile genannt und nur die zugeordneten Stadtteile skaliert.</li>
+            <li><strong>Orientierungswerte (311-Anlehnung):</strong> ≤ 5 Tage gesamt bzw. ≤ 3 Tage für Geh- und Radweg-Oberflächenschäden sind eigene Setzungen in Anlehnung an kommunale 311-Systeme, keine amtlichen Ziele; sie werden nicht farblich bewertet.</li>
+            <li><strong>Stichprobe ist nicht zufällig:</strong> Abschlussdaten liegen nur vor, wo die Portal-Historie sie zeigt (Beobachtung seit Dezember 2026). Die Bearbeitungsdauer kann dadurch zu kurz ausfallen.</li>
+            <li><strong>Status:</strong> „Ungeprüft“ = offen, „In Bearbeitung“, „Gelöst“; „Sonstige“ = Portalstatus „Ungelöst Abgeschlossen“ (abgeschlossen ohne Lösung; die Ursache nennt das Portal nicht).</li>
           </ul>
         </div>
       </details>
@@ -204,6 +215,11 @@
       <section class="section-block">
         <h2>Mängelmeldungen im Überblick</h2>
         <div class="cards" id="report-kpis" aria-live="polite"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Mängel nach Dezernat &amp; Amt</h2>
+        <div id="maengel-dezernate"></div>
       </section>
 
       <div class="charts">
@@ -271,10 +287,11 @@
         <summary>Legende &amp; Einordnung: Ist vs. Plan, Vorzeichen &amp; kommunale Kennzahlen</summary>
         <div class="guide-body">
           <ul>
-            <li><strong>Datenstände (IBCS-Markierung):</strong> <span class="badge stage-ist">IST</span> = geprüfter Jahresabschluss · <span class="badge stage-ist">VORL. IST</span> = vorläufiges Rechnungsergebnis · <span class="badge stage-plan">ANSATZ</span> = beschlossener Haushalt · <span class="badge stage-plan">PLANUNG</span> = mittelfristige Finanzplanung.</li>
+            <li><strong>Datenstände (IBCS-Markierung):</strong> <span class="badge stage-ist">IST</span> = Jahresabschluss laut Magistratsvorlage (Prüfstand nicht je Jahr ausgewiesen) · <span class="badge stage-ist">VORL. IST</span> = vorläufiges Rechnungsergebnis · <span class="badge stage-plan">ANSATZ</span> = beschlossener Haushalt · <span class="badge stage-plan">PLANUNG</span> = mittelfristige Finanzplanung.</li>
             <li><strong>Ordentliches Ergebnis:</strong> Laufende Erträge minus laufende Aufwendungen. Ein negativer Wert bedeutet ein Defizit im Kernhaushalt.</li>
             <li><strong>Vorzeichen bei Investitionen:</strong> Im Haushaltsplan werden <em>Auszahlungen</em> (Baukosten, Anschaffungen) negativ und <em>Einzahlungen</em> (Fördermittel/Zuschüsse) positiv dargestellt.</li>
-            <li><strong>SDG 16 Finanzen:</strong> Nr. 93 misst die <em>Kreditfinanzierungsquote</em>, Nr. 94 die <em>Zins-Steuer-Quote</em> (Zinslast im Verhältnis zu den Steuererträgen).</li>
+            <li><strong>SDG 16 Finanzen (abgeleitet):</strong> Nr. 93 <em>Kreditfinanzierungsquote</em> und Nr. 94 <em>Zins-Steuer-Quote</em> sind Typ-II-Indikatoren und werden hier aus Haushaltsdaten <em>selbst berechnet</em>, nicht amtlich veröffentlicht. Für 2023 stammt die Steuerertragsquote aus dem Jahrescontrolling, ab 2026 aus IKVS – die Jahre sind daher nur eingeschränkt vergleichbar.</li>
+            <li><strong>Plan-Ist:</strong> „Planvorlage“ ist der eingebrachte Entwurf, nicht der beschlossene Haushalt mit Änderungslisten.</li>
           </ul>
         </div>
       </details>
@@ -349,10 +366,10 @@
         <summary>Legende &amp; Einordnung: Typ I vs. Typ II, BNK 2.0 &amp; Städtevergleich</summary>
         <div class="guide-body">
           <ul>
-            <li><strong>Typ-I-Indikatoren:</strong> Überregional vergleichbare Statistik-Indikatoren (z. B. Wegweiser Kommune, Destatis, UBA). Hieraus stammen die 58 aktiven Reihen.</li>
-            <li><strong>Typ-II-Indikatoren &amp; Lücken:</strong> 38 rein lokale Erhebungen und 4 statistisch noch offene Typ-I-Indikatoren – zur Übersichtlichkeit ausgelagert in <a href="#datenqualitaet" data-nav="datenqualitaet">Datenqualität &amp; Roadmap</a>.</li>
-            <li><strong>5-Jahres-Trend &amp; Rang:</strong> Der Trend vergleicht den jüngsten Darmstädter Wert mit dem Stand vor 5 Jahren (±1 Jahr) gemäß Wirkungsrichtung (grün = verbessert, rot = verschlechtert). Der Rang (1–5) vergleicht Darmstadt mit Frankfurt, Wiesbaden, Kassel und Offenbach.</li>
-            <li><strong>BNK 2.0:</strong> Berichtsrahmen Nachhaltige Kommune (19 Kern- und 41 empfohlene Indikatoren).</li>
+            <li><strong>Typ-I-Indikatoren:</strong> Überregional vergleichbare Statistik-Indikatoren (z. B. Wegweiser Kommune, Destatis, UBA). Hieraus stammen die <span id="bind-sdg-live">58</span> aktiven Reihen.</li>
+            <li><strong>Typ-II-Indikatoren &amp; Lücken:</strong> <span id="bind-sdg-ii">38</span> rein lokale Erhebungen (<span id="bind-sdg-ii-filled">2</span> davon aus Haushaltsdaten abgeleitet) und <span id="bind-sdg-missing">4</span> statistisch noch offene Typ-I-Indikatoren – zur Übersichtlichkeit ausgelagert in <a href="#datenqualitaet" data-nav="datenqualitaet">Datenqualität &amp; Roadmap</a>.</li>
+            <li><strong>5-Jahres-Trend &amp; Rang:</strong> Der Trend vergleicht den jüngsten Darmstädter Wert mit dem Stand vor 5 Jahren (±1 Jahr) gemäß Wirkungsrichtung (grün = verbessert, rot = verschlechtert). „Stabil“ gilt bei einer Änderung bis 1 % des Vorwerts – bei kleinen Werten kann schon eine Nachkommastelle „verschlechtert/verbessert“ ergeben. Der Rang (1–5) vergleicht Darmstadt mit Frankfurt, Wiesbaden, Kassel und Offenbach (<em>nicht</em> mit allen hessischen Städten). Der Vergleich mit Hessen stellt eine Großstadt dem Flächenland gegenüber; Indikatoren ohne Hessen-Wert bleiben ohne Wertung. Alle Indikatoren zählen gleich; die Stichjahre reichen von 2021 bis 2026.</li>
+            <li><strong>BNK 2.0:</strong> Berichtsrahmen Nachhaltige Kommune (Katalog: 19 Kern- und 41 empfohlene Indikatoren; davon <span id="bind-bnk">–</span>).</li>
           </ul>
         </div>
       </details>
@@ -382,14 +399,14 @@
             <label>SDG<select id="sdg-filter-sdg"><option value="">Alle SDGs</option></select></label>
             <label>5-Jahres-Trend<select id="sdg-filter-trend"><option value="">Alle Trends</option><option value="improved">Verbessert</option><option value="worsened">Verschlechtert</option><option value="stable">Stabil</option></select></label>
             <label>Vs. Hessen<select id="sdg-filter-hessen"><option value="">Alle</option><option value="better">Besser als Hessen</option><option value="worse">Schlechter als Hessen</option></select></label>
-            <label>BNK 2.0<select id="sdg-filter-bnk"><option value="">Alle</option><option value="kern">BNK-Kern (19)</option><option value="empfohlen">BNK-Empfohlen (41)</option><option value="any">Alle BNK (60)</option></select></label>
+            <label>BNK 2.0<select id="sdg-filter-bnk"><option value="">Alle</option><option value="kern">BNK-Kern</option><option value="empfohlen">BNK-Empfohlen</option><option value="any">Alle BNK</option></select></label>
             <button type="reset">Zurücksetzen</button>
           </form>
           <p id="sdg-count" aria-live="polite"></p>
           <div class="scroll service-scroll" tabindex="0" aria-label="Sortierbare SDG-Indikatoren">
             <table><thead><tr id="sdg-columns"></tr></thead><tbody id="sdg-rows"></tbody></table>
           </div>
-          <p class="caption">Hinweis: Die 4 statistisch nachziehbaren Typ-I-Lücken, 38 lokalen Typ-II-Indikatoren sowie die 6 Index-Fragebögen finden Sie gebündelt unter <a href="#datenqualitaet" data-nav="datenqualitaet">Datenqualität &amp; Roadmap</a>.</p>
+          <p class="caption">Hinweis: Die <span id="bind-sdg-missing2">4</span> statistisch nachziehbaren Typ-I-Lücken, <span id="bind-sdg-ii2">38</span> lokalen Typ-II-Indikatoren sowie die 6 Index-Fragebögen finden Sie gebündelt unter <a href="#datenqualitaet" data-nav="datenqualitaet">Datenqualität &amp; Roadmap</a>.</p>
         </div>
       </details>
 
@@ -416,7 +433,7 @@
         <ul>
           <li><strong>EU-Grenzwert / Zielwert:</strong> Rechtlich verbindliche Obergrenzen in Deutschland bzw. der EU.</li>
           <li><strong>WHO-2021-Richtwert:</strong> Medizinisch empfohlene Schutzschwellen der Weltgesundheitsorganisation – deutlich strenger als EU-Recht (z. B. NO₂: WHO 10 µg/m³ vs. EU 40 µg/m³).</li>
-          <li><strong>Ozon (O₃):</strong> Anzahl Tage über 120 µg/m³ im Jahr; EU-Zielwert (≤ 25 Tage) gilt für das berechnete Dreijahresmittel aus den Kalenderjahren y−2 bis y.</li>
+          <li><strong>Ozon (O₃):</strong> Anzahl Tage über 120 µg/m³ im Jahr; EU-Zielwert (≤ 25 Tage) gilt für das berechnete Dreijahresmittel aus den Kalenderjahren y−2 bis y. Für O₃ erfolgt keine WHO-Bewertung (Jahresdaten reichen dafür nicht aus). O₃ liegt nur für die Hintergrundstation vor.</li>
           <li><strong>Temperatur-Referenz:</strong> Das jüngste Zehnjahresmittel (2016–2025) wird mit der internationalen Klimanormalperiode 1961–1990 verglichen.</li>
         </ul>
       </div>
@@ -454,7 +471,7 @@
   <section role="tabpanel" id="panel-politik" aria-labelledby="tab-politik" tabindex="0" hidden>
     <div class="subtabs" role="tablist" aria-label="Politik und Medien Unterbereiche">
       <button type="button" role="tab" id="subtab-ris" aria-selected="true" aria-controls="subpanel-ris">RIS / Stadtverordnetenversammlung</button>
-      <button type="button" role="tab" id="subtab-presse" aria-selected="false" aria-controls="subpanel-presse" tabindex="-1">Presseportal, Pressespiegel &amp; Instagram</button>
+      <button type="button" role="tab" id="subtab-presse" aria-selected="false" aria-controls="subpanel-presse" tabindex="-1">Presseportal &amp; Instagram</button>
     </div>
 
     <!-- Unterbereich: RIS -->
@@ -470,7 +487,7 @@
 
       <aside class="notice-banner" role="note">
         <strong>Eingeschränkte Stichprobe durch OParl-Schnittstelle:</strong>
-        <span>Im Darmstädter OParl-Bestand fehlen laufende Anfragen weitgehend (nur 6 Kleine und 8 Große Anfragen seit 2021 erfasst). Die Antwortzeiten beziehen sich ausschließlich auf diese veröffentlichten Vorgänge – nicht auf alle in der Stavo gestellten Anfragen.</span>
+        <span>Im Darmstädter OParl-Bestand fehlen laufende Anfragen weitgehend (nur <span id="bind-ris-k">6</span> Kleine und <span id="bind-ris-g">8</span> Große Anfragen seit 2021 erfasst). Die Antwortzeiten beziehen sich ausschließlich auf diese veröffentlichten Vorgänge – nicht auf alle in der Stavo gestellten Anfragen.</span>
       </aside>
 
       <details class="guide">
@@ -479,7 +496,9 @@
           <ul>
             <li><strong>Antwortfristen:</strong> Kleine Anfragen 21 Tage (§ 23 GO Stavo), Große Anfragen 28 Tage (§ 21 GO Stavo).</li>
             <li><strong>Wiedervorlage nach 3 Monaten:</strong> Nach § 19 Abs. 3 GO Stavo müssen unerledigte Anträge nach 3 Monaten (90 Tagen) erneut auf die Tagesordnung.</li>
-            <li><strong>Offener Rückstand:</strong> Umfasst offene und verwiesene Anträge sowie angenommene Prüfaufträge ohne verknüpften Folgebericht (§ 50 Abs. 3 HGO).</li>
+            <li><strong>Offener Rückstand:</strong> Umfasst offene und verwiesene Anträge sowie angenommene Prüfaufträge ohne verknüpften Folgebericht. Gesetzliche Einordnung: Überwachungs- und Anfragerecht der Stavo nach § 50 Abs. 2 HGO; die Unterrichtungspflicht des Magistrats regelt § 50 Abs. 3 HGO.</li>
+            <li><strong>Status „Unklar“:</strong> Für diese Anträge liefert die OParl-Schnittstelle weder Beschluss noch Erledigung. Sie sind weder als offen noch als erledigt gezählt – der tatsächliche Rückstand kann größer oder kleiner sein.</li>
+            <li><strong>Antwortdatum:</strong> Fehlt das Datum der schriftlichen Magistratsantwort, wird das Sitzungsdatum der Kenntnisnahme genutzt. Das verlängert die gemessene Antwortdauer; „fristgerecht“ ist daher eine Untergrenze.</li>
           </ul>
         </div>
       </details>
@@ -545,17 +564,16 @@
 
       <div class="channel-strip" id="media-channel-strip">
         <div class="channel-pill"><strong>Presseportal (Stadt)</strong><span id="strip-presse">Lädt…</span></div>
-        <div class="channel-pill"><strong>Pressespiegel (Medien)</strong><span id="strip-ps">Lädt…</span></div>
-        <div class="channel-pill"><strong>Instagram (@wissenschaftsstadt_darmstadt)</strong><span id="strip-ig">Lädt…</span></div>
+                <div class="channel-pill"><strong>Instagram (@wissenschaftsstadt_darmstadt)</strong><span id="strip-ig">Lädt…</span></div>
       </div>
 
       <details class="guide">
-        <summary>Legende &amp; Einordnung: Drei Kanäle, drei Zeiträume</summary>
+        <summary>Legende &amp; Einordnung: Zwei Kanäle, zwei Zeiträume</summary>
         <div class="guide-body">
           <ul>
-            <li><strong>Unterschiedliche Zeiträume beachten:</strong> Das <em>Presseportal</em> umfasst Meldungen ab Feb 2026, der <em>Pressespiegel</em> lokale Zeitungsausgaben ab Sep 2023 und <em>Instagram</em> Beiträge ab Nov 2019. Prozentanteile sind daher immer innerhalb ihres jeweiligen Kanals zu lesen.</li>
-            <li><strong>OB-Anteil (Dezernenten-Artikel):</strong> Anteil der Beiträge mit Erwähnung des Oberbürgermeisters bezogen auf alle Beiträge, in denen mindestens ein Magistratsmitglied vorkommt (Schnittmengen möglich).</li>
-            <li><strong>Pressespiegel-Methodik:</strong> Rein statistische Auswertung ohne Speicherung von Artikeltexten; Wortgrenzen schließen Fehlgriffe wie „Photovoltaik“ oder „230 Volt“ bei der Volt-Auswertung aus.</li>
+            <li><strong>Unterschiedliche Zeiträume beachten:</strong> Das <em>Presseportal</em> umfasst Meldungen ab Feb 2026, <em>Instagram</em> Beiträge ab Nov 2019. Prozentanteile sind daher immer innerhalb ihres jeweiligen Kanals zu lesen.</li>
+            <li><strong>Magistratsnennung:</strong> Gezählt werden Artikel bzw. Beiträge, in denen mindestens ein Mitglied des Magistrats (Oberbürgermeister und Dezernent:innen) namentlich vorkommt. Eine Person kann in einem Beitrag neben anderen genannt sein – Anteile summieren sich daher nicht auf 100 %.</li>
+            <li><strong>Methodik:</strong> Rein statistische Auswertung ohne Speicherung von Artikeltexten; Namens- und Titelprüfungen verhindern Verwechslungen. Es werden nur aggregierte Zählungen veröffentlicht.</li>
           </ul>
         </div>
       </details>
@@ -566,10 +584,10 @@
       </section>
       <div class="charts">
         <section class="panel"><h3>Personen im Vergleich (Presseportal)</h3><p>Nennungen, wörtliche Zitate und Exklusiv-Artikel.</p><div id="presse-persons-chart"></div></section>
-        <section class="panel"><h3>Monatsverlauf (Presseportal)</h3><p>Artikel mit OB-Nennung vs. übrige Dezernent:innen.</p><div id="presse-months-chart"></div></section>
+        <section class="panel"><h3>Monatsverlauf (Presseportal)</h3><p>Artikel je Monat mit Nennung des OB bzw. weiterer Magistratsmitglieder (Einheit: Artikel).</p><div id="presse-months-chart"></div></section>
       </div>
       <details class="detail-drawer">
-        <summary>Ebene 3 · Alle erfassten Dezernent:innen &amp; OB im Presseportal</summary>
+        <summary>Ebene 3 · Alle erfassten Magistratsmitglieder im Presseportal</summary>
         <div class="drawer-body">
           <div class="scroll service-scroll" tabindex="0" aria-label="Sortierbare Personen-Tabelle">
             <table><thead><tr id="presse-columns"></tr></thead><tbody id="presse-persons"></tbody></table>
@@ -577,36 +595,8 @@
         </div>
       </details>
 
-      <section class="pressespiegel">
-        <h2>2. Pressespiegel (Medienauswertung inkl. Fraktionen)</h2>
-        <div class="meta">
-          <span>Stand <b id="ps-export">–</b></span>
-          <span>Zeitraum <b id="ps-period">–</b></span>
-          <span>Ausgaben <b id="ps-issues">–</b></span>
-          <span class="source">Quelle: <b id="ps-source">Lädt…</b></span>
-          <a id="ps-raw" aria-disabled="true">Pressespiegel-JSON ↗</a>
-        </div>
-        <div class="cards" id="ps-kpis" aria-live="polite"></div>
-        <div class="charts">
-          <section class="panel"><h3>Volt-Fraktion in der Presse (Monatsverlauf)</h3><p>Artikel mit Volt-Nennung (gesamt vs. ohne Stadtrat Klötzner).</p><div id="ps-volt-chart"></div></section>
-          <section class="panel"><h3>Stavo-Fraktionen im Pressespiegel</h3><p>Erwähnungen in Artikeln und Ausgaben.</p><div id="ps-factions-chart"></div></section>
-        </div>
-        <div class="charts">
-          <section class="panel"><h3>OB vs. Dezernent:innen (Pressespiegel)</h3><p>Artikel mit Nennung und Exklusiv-Artikel.</p><div id="ps-persons-chart"></div></section>
-          <section class="panel"><h3>Monatsverlauf OB vs. übrige Dezernent:innen</h3><p>Artikel pro Monat.</p><div id="ps-months-chart"></div></section>
-        </div>
-        <details class="detail-drawer">
-          <summary>Ebene 3 · Personen-Details im Pressespiegel</summary>
-          <div class="drawer-body">
-            <div class="scroll service-scroll" tabindex="0" aria-label="Sortierbare Pressespiegel-Personen-Tabelle">
-              <table><thead><tr id="ps-columns"></tr></thead><tbody id="ps-persons"></tbody></table>
-            </div>
-          </div>
-        </details>
-      </section>
-
       <section class="instagram" id="ig-section" hidden>
-        <h2>3. Instagram (@wissenschaftsstadt_darmstadt)</h2>
+        <h2>2. Instagram (@wissenschaftsstadt_darmstadt)</h2>
         <div class="meta">
           <span>Stand <b id="ig-export">–</b></span>
           <span>Zeitraum <b id="ig-period">–</b></span>
@@ -617,7 +607,7 @@
         <div class="cards" id="ig-kpis"></div>
         <div class="charts">
           <section class="panel"><h3>Beiträge mit Personennennung</h3><div id="ig-persons-chart"></div></section>
-          <section class="panel"><h3>OB und übrige Dezernent:innen im Monatsverlauf</h3><div id="ig-months-chart"></div></section>
+          <section class="panel"><h3>Beiträge je Monat mit Magistratsnennung</h3><p>Einheit: Instagram-Beiträge.</p><div id="ig-months-chart"></div></section>
         </div>
         <details class="detail-drawer">
           <summary>Ebene 3 · Personen im Detail (Instagram)</summary>
@@ -631,7 +621,7 @@
 
       <footer>
         <h2>Methodik &amp; Hinweise</h2>
-        <p>Strikte Namens- und Titelprüfungen verhindern Verwechslungen (z. B. Stadtverordnetenvorsteher Yücel Akdeniz vs. Bürgermeisterin Barbara Akdeniz). Sowohl bei Presseportal als auch Pressespiegel und Instagram werden ausschließlich aggregierte statistische Zählungen veröffentlicht.</p>
+        <p>Strikte Namens- und Titelprüfungen verhindern Verwechslungen (z. B. Stadtverordnetenvorsteher Yücel Akdeniz vs. Bürgermeisterin Barbara Akdeniz). Sowohl beim Presseportal als auch bei Instagram werden ausschließlich aggregierte statistische Zählungen veröffentlicht.</p>
       </footer>
     </div>
   </section>
@@ -707,7 +697,7 @@
             <tr><td><strong>Termin-Erreichbarkeit</strong></td><td>Wartezeiten (Median/P90) und 0-Termine-Quote über die messbaren Bürgerämter</td><td>Digitales Rathaus / TEVIS</td><td>Mo–Fr 4× täglich</td><td><span class="badge ok">Live</span></td></tr>
             <tr><td><strong>Mängelmelder („DA ist was!“)</strong></td><td>Eingänge/1.000 EW, Lösungsquote, Rückstand &gt;30/90/180 Tage, Bearbeitungsdauer (311-Ziele)</td><td>da-bei.darmstadt.de</td><td>Täglich</td><td><span class="badge ok">Live</span></td></tr>
             <tr><td><strong>RIS / Stavo</strong></td><td>Antwortzeiten bei Anfragen (§§ 21, 23 GO Stavo) und offene Anträge/Prüfaufträge</td><td>OParl / darmstadt.gremien.info</td><td>Täglich</td><td><span class="badge ok">Live (OParl-Lücke)</span></td></tr>
-            <tr><td><strong>Presse, Pressespiegel &amp; Instagram</strong></td><td>Sichtbarkeit und Zitate von Oberbürgermeister, Dezernent:innen und Fraktionen</td><td>darmstadt.de &amp; Medienauswertung</td><td>Täglich</td><td><span class="badge ok">Live</span></td></tr>
+            <tr><td><strong>Presseportal &amp; Instagram</strong></td><td>Nennungen und Zitate der Magistratsmitglieder in den städtischen Kanälen</td><td>darmstadt.de &amp; @wissenschaftsstadt_darmstadt</td><td>Täglich</td><td><span class="badge ok">Live</span></td></tr>
             <tr><td><strong>Klima, Energie &amp; Mobilität</strong></td><td>Luftqualität und Temperaturextreme; Verkehrsdaten im Rohformat (ZIP)</td><td>Open Data Darmstadt, UBA</td><td>Wöchentlich</td><td><span class="badge ok">Live (Luft &amp; Klima)</span></td></tr>
             <tr><td><strong>Stadtwirtschaft &amp; Finanzen</strong></td><td>Kernhaushalt mit Plan-Ist-Abgleich und Investitionen</td><td>IKVS 2025/2026 &amp; OParl/Mandari</td><td>Jährlich</td><td><span class="badge ok">Live (Kernhaushalt)</span></td></tr>
             <tr><td><strong>SDG &amp; Städtevergleich</strong></td><td>Interkommunales Benchmarking von 58 Typ-I-Indikatoren</td><td>Wegweiser Kommune &amp; Open Data</td><td>Monatlich</td><td><span class="badge ok">Live</span></td></tr>

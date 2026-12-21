@@ -27,6 +27,7 @@ from datetime import date, datetime, timezone
 import fcntl
 import json
 import math
+from functools import lru_cache
 import os
 from pathlib import Path
 import re
@@ -55,28 +56,43 @@ DISTRICT = re.compile(r"\b\d{5}\s+(?:Darmstadt-)?(" + "|".join(DISTRICTS) + r")(
 OUTPUTS = ("status_events.jsonl", "reports_current.json", "runs.jsonl")
 
 # Öffentliche Portalrubriken. Neue Rubriken erst nach Prüfung freigeben.
-CATEGORIES = {
-    "Beleuchtung > Beleuchtung",
-    "Defekte & Störungen > Schäden an öffentlichen Einrichtungen",
-    "Defekte & Störungen > Störung öffentlicher Uhren",
-    "E-Roller",
-    "Fahrzeuge ohne Zulassung > Fahrzeuge ohne Zulassung",
-    "Gehwegschäden > Kleinere Gehwegschäden",
-    "Meldungen vom Kompass-Mängelmelder > Meldungen vom Kompass-Mängelmelder",
-    "Radverkehr > Defekte Verkehrsschilder und Wegweiser",
-    "Radverkehr > Fahrradständer: beschädigt, verschoben oder verschwunden",
-    "Radverkehr > Oberflächenschäden",
-    "Radverkehr > Scherben, Müll und Äste auf Radwegen",
-    "Radverkehr > Winterdienst auf Radwegen",
-    "Sauberkeit & Stadtbild > Entfernung von Graffiti im öffentlichen Raum",
-    "Schrottfahrräder > Schrottfahrräder",
-    "Spielplätze > Defekte an Spielgeräten",
-    "Spielplätze > Müll auf Spielplätzen",
-    "Straßenschilder > Ampeln",
-    "Straßenschilder > Straßenschilder",
-    "Verschmutzungen",
-    "Überfüllte Mülleimer in öffentlichen Parkanlagen > Überfüllte Mülleimer in öffentlichen Parkanlagen",
+# Dezernatsverteilungsplan vom 08.07.2026 (docs/magistrat-und-dezernate.md).
+def responsibility(dezernat, dezernent, amt):
+    return dict(dezernat=dezernat, dezernent=dezernent, amt=amt,
+                zuordnung_status="querschnitt" if dezernat == "Querschnitt" else "eindeutig")
+
+
+def cross_department(offices):
+    return responsibility("Querschnitt", "Mehrere Dezernate", f"Querschnitt ({offices})")
+
+
+ORDER = responsibility("Dezernat VI", "Paul Georg Wandrey (CDU)", "Amt 32 (Bürger- und Ordnungsamt)")
+MOBILITY = responsibility("Dezernat VI", "Paul Georg Wandrey (CDU)", "Amt 66 (Mobilitäts- und Tiefbauamt)")
+EAD = responsibility("Dezernat IV", "André Schellenberg (CDU)", "EB EAD (70)")
+GREEN = responsibility("Dezernat III", "Michael Kolmer (Bündnis 90/Die Grünen)", "Amt 67 (Grünflächenamt)")
+CATEGORY_RESPONSIBILITY = {
+    "Beleuchtung > Beleuchtung": MOBILITY,
+    "Defekte & Störungen > Schäden an öffentlichen Einrichtungen": cross_department("mehrere Fachämter / EB IDA 65"),
+    "Defekte & Störungen > Störung öffentlicher Uhren": cross_department("EB IDA 65 / Amt 66"),
+    "E-Roller": ORDER,
+    "Fahrzeuge ohne Zulassung > Fahrzeuge ohne Zulassung": ORDER,
+    "Gehwegschäden > Kleinere Gehwegschäden": EAD,
+    "Meldungen vom Kompass-Mängelmelder > Meldungen vom Kompass-Mängelmelder": ORDER,
+    "Radverkehr > Defekte Verkehrsschilder und Wegweiser": MOBILITY,
+    "Radverkehr > Fahrradständer: beschädigt, verschoben oder verschwunden": MOBILITY,
+    "Radverkehr > Oberflächenschäden": EAD,
+    "Radverkehr > Scherben, Müll und Äste auf Radwegen": EAD,
+    "Radverkehr > Winterdienst auf Radwegen": EAD,
+    "Sauberkeit & Stadtbild > Entfernung von Graffiti im öffentlichen Raum": cross_department("EB IDA 65 / EAD 70 / Amt 66 / Privat"),
+    "Schrottfahrräder > Schrottfahrräder": ORDER,
+    "Spielplätze > Defekte an Spielgeräten": GREEN,
+    "Spielplätze > Müll auf Spielplätzen": cross_department("Amt 67 / EB EAD 70"),
+    "Straßenschilder > Ampeln": MOBILITY,
+    "Straßenschilder > Straßenschilder": MOBILITY,
+    "Verschmutzungen": EAD,
+    "Überfüllte Mülleimer in öffentlichen Parkanlagen > Überfüllte Mülleimer in öffentlichen Parkanlagen": EAD,
 }
+CATEGORIES = set(CATEGORY_RESPONSIBILITY)
 REPORT_KEYS = ("report_id", "url", "category", "title", "status_raw", "status", "status_note",
                "district", "lat", "lon", "created_date", "created_at_local", "created_at_utc",
                "updated_at_local", "updated_at_utc", "closed_at_local", "closed_at_utc",
@@ -85,6 +101,83 @@ RUN_KEYS = ("run_id", "timestamp_utc", "timestamp_local", "total_reports", "port
             "errors", "new_reports", "status_changes", "partial_limit")
 EVENT_KEYS = ("run_id", "timestamp_utc", "timestamp_local", "event_id", "report_id", "event_type",
               "old_status", "new_status", "old_status_raw", "new_status_raw", "category", "created_at_utc")
+
+
+def wgs84_to_utm32n(lat, lon):
+    """Transverse Mercator, Zone 32 Nord, in Metern."""
+    a, f, k0 = 6378137.0, 1 / 298.257223563, 0.9996
+    phi, lon0 = math.radians(lat), math.radians(9.0)
+    e2 = f * (2 - f)
+    ep2 = e2 / (1 - e2)
+    n = a / math.sqrt(1 - e2 * math.sin(phi)**2)
+    t = math.tan(phi)**2
+    c = ep2 * math.cos(phi)**2
+    u = (math.radians(lon) - lon0) * math.cos(phi)
+    m = a * ((1 - e2/4 - 3*e2**2/64 - 5*e2**3/256) * phi
+             - (3*e2/8 + 3*e2**2/32 + 45*e2**3/1024) * math.sin(2*phi)
+             + (15*e2**2/256 + 45*e2**3/1024) * math.sin(4*phi)
+             - 35*e2**3/3072 * math.sin(6*phi))
+    x = 500000.0 + k0 * n * (u + (1-t+c)*u**3/6 + (5-18*t+t*t+72*c-58*ep2)*u**5/120)
+    y = k0 * (m + n * math.tan(phi) * (u**2/2 + (5-t+9*c+4*c*c)*u**4/24
+                                        + (61-58*t+t*t+600*c-330*ep2)*u**6/720))
+    return x, y
+
+
+def point_in_ring(x, y, ring):
+    if len(ring) < 3:
+        return False
+    inside = False
+    ax, ay = ring[-1][:2]
+    for point in ring:
+        bx, by = point[:2]
+        if (ay > y) != (by > y) and x < ax + (y-ay) * (bx-ax) / (by-ay):
+            inside = not inside
+        ax, ay = bx, by
+    return inside
+
+
+def point_in_polygon(x, y, rings):
+    return (bool(rings) and point_in_ring(x, y, rings[0])
+            and not any(point_in_ring(x, y, hole) for hole in rings[1:]))
+
+
+@lru_cache(maxsize=4)
+def district_polygons(path, mtime_ns):
+    polygons = []
+    for feature in json.loads(path.read_text(encoding="utf-8"))["features"]:
+        name = feature["properties"]["DAStadttei"].removeprefix("Darmstadt-")
+        if name == "Arheiligen":
+            name = "Arheilgen"
+        geometry = feature["geometry"]
+        if geometry["type"] not in ("Polygon", "MultiPolygon"):
+            continue
+        coords = geometry["coordinates"]
+        for rings in ([coords] if geometry["type"] == "Polygon" else coords):
+            xs, ys = zip(*(point[:2] for point in rings[0]))
+            polygons.append((min(xs), min(ys), max(xs), max(ys), name, rings))
+    return polygons
+
+
+def resolve_district(lat, lon, path=None):
+    if not all(isinstance(v, (int, float)) and math.isfinite(v) for v in (lat, lon)):
+        return None
+    path = OUT_DIR / "stadtteile.geojson" if path is None else Path(path)
+    try:
+        polygons = district_polygons(path, path.stat().st_mtime_ns)
+    except FileNotFoundError:
+        return None
+    x, y = wgs84_to_utm32n(lat, lon)
+    for left, bottom, right, top, name, rings in polygons:
+        if left <= x <= right and bottom <= y <= top and point_in_polygon(x, y, rings):
+            return name
+    return None
+
+
+def fill_district(row, path=None):
+    if not row.get("district"):
+        row["district"] = resolve_district(row.get("lat"), row.get("lon"), path)
+        if row["district"]:
+            row["district_source"] = "geo"
 
 
 def validate_labels(category, raw):
@@ -183,6 +276,7 @@ def with_details(tile_row, page):
     coord = re.fullmatch(r"(-?\d+(?:,\d+)?)\s+-\s+(-?\d+(?:,\d+)?)", fields.get("Geokoordinaten", ""))
     if coord:
         row["lat"], row["lon"] = (float(v.replace(",", ".")) for v in coord.groups())
+    fill_district(row)
     history = []
     created = None
     for item in page.select(".bms-history .history-item"):
@@ -446,7 +540,7 @@ SCHEMAS = {
         total_reports INTEGER NOT NULL, portal_total INTEGER NOT NULL, errors INTEGER NOT NULL,
         new_reports INTEGER NOT NULL, status_changes INTEGER NOT NULL, partial_limit INTEGER NOT NULL""",
     "reports": """report_id TEXT PRIMARY KEY NOT NULL, url TEXT NOT NULL, category TEXT NOT NULL,
-        title TEXT NOT NULL, status_raw TEXT NOT NULL, status TEXT NOT NULL, district TEXT, lat REAL,
+        title TEXT NOT NULL, status_raw TEXT NOT NULL, status TEXT NOT NULL, district TEXT, district_source TEXT, lat REAL,
         lon REAL, details_fetched INTEGER NOT NULL, first_seen_utc TEXT NOT NULL, last_seen_utc TEXT NOT NULL,
         created_at_utc TEXT, created_at_local TEXT, created_date TEXT, updated_at_utc TEXT,
         updated_at_local TEXT, closed_at_utc TEXT, closed_at_local TEXT, status_note TEXT,
@@ -468,6 +562,9 @@ def normalize_report(row, source):
         row[key] = source.get(key, key == "in_portal")
         if not isinstance(row[key], bool):
             raise ValueError(f"Ungültiger Wahrheitswert für {key}")
+    # Nur Portalangaben persistieren, damit die Geo-Herkunft beim Neuaufbau erhalten bleibt.
+    if source.get("district_source") == "geo" or row["district"] == "":
+        row["district"] = None
     if row["district"] is not None and row["district"] not in DISTRICTS:
         raise ValueError("Unbekannter Stadtteil")
     for key, bound in (("lat", 90), ("lon", 180)):
@@ -532,6 +629,8 @@ def load_tables(db, directory):
         columns = [r[1] for r in db.execute(f"PRAGMA table_info({table})")]
         placeholders = ", ".join("?" for _ in columns)
         for line, row in table_rows(path, table):
+            if table == "reports":
+                fill_district(row, directory / "stadtteile.geojson")
             try:
                 db.execute(f"INSERT INTO {table} VALUES ({placeholders})",
                            [row.get(column) for column in columns])
@@ -587,8 +686,22 @@ def metrics(rows, reference, group):
                       p90_resolution_days=durations[math.ceil(.9 * len(durations)) - 1] if durations else None)
     ages = [(reference - date.fromisoformat(row["created_date"])).days for row in rows
             if row["in_portal"] and row["status"] in ("open", "in_progress") and row["created_date"]]
-    for threshold in ((30, 90, 180) if group == "overview" else (30, 90)):
+    for threshold in ((30, 90, 180) if group != "district" else (30, 90)):
         result[f"open_gt_{threshold}d"] = sum(age > threshold for age in ages)
+    return result
+
+
+def grouped_responsibility(categories, reference, field):
+    groups = defaultdict(list)
+    for category, rows in categories.items():
+        groups[CATEGORY_RESPONSIBILITY[category][field]].extend(rows)
+    result = {}
+    for key, rows in sorted(groups.items()):
+        names = sorted({row["category"] for row in rows})
+        info = CATEGORY_RESPONSIBILITY[names[0]].copy()
+        if field == "dezernat":
+            del info["amt"]
+        result[key] = dict(metrics(rows, reference, field), categories=names, **info)
     return result
 
 
@@ -618,8 +731,12 @@ def export_kpi():
                    run_count=len(runs), report_count=len(reports),
                    date_range=dict(min_created_date=min(dates, default=None), max_created_date=max(dates, default=None),
                                    last_run_local=latest["timestamp_local"] if latest else None),
-                   overview=metrics(reports, reference_date, "overview"),
-                   by_category={k: metrics(v, reference_date, "category") for k, v in sorted(categories.items())},
+                   overview=dict(metrics(reports, reference_date, "overview"),
+                                 district_geo_resolved_count=sum(r["district_source"] == "geo" for r in reports)),
+                   by_dezernat=grouped_responsibility(categories, reference_date, "dezernat"),
+                   by_amt=grouped_responsibility(categories, reference_date, "amt"),
+                   by_category={k: dict(metrics(v, reference_date, "category"), **CATEGORY_RESPONSIBILITY[k])
+                                for k, v in sorted(categories.items())},
                    by_month=dict(sorted(months.items())),
                    by_district={k: metrics(v, reference_date, "district") for k, v in sorted(districts.items())})
     OUT_DIR.mkdir(parents=True, exist_ok=True)
