@@ -1,0 +1,5042 @@
+{
+  "generated_at_utc": "2026-12-21T08:03:35.160841+00:00",
+  "schema_version": 1,
+  "fiscal_year_latest": 2024,
+  "units": "TEUR, sofern nicht anders angegeben; Prozentwerte als Zahl (z. B. 12.3 = 12,3 %)",
+  "definitions": {
+    "bilanzsumme": "Summe Aktiva der Bilanz (HGB), Stichtag 31.12.",
+    "eigenkapital": "Eigenkapital laut Bilanz; bei Konzernen inkl. nicht beherrschender Anteile.",
+    "eigenkapitalquote_pct": "Eigenkapital / Bilanzsumme × 100 (S. 559).",
+    "verbindlichkeiten_gesamt": "Verbindlichkeiten laut Bilanz, alle Gläubiger (nicht nur Banken).",
+    "bankverbindlichkeiten": "Verbindlichkeiten gegenüber Kreditinstituten (S. 558).",
+    "investitionen": "Summe der Zugänge zu immateriellen Vermögensgegenständen, Sachanlagen und Finanzanlagen (S. 559). Bilanzielle Zugänge, keine Zahlungsgröße.",
+    "kreditaufnahmen": "Einzahlungen aus der Aufnahme von (Finanz-)Krediten und aus der Begebung von Anleihen (S. 559). Bruttogröße.",
+    "veraenderung_verschuldung": "Verbindlichkeiten des Geschäftsjahres minus Verbindlichkeiten des Vorjahres (S. 560); bezieht sich auf alle Verbindlichkeiten.",
+    "jahresergebnis_guv": "Jahresergebnis laut GuV der Einzelseite, nach Ergebnisübernahme/-abführung.",
+    "ergebnisuebernahme": "Ergebnisübernahme laut GuV (positiv = Verlust/Zuschuss wurde übernommen).",
+    "jahresergebnis_vor_ergebnisuebernahme": "Jahresergebnis vor Ergebnisübernahme bzw. -abführung (Spaltendefinition des Zahlenspiegels, S. 33). Für 2022 und 2023 abgeleitet: Jahresergebnis − Ergebnisübernahme.",
+    "beschaeftigte_durchschnitt_inkl_azubis": "Arbeitnehmer + Auszubildende im Jahresdurchschnitt (S. 563). Kein Vollzeitäquivalent."
+  },
+  "status_legend": "ausgewiesen = ohne Zusatz im Bericht; vorläufig = Spaltenkopf 'vorl.' (nur Eigenbetriebe)",
+  "source_summary": {
+    "primary": "27. Beteiligungsbericht 2024, Anlage 1 (2025-0263_27_Beteiligungsbericht_2024_anlage_1.pdf, 576 Seiten)",
+    "page_convention": "Seitenzahl = gedruckte Seitenzahl = PDF-Seite (je zitierter Seite geprüft)",
+    "documents": [
+      {
+        "id": "beteiligungsbericht_anlage_1",
+        "file": "Stadtwirtschaft/2025-0263_27_Beteiligungsbericht_2024_anlage_1.pdf",
+        "used_for": "Zahlenspiegel, Einzelseiten, Konzernsummen, Leistungsbeziehungen, Kennzahlendefinitionen"
+      },
+      {
+        "id": "beteiligungsbericht_anlage_2",
+        "file": "Stadtwirtschaft/2025-0263_27_Beteiligungsbericht_2024_anlage_2.pdf",
+        "used_for": "Beteiligungsstruktur (Poster); nur zur Prüfung der Konzernzugehörigkeit, keine Zahlen übernommen"
+      },
+      {
+        "id": "beteiligungsbericht_vorlage",
+        "file": "Stadtwirtschaft/2025-0263_27_Beteiligungsbericht_2024_2025-0263.pdf",
+        "used_for": "Berichtssummen und Vorjahreswerte (Querprüfung)"
+      },
+      {
+        "id": "klinikum_holding",
+        "file": "Stadtwirtschaft/2025-0325_Aufsichtsrat_Klinikum_Holding_GmbH_2025-0325.pdf",
+        "used_for": "Kontext Holding-Gründung; keine Kennzahlen"
+      },
+      {
+        "id": "stadtwirtschaftsstrategie_2030",
+        "file": "Stadtwirtschaft/Stadtwirtschaftsstrategie-2030-der-Wissenschaftsstadt-Darmstadt.pdf",
+        "used_for": "Bestätigung der Berichtssummen 2024; keine eigenen Kennzahlen"
+      },
+      {
+        "id": "beteiligungskodex",
+        "file": "Stadtwirtschaft/Darmstaedter-Beteiligungskodex-1.pdf",
+        "used_for": "keine Kennzahlen (Governance-Regeln)"
+      }
+    ],
+    "zahlenspiegel_pages": [
+      33,
+      34,
+      35,
+      36,
+      37,
+      38
+    ]
+  },
+  "stadtkonzern_reported": {
+    "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 20",
+    "label": "Kerngrößen des Stadtkonzerns, 'teilkonsolidiert' (Bericht S. 20, Fußnote 1: Werte aus den Konzern- bzw. Unternehmensangaben der jeweiligen Geschäftsjahre)",
+    "metrics": {
+      "investitionen": {
+        "unit": "Mio. EUR",
+        "fiscal_year": 2024,
+        "value": 592,
+        "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 20",
+        "history": [
+          {
+            "fiscal_year": 2022,
+            "value": 466,
+            "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 20"
+          },
+          {
+            "fiscal_year": 2023,
+            "value": 522,
+            "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 20"
+          }
+        ],
+        "by_geschaeftsfeld": {
+          "2022": {
+            "Energie & Wasser": 97,
+            "Immobilien": 156,
+            "Mobilität": 11,
+            "Gesundheit & Teilhabe": 16,
+            "Kultur & Freizeit": 14,
+            "Digitalisierung & Telekommunikation": 89,
+            "Entsorgung & Abwasser": 81,
+            "Strategie, Finanzen & Innovationen": 2
+          },
+          "2023": {
+            "Energie & Wasser": 94,
+            "Immobilien": 205,
+            "Mobilität": 10,
+            "Gesundheit & Teilhabe": 23,
+            "Kultur & Freizeit": 11,
+            "Digitalisierung & Telekommunikation": 77,
+            "Entsorgung & Abwasser": 100,
+            "Strategie, Finanzen & Innovationen": 2
+          },
+          "2024": {
+            "Energie & Wasser": 89,
+            "Immobilien": 260,
+            "Mobilität": 56,
+            "Gesundheit & Teilhabe": 12,
+            "Kultur & Freizeit": 5,
+            "Digitalisierung & Telekommunikation": 88,
+            "Entsorgung & Abwasser": 81,
+            "Strategie, Finanzen & Innovationen": 1
+          }
+        }
+      },
+      "bilanzsumme": {
+        "unit": "Mio. EUR",
+        "fiscal_year": 2024,
+        "value": 6465,
+        "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 20",
+        "history": [
+          {
+            "fiscal_year": 2022,
+            "value": 5819,
+            "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 20"
+          },
+          {
+            "fiscal_year": 2023,
+            "value": 6226,
+            "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 20"
+          }
+        ],
+        "by_geschaeftsfeld": {
+          "2022": {
+            "Energie & Wasser": 1737,
+            "Immobilien": 1820,
+            "Mobilität": 281,
+            "Gesundheit & Teilhabe": 474,
+            "Kultur & Freizeit": 225,
+            "Digitalisierung & Telekommunikation": 225,
+            "Entsorgung & Abwasser": 351,
+            "Strategie, Finanzen & Innovationen": 706
+          },
+          "2023": {
+            "Energie & Wasser": 1910,
+            "Immobilien": 1917,
+            "Mobilität": 326,
+            "Gesundheit & Teilhabe": 458,
+            "Kultur & Freizeit": 223,
+            "Digitalisierung & Telekommunikation": 283,
+            "Entsorgung & Abwasser": 420,
+            "Strategie, Finanzen & Innovationen": 689
+          },
+          "2024": {
+            "Energie & Wasser": 1816,
+            "Immobilien": 2157,
+            "Mobilität": 408,
+            "Gesundheit & Teilhabe": 423,
+            "Kultur & Freizeit": 121,
+            "Digitalisierung & Telekommunikation": 353,
+            "Entsorgung & Abwasser": 496,
+            "Strategie, Finanzen & Innovationen": 691
+          }
+        }
+      },
+      "gesamtleistung": {
+        "unit": "Mio. EUR",
+        "fiscal_year": 2024,
+        "value": 4035,
+        "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 20",
+        "history": [
+          {
+            "fiscal_year": 2022,
+            "value": 3816,
+            "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 20"
+          },
+          {
+            "fiscal_year": 2023,
+            "value": 4927,
+            "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 20"
+          }
+        ],
+        "by_geschaeftsfeld": {
+          "2022": {
+            "Energie & Wasser": 2875,
+            "Immobilien": 227,
+            "Mobilität": 112,
+            "Gesundheit & Teilhabe": 290,
+            "Kultur & Freizeit": 9,
+            "Digitalisierung & Telekommunikation": 123,
+            "Entsorgung & Abwasser": 175,
+            "Strategie, Finanzen & Innovationen": 5
+          },
+          "2023": {
+            "Energie & Wasser": 3901,
+            "Immobilien": 287,
+            "Mobilität": 114,
+            "Gesundheit & Teilhabe": 286,
+            "Kultur & Freizeit": 10,
+            "Digitalisierung & Telekommunikation": 134,
+            "Entsorgung & Abwasser": 188,
+            "Strategie, Finanzen & Innovationen": 6
+          },
+          "2024": {
+            "Energie & Wasser": 2941,
+            "Immobilien": 267,
+            "Mobilität": 129,
+            "Gesundheit & Teilhabe": 321,
+            "Kultur & Freizeit": 10,
+            "Digitalisierung & Telekommunikation": 147,
+            "Entsorgung & Abwasser": 214,
+            "Strategie, Finanzen & Innovationen": 6
+          }
+        }
+      },
+      "jahresergebnis": {
+        "unit": "Mio. EUR",
+        "fiscal_year": 2024,
+        "value": -6,
+        "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 20",
+        "history": [
+          {
+            "fiscal_year": 2022,
+            "value": -19,
+            "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 20"
+          },
+          {
+            "fiscal_year": 2023,
+            "value": 79,
+            "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 20"
+          }
+        ],
+        "by_geschaeftsfeld": {
+          "2022": {
+            "Energie & Wasser": 38,
+            "Immobilien": 1,
+            "Mobilität": -39,
+            "Gesundheit & Teilhabe": -6,
+            "Kultur & Freizeit": -12,
+            "Digitalisierung & Telekommunikation": 4,
+            "Entsorgung & Abwasser": 0,
+            "Strategie, Finanzen & Innovationen": -5
+          },
+          "2023": {
+            "Energie & Wasser": 155,
+            "Immobilien": 5,
+            "Mobilität": -43,
+            "Gesundheit & Teilhabe": -16,
+            "Kultur & Freizeit": -18,
+            "Digitalisierung & Telekommunikation": 3,
+            "Entsorgung & Abwasser": 2,
+            "Strategie, Finanzen & Innovationen": -8
+          },
+          "2024": {
+            "Energie & Wasser": 45,
+            "Immobilien": 10,
+            "Mobilität": -43,
+            "Gesundheit & Teilhabe": -7,
+            "Kultur & Freizeit": -11,
+            "Digitalisierung & Telekommunikation": 4,
+            "Entsorgung & Abwasser": 4,
+            "Strategie, Finanzen & Innovationen": -8
+          }
+        }
+      },
+      "anzahl_beteiligungen_ab_20pct": {
+        "unit": "Anzahl",
+        "fiscal_year": 2024,
+        "value": 115,
+        "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 20",
+        "history": [
+          {
+            "fiscal_year": 2022,
+            "value": 118,
+            "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 20"
+          },
+          {
+            "fiscal_year": 2023,
+            "value": 119,
+            "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 20"
+          }
+        ],
+        "by_geschaeftsfeld": {
+          "2022": {
+            "Energie & Wasser": 46,
+            "Immobilien": 26,
+            "Mobilität": 6,
+            "Gesundheit & Teilhabe": 10,
+            "Kultur & Freizeit": 5,
+            "Digitalisierung & Telekommunikation": 7,
+            "Entsorgung & Abwasser": 15,
+            "Strategie, Finanzen & Innovationen": 3
+          },
+          "2023": {
+            "Energie & Wasser": 46,
+            "Immobilien": 27,
+            "Mobilität": 6,
+            "Gesundheit & Teilhabe": 10,
+            "Kultur & Freizeit": 5,
+            "Digitalisierung & Telekommunikation": 7,
+            "Entsorgung & Abwasser": 15,
+            "Strategie, Finanzen & Innovationen": 3
+          },
+          "2024": {
+            "Energie & Wasser": 46,
+            "Immobilien": 26,
+            "Mobilität": 6,
+            "Gesundheit & Teilhabe": 10,
+            "Kultur & Freizeit": 4,
+            "Digitalisierung & Telekommunikation": 7,
+            "Entsorgung & Abwasser": 13,
+            "Strategie, Finanzen & Innovationen": 3
+          }
+        }
+      },
+      "beschaeftigte": {
+        "unit": "Personen",
+        "fiscal_year": 2024,
+        "value": 9513,
+        "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 20",
+        "history": [
+          {
+            "fiscal_year": 2022,
+            "value": 9093,
+            "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 20"
+          },
+          {
+            "fiscal_year": 2023,
+            "value": 9349,
+            "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 20"
+          }
+        ],
+        "by_geschaeftsfeld": {
+          "2022": {
+            "Energie & Wasser": 2181,
+            "Immobilien": 613,
+            "Mobilität": 888,
+            "Gesundheit & Teilhabe": 3535,
+            "Kultur & Freizeit": 285,
+            "Digitalisierung & Telekommunikation": 442,
+            "Entsorgung & Abwasser": 1093,
+            "Strategie, Finanzen & Innovationen": 56
+          },
+          "2023": {
+            "Energie & Wasser": 2256,
+            "Immobilien": 644,
+            "Mobilität": 928,
+            "Gesundheit & Teilhabe": 3494,
+            "Kultur & Freizeit": 336,
+            "Digitalisierung & Telekommunikation": 457,
+            "Entsorgung & Abwasser": 1176,
+            "Strategie, Finanzen & Innovationen": 58
+          },
+          "2024": {
+            "Energie & Wasser": 2405,
+            "Immobilien": 652,
+            "Mobilität": 982,
+            "Gesundheit & Teilhabe": 3603,
+            "Kultur & Freizeit": 165,
+            "Digitalisierung & Telekommunikation": 453,
+            "Entsorgung & Abwasser": 1195,
+            "Strategie, Finanzen & Innovationen": 58
+          }
+        }
+      }
+    }
+  },
+  "vorlage_reported": {
+    "gesamtleistung_mio_eur": [
+      4035,
+      4927
+    ],
+    "bilanzsumme_mio_eur": [
+      6465,
+      6226
+    ],
+    "investitionen_mio_eur": [
+      592,
+      451
+    ],
+    "beschaeftigte": [
+      9513,
+      9349
+    ],
+    "anzahl_unternehmen": [
+      126,
+      119
+    ],
+    "source": "27. Beteiligungsbericht 2024, Magistratsvorlage 2025/0263, S. 4",
+    "fiscal_year": 2024,
+    "note": "Reihenfolge: [2024, Vorjahr]"
+  },
+  "entities": [
+    {
+      "id": "heag_konzern",
+      "name": "HEAG-Konzern",
+      "kind": "konzern",
+      "scope_note": "Konzernabschluss der HEAG Holding AG; enthält u. a. die Teilkonzerne ENTEGA, bauverein und HEAG mobilo. Nicht enthalten: Klinikum Darmstadt GmbH (100 % unmittelbar bei der Stadt) und die Eigenbetriebe.",
+      "sources": {
+        "bilanz_guv_page": 41,
+        "kennzahlen_page": 42,
+        "zahlenspiegel_page": 33
+      },
+      "status_by_year": {
+        "2022": "ausgewiesen",
+        "2023": "ausgewiesen",
+        "2024": "ausgewiesen"
+      },
+      "stadt_anteil": {
+        "unmittelbar_pct": null,
+        "mittelbar_pct": null,
+        "fiscal_year": 2024,
+        "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 33 (Zahlenspiegel)",
+        "note": "Wie gedruckt; unmittelbar und mittelbar werden nicht addiert. '-' = nicht ausgewiesen."
+      },
+      "metrics": {
+        "bilanzsumme": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 3924840,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 41",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 3486797,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 41",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 3742093,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 41",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "eigenkapital": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 483346,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 41",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 340626,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 41",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 431375,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 41",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "eigenkapitalquote_pct": {
+          "unit": "%",
+          "fiscal_year": 2024,
+          "value": 12.3,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 42",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 9.8,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 42",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 11.5,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 42",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "verbindlichkeiten_gesamt": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 2342241,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 41",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 2197395,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 41",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 2246807,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 41",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "bankverbindlichkeiten": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 1375296,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 42",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 1317862,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 42",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 1302638,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 42",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "kreditaufnahmen": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 175201,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 42",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 139435,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 42",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 251598,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 42",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "veraenderung_verschuldung": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 95434,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 42",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 101531,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 42",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 49412,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 42",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "investitionen": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 367089,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 42",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 257597,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 42",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 245224,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 42",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "jahresergebnis_guv": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 61384,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 41",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 20509,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 41",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 94479,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 41",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "ergebnisuebernahme": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 31740,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 41",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 26554,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 41",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 31018,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 41",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "jahresergebnis_vor_ergebnisuebernahme": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 29644,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 33 (Zahlenspiegel)",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": -6045,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 41",
+              "status": "ausgewiesen",
+              "derived": "Jahresergebnis − Ergebnisübernahme + Ergebnisabführung"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 63461,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 41",
+              "status": "ausgewiesen",
+              "derived": "Jahresergebnis − Ergebnisübernahme + Ergebnisabführung"
+            }
+          ]
+        },
+        "beschaeftigte_durchschnitt_inkl_azubis": {
+          "unit": "Personen (Jahresdurchschnitt)",
+          "fiscal_year": 2024,
+          "value": 3502,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 42",
+          "status": "ausgewiesen",
+          "derived": "'Beschäftigte im Jahresdurchschnitt, Summe' + 'Auszubildende im Jahresdurchschnitt, Summe'",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 3239,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 42",
+              "status": "ausgewiesen",
+              "derived": "'Beschäftigte im Jahresdurchschnitt, Summe' + 'Auszubildende im Jahresdurchschnitt, Summe'"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 3361,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 42",
+              "status": "ausgewiesen",
+              "derived": "'Beschäftigte im Jahresdurchschnitt, Summe' + 'Auszubildende im Jahresdurchschnitt, Summe'"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "teilkonzern_entega",
+      "name": "Teilkonzern ENTEGA AG",
+      "kind": "teilkonzern",
+      "scope_note": "Teilkonzernabschluss; Teil des HEAG-Konzerns.",
+      "sources": {
+        "bilanz_guv_page": 49,
+        "kennzahlen_page": 50,
+        "zahlenspiegel_page": 33
+      },
+      "status_by_year": {
+        "2022": "ausgewiesen",
+        "2023": "ausgewiesen",
+        "2024": "ausgewiesen"
+      },
+      "stadt_anteil": {
+        "unmittelbar_pct": null,
+        "mittelbar_pct": null,
+        "fiscal_year": 2024,
+        "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 33 (Zahlenspiegel)",
+        "note": "Wie gedruckt; unmittelbar und mittelbar werden nicht addiert. '-' = nicht ausgewiesen."
+      },
+      "metrics": {
+        "bilanzsumme": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 2219198,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 49",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 2015280,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 49",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 2241944,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 49",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "eigenkapital": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 300902,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 49",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 183808,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 49",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 286684,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 49",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "eigenkapitalquote_pct": {
+          "unit": "%",
+          "fiscal_year": 2024,
+          "value": 13.6,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 50",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 9.1,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 50",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 12.8,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 50",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "verbindlichkeiten_gesamt": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 1035926,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 49",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 1019540,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 49",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 1042003,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 49",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "bankverbindlichkeiten": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 411787,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 50",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 421294,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 50",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 402414,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 50",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "kreditaufnahmen": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 36000,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 50",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 37899,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 50",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 150000,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 50",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "veraenderung_verschuldung": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": -6077,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 50",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 61546,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 50",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 22463,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 50",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "investitionen": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 179555,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 50",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 188341,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 50",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 173301,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 50",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "jahresergebnis_guv": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 47960,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 49",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 35809,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 49",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 128802,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 49",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "ergebnisuebernahme": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 0,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 49",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 0,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 49",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 0,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 49",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "jahresergebnis_vor_ergebnisuebernahme": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 47960,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 33 (Zahlenspiegel)",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 35809,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 49",
+              "status": "ausgewiesen",
+              "derived": "Jahresergebnis − Ergebnisübernahme + Ergebnisabführung"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 128802,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 49",
+              "status": "ausgewiesen",
+              "derived": "Jahresergebnis − Ergebnisübernahme + Ergebnisabführung"
+            }
+          ]
+        },
+        "beschaeftigte_durchschnitt_inkl_azubis": {
+          "unit": "Personen (Jahresdurchschnitt)",
+          "fiscal_year": 2024,
+          "value": 2370,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 50",
+          "status": "ausgewiesen",
+          "derived": "'Beschäftigte im Jahresdurchschnitt, Summe' + 'Auszubildende im Jahresdurchschnitt, Summe'",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 2151,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 50",
+              "status": "ausgewiesen",
+              "derived": "'Beschäftigte im Jahresdurchschnitt, Summe' + 'Auszubildende im Jahresdurchschnitt, Summe'"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 2236,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 50",
+              "status": "ausgewiesen",
+              "derived": "'Beschäftigte im Jahresdurchschnitt, Summe' + 'Auszubildende im Jahresdurchschnitt, Summe'"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "teilkonzern_bauverein",
+      "name": "Teilkonzern bauverein AG",
+      "kind": "teilkonzern",
+      "scope_note": "Teilkonzernabschluss; Teil des HEAG-Konzerns.",
+      "sources": {
+        "bilanz_guv_page": 45,
+        "kennzahlen_page": 46,
+        "zahlenspiegel_page": 33
+      },
+      "status_by_year": {
+        "2022": "ausgewiesen",
+        "2023": "ausgewiesen",
+        "2024": "ausgewiesen"
+      },
+      "stadt_anteil": {
+        "unmittelbar_pct": null,
+        "mittelbar_pct": null,
+        "fiscal_year": 2024,
+        "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 33 (Zahlenspiegel)",
+        "note": "Wie gedruckt; unmittelbar und mittelbar werden nicht addiert. '-' = nicht ausgewiesen."
+      },
+      "metrics": {
+        "bilanzsumme": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 1392264,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 45",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 1263340,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 45",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 1304691,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 45",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "eigenkapital": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 424048,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 45",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 391370,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 45",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 403316,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 45",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "eigenkapitalquote_pct": {
+          "unit": "%",
+          "fiscal_year": 2024,
+          "value": 30.5,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 46",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 31.0,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 46",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 30.9,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 46",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "verbindlichkeiten_gesamt": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 846109,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 45",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 791000,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 45",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 799578,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 45",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "bankverbindlichkeiten": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 623553,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 46",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 576614,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 46",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 577218,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 46",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "kreditaufnahmen": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 57364,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 46",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 150481,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 46",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 69315,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 46",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "veraenderung_verschuldung": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 46530,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 46",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 38081,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 46",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 8579,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 46",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "investitionen": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 148565,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 46",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 71543,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 46",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 67967,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 46",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "jahresergebnis_guv": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 20758,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 45",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 15655,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 45",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 17972,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 45",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "ergebnisuebernahme": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 0,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 45",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 0,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 45",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 0,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 45",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "jahresergebnis_vor_ergebnisuebernahme": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 20758,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 33 (Zahlenspiegel)",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 15655,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 45",
+              "status": "ausgewiesen",
+              "derived": "Jahresergebnis − Ergebnisübernahme + Ergebnisabführung"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 17972,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 45",
+              "status": "ausgewiesen",
+              "derived": "Jahresergebnis − Ergebnisübernahme + Ergebnisabführung"
+            }
+          ]
+        },
+        "beschaeftigte_durchschnitt_inkl_azubis": {
+          "unit": "Personen (Jahresdurchschnitt)",
+          "fiscal_year": 2024,
+          "value": 336,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 46",
+          "status": "ausgewiesen",
+          "derived": "'Beschäftigte im Jahresdurchschnitt, Summe' + 'Auszubildende im Jahresdurchschnitt, Summe'",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 298,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 46",
+              "status": "ausgewiesen",
+              "derived": "'Beschäftigte im Jahresdurchschnitt, Summe' + 'Auszubildende im Jahresdurchschnitt, Summe'"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 313,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 46",
+              "status": "ausgewiesen",
+              "derived": "'Beschäftigte im Jahresdurchschnitt, Summe' + 'Auszubildende im Jahresdurchschnitt, Summe'"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "teilkonzern_heag_mobilo",
+      "name": "Teilkonzern HEAG mobilo GmbH",
+      "kind": "teilkonzern",
+      "scope_note": "Teilkonzernabschluss; Teil des HEAG-Konzerns. Verluste werden per Ergebnisübernahme ausgeglichen.",
+      "sources": {
+        "bilanz_guv_page": 53,
+        "kennzahlen_page": 54,
+        "zahlenspiegel_page": 33
+      },
+      "status_by_year": {
+        "2022": "ausgewiesen",
+        "2023": "ausgewiesen",
+        "2024": "ausgewiesen"
+      },
+      "stadt_anteil": {
+        "unmittelbar_pct": null,
+        "mittelbar_pct": null,
+        "fiscal_year": 2024,
+        "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 33 (Zahlenspiegel)",
+        "note": "Wie gedruckt; unmittelbar und mittelbar werden nicht addiert. '-' = nicht ausgewiesen."
+      },
+      "metrics": {
+        "bilanzsumme": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 327304,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 53",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 219023,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 53",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 259893,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 53",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "eigenkapital": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 39373,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 53",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 38716,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 53",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 39371,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 53",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "eigenkapitalquote_pct": {
+          "unit": "%",
+          "fiscal_year": 2024,
+          "value": 12.0,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 54",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 17.7,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 54",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 15.1,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 54",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "verbindlichkeiten_gesamt": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 226124,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 53",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 134815,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 53",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 171220,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 53",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "bankverbindlichkeiten": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 125448,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 54",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 76542,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 54",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 105685,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 54",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "kreditaufnahmen": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 25380,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 54",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 0,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 54",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 34950,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 54",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "veraenderung_verschuldung": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 54904,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 54",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 7070,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 54",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 36405,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 54",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "investitionen": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 56388,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 54",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 11258,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 54",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 8583,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 54",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "jahresergebnis_guv": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 0,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 53",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 239,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 53",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 654,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 53",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "ergebnisuebernahme": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 44522,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 53",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 39336,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 53",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 43801,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 53",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "jahresergebnis_vor_ergebnisuebernahme": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": -44522,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 33 (Zahlenspiegel)",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": -39097,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 53",
+              "status": "ausgewiesen",
+              "derived": "Jahresergebnis − Ergebnisübernahme + Ergebnisabführung"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": -43147,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 53",
+              "status": "ausgewiesen",
+              "derived": "Jahresergebnis − Ergebnisübernahme + Ergebnisabführung"
+            }
+          ]
+        },
+        "beschaeftigte_durchschnitt_inkl_azubis": {
+          "unit": "Personen (Jahresdurchschnitt)",
+          "fiscal_year": 2024,
+          "value": 932,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 54",
+          "status": "ausgewiesen",
+          "derived": "'Beschäftigte im Jahresdurchschnitt, Summe' + 'Auszubildende im Jahresdurchschnitt, Summe'",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 875,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 54",
+              "status": "ausgewiesen",
+              "derived": "'Beschäftigte im Jahresdurchschnitt, Summe' + 'Auszubildende im Jahresdurchschnitt, Summe'"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 914,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 54",
+              "status": "ausgewiesen",
+              "derived": "'Beschäftigte im Jahresdurchschnitt, Summe' + 'Auszubildende im Jahresdurchschnitt, Summe'"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "heag_holding",
+      "name": "HEAG Holding AG – Beteiligungsmanagement der Wissenschaftsstadt Darmstadt",
+      "kind": "gesellschaft",
+      "scope_note": "Einzelabschluss der Führungsgesellschaft. Eigenkapital und Verbindlichkeiten sind mit dem HEAG-Konzern überlappend (Beteiligungsbuchwerte, Konzerndarlehen).",
+      "sources": {
+        "bilanz_guv_page": 485,
+        "kennzahlen_page": 486,
+        "zahlenspiegel_page": 38
+      },
+      "status_by_year": {
+        "2022": "ausgewiesen",
+        "2023": "ausgewiesen",
+        "2024": "ausgewiesen"
+      },
+      "stadt_anteil": {
+        "unmittelbar_pct": 94.99,
+        "mittelbar_pct": null,
+        "fiscal_year": 2024,
+        "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 38 (Zahlenspiegel)",
+        "note": "Wie gedruckt; unmittelbar und mittelbar werden nicht addiert. '-' = nicht ausgewiesen."
+      },
+      "metrics": {
+        "bilanzsumme": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 689774,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 485",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 704916,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 485",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 688481,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 485",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "eigenkapital": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 435925,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 485",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 421553,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 485",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 429813,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 485",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "eigenkapitalquote_pct": {
+          "unit": "%",
+          "fiscal_year": 2024,
+          "value": 63.2,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 486",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 59.8,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 486",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 62.4,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 486",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "verbindlichkeiten_gesamt": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 229587,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 485",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 257930,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 485",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 234090,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 485",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "bankverbindlichkeiten": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 215277,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 486",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 244375,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 486",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 218187,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 486",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "kreditaufnahmen": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 0,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 486",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 0,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 486",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 0,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 486",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "veraenderung_verschuldung": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": -4502,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 486",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": -6127,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 486",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": -23841,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 486",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "investitionen": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 634,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 486",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 2374,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 486",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 1633,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 486",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "jahresergebnis_guv": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 11505,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 485",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 6379,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 485",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 8650,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 485",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "ergebnisuebernahme": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 0,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 485",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 0,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 485",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 0,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 485",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "jahresergebnis_vor_ergebnisuebernahme": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 11504,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 38 (Zahlenspiegel)",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 6379,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 485",
+              "status": "ausgewiesen",
+              "derived": "Jahresergebnis − Ergebnisübernahme + Ergebnisabführung"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 8650,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 485",
+              "status": "ausgewiesen",
+              "derived": "Jahresergebnis − Ergebnisübernahme + Ergebnisabführung"
+            }
+          ]
+        },
+        "beschaeftigte_durchschnitt_inkl_azubis": {
+          "unit": "Personen (Jahresdurchschnitt)",
+          "fiscal_year": 2024,
+          "value": 51,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 486",
+          "status": "ausgewiesen",
+          "derived": "'Arbeitnehmer im Jahresdurchschnitt, Summe' + 'Auszubildende im Jahresdurchschnitt, Summe'",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 48,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 486",
+              "status": "ausgewiesen",
+              "derived": "'Arbeitnehmer im Jahresdurchschnitt, Summe' + 'Auszubildende im Jahresdurchschnitt, Summe'"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 51,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 486",
+              "status": "ausgewiesen",
+              "derived": "'Arbeitnehmer im Jahresdurchschnitt, Summe' + 'Auszubildende im Jahresdurchschnitt, Summe'"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "teilkonzern_klinikum",
+      "name": "Teilkonzern Klinikum Darmstadt GmbH",
+      "kind": "teilkonzern",
+      "scope_note": "Teilkonzernabschluss der Klinikum Darmstadt GmbH mit Tochtergesellschaften; nicht Teil des HEAG-Konzerns.",
+      "sources": {
+        "bilanz_guv_page": 57,
+        "kennzahlen_page": 58,
+        "zahlenspiegel_page": 33
+      },
+      "status_by_year": {
+        "2022": "ausgewiesen",
+        "2023": "ausgewiesen",
+        "2024": "ausgewiesen"
+      },
+      "stadt_anteil": {
+        "unmittelbar_pct": null,
+        "mittelbar_pct": null,
+        "fiscal_year": 2024,
+        "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 33 (Zahlenspiegel)",
+        "note": "Wie gedruckt; unmittelbar und mittelbar werden nicht addiert. '-' = nicht ausgewiesen."
+      },
+      "metrics": {
+        "bilanzsumme": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 397500,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 57",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 444458,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 57",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 427006,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 57",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "eigenkapital": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 22133,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 57",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 32401,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 57",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 29566,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 57",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "eigenkapitalquote_pct": {
+          "unit": "%",
+          "fiscal_year": 2024,
+          "value": 5.6,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 58",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 7.3,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 58",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 6.9,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 58",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "verbindlichkeiten_gesamt": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 206773,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 57",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 244434,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 57",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 220303,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 57",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "bankverbindlichkeiten": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 122887,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 58",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 145234,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 58",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 148643,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 58",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "kreditaufnahmen": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 30500,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 58",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 23000,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 58",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 2000,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 58",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "veraenderung_verschuldung": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": -13530,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 58",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 19387,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 58",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": -24131,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 58",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "investitionen": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 10324,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 58",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 13567,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 58",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 21189,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 58",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "jahresergebnis_guv": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": -7433,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 57",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": -796,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 57",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": -17835,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 57",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "ergebnisuebernahme": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 0,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 57",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 0,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 57",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 0,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 57",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "jahresergebnis_vor_ergebnisuebernahme": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": -7433,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 33 (Zahlenspiegel)",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": -796,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 57",
+              "status": "ausgewiesen",
+              "derived": "Jahresergebnis − Ergebnisübernahme + Ergebnisabführung"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": -17835,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 57",
+              "status": "ausgewiesen",
+              "derived": "Jahresergebnis − Ergebnisübernahme + Ergebnisabführung"
+            }
+          ]
+        },
+        "beschaeftigte_durchschnitt_inkl_azubis": {
+          "unit": "Personen (Jahresdurchschnitt)",
+          "fiscal_year": 2024,
+          "value": 3008,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 58",
+          "status": "ausgewiesen",
+          "derived": "'Beschäftigte im Jahresdurchschnitt, Summe' + 'Auszubildende im Jahresdurchschnitt, Summe'",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 2887,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 58",
+              "status": "ausgewiesen",
+              "derived": "'Beschäftigte im Jahresdurchschnitt, Summe' + 'Auszubildende im Jahresdurchschnitt, Summe'"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 2887,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 58",
+              "status": "ausgewiesen",
+              "derived": "'Beschäftigte im Jahresdurchschnitt, Summe' + 'Auszubildende im Jahresdurchschnitt, Summe'"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "klinikum_gmbh",
+      "name": "Klinikum Darmstadt GmbH",
+      "kind": "gesellschaft",
+      "scope_note": "Einzelabschluss; nicht Teil des HEAG-Konzerns (Gesellschafter: ausschließlich Stadt, S. 349).",
+      "sources": {
+        "bilanz_guv_page": 351,
+        "kennzahlen_page": 352,
+        "zahlenspiegel_page": 36
+      },
+      "status_by_year": {
+        "2022": "ausgewiesen",
+        "2023": "ausgewiesen",
+        "2024": "ausgewiesen"
+      },
+      "stadt_anteil": {
+        "unmittelbar_pct": 100.0,
+        "mittelbar_pct": null,
+        "fiscal_year": 2024,
+        "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 36 (Zahlenspiegel)",
+        "note": "Wie gedruckt; unmittelbar und mittelbar werden nicht addiert. '-' = nicht ausgewiesen."
+      },
+      "metrics": {
+        "bilanzsumme": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 378234,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 351",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 429777,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 351",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 405606,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 351",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "eigenkapital": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 11132,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 351",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 35330,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 351",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 20171,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 351",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "eigenkapitalquote_pct": {
+          "unit": "%",
+          "fiscal_year": 2024,
+          "value": 2.9,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 352",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 8.2,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 352",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 5.0,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 352",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "verbindlichkeiten_gesamt": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 205432,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 351",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 243229,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 351",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 217478,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 351",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "bankverbindlichkeiten": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 122887,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 352",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 145234,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 352",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 148643,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 352",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "kreditaufnahmen": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 30500,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 352",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 23000,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 352",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 2000,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 352",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "veraenderung_verschuldung": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": -12046,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 352",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 20759,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 352",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": -25751,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 352",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "investitionen": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 9113,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 352",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 14019,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 352",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 25596,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 352",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "jahresergebnis_guv": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": -9039,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 351",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": -6399,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 351",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": -30159,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 351",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "ergebnisuebernahme": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 0,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 351",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 0,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 351",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 0,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 351",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "jahresergebnis_vor_ergebnisuebernahme": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": -9039,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 36 (Zahlenspiegel)",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": -6399,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 351",
+              "status": "ausgewiesen",
+              "derived": "Jahresergebnis − Ergebnisübernahme + Ergebnisabführung"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": -30159,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 351",
+              "status": "ausgewiesen",
+              "derived": "Jahresergebnis − Ergebnisübernahme + Ergebnisabführung"
+            }
+          ]
+        },
+        "beschaeftigte_durchschnitt_inkl_azubis": {
+          "unit": "Personen (Jahresdurchschnitt)",
+          "fiscal_year": 2024,
+          "value": 2425,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 352",
+          "status": "ausgewiesen",
+          "derived": "'Arbeitnehmer im Jahresdurchschnitt, Summe' + 'Auszubildende im Jahresdurchschnitt, Summe'",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 2322,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 352",
+              "status": "ausgewiesen",
+              "derived": "'Arbeitnehmer im Jahresdurchschnitt, Summe' + 'Auszubildende im Jahresdurchschnitt, Summe'"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 2316,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 352",
+              "status": "ausgewiesen",
+              "derived": "'Arbeitnehmer im Jahresdurchschnitt, Summe' + 'Auszubildende im Jahresdurchschnitt, Summe'"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bauverein_ag",
+      "name": "bauverein AG",
+      "kind": "gesellschaft",
+      "scope_note": "Einzelabschluss; im Teilkonzern bauverein und damit im HEAG-Konzern enthalten.",
+      "sources": {
+        "bilanz_guv_page": 205,
+        "kennzahlen_page": 206,
+        "zahlenspiegel_page": 35
+      },
+      "status_by_year": {
+        "2022": "ausgewiesen",
+        "2023": "ausgewiesen",
+        "2024": "ausgewiesen"
+      },
+      "stadt_anteil": {
+        "unmittelbar_pct": 5.86,
+        "mittelbar_pct": 88.89,
+        "fiscal_year": 2024,
+        "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 35 (Zahlenspiegel)",
+        "note": "Wie gedruckt; unmittelbar und mittelbar werden nicht addiert. '-' = nicht ausgewiesen."
+      },
+      "metrics": {
+        "bilanzsumme": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 1006911,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 205",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 980889,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 205",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 1013972,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 205",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "eigenkapital": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 343511,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 205",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 335838,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 205",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 337976,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 205",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "eigenkapitalquote_pct": {
+          "unit": "%",
+          "fiscal_year": 2024,
+          "value": 34.1,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 206",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 34.2,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 206",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 33.3,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 206",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "verbindlichkeiten_gesamt": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 596839,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 205",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 579104,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 205",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 609275,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 205",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "bankverbindlichkeiten": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 370152,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 206",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 382808,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 206",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 379079,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 206",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "kreditaufnahmen": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 16433,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 206",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 43514,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 206",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 65603,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 206",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "veraenderung_verschuldung": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": -12436,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 206",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": -7766,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 206",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 30171,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 206",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "investitionen": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 42311,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 206",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 50740,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 206",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 52997,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 206",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "jahresergebnis_guv": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 5534,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 205",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 10799,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 205",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 8139,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 205",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "ergebnisuebernahme": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 0,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 205",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 0,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 205",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 0,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 205",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "jahresergebnis_vor_ergebnisuebernahme": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 5534,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 35 (Zahlenspiegel)",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 10799,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 205",
+              "status": "ausgewiesen",
+              "derived": "Jahresergebnis − Ergebnisübernahme + Ergebnisabführung"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 8139,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 205",
+              "status": "ausgewiesen",
+              "derived": "Jahresergebnis − Ergebnisübernahme + Ergebnisabführung"
+            }
+          ]
+        },
+        "beschaeftigte_durchschnitt_inkl_azubis": {
+          "unit": "Personen (Jahresdurchschnitt)",
+          "fiscal_year": 2024,
+          "value": 253,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 206",
+          "status": "ausgewiesen",
+          "derived": "'Arbeitnehmer im Jahresdurchschnitt, Summe' + 'Auszubildende im Jahresdurchschnitt, Summe'",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 250,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 206",
+              "status": "ausgewiesen",
+              "derived": "'Arbeitnehmer im Jahresdurchschnitt, Summe' + 'Auszubildende im Jahresdurchschnitt, Summe'"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 250,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 206",
+              "status": "ausgewiesen",
+              "derived": "'Arbeitnehmer im Jahresdurchschnitt, Summe' + 'Auszubildende im Jahresdurchschnitt, Summe'"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ead",
+      "name": "Eigenbetrieb für kommunale Aufgaben und Dienstleistungen (EAD)",
+      "kind": "eigenbetrieb",
+      "scope_note": "Sondervermögen mit Sonderrechnung (§ 115 Abs. 1 Nr. 3 HGO); rechtlich unselbständig.",
+      "sources": {
+        "bilanz_guv_page": 443,
+        "kennzahlen_page": 444,
+        "zahlenspiegel_page": 38
+      },
+      "status_by_year": {
+        "2022": "ausgewiesen",
+        "2023": "ausgewiesen",
+        "2024": "ausgewiesen"
+      },
+      "stadt_anteil": {
+        "unmittelbar_pct": null,
+        "mittelbar_pct": 100.0,
+        "fiscal_year": 2024,
+        "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 38 (Zahlenspiegel)",
+        "note": "Wie gedruckt; unmittelbar und mittelbar werden nicht addiert. Bei Eigenbetrieben steht die Quote im Zahlenspiegel in der Spalte 'mittelbar'."
+      },
+      "metrics": {
+        "bilanzsumme": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 92444,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 443",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 90520,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 443",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 89935,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 443",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "eigenkapital": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 20188,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 443",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 19746,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 443",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 18980,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 443",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "eigenkapitalquote_pct": {
+          "unit": "%",
+          "fiscal_year": 2024,
+          "value": 21.8,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 444",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 21.8,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 444",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 21.1,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 444",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "verbindlichkeiten_gesamt": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 65151,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 443",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 60144,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 443",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 63347,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 443",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "bankverbindlichkeiten": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 55052,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 444",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 48284,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 444",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 51657,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 444",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "kreditaufnahmen": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 6030,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 444",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 8620,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 444",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 6671,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 444",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "veraenderung_verschuldung": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 1804,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 444",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 15095,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 444",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 3203,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 444",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "investitionen": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 7545,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 444",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 7571,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 444",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 10627,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 444",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "jahresergebnis_guv": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 1208,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 443",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 932,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 443",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": -148,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 443",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "ergebnisuebernahme": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 518,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 443",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 807,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 443",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 838,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 443",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "jahresergebnis_vor_ergebnisuebernahme": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 690,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 38 (Zahlenspiegel)",
+          "status": "ausgewiesen",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 125,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 443",
+              "status": "ausgewiesen",
+              "derived": "Jahresergebnis − Ergebnisübernahme + Ergebnisabführung"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": -986,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 443",
+              "status": "ausgewiesen",
+              "derived": "Jahresergebnis − Ergebnisübernahme + Ergebnisabführung"
+            }
+          ]
+        },
+        "beschaeftigte_durchschnitt_inkl_azubis": {
+          "unit": "Personen (Jahresdurchschnitt)",
+          "fiscal_year": 2024,
+          "value": 846,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 444",
+          "status": "ausgewiesen",
+          "derived": "'Arbeitnehmer im Jahresdurchschnitt, Summe' + 'Auszubildende im Jahresdurchschnitt, Summe'",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 779,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 444",
+              "status": "ausgewiesen",
+              "derived": "'Arbeitnehmer im Jahresdurchschnitt, Summe' + 'Auszubildende im Jahresdurchschnitt, Summe'"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 827,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 444",
+              "status": "ausgewiesen",
+              "derived": "'Arbeitnehmer im Jahresdurchschnitt, Summe' + 'Auszubildende im Jahresdurchschnitt, Summe'"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ida",
+      "name": "Eigenbetrieb Immobilienmanagement der Wissenschaftsstadt Darmstadt (IDA)",
+      "kind": "eigenbetrieb",
+      "scope_note": "Sondervermögen mit Sonderrechnung (§ 115 Abs. 1 Nr. 3 HGO); rechtlich unselbständig.",
+      "sources": {
+        "bilanz_guv_page": 263,
+        "kennzahlen_page": 264,
+        "zahlenspiegel_page": 35
+      },
+      "status_by_year": {
+        "2022": "ausgewiesen",
+        "2023": "ausgewiesen",
+        "2024": "vorläufig"
+      },
+      "stadt_anteil": {
+        "unmittelbar_pct": null,
+        "mittelbar_pct": 100.0,
+        "fiscal_year": 2024,
+        "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 35 (Zahlenspiegel)",
+        "note": "Wie gedruckt; unmittelbar und mittelbar werden nicht addiert. Bei Eigenbetrieben steht die Quote im Zahlenspiegel in der Spalte 'mittelbar'."
+      },
+      "metrics": {
+        "bilanzsumme": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 695809,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 263",
+          "status": "vorläufig",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 492851,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 263",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 548678,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 263",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "eigenkapital": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 216279,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 263",
+          "status": "vorläufig",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 224479,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 263",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 219645,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 263",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "eigenkapitalquote_pct": {
+          "unit": "%",
+          "fiscal_year": 2024,
+          "value": 31.1,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 264",
+          "status": "vorläufig",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 45.5,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 264",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 40.0,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 264",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "verbindlichkeiten_gesamt": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 404268,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 263",
+          "status": "vorläufig",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 211495,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 263",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 256251,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 263",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "bankverbindlichkeiten": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 357049,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 264",
+          "status": "vorläufig",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 183675,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 264",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 227681,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 264",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "kreditaufnahmen": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 36000,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 264",
+          "status": "vorläufig",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 25605,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 264",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 58845,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 264",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "veraenderung_verschuldung": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 148017,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 264",
+          "status": "vorläufig",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": -3019,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 264",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 44756,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 264",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "investitionen": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 50547,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 264",
+          "status": "vorläufig",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 40292,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 264",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 66182,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 264",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "jahresergebnis_guv": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": -3984,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 263",
+          "status": "vorläufig",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": -8759,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 263",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": -4833,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 263",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "ergebnisuebernahme": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 0,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 263",
+          "status": "vorläufig",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 0,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 263",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 0,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 263",
+              "status": "ausgewiesen"
+            }
+          ]
+        },
+        "jahresergebnis_vor_ergebnisuebernahme": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": -3984,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 35 (Zahlenspiegel)",
+          "status": "vorläufig",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": -8759,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 263",
+              "status": "ausgewiesen",
+              "derived": "Jahresergebnis − Ergebnisübernahme + Ergebnisabführung"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": -4833,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 263",
+              "status": "ausgewiesen",
+              "derived": "Jahresergebnis − Ergebnisübernahme + Ergebnisabführung"
+            }
+          ]
+        },
+        "beschaeftigte_durchschnitt_inkl_azubis": {
+          "unit": "Personen (Jahresdurchschnitt)",
+          "fiscal_year": 2024,
+          "value": 217,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 264",
+          "status": "vorläufig",
+          "derived": "'Arbeitnehmer im Jahresdurchschnitt, Summe' + 'Auszubildende im Jahresdurchschnitt, Summe'",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 212,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 264",
+              "status": "ausgewiesen",
+              "derived": "'Arbeitnehmer im Jahresdurchschnitt, Summe' + 'Auszubildende im Jahresdurchschnitt, Summe'"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 219,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 264",
+              "status": "ausgewiesen",
+              "derived": "'Arbeitnehmer im Jahresdurchschnitt, Summe' + 'Auszubildende im Jahresdurchschnitt, Summe'"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "baeder",
+      "name": "Eigenbetrieb Bäder der Stadt Darmstadt",
+      "kind": "eigenbetrieb",
+      "scope_note": "Sondervermögen mit Sonderrechnung (§ 115 Abs. 1 Nr. 3 HGO); rechtlich unselbständig.",
+      "sources": {
+        "bilanz_guv_page": 386,
+        "kennzahlen_page": 387,
+        "zahlenspiegel_page": 37
+      },
+      "status_by_year": {
+        "2022": "ausgewiesen",
+        "2023": "vorläufig",
+        "2024": "vorläufig"
+      },
+      "stadt_anteil": {
+        "unmittelbar_pct": null,
+        "mittelbar_pct": 100.0,
+        "fiscal_year": 2024,
+        "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 37 (Zahlenspiegel)",
+        "note": "Wie gedruckt; unmittelbar und mittelbar werden nicht addiert. Bei Eigenbetrieben steht die Quote im Zahlenspiegel in der Spalte 'mittelbar'."
+      },
+      "metrics": {
+        "bilanzsumme": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 116202,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 386",
+          "status": "vorläufig",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 101419,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 386",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 104947,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 386",
+              "status": "vorläufig"
+            }
+          ]
+        },
+        "eigenkapital": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 43126,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 386",
+          "status": "vorläufig",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 49137,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 386",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 46516,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 386",
+              "status": "vorläufig"
+            }
+          ]
+        },
+        "eigenkapitalquote_pct": {
+          "unit": "%",
+          "fiscal_year": 2024,
+          "value": 37.1,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 387",
+          "status": "vorläufig",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 48.4,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 387",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 44.3,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 387",
+              "status": "vorläufig"
+            }
+          ]
+        },
+        "verbindlichkeiten_gesamt": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 69335,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 386",
+          "status": "vorläufig",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 48384,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 386",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 54618,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 386",
+              "status": "vorläufig"
+            }
+          ]
+        },
+        "bankverbindlichkeiten": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 64496,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 387",
+          "status": "vorläufig",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 46460,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 387",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 51616,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 387",
+              "status": "vorläufig"
+            }
+          ]
+        },
+        "kreditaufnahmen": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 15000,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 387",
+          "status": "vorläufig",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 5400,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 387",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 7101,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 387",
+              "status": "vorläufig"
+            }
+          ]
+        },
+        "veraenderung_verschuldung": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 14717,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 387",
+          "status": "vorläufig",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 3716,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 387",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 6234,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 387",
+              "status": "vorläufig"
+            }
+          ]
+        },
+        "investitionen": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 4656,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 387",
+          "status": "vorläufig",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 6240,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 387",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 6268,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 387",
+              "status": "vorläufig"
+            }
+          ]
+        },
+        "jahresergebnis_guv": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": -3391,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 386",
+          "status": "vorläufig",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": -190,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 386",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": -2620,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 386",
+              "status": "vorläufig"
+            }
+          ]
+        },
+        "ergebnisuebernahme": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 4850,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 386",
+          "status": "vorläufig",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 7400,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 386",
+              "status": "ausgewiesen"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 6245,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 386",
+              "status": "vorläufig"
+            }
+          ]
+        },
+        "jahresergebnis_vor_ergebnisuebernahme": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": -8241,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 37 (Zahlenspiegel)",
+          "status": "vorläufig",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": -7590,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 386",
+              "status": "ausgewiesen",
+              "derived": "Jahresergebnis − Ergebnisübernahme + Ergebnisabführung"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": -8865,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 386",
+              "status": "vorläufig",
+              "derived": "Jahresergebnis − Ergebnisübernahme + Ergebnisabführung"
+            }
+          ]
+        },
+        "beschaeftigte_durchschnitt_inkl_azubis": {
+          "unit": "Personen (Jahresdurchschnitt)",
+          "fiscal_year": 2024,
+          "value": 64,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 387",
+          "status": "vorläufig",
+          "derived": "'Arbeitnehmer im Jahresdurchschnitt, Summe' + 'Auszubildende im Jahresdurchschnitt, Summe'",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 63,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 387",
+              "status": "ausgewiesen",
+              "derived": "'Arbeitnehmer im Jahresdurchschnitt, Summe' + 'Auszubildende im Jahresdurchschnitt, Summe'"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 68,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 387",
+              "status": "vorläufig",
+              "derived": "'Arbeitnehmer im Jahresdurchschnitt, Summe' + 'Auszubildende im Jahresdurchschnitt, Summe'"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "werkstaetten",
+      "name": "Eigenbetrieb Darmstädter Werkstätten und Wohneinrichtungen",
+      "kind": "eigenbetrieb",
+      "scope_note": "Sondervermögen mit Sonderrechnung (§ 115 Abs. 1 Nr. 3 HGO); rechtlich unselbständig.",
+      "sources": {
+        "bilanz_guv_page": 334,
+        "kennzahlen_page": 335,
+        "zahlenspiegel_page": 36
+      },
+      "status_by_year": {
+        "2022": "vorläufig",
+        "2023": "vorläufig",
+        "2024": "vorläufig"
+      },
+      "stadt_anteil": {
+        "unmittelbar_pct": null,
+        "mittelbar_pct": 100.0,
+        "fiscal_year": 2024,
+        "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 36 (Zahlenspiegel)",
+        "note": "Wie gedruckt; unmittelbar und mittelbar werden nicht addiert. Bei Eigenbetrieben steht die Quote im Zahlenspiegel in der Spalte 'mittelbar'."
+      },
+      "metrics": {
+        "bilanzsumme": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 20853,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 334",
+          "status": "vorläufig",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 20296,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 334",
+              "status": "vorläufig"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 20889,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 334",
+              "status": "vorläufig"
+            }
+          ]
+        },
+        "eigenkapital": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 11124,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 334",
+          "status": "vorläufig",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 11652,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 334",
+              "status": "vorläufig"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 10879,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 334",
+              "status": "vorläufig"
+            }
+          ]
+        },
+        "eigenkapitalquote_pct": {
+          "unit": "%",
+          "fiscal_year": 2024,
+          "value": 53.3,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 335",
+          "status": "vorläufig",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 57.4,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 335",
+              "status": "vorläufig"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 52.1,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 335",
+              "status": "vorläufig"
+            }
+          ]
+        },
+        "verbindlichkeiten_gesamt": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 3528,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 334",
+          "status": "vorläufig",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 2217,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 334",
+              "status": "vorläufig"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 3703,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 334",
+              "status": "vorläufig"
+            }
+          ]
+        },
+        "bankverbindlichkeiten": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 1603,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 335",
+          "status": "vorläufig",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 0,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 335",
+              "status": "vorläufig"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 1695,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 335",
+              "status": "vorläufig"
+            }
+          ]
+        },
+        "kreditaufnahmen": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 0,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 335",
+          "status": "vorläufig",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 0,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 335",
+              "status": "vorläufig"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 1589,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 335",
+              "status": "vorläufig"
+            }
+          ]
+        },
+        "veraenderung_verschuldung": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": -175,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 335",
+          "status": "vorläufig",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": -399,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 335",
+              "status": "vorläufig"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 1486,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 335",
+              "status": "vorläufig"
+            }
+          ]
+        },
+        "investitionen": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 139,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 335",
+          "status": "vorläufig",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 307,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 335",
+              "status": "vorläufig"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 70,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 335",
+              "status": "vorläufig"
+            }
+          ]
+        },
+        "jahresergebnis_guv": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 169,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 334",
+          "status": "vorläufig",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": -326,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 334",
+              "status": "vorläufig"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": -464,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 334",
+              "status": "vorläufig"
+            }
+          ]
+        },
+        "ergebnisuebernahme": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 0,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 334",
+          "status": "vorläufig",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 0,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 334",
+              "status": "vorläufig"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 0,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 334",
+              "status": "vorläufig"
+            }
+          ]
+        },
+        "jahresergebnis_vor_ergebnisuebernahme": {
+          "unit": "TEUR",
+          "fiscal_year": 2024,
+          "value": 169,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 36 (Zahlenspiegel)",
+          "status": "vorläufig",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": -326,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 334",
+              "status": "vorläufig",
+              "derived": "Jahresergebnis − Ergebnisübernahme + Ergebnisabführung"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": -464,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 334",
+              "status": "vorläufig",
+              "derived": "Jahresergebnis − Ergebnisübernahme + Ergebnisabführung"
+            }
+          ]
+        },
+        "beschaeftigte_durchschnitt_inkl_azubis": {
+          "unit": "Personen (Jahresdurchschnitt)",
+          "fiscal_year": 2024,
+          "value": 117,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 335",
+          "status": "vorläufig",
+          "derived": "'Arbeitnehmer im Jahresdurchschnitt, Summe' + 'Auszubildende im Jahresdurchschnitt, Summe'",
+          "history": [
+            {
+              "fiscal_year": 2022,
+              "value": 118,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 335",
+              "status": "vorläufig",
+              "derived": "'Arbeitnehmer im Jahresdurchschnitt, Summe' + 'Auszubildende im Jahresdurchschnitt, Summe'"
+            },
+            {
+              "fiscal_year": 2023,
+              "value": 123,
+              "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 335",
+              "status": "vorläufig",
+              "derived": "'Arbeitnehmer im Jahresdurchschnitt, Summe' + 'Auszubildende im Jahresdurchschnitt, Summe'"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "stadt_beziehungen": {
+    "buergschaften": {
+      "fiscal_year": 2024,
+      "stichtag": "31.12.2024",
+      "unit": "TEUR",
+      "value": 357253,
+      "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 28",
+      "definition": "Von der Stadt insgesamt verbürgte Darlehen an verbundene Unternehmen.",
+      "begünstigte": [
+        "bauverein AG",
+        "BVD Gewerbe GmbH",
+        "HEAG Holding AG",
+        "HEAG mobilo GmbH",
+        "Klinikum Darmstadt GmbH",
+        "Wissenschafts- und Kongresszentrum Darmstadt GmbH & Co. KG"
+      ]
+    },
+    "zuschuesse_verlustausgleiche": {
+      "unit": "TEUR",
+      "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 29",
+      "definition": "Zweckgebundene Zuweisungen/Zuschüsse der Stadt inkl. Verlustausgleiche an verbundene Unternehmen.",
+      "summe": [
+        {
+          "fiscal_year": 2022,
+          "value": 35121,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 29"
+        },
+        {
+          "fiscal_year": 2023,
+          "value": 40947,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 29"
+        },
+        {
+          "fiscal_year": 2024,
+          "value": 34192,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 29"
+        }
+      ],
+      "empfaenger_2024": {
+        "fiscal_year": 2024,
+        "values": {
+          "baeder": 4850,
+          "ead": 1079,
+          "heag_mobilo": 23487,
+          "iwu": 271,
+          "marketing": 1465,
+          "wkz_darmstadtium": 3040
+        },
+        "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 29",
+        "check_summe_empfaenger": 34192,
+        "check_ausgewiesene_summe": 34192,
+        "check_ok": true
+      }
+    },
+    "ausschuettungen_an_stadt": {
+      "unit": "TEUR",
+      "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 28",
+      "fiscal_years": [
+        2022,
+        2023,
+        2024
+      ],
+      "definition": "Ausschüttungen für die Geschäftsjahre 2022, 2023, 2024; Reihenfolge wie fiscal_years.",
+      "values": {
+        "bauverein_ag": [
+          385,
+          385,
+          0
+        ],
+        "heag_holding": [
+          0,
+          0,
+          5004
+        ],
+        "sparkasse": [
+          1515,
+          0,
+          4080
+        ]
+      }
+    },
+    "konzessionsabgaben_entega": {
+      "unit": "TEUR",
+      "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 28",
+      "points": [
+        {
+          "fiscal_year": 2022,
+          "value": 8957,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 28"
+        },
+        {
+          "fiscal_year": 2023,
+          "value": 9108,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 28"
+        },
+        {
+          "fiscal_year": 2024,
+          "value": 9905,
+          "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 28"
+        }
+      ]
+    },
+    "kapitalzufuehrungen": {
+      "fiscal_year": 2024,
+      "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 29",
+      "value": 0,
+      "note": "Bericht: 'In 2024 gab es keine Kapitalzuführungen oder -entnahmen.'"
+    }
+  },
+  "consolidation": {
+    "rule": "Summen nur über Einheiten, die (a) gleichartig definiert sind und (b) einander nicht enthalten.",
+    "gesamtsumme_stadtkonzern": null,
+    "no_total_reason": "Der Bericht enthält keinen Gesamtabschluss der Stadt. Seine eigenen 'teilkonsolidierten' Summen (S. 20) sind nur als Berichtswerte übernommen (stadtkonzern_reported); eine Überleitung legt er nicht offen. Die Einzelseiten sind nicht überschneidungsfrei: Der HEAG-Konzern enthält die Teilkonzerne ENTEGA, bauverein und HEAG mobilo; die HEAG Holding AG hält deren Anteile (Finanzanlagen 618.081 TEUR von 689.774 TEUR Bilanzsumme, S. 485), sodass ihr Eigenkapital Beteiligungswerte enthält. Die Differenzen im overlap_check (2024: Bilanzsumme +703.700, Eigenkapital +716.902 TEUR) zeigen, dass Addieren doppelt zählt; sie setzen sich aus Konsolidierungseffekten und Gesellschaften außerhalb der drei Teilkonzerne zusammen und lassen sich aus den PDFs nicht aufteilen. Teilkonzernwerte und Einzelabschlüsse (Teilkonzern bauverein vs. bauverein AG; Klinikum GmbH vs. Teilkonzern) dürfen nie addiert werden.",
+    "overlap_check": [
+      {
+        "metric": "bilanzsumme",
+        "unit": "TEUR",
+        "fiscal_year": 2024,
+        "heag_konzern_reported": 3924840,
+        "summe_teilkonzerne_und_holding": 4628540,
+        "differenz": 703700,
+        "teile": {
+          "teilkonzern_entega": 2219198,
+          "teilkonzern_bauverein": 1392264,
+          "teilkonzern_heag_mobilo": 327304,
+          "heag_holding": 689774
+        },
+        "pages": {
+          "heag_konzern": [
+            41,
+            42
+          ],
+          "teilkonzern_entega": [
+            49,
+            50
+          ],
+          "teilkonzern_bauverein": [
+            45,
+            46
+          ],
+          "teilkonzern_heag_mobilo": [
+            53,
+            54
+          ],
+          "heag_holding": [
+            485,
+            486
+          ]
+        },
+        "source": "27. Beteiligungsbericht 2024, Anlage 1, Bilanz-/Kennzahlenseiten (pages)"
+      },
+      {
+        "metric": "eigenkapital",
+        "unit": "TEUR",
+        "fiscal_year": 2024,
+        "heag_konzern_reported": 483346,
+        "summe_teilkonzerne_und_holding": 1200248,
+        "differenz": 716902,
+        "teile": {
+          "teilkonzern_entega": 300902,
+          "teilkonzern_bauverein": 424048,
+          "teilkonzern_heag_mobilo": 39373,
+          "heag_holding": 435925
+        },
+        "pages": {
+          "heag_konzern": [
+            41,
+            42
+          ],
+          "teilkonzern_entega": [
+            49,
+            50
+          ],
+          "teilkonzern_bauverein": [
+            45,
+            46
+          ],
+          "teilkonzern_heag_mobilo": [
+            53,
+            54
+          ],
+          "heag_holding": [
+            485,
+            486
+          ]
+        },
+        "source": "27. Beteiligungsbericht 2024, Anlage 1, Bilanz-/Kennzahlenseiten (pages)"
+      },
+      {
+        "metric": "verbindlichkeiten_gesamt",
+        "unit": "TEUR",
+        "fiscal_year": 2024,
+        "heag_konzern_reported": 2342241,
+        "summe_teilkonzerne_und_holding": 2337746,
+        "differenz": -4495,
+        "teile": {
+          "teilkonzern_entega": 1035926,
+          "teilkonzern_bauverein": 846109,
+          "teilkonzern_heag_mobilo": 226124,
+          "heag_holding": 229587
+        },
+        "pages": {
+          "heag_konzern": [
+            41,
+            42
+          ],
+          "teilkonzern_entega": [
+            49,
+            50
+          ],
+          "teilkonzern_bauverein": [
+            45,
+            46
+          ],
+          "teilkonzern_heag_mobilo": [
+            53,
+            54
+          ],
+          "heag_holding": [
+            485,
+            486
+          ]
+        },
+        "source": "27. Beteiligungsbericht 2024, Anlage 1, Bilanz-/Kennzahlenseiten (pages)"
+      },
+      {
+        "metric": "bankverbindlichkeiten",
+        "unit": "TEUR",
+        "fiscal_year": 2024,
+        "heag_konzern_reported": 1375296,
+        "summe_teilkonzerne_und_holding": 1376065,
+        "differenz": 769,
+        "teile": {
+          "teilkonzern_entega": 411787,
+          "teilkonzern_bauverein": 623553,
+          "teilkonzern_heag_mobilo": 125448,
+          "heag_holding": 215277
+        },
+        "pages": {
+          "heag_konzern": [
+            41,
+            42
+          ],
+          "teilkonzern_entega": [
+            49,
+            50
+          ],
+          "teilkonzern_bauverein": [
+            45,
+            46
+          ],
+          "teilkonzern_heag_mobilo": [
+            53,
+            54
+          ],
+          "heag_holding": [
+            485,
+            486
+          ]
+        },
+        "source": "27. Beteiligungsbericht 2024, Anlage 1, Bilanz-/Kennzahlenseiten (pages)"
+      },
+      {
+        "metric": "investitionen",
+        "unit": "TEUR",
+        "fiscal_year": 2024,
+        "heag_konzern_reported": 367089,
+        "summe_teilkonzerne_und_holding": 385142,
+        "differenz": 18053,
+        "teile": {
+          "teilkonzern_entega": 179555,
+          "teilkonzern_bauverein": 148565,
+          "teilkonzern_heag_mobilo": 56388,
+          "heag_holding": 634
+        },
+        "pages": {
+          "heag_konzern": [
+            41,
+            42
+          ],
+          "teilkonzern_entega": [
+            49,
+            50
+          ],
+          "teilkonzern_bauverein": [
+            45,
+            46
+          ],
+          "teilkonzern_heag_mobilo": [
+            53,
+            54
+          ],
+          "heag_holding": [
+            485,
+            486
+          ]
+        },
+        "source": "27. Beteiligungsbericht 2024, Anlage 1, Bilanz-/Kennzahlenseiten (pages)"
+      }
+    ],
+    "disjoint_sums": {
+      "bankverbindlichkeiten": {
+        "unit": "TEUR",
+        "members": [
+          "heag_konzern",
+          "teilkonzern_klinikum",
+          "ead",
+          "ida",
+          "baeder",
+          "werkstaetten"
+        ],
+        "series": [
+          {
+            "fiscal_year": 2022,
+            "value": 1741515,
+            "parts": {
+              "heag_konzern": 1317862,
+              "teilkonzern_klinikum": 145234,
+              "ead": 48284,
+              "ida": 183675,
+              "baeder": 46460,
+              "werkstaetten": 0
+            },
+            "parts_status": {
+              "heag_konzern": "ausgewiesen",
+              "teilkonzern_klinikum": "ausgewiesen",
+              "ead": "ausgewiesen",
+              "ida": "ausgewiesen",
+              "baeder": "ausgewiesen",
+              "werkstaetten": "vorläufig"
+            }
+          },
+          {
+            "fiscal_year": 2023,
+            "value": 1783930,
+            "parts": {
+              "heag_konzern": 1302638,
+              "teilkonzern_klinikum": 148643,
+              "ead": 51657,
+              "ida": 227681,
+              "baeder": 51616,
+              "werkstaetten": 1695
+            },
+            "parts_status": {
+              "heag_konzern": "ausgewiesen",
+              "teilkonzern_klinikum": "ausgewiesen",
+              "ead": "ausgewiesen",
+              "ida": "ausgewiesen",
+              "baeder": "vorläufig",
+              "werkstaetten": "vorläufig"
+            }
+          },
+          {
+            "fiscal_year": 2024,
+            "value": 1976383,
+            "parts": {
+              "heag_konzern": 1375296,
+              "teilkonzern_klinikum": 122887,
+              "ead": 55052,
+              "ida": 357049,
+              "baeder": 64496,
+              "werkstaetten": 1603
+            },
+            "parts_status": {
+              "heag_konzern": "ausgewiesen",
+              "teilkonzern_klinikum": "ausgewiesen",
+              "ead": "ausgewiesen",
+              "ida": "vorläufig",
+              "baeder": "vorläufig",
+              "werkstaetten": "vorläufig"
+            }
+          }
+        ],
+        "latest": {
+          "fiscal_year": 2024,
+          "value": 1976383
+        },
+        "derived": "Summe der Einzelwerte der Mitglieder (je Einzelseite im Bericht)",
+        "completeness": "unvollständig – nur ausgewählte Einheiten, nicht alle 126 Beteiligungen"
+      },
+      "investitionen": {
+        "unit": "TEUR",
+        "members": [
+          "heag_konzern",
+          "teilkonzern_klinikum",
+          "ead",
+          "ida",
+          "baeder",
+          "werkstaetten"
+        ],
+        "series": [
+          {
+            "fiscal_year": 2022,
+            "value": 325574,
+            "parts": {
+              "heag_konzern": 257597,
+              "teilkonzern_klinikum": 13567,
+              "ead": 7571,
+              "ida": 40292,
+              "baeder": 6240,
+              "werkstaetten": 307
+            },
+            "parts_status": {
+              "heag_konzern": "ausgewiesen",
+              "teilkonzern_klinikum": "ausgewiesen",
+              "ead": "ausgewiesen",
+              "ida": "ausgewiesen",
+              "baeder": "ausgewiesen",
+              "werkstaetten": "vorläufig"
+            }
+          },
+          {
+            "fiscal_year": 2023,
+            "value": 349560,
+            "parts": {
+              "heag_konzern": 245224,
+              "teilkonzern_klinikum": 21189,
+              "ead": 10627,
+              "ida": 66182,
+              "baeder": 6268,
+              "werkstaetten": 70
+            },
+            "parts_status": {
+              "heag_konzern": "ausgewiesen",
+              "teilkonzern_klinikum": "ausgewiesen",
+              "ead": "ausgewiesen",
+              "ida": "ausgewiesen",
+              "baeder": "vorläufig",
+              "werkstaetten": "vorläufig"
+            }
+          },
+          {
+            "fiscal_year": 2024,
+            "value": 440300,
+            "parts": {
+              "heag_konzern": 367089,
+              "teilkonzern_klinikum": 10324,
+              "ead": 7545,
+              "ida": 50547,
+              "baeder": 4656,
+              "werkstaetten": 139
+            },
+            "parts_status": {
+              "heag_konzern": "ausgewiesen",
+              "teilkonzern_klinikum": "ausgewiesen",
+              "ead": "ausgewiesen",
+              "ida": "vorläufig",
+              "baeder": "vorläufig",
+              "werkstaetten": "vorläufig"
+            }
+          }
+        ],
+        "latest": {
+          "fiscal_year": 2024,
+          "value": 440300
+        },
+        "derived": "Summe der Einzelwerte der Mitglieder (je Einzelseite im Bericht)",
+        "completeness": "unvollständig – nur ausgewählte Einheiten, nicht alle 126 Beteiligungen"
+      },
+      "verbindlichkeiten_gesamt": {
+        "unit": "TEUR",
+        "members": [
+          "heag_konzern",
+          "teilkonzern_klinikum",
+          "ead",
+          "ida",
+          "baeder",
+          "werkstaetten"
+        ],
+        "series": [
+          {
+            "fiscal_year": 2022,
+            "value": 2764069,
+            "parts": {
+              "heag_konzern": 2197395,
+              "teilkonzern_klinikum": 244434,
+              "ead": 60144,
+              "ida": 211495,
+              "baeder": 48384,
+              "werkstaetten": 2217
+            },
+            "parts_status": {
+              "heag_konzern": "ausgewiesen",
+              "teilkonzern_klinikum": "ausgewiesen",
+              "ead": "ausgewiesen",
+              "ida": "ausgewiesen",
+              "baeder": "ausgewiesen",
+              "werkstaetten": "vorläufig"
+            }
+          },
+          {
+            "fiscal_year": 2023,
+            "value": 2845029,
+            "parts": {
+              "heag_konzern": 2246807,
+              "teilkonzern_klinikum": 220303,
+              "ead": 63347,
+              "ida": 256251,
+              "baeder": 54618,
+              "werkstaetten": 3703
+            },
+            "parts_status": {
+              "heag_konzern": "ausgewiesen",
+              "teilkonzern_klinikum": "ausgewiesen",
+              "ead": "ausgewiesen",
+              "ida": "ausgewiesen",
+              "baeder": "vorläufig",
+              "werkstaetten": "vorläufig"
+            }
+          },
+          {
+            "fiscal_year": 2024,
+            "value": 3091296,
+            "parts": {
+              "heag_konzern": 2342241,
+              "teilkonzern_klinikum": 206773,
+              "ead": 65151,
+              "ida": 404268,
+              "baeder": 69335,
+              "werkstaetten": 3528
+            },
+            "parts_status": {
+              "heag_konzern": "ausgewiesen",
+              "teilkonzern_klinikum": "ausgewiesen",
+              "ead": "ausgewiesen",
+              "ida": "vorläufig",
+              "baeder": "vorläufig",
+              "werkstaetten": "vorläufig"
+            }
+          }
+        ],
+        "latest": {
+          "fiscal_year": 2024,
+          "value": 3091296
+        },
+        "derived": "Summe der Einzelwerte der Mitglieder (je Einzelseite im Bericht)",
+        "completeness": "unvollständig – nur ausgewählte Einheiten, nicht alle 126 Beteiligungen"
+      }
+    },
+    "disjoint_basis": "Überschneidungsfrei sind: HEAG-Konzern (enthält seine Teilkonzerne bereits), Teilkonzern Klinikum (Gesellschafter der Klinikum Darmstadt GmbH ist ausschließlich die Stadt, S. 349 – daher nicht im HEAG-Konzern) und die vier Eigenbetriebe (Sondervermögen der Stadt, keine Konzerngesellschaften). Gleichartig sind Bankverbindlichkeiten (Kreditinstitute, extern), Investitionen (Anlagenzugänge) und Verbindlichkeiten gesamt (alle Gläubiger, enthält Verbindlichkeiten innerhalb des HEAG-Konzerns).",
+    "excluded": {
+      "stadt_und_kreis_sparkasse": "Träger-, keine Beteiligungsstellung; der Bericht schließt sie aus den Grafiken aus (S. 18)."
+    }
+  },
+  "comparison_kernhaushalt": {
+    "status": "eingeschränkt vergleichbar (Investitionen); nicht vergleichbar (Schulden)",
+    "year_alignment": "Der Kernhaushalt hat als jüngstes Ist nur 2023 (vorläufiges Ist); 2024 ist dort 'Ansatz'. Verglichen wird deshalb Geschäftsjahr 2023. Die Beteiligungswerte 2024 stehen daneben, ein Verhältnis zum Ansatz 2024 wird nicht gebildet.",
+    "investitionen": {
+      "kernhaushalt_2023": {
+        "metric": "investitionsauszahlungen",
+        "value_eur": 119026066.0,
+        "fiscal_year": 2023,
+        "stage": "vorläufiges Ist",
+        "version": "IKVS 2025/2026",
+        "source": "data/haushalt/kpi_summary.json#series.investitionsauszahlungen"
+      },
+      "ausgewaehlte_beteiligungen_2023": {
+        "metric": "investitionen",
+        "value_eur": 349560000,
+        "fiscal_year": 2023,
+        "members": [
+          "heag_konzern",
+          "teilkonzern_klinikum",
+          "ead",
+          "ida",
+          "baeder",
+          "werkstaetten"
+        ],
+        "member_values_eur": {
+          "heag_konzern": 245224000,
+          "teilkonzern_klinikum": 21189000,
+          "ead": 10627000,
+          "ida": 66182000,
+          "baeder": 6268000,
+          "werkstaetten": 70000
+        },
+        "member_status": {
+          "heag_konzern": "ausgewiesen",
+          "teilkonzern_klinikum": "ausgewiesen",
+          "ead": "ausgewiesen",
+          "ida": "ausgewiesen",
+          "baeder": "vorläufig",
+          "werkstaetten": "vorläufig"
+        },
+        "source": "27. Beteiligungsbericht 2024, Anlage 1, Kennzahlen-Seiten der Mitglieder (Spalte 2023); Summe abgeleitet",
+        "completeness": "ausgewählte Einheiten, nicht alle Beteiligungen"
+      },
+      "verhaeltnis_beteiligungen_zu_kernhaushalt_2023": 2.94,
+      "verhaeltnis_note": "Abgeleitet. Zähler und Nenner sind unterschiedlich definiert (siehe method_note); das Verhältnis ist eine Größenordnung, kein Anteil an einer gemeinsamen Gesamtgröße.",
+      "kernhaushalt_ansatz_2024": {
+        "metric": "investitionsauszahlungen",
+        "value_eur": 184878224.0,
+        "fiscal_year": 2024,
+        "stage": "Ansatz",
+        "version": "IKVS 2025/2026",
+        "source": "data/haushalt/kpi_summary.json#series.investitionsauszahlungen"
+      },
+      "ausgewaehlte_beteiligungen_2024": {
+        "value_eur": 440300000,
+        "fiscal_year": 2024,
+        "members": [
+          "heag_konzern",
+          "teilkonzern_klinikum",
+          "ead",
+          "ida",
+          "baeder",
+          "werkstaetten"
+        ],
+        "stage": "Jahresabschluss (Ist)"
+      }
+    },
+    "schulden": {
+      "vergleichbar": false,
+      "kernhaushalt_bestand": null,
+      "kernhaushalt_bestand_reason": "data/haushalt/kpi_summary.json enthält keinen Schuldenstand, nur den Saldo aus Finanzierungstätigkeit und die Kreditfinanzierungsquote (beides Stromgrößen). Ein Schuldenstand der Stadt wird hier nicht ergänzt oder geschätzt; er müsste aus Bilanz/Jahresabschluss der Stadt stammen.",
+      "kernhaushalt_saldo_finanzierungstaetigkeit_2023": {
+        "metric": "finanzierungssaldo",
+        "value_eur": 82309347.0,
+        "fiscal_year": 2023,
+        "stage": "vorläufiges Ist",
+        "version": "IKVS 2025/2026",
+        "source": "data/haushalt/kpi_summary.json#series.finanzierungssaldo"
+      },
+      "beteiligungen_bankverbindlichkeiten_2024": {
+        "value_teur": 1976383,
+        "fiscal_year": 2024,
+        "members": [
+          "heag_konzern",
+          "teilkonzern_klinikum",
+          "ead",
+          "ida",
+          "baeder",
+          "werkstaetten"
+        ],
+        "unit": "TEUR",
+        "source": "27. Beteiligungsbericht 2024, Anlage 1, Kennzahlen-Seiten der Mitglieder; Summe abgeleitet",
+        "completeness": "ausgewählte Einheiten, nicht alle Beteiligungen"
+      },
+      "stadt_buergschaften_2024": {
+        "value_teur": 357253,
+        "fiscal_year": 2024,
+        "source": "27. Beteiligungsbericht 2024, Anlage 1, S. 28",
+        "note": "Eventualverbindlichkeit, kein Bilanzposten."
+      }
+    },
+    "method_note": "Investitionen Beteiligungen: Zugänge zu immateriellen Vermögensgegenständen, Sachanlagen und Finanzanlagen laut Jahresabschluss (HGB, Bericht S. 559), brutto vor Zuschüssen und Fördermitteln. Investitionen Kernhaushalt: 'Auszahlungen aus Investitionstätigkeit' im Finanzhaushalt des IKVS (Zahlungsgröße; hier das vorläufige Ist 2023, die Zusammensetzung ist im Datensatz nicht aufgeschlüsselt). Beide sind Bruttogrößen, aber bilanzieller Zugang vs. Zahlung: Zeitpunkt (Bauzeit, Anzahlungen) und Umfang (z. B. Finanzanlagen, aktivierte Eigenleistungen) können abweichen. Die Eigenbetriebe führen als Sondervermögen Sonderrechnungen (§ 115 Abs. 1 Nr. 3 HGO); die IKVS-Quelldateien enthalten keine Zeilen zu Eigenbetrieben. Zuschüsse der Stadt an Beteiligungen (S. 29: 34.192 TEUR in 2024) stammen aus dem Kernhaushalt; ob und wie weit sie in den Investitionen der Beteiligungen stecken, weist der Bericht nicht aus. Das Verhältnis ist daher eine Größenordnung und keine überschneidungsfreie Summe. Schulden: Die Kernhaushalt-Datei hat keinen Bestand. Bankverbindlichkeiten der Beteiligungen (Kreditinstitute) und 'Veränderung Verschuldung' (alle Verbindlichkeiten) sind mit dem Saldo aus Finanzierungstätigkeit (Netto-Zahlungsgröße) nicht gleichartig. Stadtbürgschaften (357.253 TEUR, Stand 31.12.2024) sind Eventual-, keine Bilanzverbindlichkeiten und überschneiden sich mit den Bankverbindlichkeiten der verbürgten Unternehmen; sie dürfen nicht addiert werden. Die Werte der Eigenbetriebe sind teils als 'vorl.' (vorläufig) gekennzeichnet; siehe member_status."
+  },
+  "context": {
+    "klinikum_holding": {
+      "source": "Magistratsvorlage 2025/0325 (Aufsichtsrat Klinikum Holding GmbH), S. 1–4",
+      "vorlage_nr": "2025/0325",
+      "vorlage_vom": "16.12.2025",
+      "zusammenschluss_vorlage": "2025/0251",
+      "magistrat_beschluss": "10.09.2025",
+      "stavo_beschluss": "25.09.2025",
+      "aufsichtsrat_mitglieder": "15",
+      "gesellschafter": [
+        "Wissenschaftsstadt Darmstadt",
+        "AGAPLESION gemeinnützige AG"
+      ],
+      "stadt_anteil_pct": null,
+      "stadt_anteil_note": "Die Vorlage nennt keine Beteiligungsquote (nur: zwei Gesellschafter, je ein Drittel der Aufsichtsratsmitglieder entsandt). Keine Quote abgeleitet.",
+      "kpi_effekt": "Geplanter Zusammenschluss der Klinikum Darmstadt GmbH mit der Agaplesion Elisabethenstift gGmbH in einer Holding (Beschluss 2025). Die Kennzahlen im Bericht (GJ 2024) betreffen die Klinikum Darmstadt GmbH vor dem Zusammenschluss; Zahlen der Holding liegen in den lokalen PDFs nicht vor."
+    },
+    "strategie_check": {
+      "source": "Stadtwirtschaftsstrategie 2030, S. 6",
+      "gesamtleistung_2024_mio_eur": 4035,
+      "bilanzsumme_2024_mio_eur": 6465,
+      "note": "Bestätigt die Berichtssummen (S. 20); kein eigener Datenstand."
+    }
+  },
+  "cross_checks": {
+    "zahlenspiegel_vs_einzelseite": [
+      {
+        "entity": "heag_konzern",
+        "metric": "bilanzsumme",
+        "einzelseite": 3924840,
+        "zahlenspiegel": 3924840,
+        "ok": true
+      },
+      {
+        "entity": "heag_konzern",
+        "metric": "eigenkapital",
+        "einzelseite": 483346,
+        "zahlenspiegel": 483346,
+        "ok": true
+      },
+      {
+        "entity": "heag_konzern",
+        "metric": "investitionen",
+        "einzelseite": 367089,
+        "zahlenspiegel": 367089,
+        "ok": true
+      },
+      {
+        "entity": "heag_konzern",
+        "metric": "beschaeftigte_durchschnitt_inkl_azubis",
+        "einzelseite": 3502,
+        "zahlenspiegel": 3502,
+        "ok": true
+      },
+      {
+        "entity": "heag_konzern",
+        "metric": "jahresergebnis_vor_ergebnisuebernahme",
+        "einzelseite": 29644,
+        "zahlenspiegel": 29644,
+        "ok": true
+      },
+      {
+        "entity": "teilkonzern_entega",
+        "metric": "bilanzsumme",
+        "einzelseite": 2219198,
+        "zahlenspiegel": 2219198,
+        "ok": true
+      },
+      {
+        "entity": "teilkonzern_entega",
+        "metric": "eigenkapital",
+        "einzelseite": 300902,
+        "zahlenspiegel": 300902,
+        "ok": true
+      },
+      {
+        "entity": "teilkonzern_entega",
+        "metric": "investitionen",
+        "einzelseite": 179555,
+        "zahlenspiegel": 179555,
+        "ok": true
+      },
+      {
+        "entity": "teilkonzern_entega",
+        "metric": "beschaeftigte_durchschnitt_inkl_azubis",
+        "einzelseite": 2370,
+        "zahlenspiegel": 2370,
+        "ok": true
+      },
+      {
+        "entity": "teilkonzern_entega",
+        "metric": "jahresergebnis_vor_ergebnisuebernahme",
+        "einzelseite": 47960,
+        "zahlenspiegel": 47960,
+        "ok": true
+      },
+      {
+        "entity": "teilkonzern_bauverein",
+        "metric": "bilanzsumme",
+        "einzelseite": 1392264,
+        "zahlenspiegel": 1392265,
+        "ok": true
+      },
+      {
+        "entity": "teilkonzern_bauverein",
+        "metric": "eigenkapital",
+        "einzelseite": 424048,
+        "zahlenspiegel": 424048,
+        "ok": true
+      },
+      {
+        "entity": "teilkonzern_bauverein",
+        "metric": "investitionen",
+        "einzelseite": 148565,
+        "zahlenspiegel": 148565,
+        "ok": true
+      },
+      {
+        "entity": "teilkonzern_bauverein",
+        "metric": "beschaeftigte_durchschnitt_inkl_azubis",
+        "einzelseite": 336,
+        "zahlenspiegel": 336,
+        "ok": true
+      },
+      {
+        "entity": "teilkonzern_bauverein",
+        "metric": "jahresergebnis_vor_ergebnisuebernahme",
+        "einzelseite": 20758,
+        "zahlenspiegel": 20758,
+        "ok": true
+      },
+      {
+        "entity": "teilkonzern_heag_mobilo",
+        "metric": "bilanzsumme",
+        "einzelseite": 327304,
+        "zahlenspiegel": 327304,
+        "ok": true
+      },
+      {
+        "entity": "teilkonzern_heag_mobilo",
+        "metric": "eigenkapital",
+        "einzelseite": 39373,
+        "zahlenspiegel": 39373,
+        "ok": true
+      },
+      {
+        "entity": "teilkonzern_heag_mobilo",
+        "metric": "investitionen",
+        "einzelseite": 56388,
+        "zahlenspiegel": 56388,
+        "ok": true
+      },
+      {
+        "entity": "teilkonzern_heag_mobilo",
+        "metric": "beschaeftigte_durchschnitt_inkl_azubis",
+        "einzelseite": 932,
+        "zahlenspiegel": 932,
+        "ok": true
+      },
+      {
+        "entity": "teilkonzern_heag_mobilo",
+        "metric": "jahresergebnis_vor_ergebnisuebernahme",
+        "einzelseite": -44522,
+        "zahlenspiegel": -44522,
+        "ok": true
+      },
+      {
+        "entity": "heag_holding",
+        "metric": "bilanzsumme",
+        "einzelseite": 689774,
+        "zahlenspiegel": 689774,
+        "ok": true
+      },
+      {
+        "entity": "heag_holding",
+        "metric": "eigenkapital",
+        "einzelseite": 435925,
+        "zahlenspiegel": 435925,
+        "ok": true
+      },
+      {
+        "entity": "heag_holding",
+        "metric": "investitionen",
+        "einzelseite": 634,
+        "zahlenspiegel": 634,
+        "ok": true
+      },
+      {
+        "entity": "heag_holding",
+        "metric": "beschaeftigte_durchschnitt_inkl_azubis",
+        "einzelseite": 51,
+        "zahlenspiegel": 51,
+        "ok": true
+      },
+      {
+        "entity": "heag_holding",
+        "metric": "jahresergebnis_vor_ergebnisuebernahme",
+        "einzelseite": 11505,
+        "zahlenspiegel": 11504,
+        "ok": true
+      },
+      {
+        "entity": "teilkonzern_klinikum",
+        "metric": "bilanzsumme",
+        "einzelseite": 397500,
+        "zahlenspiegel": 397500,
+        "ok": true
+      },
+      {
+        "entity": "teilkonzern_klinikum",
+        "metric": "eigenkapital",
+        "einzelseite": 22133,
+        "zahlenspiegel": 22133,
+        "ok": true
+      },
+      {
+        "entity": "teilkonzern_klinikum",
+        "metric": "investitionen",
+        "einzelseite": 10324,
+        "zahlenspiegel": 10324,
+        "ok": true
+      },
+      {
+        "entity": "teilkonzern_klinikum",
+        "metric": "beschaeftigte_durchschnitt_inkl_azubis",
+        "einzelseite": 3008,
+        "zahlenspiegel": 3008,
+        "ok": true
+      },
+      {
+        "entity": "teilkonzern_klinikum",
+        "metric": "jahresergebnis_vor_ergebnisuebernahme",
+        "einzelseite": -7433,
+        "zahlenspiegel": -7433,
+        "ok": true
+      },
+      {
+        "entity": "klinikum_gmbh",
+        "metric": "bilanzsumme",
+        "einzelseite": 378234,
+        "zahlenspiegel": 378234,
+        "ok": true
+      },
+      {
+        "entity": "klinikum_gmbh",
+        "metric": "eigenkapital",
+        "einzelseite": 11132,
+        "zahlenspiegel": 11132,
+        "ok": true
+      },
+      {
+        "entity": "klinikum_gmbh",
+        "metric": "investitionen",
+        "einzelseite": 9113,
+        "zahlenspiegel": 9113,
+        "ok": true
+      },
+      {
+        "entity": "klinikum_gmbh",
+        "metric": "beschaeftigte_durchschnitt_inkl_azubis",
+        "einzelseite": 2425,
+        "zahlenspiegel": 2425,
+        "ok": true
+      },
+      {
+        "entity": "klinikum_gmbh",
+        "metric": "jahresergebnis_vor_ergebnisuebernahme",
+        "einzelseite": -9039,
+        "zahlenspiegel": -9039,
+        "ok": true
+      },
+      {
+        "entity": "bauverein_ag",
+        "metric": "bilanzsumme",
+        "einzelseite": 1006911,
+        "zahlenspiegel": 1006911,
+        "ok": true
+      },
+      {
+        "entity": "bauverein_ag",
+        "metric": "eigenkapital",
+        "einzelseite": 343511,
+        "zahlenspiegel": 343510,
+        "ok": true
+      },
+      {
+        "entity": "bauverein_ag",
+        "metric": "investitionen",
+        "einzelseite": 42311,
+        "zahlenspiegel": 42311,
+        "ok": true
+      },
+      {
+        "entity": "bauverein_ag",
+        "metric": "beschaeftigte_durchschnitt_inkl_azubis",
+        "einzelseite": 253,
+        "zahlenspiegel": 253,
+        "ok": true
+      },
+      {
+        "entity": "bauverein_ag",
+        "metric": "jahresergebnis_vor_ergebnisuebernahme",
+        "einzelseite": 5534,
+        "zahlenspiegel": 5534,
+        "ok": true
+      },
+      {
+        "entity": "ead",
+        "metric": "bilanzsumme",
+        "einzelseite": 92444,
+        "zahlenspiegel": 92444,
+        "ok": true
+      },
+      {
+        "entity": "ead",
+        "metric": "eigenkapital",
+        "einzelseite": 20188,
+        "zahlenspiegel": 20188,
+        "ok": true
+      },
+      {
+        "entity": "ead",
+        "metric": "investitionen",
+        "einzelseite": 7545,
+        "zahlenspiegel": 7545,
+        "ok": true
+      },
+      {
+        "entity": "ead",
+        "metric": "beschaeftigte_durchschnitt_inkl_azubis",
+        "einzelseite": 846,
+        "zahlenspiegel": 846,
+        "ok": true
+      },
+      {
+        "entity": "ead",
+        "metric": "jahresergebnis_vor_ergebnisuebernahme",
+        "einzelseite": 690,
+        "zahlenspiegel": 690,
+        "ok": true
+      },
+      {
+        "entity": "ida",
+        "metric": "bilanzsumme",
+        "einzelseite": 695809,
+        "zahlenspiegel": 695809,
+        "ok": true
+      },
+      {
+        "entity": "ida",
+        "metric": "eigenkapital",
+        "einzelseite": 216279,
+        "zahlenspiegel": 216279,
+        "ok": true
+      },
+      {
+        "entity": "ida",
+        "metric": "investitionen",
+        "einzelseite": 50547,
+        "zahlenspiegel": 50547,
+        "ok": true
+      },
+      {
+        "entity": "ida",
+        "metric": "beschaeftigte_durchschnitt_inkl_azubis",
+        "einzelseite": 217,
+        "zahlenspiegel": 217,
+        "ok": true
+      },
+      {
+        "entity": "ida",
+        "metric": "jahresergebnis_vor_ergebnisuebernahme",
+        "einzelseite": -3984,
+        "zahlenspiegel": -3984,
+        "ok": true
+      },
+      {
+        "entity": "baeder",
+        "metric": "bilanzsumme",
+        "einzelseite": 116202,
+        "zahlenspiegel": 116202,
+        "ok": true
+      },
+      {
+        "entity": "baeder",
+        "metric": "eigenkapital",
+        "einzelseite": 43126,
+        "zahlenspiegel": 43126,
+        "ok": true
+      },
+      {
+        "entity": "baeder",
+        "metric": "investitionen",
+        "einzelseite": 4656,
+        "zahlenspiegel": 4656,
+        "ok": true
+      },
+      {
+        "entity": "baeder",
+        "metric": "beschaeftigte_durchschnitt_inkl_azubis",
+        "einzelseite": 64,
+        "zahlenspiegel": 64,
+        "ok": true
+      },
+      {
+        "entity": "baeder",
+        "metric": "jahresergebnis_vor_ergebnisuebernahme",
+        "einzelseite": -8241,
+        "zahlenspiegel": -8241,
+        "ok": true
+      },
+      {
+        "entity": "werkstaetten",
+        "metric": "bilanzsumme",
+        "einzelseite": 20853,
+        "zahlenspiegel": 20853,
+        "ok": true
+      },
+      {
+        "entity": "werkstaetten",
+        "metric": "eigenkapital",
+        "einzelseite": 11124,
+        "zahlenspiegel": 11124,
+        "ok": true
+      },
+      {
+        "entity": "werkstaetten",
+        "metric": "investitionen",
+        "einzelseite": 139,
+        "zahlenspiegel": 139,
+        "ok": true
+      },
+      {
+        "entity": "werkstaetten",
+        "metric": "beschaeftigte_durchschnitt_inkl_azubis",
+        "einzelseite": 117,
+        "zahlenspiegel": 117,
+        "ok": true
+      },
+      {
+        "entity": "werkstaetten",
+        "metric": "jahresergebnis_vor_ergebnisuebernahme",
+        "einzelseite": 169,
+        "zahlenspiegel": 169,
+        "ok": true
+      }
+    ],
+    "geschaeftsfelder_summe_vs_gesamt": [
+      {
+        "metric": "investitionen",
+        "fiscal_year": 2022,
+        "summe_geschaeftsfelder": 466,
+        "ausgewiesene_summe": 466,
+        "ok": true
+      },
+      {
+        "metric": "investitionen",
+        "fiscal_year": 2023,
+        "summe_geschaeftsfelder": 522,
+        "ausgewiesene_summe": 522,
+        "ok": true
+      },
+      {
+        "metric": "investitionen",
+        "fiscal_year": 2024,
+        "summe_geschaeftsfelder": 592,
+        "ausgewiesene_summe": 592,
+        "ok": true
+      },
+      {
+        "metric": "bilanzsumme",
+        "fiscal_year": 2022,
+        "summe_geschaeftsfelder": 5819,
+        "ausgewiesene_summe": 5819,
+        "ok": true
+      },
+      {
+        "metric": "bilanzsumme",
+        "fiscal_year": 2023,
+        "summe_geschaeftsfelder": 6226,
+        "ausgewiesene_summe": 6226,
+        "ok": true
+      },
+      {
+        "metric": "bilanzsumme",
+        "fiscal_year": 2024,
+        "summe_geschaeftsfelder": 6465,
+        "ausgewiesene_summe": 6465,
+        "ok": true
+      },
+      {
+        "metric": "gesamtleistung",
+        "fiscal_year": 2022,
+        "summe_geschaeftsfelder": 3816,
+        "ausgewiesene_summe": 3816,
+        "ok": true
+      },
+      {
+        "metric": "gesamtleistung",
+        "fiscal_year": 2023,
+        "summe_geschaeftsfelder": 4926,
+        "ausgewiesene_summe": 4927,
+        "ok": true
+      },
+      {
+        "metric": "gesamtleistung",
+        "fiscal_year": 2024,
+        "summe_geschaeftsfelder": 4035,
+        "ausgewiesene_summe": 4035,
+        "ok": true
+      },
+      {
+        "metric": "jahresergebnis",
+        "fiscal_year": 2022,
+        "summe_geschaeftsfelder": -19,
+        "ausgewiesene_summe": -19,
+        "ok": true
+      },
+      {
+        "metric": "jahresergebnis",
+        "fiscal_year": 2023,
+        "summe_geschaeftsfelder": 80,
+        "ausgewiesene_summe": 79,
+        "ok": true
+      },
+      {
+        "metric": "jahresergebnis",
+        "fiscal_year": 2024,
+        "summe_geschaeftsfelder": -6,
+        "ausgewiesene_summe": -6,
+        "ok": true
+      },
+      {
+        "metric": "anzahl_beteiligungen_ab_20pct",
+        "fiscal_year": 2022,
+        "summe_geschaeftsfelder": 118,
+        "ausgewiesene_summe": 118,
+        "ok": true
+      },
+      {
+        "metric": "anzahl_beteiligungen_ab_20pct",
+        "fiscal_year": 2023,
+        "summe_geschaeftsfelder": 119,
+        "ausgewiesene_summe": 119,
+        "ok": true
+      },
+      {
+        "metric": "anzahl_beteiligungen_ab_20pct",
+        "fiscal_year": 2024,
+        "summe_geschaeftsfelder": 115,
+        "ausgewiesene_summe": 115,
+        "ok": true
+      },
+      {
+        "metric": "beschaeftigte",
+        "fiscal_year": 2022,
+        "summe_geschaeftsfelder": 9093,
+        "ausgewiesene_summe": 9093,
+        "ok": true
+      },
+      {
+        "metric": "beschaeftigte",
+        "fiscal_year": 2023,
+        "summe_geschaeftsfelder": 9349,
+        "ausgewiesene_summe": 9349,
+        "ok": true
+      },
+      {
+        "metric": "beschaeftigte",
+        "fiscal_year": 2024,
+        "summe_geschaeftsfelder": 9513,
+        "ausgewiesene_summe": 9513,
+        "ok": true
+      }
+    ]
+  },
+  "data_quality_notes": [
+    {
+      "id": "Q1",
+      "topic": "Investitionen Vorjahr",
+      "text": "Die Magistratsvorlage nennt für das Vorjahr Investitionen von 451 Mio. EUR; die Tabelle auf S. 20 weist für 2023 522 Mio. EUR aus. Beide Werte stehen im selben Berichtspaket; der Unterschied ist im Bericht nicht erklärt. Für 2023 werden die Einzelseiten verwendet, die Konzernsumme von S. 20 nur als Berichtswert.",
+      "conflict": true,
+      "sources": [
+        "27. Beteiligungsbericht 2024, Magistratsvorlage 2025/0263, S. 4",
+        "27. Beteiligungsbericht 2024, Anlage 1, S. 20"
+      ]
+    },
+    {
+      "id": "Q2",
+      "topic": "Jahresergebnis",
+      "text": "Der Zahlenspiegel weist das Jahresergebnis vor Ergebnisübernahme aus, die GuV der Einzelseiten nach Ergebnisübernahme (z. B. HEAG mobilo: −44.522 vs. 0 TEUR). Diese Datei führt beide getrennt; für Vergleiche gilt 'jahresergebnis_vor_ergebnisuebernahme'."
+    },
+    {
+      "id": "Q3",
+      "topic": "Rundungsdifferenzen",
+      "text": "Bilanz- und Kennzahlenseiten weichen vereinzelt um 1 TEUR ab (z. B. Eigenkapital bauverein AG 343.511 vs. 343.510). Jede Metrik nutzt die in `source` genannte Seite; die Querprüfung toleriert 2 TEUR."
+    },
+    {
+      "id": "Q4",
+      "topic": "Beschäftigte",
+      "text": "Der Bericht nennt 'Beschäftigte' = Arbeitnehmer + Auszubildende (S. 563), die Kennzahlenzeile 'Beschäftigte im Jahresdurchschnitt, Summe' enthält aber nur Arbeitnehmer. Diese Datei addiert Arbeitnehmer und Auszubildende und prüft gegen den Zahlenspiegel. Es sind Jahresdurchschnitte, keine Vollzeitäquivalente."
+    },
+    {
+      "id": "Q5",
+      "topic": "Stadt- und Kreis-Sparkasse",
+      "text": "Bilanzsumme laut Zahlenspiegel (S. 38: 5.758.730 TEUR) und Bilanzseite (S. 495: 6.515.387 TEUR) weichen im Bericht voneinander ab. Die Sparkasse ist nicht Teil der Konzernsummen und wird hier nicht geführt."
+    },
+    {
+      "id": "Q6",
+      "topic": "Teilkonsolidierung",
+      "text": "Die Konzernsummen auf S. 20 sind 'teilkonsolidiert'. Der Bericht erläutert nicht, welche Konsolidierungsschritte angewandt wurden; sie sind aus den lokalen PDFs nicht nachvollziehbar."
+    }
+  ]
+}
