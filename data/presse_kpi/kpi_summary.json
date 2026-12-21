@@ -1,23 +1,23 @@
 {
-  "generated_at_utc": "2026-12-20T12:09:08.808649+00:00",
-  "generated_at_local": "2026-12-20T13:09:08.808649+01:00",
-  "article_count": 1250,
-  "run_count": 5,
+  "generated_at_utc": "2026-12-21T15:16:56.193721+00:00",
+  "generated_at_local": "2026-12-21T16:16:56.193721+01:00",
+  "article_count": 1500,
+  "run_count": 6,
   "date_range": {
-    "min_date": "2025-06-16",
-    "max_date": "2026-12-18",
-    "last_run_local": "2026-12-20T13:09:08.577147+01:00"
+    "min_date": "2025-03-10",
+    "max_date": "2026-12-21",
+    "last_run_local": "2026-12-21T16:16:55.993912+01:00"
   },
   "overview": {
-    "total_articles": 1250,
-    "articles_with_any_dezernent": 839,
-    "ob_articles": 301,
-    "non_ob_articles": 641,
-    "ob_exclusive_articles": 198,
-    "non_ob_exclusive_articles": 538,
-    "both_ob_and_non_ob_articles": 103,
-    "ob_share_of_all_articles": 0.2408,
-    "ob_share_of_dezernent_articles": 0.35876042908224076
+    "total_articles": 1500,
+    "articles_with_any_dezernent": 1000,
+    "ob_articles": 364,
+    "non_ob_articles": 760,
+    "ob_exclusive_articles": 240,
+    "non_ob_exclusive_articles": 636,
+    "both_ob_and_non_ob_articles": 124,
+    "ob_share_of_all_articles": 0.24266666666666667,
+    "ob_share_of_dezernent_articles": 0.364
   },
   "by_person": {
     "hanno_benz": {
@@ -26,13 +26,13 @@
       "role": "Oberbürgermeister",
       "is_ob": true,
       "party": "SPD",
-      "articles_mentioned": 299,
-      "articles_in_title": 67,
-      "articles_quoted": 146,
-      "exclusive_articles": 196,
-      "total_mentions": 601,
-      "share_of_all_articles": 0.2392,
-      "share_of_dezernent_articles": 0.3563766388557807
+      "articles_mentioned": 362,
+      "articles_in_title": 86,
+      "articles_quoted": 166,
+      "exclusive_articles": 238,
+      "total_mentions": 729,
+      "share_of_all_articles": 0.24133333333333334,
+      "share_of_dezernent_articles": 0.362
     },
     "barbara_akdeniz": {
       "person_id": "barbara_akdeniz",
@@ -40,13 +40,13 @@
       "role": "Bürgermeisterin",
       "is_ob": false,
       "party": "Grüne",
-      "articles_mentioned": 194,
-      "articles_in_title": 13,
-      "articles_quoted": 97,
-      "exclusive_articles": 143,
-      "total_mentions": 282,
-      "share_of_all_articles": 0.1552,
-      "share_of_dezernent_articles": 0.23122765196662692
+      "articles_mentioned": 233,
+      "articles_in_title": 17,
+      "articles_quoted": 118,
+      "exclusive_articles": 168,
+      "total_mentions": 340,
+      "share_of_all_articles": 0.15533333333333332,
+      "share_of_dezernent_articles": 0.233
     },
     "andre_schellenberg": {
       "person_id": "andre_schellenberg",
@@ -54,13 +54,13 @@
       "role": "Stadtkämmerer",
       "is_ob": false,
       "party": "CDU",
-      "articles_mentioned": 101,
-      "articles_in_title": 4,
-      "articles_quoted": 52,
-      "exclusive_articles": 40,
-      "total_mentions": 148,
-      "share_of_all_articles": 0.0808,
-      "share_of_dezernent_articles": 0.12038140643623362
+      "articles_mentioned": 119,
+      "articles_in_title": 6,
+      "articles_quoted": 63,
+      "exclusive_articles": 50,
+      "total_mentions": 171,
+      "share_of_all_articles": 0.07933333333333334,
+      "share_of_dezernent_articles": 0.119
     },
     "michael_kolmer": {
       "person_id": "michael_kolmer",
@@ -68,13 +68,13 @@
       "role": "Stadtrat",
       "is_ob": false,
       "party": "Grüne",
-      "articles_mentioned": 185,
-      "articles_in_title": 12,
-      "articles_quoted": 92,
-      "exclusive_articles": 120,
-      "total_mentions": 233,
-      "share_of_all_articles": 0.148,
-      "share_of_dezernent_articles": 0.2205005959475566
+      "articles_mentioned": 225,
+      "articles_in_title": 18,
+      "articles_quoted": 117,
+      "exclusive_articles": 147,
+      "total_mentions": 288,
+      "share_of_all_articles": 0.15,
+      "share_of_dezernent_articles": 0.225
     },
     "holger_kloetzner": {
       "person_id": "holger_kloetzner",
@@ -82,13 +82,13 @@
       "role": "Stadtrat",
       "is_ob": false,
       "party": "Volt",
-      "articles_mentioned": 64,
+      "articles_mentioned": 72,
       "articles_in_title": 2,
-      "articles_quoted": 28,
-      "exclusive_articles": 21,
-      "total_mentions": 100,
-      "share_of_all_articles": 0.0512,
-      "share_of_dezernent_articles": 0.07628128724672228
+      "articles_quoted": 34,
+      "exclusive_articles": 25,
+      "total_mentions": 110,
+      "share_of_all_articles": 0.048,
+      "share_of_dezernent_articles": 0.072
     },
     "paul_georg_wandrey": {
       "person_id": "paul_georg_wandrey",
@@ -96,13 +96,13 @@
       "role": "Stadtrat",
       "is_ob": false,
       "party": "CDU",
-      "articles_mentioned": 211,
-      "articles_in_title": 14,
-      "articles_quoted": 75,
-      "exclusive_articles": 146,
-      "total_mentions": 264,
-      "share_of_all_articles": 0.1688,
-      "share_of_dezernent_articles": 0.25148986889153757
+      "articles_mentioned": 242,
+      "articles_in_title": 16,
+      "articles_quoted": 80,
+      "exclusive_articles": 168,
+      "total_mentions": 305,
+      "share_of_all_articles": 0.16133333333333333,
+      "share_of_dezernent_articles": 0.242
     },
     "jochen_partsch": {
       "person_id": "jochen_partsch",
@@ -115,30 +115,30 @@
       "articles_quoted": 0,
       "exclusive_articles": 1,
       "total_mentions": 5,
-      "share_of_all_articles": 0.0032,
-      "share_of_dezernent_articles": 0.004767580452920143
+      "share_of_all_articles": 0.0026666666666666666,
+      "share_of_dezernent_articles": 0.004
     }
   },
   "by_year": {
     "2025": {
-      "total_articles": 448,
-      "articles_with_any_dezernent": 291,
-      "ob_articles": 110,
-      "non_ob_articles": 216,
-      "ob_exclusive_articles": 75,
-      "ob_share_of_dezernent_articles": 0.37800687285223367,
+      "total_articles": 697,
+      "articles_with_any_dezernent": 452,
+      "ob_articles": 173,
+      "non_ob_articles": 335,
+      "ob_exclusive_articles": 117,
+      "ob_share_of_dezernent_articles": 0.3827433628318584,
       "by_person": {
-        "hanno_benz": 109,
-        "barbara_akdeniz": 58,
-        "andre_schellenberg": 35,
-        "michael_kolmer": 69,
-        "holger_kloetzner": 23,
-        "paul_georg_wandrey": 70,
+        "hanno_benz": 172,
+        "barbara_akdeniz": 97,
+        "andre_schellenberg": 53,
+        "michael_kolmer": 109,
+        "holger_kloetzner": 31,
+        "paul_georg_wandrey": 101,
         "jochen_partsch": 1
       }
     },
     "2026": {
-      "total_articles": 802,
+      "total_articles": 803,
       "articles_with_any_dezernent": 548,
       "ob_articles": 191,
       "non_ob_articles": 425,
@@ -156,19 +156,67 @@
     }
   },
   "by_month": {
-    "2025-06": {
-      "total_articles": 37,
-      "articles_with_any_dezernent": 22,
-      "ob_articles": 7,
-      "non_ob_articles": 17,
-      "ob_share_of_dezernent_articles": 0.3181818181818182,
+    "2025-03": {
+      "total_articles": 59,
+      "articles_with_any_dezernent": 40,
+      "ob_articles": 19,
+      "non_ob_articles": 27,
+      "ob_share_of_dezernent_articles": 0.475,
       "by_person": {
-        "hanno_benz": 7,
-        "barbara_akdeniz": 5,
-        "andre_schellenberg": 1,
-        "michael_kolmer": 5,
-        "holger_kloetzner": 1,
+        "hanno_benz": 19,
+        "barbara_akdeniz": 8,
+        "andre_schellenberg": 3,
+        "michael_kolmer": 12,
+        "holger_kloetzner": 3,
         "paul_georg_wandrey": 5,
+        "jochen_partsch": 0
+      }
+    },
+    "2025-04": {
+      "total_articles": 69,
+      "articles_with_any_dezernent": 35,
+      "ob_articles": 16,
+      "non_ob_articles": 22,
+      "ob_share_of_dezernent_articles": 0.45714285714285713,
+      "by_person": {
+        "hanno_benz": 16,
+        "barbara_akdeniz": 7,
+        "andre_schellenberg": 2,
+        "michael_kolmer": 6,
+        "holger_kloetzner": 0,
+        "paul_georg_wandrey": 9,
+        "jochen_partsch": 0
+      }
+    },
+    "2025-05": {
+      "total_articles": 86,
+      "articles_with_any_dezernent": 62,
+      "ob_articles": 20,
+      "non_ob_articles": 53,
+      "ob_share_of_dezernent_articles": 0.3225806451612903,
+      "by_person": {
+        "hanno_benz": 20,
+        "barbara_akdeniz": 18,
+        "andre_schellenberg": 10,
+        "michael_kolmer": 17,
+        "holger_kloetzner": 5,
+        "paul_georg_wandrey": 14,
+        "jochen_partsch": 0
+      }
+    },
+    "2025-06": {
+      "total_articles": 72,
+      "articles_with_any_dezernent": 46,
+      "ob_articles": 15,
+      "non_ob_articles": 34,
+      "ob_share_of_dezernent_articles": 0.32608695652173914,
+      "by_person": {
+        "hanno_benz": 15,
+        "barbara_akdeniz": 11,
+        "andre_schellenberg": 4,
+        "michael_kolmer": 10,
+        "holger_kloetzner": 1,
+        "paul_georg_wandrey": 8,
         "jochen_partsch": 0
       }
     },
@@ -445,7 +493,7 @@
       }
     },
     "2026-12": {
-      "total_articles": 47,
+      "total_articles": 48,
       "articles_with_any_dezernent": 27,
       "ob_articles": 10,
       "non_ob_articles": 20,

@@ -3,3 +3,4 @@
 {"timestamp_utc": "2026-12-18T12:46:20.258306+00:00", "timestamp_local": "2026-12-18T13:46:20.258306+01:00", "since": "2023-01-01", "full": false, "max_articles": 250, "pages": 147, "fetched": 250, "article_count": 750}
 {"timestamp_utc": "2026-12-19T12:02:59.503867+00:00", "timestamp_local": "2026-12-19T13:02:59.503867+01:00", "since": "2023-01-01", "full": false, "max_articles": 250, "pages": 197, "fetched": 250, "article_count": 1000}
 {"timestamp_utc": "2026-12-20T12:09:08.577147+00:00", "timestamp_local": "2026-12-20T13:09:08.577147+01:00", "since": "2023-01-01", "full": false, "max_articles": 250, "pages": 247, "fetched": 250, "article_count": 1250}
+{"timestamp_utc": "2026-12-21T15:16:55.993912+00:00", "timestamp_local": "2026-12-21T16:16:55.993912+01:00", "since": "2023-01-01", "full": false, "max_articles": 250, "pages": 297, "fetched": 250, "article_count": 1500}
