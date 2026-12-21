@@ -1,15 +1,15 @@
 {
-  "generated_at_utc": "2026-12-20T11:16:36.056143+00:00",
-  "generated_at_local": "2026-12-20T12:16:36.056143+01:00",
-  "run_count": 6,
+  "generated_at_utc": "2026-12-21T13:42:11.295761+00:00",
+  "generated_at_local": "2026-12-21T14:42:11.295761+01:00",
+  "run_count": 7,
   "paper_count": 1671,
   "date_range": {
     "min_date": "2021-04-06",
     "max_date": "2026-12-11",
-    "last_run_local": "2026-12-20T12:10:56.329760+01:00",
+    "last_run_local": "2026-12-21T14:33:49.589015+01:00",
     "last_run_since": "2021-04-01",
     "last_run_limit": 0,
-    "oldest_last_seen_utc": "2026-12-20T11:10:56.329760+00:00"
+    "oldest_last_seen_utc": "2026-12-21T13:33:49.589015+00:00"
   },
   "inquiries_overview": {
     "kleine_anfragen": {
@@ -98,8 +98,8 @@
         "originators": [
           "Fraktion KADA"
         ],
-        "days_open": 171,
-        "days_overdue": 143
+        "days_open": 172,
+        "days_overdue": 144
       }
     ]
   },
@@ -130,7 +130,7 @@
         "originators": [
           "SPD-Fraktion"
         ],
-        "days_open": 1740,
+        "days_open": 1741,
         "motion_status": "open",
         "decision_date": null
       },
@@ -146,7 +146,7 @@
         "originators": [
           "SPD-Fraktion"
         ],
-        "days_open": 1635,
+        "days_open": 1636,
         "motion_status": "decided_adopted",
         "decision_date": "2022-07-21"
       },
@@ -162,7 +162,7 @@
         "originators": [
           "Fraktionen Bü 90/Grüne, CDU und Volt"
         ],
-        "days_open": 1004,
+        "days_open": 1005,
         "motion_status": "decided_adopted",
         "decision_date": "2024-05-02"
       },
@@ -176,7 +176,7 @@
         "web_url": null,
         "oparl_url": "https://darmstadt.gremien.info/oparl/paper/10251103100005",
         "originators": [],
-        "days_open": 649,
+        "days_open": 650,
         "motion_status": "decided_adopted",
         "decision_date": "2025-05-08"
       },
@@ -192,7 +192,7 @@
         "originators": [
           "SPD-Fraktion"
         ],
-        "days_open": 418,
+        "days_open": 419,
         "motion_status": "open",
         "decision_date": null
       }
