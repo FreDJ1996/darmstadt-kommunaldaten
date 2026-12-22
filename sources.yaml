@@ -41,6 +41,12 @@ sources:
       "Stadtwirtschaft/Darmstaedter-Beteiligungskodex-1.pdf": "Darmstädter Beteiligungskodex (5. Fassung vom 10.12.2025)"
       "Stadtwirtschaft/Stadtwirtschaftsstrategie-2030-der-Wissenschaftsstadt-Darmstadt.pdf": "Stadtwirtschaftsstrategie 2030 der Wissenschaftsstadt Darmstadt"
 
+  beteiligungsbericht:
+    description: "Beteiligungsberichte 2008–2024 der Wissenschaftsstadt Darmstadt (HEAG): Texte je Gesellschaft mit Seitenangabe; Tabellen über get_beteiligung_data"
+    paths:
+      - "data/beteiligungsberichte/texte/*.md"
+    tables_dir: "data/beteiligungsberichte"
+
   rechtsberater:
     description: "Juristisches Kompendium Stadtwirtschaft sowie kuratierte Prüf-Skills"
     paths:

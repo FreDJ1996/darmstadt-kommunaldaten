@@ -1,0 +1,323 @@
+{
+  "berichte": [
+    {
+      "jahr": 2008,
+      "seiten": 400,
+      "einheiten": 90,
+      "bilanzseiten": 70,
+      "zahlenspiegel_zeilen": 101,
+      "zahlenspiegel_ohne_einzelseite": [
+        "BHKW GmbH",
+        "Energiehandel Rhein-Main GmbH & Co. KG",
+        "Energiehanel Rhein-Main Verwaltungsgesellschaft mbH",
+        "Nahwärmeversorgung Darmstadt-Dieburg GmbH",
+        "NATURpur Institut für Umwelt- und Klimaschutz gGmbH",
+        "BVD Europaplatz GmbH & Co. KG",
+        "BVD Invest GmbH",
+        "BVD New Living GmbH & Co. KG",
+        "Nahverkehr-Service GmbH (NVS)",
+        "Eigenbetrieb Abfallwirtschaft u. Stadtreinigung Darmstadt (EAD)",
+        "awaTech GmbH",
+        "Darmstädter gemeinnützige Kinderklinikenbetriebs-GmbH"
+      ],
+      "einzelseite_ohne_zahlenspiegel": [
+        "Eigenbetrieb Abfallwirtschaft und Stadtreinigung (EAD)"
+      ],
+      "hinweise": [
+        "S. 185: Titel wechselt innerhalb des Blocks: 'Verteilnetzbetr. (VNB) Rhein-Main-Neckar GmbH & Co. KG' / 'Verteilnetzbetreiber (VNB) Rhein-Main-Neckar GmbH & Co. KG'",
+        "S. 255: Titel wechselt innerhalb des Blocks: 'Projektgesellsschaft Da. Goethestr. 36 mbH & Co. Bauträger KG' / 'Projektgesellschaft Da. Goethestr. 36 mbH & Co. Bauträger KG'"
+      ]
+    },
+    {
+      "jahr": 2009,
+      "seiten": 421,
+      "einheiten": 91,
+      "bilanzseiten": 73,
+      "zahlenspiegel_zeilen": 91,
+      "zahlenspiegel_ohne_einzelseite": [
+        "Eigenbetrieb Abfallwirtschaft u. Stadtreinigung Darmstadt (EAD)"
+      ],
+      "einzelseite_ohne_zahlenspiegel": [
+        "Eigenbetrieb Abfallwirtschaft und Stadtreinigung Darmstadt (EAD)"
+      ],
+      "hinweise": []
+    },
+    {
+      "jahr": 2010,
+      "seiten": 453,
+      "einheiten": 102,
+      "bilanzseiten": 76,
+      "zahlenspiegel_zeilen": 103,
+      "zahlenspiegel_ohne_einzelseite": [
+        "HSE Windpark Schlüchtern GmbH",
+        "Eigenbetrieb Abfallwirtschaft u. Stadtreinigung Darmstadt (EAD)"
+      ],
+      "einzelseite_ohne_zahlenspiegel": [
+        "Eigenbetrieb Abfallwirtschaft und Stadtreinigung Darmstadt (EAD)"
+      ],
+      "hinweise": []
+    },
+    {
+      "jahr": 2011,
+      "seiten": 516,
+      "einheiten": 113,
+      "bilanzseiten": 92,
+      "zahlenspiegel_zeilen": 113,
+      "zahlenspiegel_ohne_einzelseite": [],
+      "einzelseite_ohne_zahlenspiegel": [],
+      "hinweise": []
+    },
+    {
+      "jahr": 2012,
+      "seiten": 608,
+      "einheiten": 127,
+      "bilanzseiten": 104,
+      "zahlenspiegel_zeilen": 127,
+      "zahlenspiegel_ohne_einzelseite": [],
+      "einzelseite_ohne_zahlenspiegel": [],
+      "hinweise": []
+    },
+    {
+      "jahr": 2013,
+      "seiten": 606,
+      "einheiten": 125,
+      "bilanzseiten": 102,
+      "zahlenspiegel_zeilen": 125,
+      "zahlenspiegel_ohne_einzelseite": [],
+      "einzelseite_ohne_zahlenspiegel": [],
+      "hinweise": []
+    },
+    {
+      "jahr": 2014,
+      "seiten": 586,
+      "einheiten": 121,
+      "bilanzseiten": 99,
+      "zahlenspiegel_zeilen": 123,
+      "zahlenspiegel_ohne_einzelseite": [
+        "HSE AVG Beteiligungs-GmbH i.L.",
+        "HSE Beteiligungs-GmbH"
+      ],
+      "einzelseite_ohne_zahlenspiegel": [],
+      "hinweise": [
+        "S. 79: Titel wechselt innerhalb des Blocks: 'ENTEGA Energieeffizienz GmbH & Co. KG e-netz Südhessen GmbH & Co. KG' / 'e-netz Südhessen GmbH & Co. KG'",
+        "S. 395: Titel wechselt innerhalb des Blocks: 'Zweckverband Verwaltungsverband für das Gesundheitsamt der Stadt Da. und des LaDaDi' / 'Zweckverband für das Gesundheitsamt der Stadt Da. Und des LaDaDi'",
+        "S. 501: Titel wechselt innerhalb des Blocks: 'ZAS Zweckverband Abfallverwertung Südhessen' / 'Zweckverband Abfallverwertung Südhessen (ZAS)'"
+      ]
+    },
+    {
+      "jahr": 2015,
+      "seiten": 577,
+      "einheiten": 120,
+      "bilanzseiten": 98,
+      "zahlenspiegel_zeilen": 121,
+      "zahlenspiegel_ohne_einzelseite": [
+        "HSE Beteiligungs-GmbH"
+      ],
+      "einzelseite_ohne_zahlenspiegel": [],
+      "hinweise": []
+    },
+    {
+      "jahr": 2016,
+      "seiten": 552,
+      "einheiten": 115,
+      "bilanzseiten": 92,
+      "zahlenspiegel_zeilen": 116,
+      "zahlenspiegel_ohne_einzelseite": [
+        "HSE Beteiligungs-GmbH"
+      ],
+      "einzelseite_ohne_zahlenspiegel": [],
+      "hinweise": []
+    },
+    {
+      "jahr": 2017,
+      "seiten": 562,
+      "einheiten": 113,
+      "bilanzseiten": 90,
+      "zahlenspiegel_zeilen": 114,
+      "zahlenspiegel_ohne_einzelseite": [
+        "HSE Beteiligungs-GmbH"
+      ],
+      "einzelseite_ohne_zahlenspiegel": [],
+      "hinweise": []
+    },
+    {
+      "jahr": 2018,
+      "seiten": 561,
+      "einheiten": 115,
+      "bilanzseiten": 93,
+      "zahlenspiegel_zeilen": 116,
+      "zahlenspiegel_ohne_einzelseite": [
+        "HSE Beteiligungs-GmbH"
+      ],
+      "einzelseite_ohne_zahlenspiegel": [],
+      "hinweise": [
+        "Zahlenspiegel S. 6: Spaltenkopf nicht gefunden"
+      ]
+    },
+    {
+      "jahr": 2019,
+      "seiten": 551,
+      "einheiten": 113,
+      "bilanzseiten": 92,
+      "zahlenspiegel_zeilen": 114,
+      "zahlenspiegel_ohne_einzelseite": [
+        "HSE Beteiligungs-GmbH"
+      ],
+      "einzelseite_ohne_zahlenspiegel": [],
+      "hinweise": [
+        "S. 354: Titel wechselt innerhalb des Blocks: 'Verwaltungsverband für das Gesundheitsamt der Stadt DA des LADADI' / 'Verwaltungsverband für das Gesundheitsamt der Stadt Darmstadt und des Landkreises DA-DI'",
+        "Zahlenspiegel S. 9: Spaltenkopf nicht gefunden"
+      ]
+    },
+    {
+      "jahr": 2020,
+      "seiten": 556,
+      "einheiten": 113,
+      "bilanzseiten": 93,
+      "zahlenspiegel_zeilen": 114,
+      "zahlenspiegel_ohne_einzelseite": [
+        "HSE Beteiligungs-GmbH"
+      ],
+      "einzelseite_ohne_zahlenspiegel": [],
+      "hinweise": [
+        "S. 355: Titel wechselt innerhalb des Blocks: 'Verwaltungsverband für das Gesundheitsamt der Stadt Darmstadt und des Landkreises Darmstadt-Dieburg' / 'Gesundheitsamt der Stadt Darmstadt und des Landkreises Darmstadt-Dieburg'",
+        "Zahlenspiegel S. 10: Spaltenkopf nicht gefunden"
+      ]
+    },
+    {
+      "jahr": 2021,
+      "seiten": 577,
+      "einheiten": 118,
+      "bilanzseiten": 98,
+      "zahlenspiegel_zeilen": 117,
+      "zahlenspiegel_ohne_einzelseite": [
+        "HSE Beteiligungs-GmbH"
+      ],
+      "einzelseite_ohne_zahlenspiegel": [
+        "BVD wohnen GmbH & Co. KG",
+        "BVD zuhause GmbH & Co. KG"
+      ],
+      "hinweise": [
+        "Zahlenspiegel S. 10: Spaltenkopf nicht gefunden"
+      ]
+    },
+    {
+      "jahr": 2022,
+      "seiten": 576,
+      "einheiten": 117,
+      "bilanzseiten": 98,
+      "zahlenspiegel_zeilen": 117,
+      "zahlenspiegel_ohne_einzelseite": [
+        "ENTEGA Windpark Hausfirste Verwaltungs-GmbH",
+        "HSE Beteiligungs-GmbH"
+      ],
+      "einzelseite_ohne_zahlenspiegel": [
+        "BVD wohnen GmbH & Co. KG",
+        "BVD zuhause GmbH & Co. KG"
+      ],
+      "hinweise": [
+        "Zahlenspiegel S. 10: Spaltenkopf nicht gefunden"
+      ]
+    },
+    {
+      "jahr": 2023,
+      "seiten": 560,
+      "einheiten": 105,
+      "bilanzseiten": 98,
+      "zahlenspiegel_zeilen": 103,
+      "zahlenspiegel_ohne_einzelseite": [
+        "HSE Beteiligungs-GmbH"
+      ],
+      "einzelseite_ohne_zahlenspiegel": [
+        "BVD ServiceMod GmbH",
+        "BVD wohnen GmbH & Co. KG",
+        "BVD zuhause GmbH & Co. KG"
+      ],
+      "hinweise": [
+        "Zahlenspiegel S. 8: Spaltenkopf nicht gefunden"
+      ]
+    },
+    {
+      "jahr": 2024,
+      "seiten": 576,
+      "einheiten": 108,
+      "bilanzseiten": 94,
+      "zahlenspiegel_zeilen": 99,
+      "zahlenspiegel_ohne_einzelseite": [
+        "HSE Beteiligungs-GmbH"
+      ],
+      "einzelseite_ohne_zahlenspiegel": [
+        "BVD ServiceMod GmbH",
+        "BVD wohnen GmbH & Co. KG",
+        "BVD zuhause GmbH & Co. KG",
+        "FrankfurtRheinMain GmbH International Marketing of the Region",
+        "Rhein-Main-Verkehrsverbund GmbH",
+        "Wasserverband Hessisches Ried",
+        "Wasserverband Modaugebiet",
+        "Wasserverband Schwarzbachgebiet-Ried (WSR)",
+        "Zweckverband für Tierkörperbeseitigung Hessen-Süd",
+        "ekom21 – Kommunales Gebietsrechenzentrum Hessen"
+      ],
+      "hinweise": [
+        "Zahlenspiegel S. 8: Spaltenkopf nicht gefunden"
+      ]
+    }
+  ],
+  "einheiten_ueber_alle_jahre": 188,
+  "pruefungen": {
+    "Anlagevermögen = Summe der Teile": {
+      "ok": 4509
+    },
+    "Betriebsaufwand = Summe der Teile": {
+      "ok": 4508
+    },
+    "Betriebsergebnis = Leistung + Aufwand": {
+      "ok": 4509
+    },
+    "Eigenkapital: Bilanz = Kennzahlen": {
+      "ok": 4472,
+      "abweichung": 28
+    },
+    "Eigenkapitalquote = Eigenkapital / Bilanzsumme": {
+      "ok": 4033,
+      "abweichung": 32
+    },
+    "Jahresergebnis = Betriebs-/Finanzergebnis + Steuern + Übernahme": {
+      "ok": 4470,
+      "abweichung": 39
+    },
+    "Stadttabelle: Summe = Summe der Zeilen": {
+      "ok": 68,
+      "abweichung": 16
+    },
+    "Summe Aktiva = Summe Passiva": {
+      "ok": 4553,
+      "abweichung": 7
+    },
+    "Zahlenspiegel = Einzelseite: bilanzsumme": {
+      "ok": 332
+    },
+    "Zahlenspiegel = Einzelseite: eigenkapital": {
+      "ok": 1784,
+      "abweichung": 3
+    },
+    "Zahlenspiegel = Einzelseite: gesamtleistung": {
+      "ok": 1809
+    },
+    "Zahlenspiegel = Einzelseite: investitionen": {
+      "ok": 1758,
+      "abweichung": 62
+    },
+    "Zahlenspiegel = Einzelseite: summe_aktiva": {
+      "ok": 1490,
+      "abweichung": 9
+    },
+    "lesbare Zahl": {
+      "abweichung": 10
+    }
+  },
+  "vergleich_folgeberichte": {
+    "verglichen": 208660,
+    "abweichend": 6687
+  }
+}

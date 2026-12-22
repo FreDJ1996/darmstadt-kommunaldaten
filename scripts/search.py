@@ -17,6 +17,8 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from mcp_server.server import (  # noqa: E402
+    BETEILIGUNG_ARTEN,
+    get_beteiligung_data,
     get_document_section,
     get_stat_summary,
     list_sources,
@@ -123,6 +125,33 @@ def _format_stats(data: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+def _format_beteiligung(data: dict[str, Any]) -> str:
+    lines = [f"Beteiligungsberichte: {data['company'] or 'alle'} | {data['art']} | Zeilen: {data['count']}",
+             f"Hinweis: {data['hinweis']}"]
+    for e in data["gesellschaften"]:
+        former = f" | früher: {'; '.join(e['fruehere_namen'])}" if e["fruehere_namen"] else ""
+        lines.append(f"  * {e['name']} [{e['einheit_id']}] Berichte {e['berichte']}{former}")
+    heading = None
+    for r in data["results"]:
+        if data["art"] != "finanzen":
+            lines.append("  - " + " | ".join(f"{k}={v}" for k, v in r.items() if v not in ("", None) and k != "einheit_id"))
+            continue
+        current = f"{r['name']}: {r['bezeichnung']} [{r['bereich']}, {r['einheit']}]"
+        if (r["einheit_id"], r["bereich"], r["kennzahl"]) != heading:
+            heading = (r["einheit_id"], r["bereich"], r["kennzahl"])
+            lines += ["", current]
+        status = f" ({r['status']})" if r.get("status") else ""
+        older = "; ".join(f"{o['wert']} im Bericht {o['bericht']}, S. {o['seite_pdf']}"
+                          for o in r.get("frueher_berichtet", []))
+        lines.append(f"  {r['geschaeftsjahr']}: {r['wert']}{status}  <- Bericht {r['bericht']}, PDF-S. {r['seite_pdf']}"
+                     + (f" | früher: {older}" if older else ""))
+    if data.get("gekuerzt"):
+        lines.append("\n(gekürzt, --limit erhöhen)")
+    if data.get("verfuegbare_kennzahlen"):
+        lines.append("Verfügbare Kennzahlen: " + ", ".join(data["verfuegbare_kennzahlen"]))
+    return "\n".join(lines)
+
+
 def _format_datasets(data: dict[str, Any]) -> str:
     lines = [
         f"Datensätze: {data['query']!r}"
@@ -196,6 +225,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="Zeigt strukturierte Kennzahlen (stat_metrics) und Statistik-Dokumente",
     )
     mode.add_argument(
+        "--beteiligung",
+        action="store_true",
+        help="Zeitreihen aus den Beteiligungsberichten ab 2008; QUERY = Gesellschaft (leer: Liste)",
+    )
+    mode.add_argument(
         "--datasets",
         action="store_true",
         help="Durchsucht Open-Data- und Geodatenkatalog-Metadaten (datasets_fts)",
@@ -222,6 +256,10 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--chapter", default=None, help="Kapitel-Filter für --program")
     parser.add_argument("--section-type", default=None, help="Abschnittstyp-Filter für --program")
     parser.add_argument("--topic", default=None, help="Themen-Filter für --stats")
+    parser.add_argument("--kennzahl", default=None, help="Kennzahl für --beteiligung (z. B. Jahresergebnis)")
+    parser.add_argument("--art", default="finanzen", choices=BETEILIGUNG_ARTEN, help="Tabelle für --beteiligung")
+    parser.add_argument("--von", type=int, default=None, help="Erstes Jahr für --beteiligung")
+    parser.add_argument("--bis", type=int, default=None, help="Letztes Jahr für --beteiligung")
     parser.add_argument("--portal", default=None, help="Portal-Filter für --datasets")
     parser.add_argument("--chunk-index", type=int, default=None, help="Direkter Chunk-Index für --section")
     parser.add_argument("--window", type=int, default=1, help="Nachbar-Chunks für --section (Standard: 1)")
@@ -251,7 +289,18 @@ def main(argv: list[str] | None = None) -> int:
             and bool(args.portal)
         )
 
-        if args.sources:
+        if args.beteiligung:
+            data = get_beteiligung_data(
+                db_path,
+                company=query or None,
+                metric=args.kennzahl,
+                art=args.art,
+                year_from=args.von,
+                year_to=args.bis,
+                limit=args.limit if args.limit is not None else 100,
+            )
+            text = _format_beteiligung(data)
+        elif args.sources:
             data = list_sources(db_path, category=args.category)
             text = _format_sources(data)
         elif args.section:

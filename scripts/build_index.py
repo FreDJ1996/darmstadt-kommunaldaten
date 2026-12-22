@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import hashlib
 import json
 import logging
@@ -1121,6 +1122,59 @@ def sync_metrics_file(
     return inserted, f"aktualisiert ({inserted} Kennzahlen, {len(chunks)} Zusatz-Chunks)"
 
 
+BETEILIGUNG_TABLES = {
+    "beteiligung_finanzdaten": "finanzdaten/*.csv",
+    "beteiligung_gesellschaften": "gesellschaften.csv",
+    "beteiligung_eigentum": "eigentum.csv",
+    "beteiligung_organe": "organe.csv",
+    "beteiligung_zahlenspiegel": "zahlenspiegel.csv",
+    "beteiligung_stadtbeziehungen": "stadtbeziehungen.csv",
+    "beteiligung_kerngroessen": "kerngroessen_stadtkonzern.csv",
+    "beteiligung_pruefung": "pruefung.csv",
+}
+
+
+def sync_beteiligung_tables(
+    conn: sqlite3.Connection, base_dir: Path, tables_rel: str, force: bool
+) -> tuple[int, str]:
+    """Lädt die CSVs aus scripts/extract_beteiligungsberichte.py unverändert in eigene Tabellen."""
+    root = base_dir / tables_rel
+    files = {table: sorted(root.glob(pattern)) for table, pattern in BETEILIGUNG_TABLES.items()}
+    digest = hashlib.sha256()
+    for paths in files.values():
+        for path in paths:
+            digest.update(path.relative_to(root).as_posix().encode() + bytes.fromhex(sha256_file(path)))
+    marker = f"sha256={digest.hexdigest()[:16]}"
+    present = {r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE name LIKE 'beteiligung_%'")}
+    row = conn.execute(
+        "SELECT item_count, notes FROM sync_state WHERE source = 'beteiligung_tabellen'"
+    ).fetchone()
+    if not force and row and row[1] == marker and all(t in present for t, paths in files.items() if paths):
+        return row[0], marker
+
+    total = 0
+    for table, paths in files.items():
+        conn.execute(f"DROP TABLE IF EXISTS {table}")
+        for number, path in enumerate(paths):
+            with path.open(encoding="utf-8", newline="") as handle:
+                reader = csv.reader(handle)
+                columns = next(reader)
+                if not all(re.fullmatch(r"[a-z_0-9]+", c) for c in columns):
+                    raise ValueError(f"Unerwartete Spaltennamen in {path}")
+                if number == 0:
+                    spec = ", ".join(
+                        f"{c} {'INTEGER' if c == 'berichtsjahr' or c.startswith('seite_pdf') else 'TEXT'}"
+                        for c in columns
+                    )
+                    conn.execute(f"CREATE TABLE {table} ({spec})")
+                    names, marks = ", ".join(columns), ", ".join("?" * len(columns))
+                cursor = conn.executemany(f"INSERT INTO {table} ({names}) VALUES ({marks})", reader)
+                total += cursor.rowcount
+        if paths and "einheit_id" in columns:
+            conn.execute(f"CREATE INDEX idx_{table} ON {table} (einheit_id)")
+    return total, marker
+
+
 def sync_datasets_catalog(
     conn: sqlite3.Connection,
     repo_root: Path,
@@ -1435,6 +1489,21 @@ def build_index(
                         ("datasets_catalog", now_iso, d_count, d_note),
                     )
                     notes += f" | metrics: {m_note} | catalog: {d_note}"
+
+        if category == "beteiligungsbericht":
+            for table_base, table_cfg in sources_entries.get(category, []):
+                if table_cfg.get("tables_dir"):
+                    b_count, b_note = sync_beteiligung_tables(
+                        conn, table_base, table_cfg["tables_dir"], force=force
+                    )
+                    conn.execute(
+                        """
+                        INSERT OR REPLACE INTO sync_state (source, last_sync_iso, item_count, notes)
+                        VALUES (?, ?, ?, ?)
+                        """,
+                        ("beteiligung_tabellen", now_iso, b_count, b_note),
+                    )
+                    notes += f" | tabellen: {b_count} Zeilen"
 
         total_cat_docs = conn.execute(
             "SELECT COUNT(*) FROM documents WHERE category = ?", (category,)
