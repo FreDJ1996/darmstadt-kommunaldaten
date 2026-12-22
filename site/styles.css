@@ -1056,3 +1056,25 @@ abbr[title] {
 }
 
 .exec-top .badge { white-space:normal; text-align:right; }
+
+/* Stadtwirtschaft: Verläufe 2008–2024 */
+.story {
+  display:grid;
+  grid-template-columns:minmax(260px,1fr) minmax(0,620px);
+  gap:12px 32px;
+  padding:22px 0;
+  border-top:1px solid var(--line);
+}
+.story > * {min-width:0;}
+.story h3 {margin:0 0 8px;font-size:1.08rem;}
+.story-lead {margin:0 0 10px;}
+.story ul {margin:0;padding-left:18px;font-size:.88rem;line-height:1.5;}
+.story li {margin-bottom:7px;}
+.story li small {display:block;color:var(--muted);}
+.story-unit {margin:0;font-size:.78rem;color:var(--muted);}
+.story-readout {display:flex;flex-wrap:wrap;gap:4px 16px;margin:6px 0 0;padding:8px 12px;background:#eff4f1;border-radius:6px;font-size:.84rem;}
+.story-readout span {display:inline-flex;align-items:center;gap:6px;}
+.story-readout i {width:14px;height:3px;display:inline-block;}
+@media(max-width:1000px) {.story {grid-template-columns:minmax(0,1fr);}}
+.story-readout b {white-space:nowrap;}
+@media(max-width:600px) {.story .report-chart text {font-size:22px;}}

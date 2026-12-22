@@ -23,7 +23,10 @@ python3 scripts/sync_beteiligungsberichte.py      # lädt nur Neues (--force: al
 python3 scripts/extract_beteiligungsberichte.py   # liest alle Jahrgänge neu aus
 python3 -m unittest scripts/test_beteiligungsberichte.py
 python3 scripts/build_index.py
+python3 scripts/export_beteiligungen_zeitreihen.py   # Verläufe für das Dashboard
 ```
+
+Der letzte Schritt schreibt `data/stadtwirtschaft/zeitreihen.json` für den Dashboard-Tab „Stadtwirtschaft & Beteiligungen" (Klinikum, HEAG mobilo, HEAG-Konzern). Die „sonstige Eigenkapitalveränderung" des Klinikums ist berechnet: Veränderung des Eigenkapitals minus Jahresergebnis. Die Begleittexte stehen im Skript; bei einem neuen Bericht müssen Zeitraum und Texte dort und in `site/app.js` geprüft werden.
 
 Die PDFs (244 MB) liegen unter `data/beteiligungsberichte/pdf/` und sind nicht im Git. `manifest.json` nennt Adresse, Prüfsumme und Abrufdatum jeder Datei.
 

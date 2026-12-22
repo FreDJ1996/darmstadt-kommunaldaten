@@ -435,7 +435,7 @@
         <summary>Legende &amp; Einordnung: Was diese Zahlen sind – und was nicht</summary>
         <div class="guide-body">
           <ul>
-            <li><strong>Quelle:</strong> 27. Beteiligungsbericht 2024 der Wissenschaftsstadt Darmstadt (Anlage 1). Jede Zahl ist in der JSON-Datei mit Seitenangabe belegt. Beträge sind Jahresabschlusswerte der Unternehmen nach HGB, keine Haushaltszahlen der Stadt.</li>
+            <li><strong>Quelle:</strong> 27. Beteiligungsbericht 2024 der Wissenschaftsstadt Darmstadt (Anlage 1); die Verläufe 2008–2024 nutzen alle 17 Berichte. Jede Zahl ist in der JSON-Datei mit Seitenangabe belegt. Beträge sind Jahresabschlusswerte der Unternehmen nach HGB, keine Haushaltszahlen der Stadt.</li>
             <li><strong>Keine Gesamtsumme:</strong> Teilkonzerne, Holding und Einzelabschlüsse enthalten sich teilweise gegenseitig. Die Zeilen der Tabelle dürfen deshalb <em>nicht</em> addiert werden. Summen gibt es nur über überschneidungsfreie Einheiten (HEAG-Konzern, Teilkonzern Klinikum, vier Eigenbetriebe).</li>
             <li><strong>Auswahl:</strong> 12 Einheiten, nicht alle Beteiligungen. Die Stadt- und Kreis-Sparkasse ist nicht enthalten.</li>
             <li><strong>Investitionen</strong> sind hier Anlagenzugänge laut Jahresabschluss, im Kernhaushalt dagegen Auszahlungen im Finanzhaushalt – deshalb wird bewusst kein Verhältnis gebildet.</li>
@@ -445,6 +445,12 @@
       </details>
 
       <section class="cards" id="stadtwirtschaft-kpis" aria-label="Kennzahlen Stadtwirtschaft"></section>
+
+      <section class="panel" id="stadtwirtschaft-zeitreihen" aria-labelledby="stadtwirtschaft-zeitreihen-title">
+        <h2 id="stadtwirtschaft-zeitreihen-title">Entwicklung 2008–2024: drei Verläufe, die auffallen</h2>
+        <p>Aus 17 Beteiligungsberichten. Beträge wie berichtet, nicht inflationsbereinigt. Der HEAG-Konzern enthält HEAG mobilo, die Verläufe dürfen nicht addiert werden.</p>
+        <div id="stadtwirtschaft-stories"><p class="empty">Lädt…</p></div>
+      </section>
 
       <section class="panel">
         <h2>Einheiten im Vergleich</h2>
@@ -476,6 +482,7 @@
       <footer>
         <h2>Methodik &amp; Quellen</h2>
         <p>Extraktion per <code>scripts/extract_beteiligungen.py</code> aus den lokalen PDFs in <code>Stadtwirtschaft/</code>; das Skript bricht bei Widersprüchen zwischen Zahlenspiegel und Einzelseiten ab. Dokumentation: <code>docs/verwaltung-kpi-stadtwirtschaft.md</code>.</p>
+        <p>Die Verläufe 2008–2024 stammen aus den <a href="https://www.heag.de/mediathek/beteiligungsberichte/">Beteiligungsberichten der HEAG-Mediathek</a>. Je Geschäftsjahr zählt der jüngste Bericht. Export: <code>scripts/export_beteiligungen_zeitreihen.py</code>, Dokumentation: <code>docs/beteiligungsberichte.md</code>.</p>
       </footer>
     </div>
   </section>

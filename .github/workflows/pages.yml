@@ -15,6 +15,7 @@ name: Dashboard auf GitHub Pages bereitstellen
       - 'data/klima/kpi_summary.json'
       - 'data/haushalt/kpi_summary.json'
       - 'data/stadtwirtschaft/kpi_summary.json'
+      - 'data/stadtwirtschaft/zeitreihen.json'
       - 'data/sdg/kpi_summary.json'
       - 'data/sdg/catalog_v4.json'
       - 'data/sdg/extra_type_i.json'
@@ -94,6 +95,10 @@ jobs:
           if [ -f data/stadtwirtschaft/kpi_summary.json ]; then
             mkdir -p _site/data/stadtwirtschaft
             cp data/stadtwirtschaft/kpi_summary.json _site/data/stadtwirtschaft/
+          fi
+          if [ -f data/stadtwirtschaft/zeitreihen.json ]; then
+            mkdir -p _site/data/stadtwirtschaft
+            cp data/stadtwirtschaft/zeitreihen.json _site/data/stadtwirtschaft/
           fi
           if [ -f data/klima/kpi_summary.json ]; then mkdir -p _site/data/klima && cp data/klima/kpi_summary.json _site/data/klima/; fi
           touch _site/.nojekyll
