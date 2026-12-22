@@ -15,7 +15,7 @@ import sqlite3
 import subprocess
 import sys
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_DB_PATH = REPO_ROOT / "data" / "darmstadt.db"
@@ -164,8 +164,13 @@ def _matches_para_ref(text: str, para_nums: list[str]) -> bool:
 
 
 # ---------------------------------------------------------------------------
-# Die 7 Kern-Tools
+# Die 8 Kern-Tools
 # ---------------------------------------------------------------------------
+
+# 17 Jahrgänge fast gleicher Texte würden in der allgemeinen Suche aktuelle Quellen verdrängen.
+# Ohne Kategorie-Filter stehen sie deshalb hinter allen anderen Treffern.
+NACHRANGIG = "beteiligungsbericht"
+
 
 def search_knowledge(
     db_path: Path,
@@ -215,7 +220,10 @@ def search_knowledge(
             if cat is not None:
                 sql += " AND LOWER(COALESCE(d.category, document_chunks_fts.category)) = LOWER(?)"
                 params.append(cat)
-            sql += " ORDER BY raw_score ASC LIMIT ?"
+                sql += " ORDER BY raw_score ASC LIMIT ?"
+            else:
+                sql += (" ORDER BY COALESCE(d.category, document_chunks_fts.category) = ?, raw_score ASC LIMIT ?")
+                params.append(NACHRANGIG)
             params.append(fetch_lim)
             return conn.execute(sql, params).fetchall()
 
@@ -262,7 +270,8 @@ def search_knowledge(
             )
 
         if para_nums:
-            results.sort(key=lambda r: (0 if r["_para_hit"] else 1, -r["score"]))
+            results.sort(key=lambda r: (cat is None and r["category"] == NACHRANGIG,
+                                        0 if r["_para_hit"] else 1, -r["score"]))
 
         final_results = []
         for r in results[:lim]:
@@ -832,6 +841,169 @@ def _query_stat_metrics(
     return _exec([c], p, " AND ")
 
 
+BETEILIGUNG_STANDARD = (
+    "gesamtleistung", "jahresergebnis", "eigenkapital", "eigenkapitalquote", "summe_aktiva", "bilanzsumme",
+    "bankverbindlichkeiten", "investitionen", "personalaufwand",
+    "beschaeftigte_im_jahresdurchschnitt_summe", "beschaeftigte_im_jahresdurchschnitt_mit_davon_azubis",
+    "beschaeftigte_im_jahresdurchschnitt_inkl_azubis",
+)
+BETEILIGUNG_ARTEN = ("finanzen", "eigentum", "organe", "zahlenspiegel", "stadtbeziehungen")
+BETEILIGUNG_HINWEIS = (
+    "Werte wie gedruckt (Geldbeträge in TEUR, sofern 'einheit' nichts anderes sagt). Je Geschäftsjahr steht der "
+    "Wert aus dem jüngsten Bericht; 'frueher_berichtet' nennt abweichende ältere Angaben. Definitionen einiger "
+    "Kennzahlen haben sich geändert, siehe docs/beteiligungsberichte.md."
+)
+
+
+BETEILIGUNG_HINWEIS_BERICHTE = (
+    "Werte wie gedruckt, je Bericht eine Zeile, jüngster Bericht zuerst. Berichte können sich widersprechen, und "
+    "auch der jüngste kann falsch sein (z. B. Zuschüsse, Vorjahresspalte in Bericht 2023 und 2024). "
+    "Vor dem Zitieren docs/beteiligungsberichte.md und pruefung.csv beachten."
+)
+
+
+def _slug_de(text: str) -> str:
+    text = text.lower()
+    for a, b in (("ä", "ae"), ("ö", "oe"), ("ü", "ue"), ("ß", "ss")):
+        text = text.replace(a, b)
+    return re.sub(r"[^a-z0-9]+", "_", text).strip("_")
+
+
+def _opt_year(value: Any, name: str) -> int | None:
+    if value is None:
+        return None
+    try:
+        return int(value)
+    except (TypeError, ValueError) as exc:
+        raise ValueError(f"Ungültiger Wert für '{name}': {value!r}") from exc
+
+
+def _find_beteiligungen(conn: sqlite3.Connection, query: str) -> list[dict[str, Any]]:
+    """Gesellschaften zu einem Namen (auch früherer Name wie 'HSE'); exakte Treffer schlagen Teiltreffer."""
+    entities: dict[str, dict[str, Any]] = {}
+    for r in conn.execute(
+        "SELECT einheit_id, name, berichtsjahr FROM beteiligung_gesellschaften ORDER BY berichtsjahr"
+    ):
+        e = entities.setdefault(r["einheit_id"], {"einheit_id": r["einheit_id"], "namen": [], "von": r["berichtsjahr"]})
+        if r["name"] not in e["namen"]:
+            e["namen"].append(r["name"])
+        e["bis"] = r["berichtsjahr"]
+        e["name"] = r["name"]
+    wanted = _slug_de(query)
+    tokens = [t for t in wanted.split("_") if t]
+    if not tokens:
+        return list(entities.values())
+
+    def search(test: Callable[[str], bool]) -> list[dict[str, Any]]:
+        return [e for e in entities.values() if any(map(test, e["namen"]))]
+
+    exact = [e for e in entities.values() if wanted == e["einheit_id"]] or search(lambda n: _slug_de(n) == wanted)
+    # Kürzel in Klammern: „HEAG Südhessische Energie AG (HSE)", „… (EAD)"
+    exact = exact or search(lambda n: wanted in [_slug_de(k) for k in re.findall(r"\(([^)]+)\)", n)])
+    return (
+        exact
+        or search(lambda n: all(f"_{t}" in f"_{_slug_de(n)}" for t in tokens))  # Wortanfänge
+        or search(lambda n: all(t in _slug_de(n) for t in tokens))
+    )
+
+
+def get_beteiligung_data(
+    db_path: Path,
+    company: str | None = None,
+    metric: str | None = None,
+    art: str = "finanzen",
+    year_from: Any = None,
+    year_to: Any = None,
+    limit: int = 100,
+) -> dict[str, Any]:
+    """Tabellenwerte aus den Beteiligungsberichten 2008 ff. mit Bericht und PDF-Seite je Wert."""
+    lim = clamp_limit(limit, default=100, max_val=500)
+    kind = art or "finanzen"
+    if kind not in BETEILIGUNG_ARTEN:
+        raise ValueError(f"Parameter 'art' muss einer von {', '.join(BETEILIGUNG_ARTEN)} sein.")
+    first, last = _opt_year(year_from, "year_from") or 0, _opt_year(year_to, "year_to") or 9999
+    query = company.strip() if isinstance(company, str) else ""
+    wanted_metric = _slug_de(metric) if isinstance(metric, str) else ""
+
+    result: dict[str, Any] = {"company": query or None, "metric": metric or None, "art": kind,
+                              "hinweis": BETEILIGUNG_HINWEIS if kind == "finanzen" else BETEILIGUNG_HINWEIS_BERICHTE, "gesellschaften": [], "count": 0, "results": []}
+    with connect_ro(db_path) as conn:
+        if not table_exists(conn, "beteiligung_gesellschaften"):
+            raise ValueError("Beteiligungsdaten fehlen im Index. Bitte scripts/build_index.py ausführen.")
+
+        if kind == "stadtbeziehungen":
+            rows = [
+                dict(r) for r in conn.execute(
+                    "SELECT * FROM beteiligung_stadtbeziehungen WHERE CAST(geschaeftsjahr AS INTEGER) BETWEEN ? AND ? "
+                    "ORDER BY berichtsjahr DESC, seite_pdf, rowid", (first, last))
+            ]
+            tokens = _slug_de(f"{query} {metric or ''}").split("_")
+            rows = [r for r in rows if all(t in _slug_de(f"{r['tabelle']} {r['position']}") for t in tokens)]
+            result.update(count=len(rows), results=rows[:lim], gekuerzt=len(rows) > lim)
+            return result
+
+        matches = _find_beteiligungen(conn, query)
+        result["gesellschaften"] = [
+            {"einheit_id": e["einheit_id"], "name": e["name"], "berichte": f"{e['von']}–{e['bis']}",
+             "fruehere_namen": [n for n in e["namen"] if n != e["name"]]}
+            for e in matches
+        ]
+        if not matches:
+            return result
+        if len(matches) > 5 or not query:
+            result["hinweis"] = "Mehr als fünf Gesellschaften passen. Bitte 'company' eingrenzen (Name oder einheit_id)."
+            return result
+
+        ids = [e["einheit_id"] for e in matches]
+        marks = ", ".join("?" * len(ids))
+        if kind != "finanzen":
+            rows = [
+                dict(r) for r in conn.execute(
+                    f"SELECT * FROM beteiligung_{kind} WHERE einheit_id IN ({marks}) "
+                    "AND berichtsjahr BETWEEN ? AND ? ORDER BY einheit_id, berichtsjahr DESC, rowid",
+                    (*ids, first, last))
+            ]
+            result.update(count=len(rows), results=rows[:lim], gekuerzt=len(rows) > lim)
+            return result
+
+        series: dict[tuple, dict[str, Any]] = {}
+        all_metrics: dict[str, str] = {}
+        rows = conn.execute(
+            f"SELECT * FROM beteiligung_finanzdaten WHERE einheit_id IN ({marks}) ORDER BY berichtsjahr DESC, rowid", ids
+        ).fetchall()
+        for r in rows:
+            all_metrics.setdefault(r["kennzahl"], r["bezeichnung"])
+        exact = wanted_metric in all_metrics
+        for r in rows:
+            if wanted_metric:
+                hit = r["kennzahl"] == wanted_metric if exact else all(
+                    t in r["kennzahl"] or t in _slug_de(r["bezeichnung"]) for t in wanted_metric.split("_"))
+            else:
+                hit = r["kennzahl"] in BETEILIGUNG_STANDARD and not (
+                    r["kennzahl"] == "eigenkapital" and r["bereich"] == "kennzahlen_bilanz")
+            if not hit:
+                continue
+            for i in (1, 2, 3):
+                year = r[f"jahr_{i}"]
+                if not year or not first <= int(year) <= last or r[f"wert_{i}"] == "":
+                    continue
+                key = (r["einheit_id"], r["bereich"], r["kennzahl"], r["einheit"], year)
+                source = {"wert": r[f"wert_{i}"], "bericht": r["berichtsjahr"], "seite_pdf": r["seite_pdf"]}
+                if r[f"status_{i}"]:
+                    source["status"] = r[f"status_{i}"]
+                if key not in series:
+                    series[key] = {"einheit_id": r["einheit_id"], "name": r["name"], "bereich": r["bereich"],
+                                   "kennzahl": r["kennzahl"], "bezeichnung": r["bezeichnung"],
+                                   "einheit": r["einheit"], "geschaeftsjahr": int(year), **source}
+                elif source["bericht"] != series[key]["bericht"] and source["wert"] != series[key]["wert"]:
+                    series[key].setdefault("frueher_berichtet", []).append(source)
+        found = sorted(series.values(), key=lambda s: (s["einheit_id"], s["bereich"], s["kennzahl"], -s["geschaeftsjahr"]))
+        result.update(count=len(found), results=found[:lim], gekuerzt=len(found) > lim)
+        if not found:
+            result["verfuegbare_kennzahlen"] = sorted(all_metrics)
+        return result
+
+
 def search_datasets(
     db_path: Path,
     query: str,
@@ -1204,7 +1376,8 @@ TOOL_DEFINITIONS: list[dict[str, Any]] = [
                     "type": ["string", "null"],
                     "description": (
                         "Optionale Kategorie-Filterung, z. B. 'transkript', 'satzung', "
-                        "'landesrecht', 'stadtwirtschaft', 'presse', 'doku', 'statistik', 'bericht'."
+                        "'landesrecht', 'stadtwirtschaft', 'presse', 'doku', 'statistik', 'bericht'. "
+                        "'beteiligungsbericht' (Jahrgänge ab 2008) erscheint ohne Filter erst nach allen anderen Treffern."
                     ),
                 },
                 "limit": {
@@ -1313,6 +1486,48 @@ TOOL_DEFINITIONS: list[dict[str, Any]] = [
                     "default": 25,
                     "minimum": 1,
                     "maximum": 200,
+                },
+            },
+            "required": [],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "get_beteiligung_data",
+        "description": (
+            "Liefert Tabellenwerte aus den Darmstädter Beteiligungsberichten ab 2008 (HEAG): Bilanz, GuV und "
+            "Kennzahlen je Gesellschaft als Zeitreihe, außerdem Beteiligungsverhältnisse, Organmitglieder, "
+            "Zahlenspiegel sowie Zuschüsse, Ausschüttungen, Konzessionsabgaben und Bürgschaften der Stadt. "
+            "Jeder Wert trägt Berichtsjahr und PDF-Seite."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "company": {
+                    "type": ["string", "null"],
+                    "description": "Name, früherer Name oder einheit_id (z. B. 'Klinikum Darmstadt GmbH'). Leer: Liste aller Gesellschaften.",
+                },
+                "metric": {
+                    "type": ["string", "null"],
+                    "description": "Kennzahl, z. B. 'Jahresergebnis', 'Umsatzerlöse', 'Eigenkapitalquote'. Leer: wichtigste Kennzahlen.",
+                },
+                "art": {
+                    "type": "string",
+                    "enum": list(BETEILIGUNG_ARTEN),
+                    "description": "Tabelle (Standard: finanzen). Bei 'stadtbeziehungen' filtern company und metric Position und Tabelle.",
+                    "default": "finanzen",
+                },
+                "year_from": {
+                    "type": ["integer", "null"],
+                    "description": "Erstes Jahr (Geschäftsjahr; bei eigentum, organe, zahlenspiegel Berichtsjahr).",
+                },
+                "year_to": {"type": ["integer", "null"], "description": "Letztes Jahr."},
+                "limit": {
+                    "type": "integer",
+                    "description": "Maximale Zeilenzahl (1–500, Standard: 100).",
+                    "default": 100,
+                    "minimum": 1,
+                    "maximum": 500,
                 },
             },
             "required": [],
@@ -1547,6 +1762,16 @@ class MCPServer:
                 query=args.get("query"),
                 topic=args.get("topic"),
                 limit=args.get("limit", 25),
+            )
+        if name == "get_beteiligung_data":
+            return get_beteiligung_data(
+                self.db_path,
+                company=args.get("company"),
+                metric=args.get("metric"),
+                art=args.get("art", "finanzen"),
+                year_from=args.get("year_from"),
+                year_to=args.get("year_to"),
+                limit=args.get("limit", 100),
             )
         if name == "search_datasets":
             return search_datasets(

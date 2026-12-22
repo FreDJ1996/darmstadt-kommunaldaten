@@ -9,6 +9,7 @@ Dieses Repository bündelt die öffentlichen Rechtsgrundlagen, Satzungen, Statis
 - **Stadtrecht & Satzungen:** [Satzungen_Darmstadt/](Satzungen_Darmstadt/) mit Gesamtverzeichnis [uebersicht.csv](Satzungen_Darmstadt/uebersicht.csv) / [uebersicht.json](Satzungen_Darmstadt/uebersicht.json) und Update-Skript [scripts/download_satzungen.py](scripts/download_satzungen.py).
 - **Hessisches Landesrecht:** [Hessen_Gesetze/](Hessen_Gesetze/) (`GemO_HE_2005.pdf`, `EigBetrG_HE_1957.pdf`, `KAG_HE_2013.pdf`).
 - **Stadtwirtschaft & Beteiligungen:** [Stadtwirtschaft/](Stadtwirtschaft/) (Darmstädter Beteiligungskodex 5. Fassung, Stadtwirtschaftsstrategie 2030, 27. Beteiligungsbericht 2024) sowie [Rechtsberater/](Rechtsberater/).
+- **Beteiligungsberichte 2008–2024 als Daten:** [data/beteiligungsberichte/](data/beteiligungsberichte/) (Bilanz, GuV, Kennzahlen, Eigentum, Organe je Gesellschaft mit PDF-Seite). Abfrage über das MCP-Werkzeug `get_beteiligung_data` oder `scripts/search.py --beteiligung`; vor Zeitreihen [docs/beteiligungsberichte.md](docs/beteiligungsberichte.md) lesen (Definitionsbrüche, Fehler in den Berichten).
 - **Livestream-Transkripte Stavo:** [Transkripte/](Transkripte/) inkl. `Transkripte/Magistrat_Extrakte/` und [scripts/sync_livestream_vtt.py](scripts/sync_livestream_vtt.py).
 - **Aufbereitete Statistik:** [data/statistik/](data/statistik/) (`kennzahlen_darmstadt.md`, `metrics.json`, `datasets_catalog.json`, `pdfs/`).
 

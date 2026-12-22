@@ -18,3 +18,9 @@ data/sdg.sqlite*
 data/pressespiegel_kpi.sqlite*
 data/klima.sqlite*
 SDG/
+
+# HEAG-Beteiligungsberichte: PDFs per scripts/sync_beteiligungsberichte.py, Prüfsummen im Manifest
+data/beteiligungsberichte/pdf/
+
+# Lokale Codex-Konfiguration
+.codex/

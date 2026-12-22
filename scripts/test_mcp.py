@@ -27,6 +27,7 @@ EXPECTED_TOOLS = {
     "search_program",
     "get_document_section",
     "get_stat_summary",
+    "get_beteiligung_data",
     "search_datasets",
     "list_sources",
     "reindex_knowledge",
@@ -229,7 +230,7 @@ def run_e2e_suite(db_path: Path) -> None:
         ping_resp = client.request("ping")
         assert ping_resp["result"] == {}
 
-        print("[3/12] Teste tools/list (alle 7 Tools & Schemata) ...")
+        print("[3/12] Teste tools/list (alle 8 Tools & Schemata) ...")
         tools_resp = client.request("tools/list")
         tools = tools_resp["result"]["tools"]
         tool_names = {t["name"] for t in tools}
@@ -337,6 +338,23 @@ def run_e2e_suite(db_path: Path) -> None:
                 assert key in m0, f"Feld {key} fehlt in stat_metrics-Treffer: {m0}"
         else:
             print("        (Hinweis: stat_metrics hat 0 Treffer für 'Einwohner' – Phase-2-Daten evtl. noch leer)")
+
+        print("        Teste get_beteiligung_data ...")
+        if any(c["category"] == "beteiligungsbericht" for c in sources["categories"]):
+            err, bet = call_tool(client, "get_beteiligung_data", {
+                "company": "Klinikum Darmstadt GmbH", "metric": "Jahresergebnis", "year_from": 2024, "year_to": 2024})
+            assert not err, bet
+            assert [(r["wert"], r["seite_pdf"]) for r in bet["results"]] == [("-9039", 351)], bet
+            err, bet = call_tool(client, "get_beteiligung_data", {"company": "HSE"})
+            assert not err, bet
+            assert "entega_ag" in {g["einheit_id"] for g in bet["gesellschaften"]}, bet
+            err, bet = call_tool(client, "get_beteiligung_data", {"art": "unbekannt"})
+            assert err, bet
+            err, old = call_tool(client, "search_knowledge", {"query": "Klinikum", "limit": 10})
+            assert not err, old
+            assert old["results"][0]["category"] != "beteiligungsbericht", old
+        else:
+            print("        (Hinweis: Kategorie beteiligungsbericht nicht im Index)")
 
         print("[11/12] Teste search_datasets ...")
         err, ds = call_tool(client, "search_datasets", {"query": "Verkehr"})
