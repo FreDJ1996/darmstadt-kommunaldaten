@@ -1,6 +1,11 @@
 'use strict';
 
 const $ = id => document.getElementById(id);
+/* Diagrammfarben: Stadtblau zuerst, dann feste Reihenfolge. Auf Farbfehlsichtigkeit und Kontrast (>= 3:1 auf Weiß) geprüft. */
+const COLORS = {
+  blue: '#2348b8', gold: '#b58100', violet: '#86488b', sky: '#3f97d8', rust: '#c9501c',
+  peer: '#a3b3d9', grid: '#d5dcec', axis: '#66718f'
+};
 const dash = '–';
 const num = value => Number.isFinite(value) ? value.toLocaleString('de-DE') : dash;
 const decimal = value => Number.isFinite(value)
@@ -92,6 +97,8 @@ const subBtn = id => $('subtab-' + id);
 const activeSubtab = Object.fromEntries(Object.entries(subtabsByPrimary).map(([k, list]) => [k, list[0]]));
 
 function selectPrimary(selected, updateUrl = true) {
+  const list = primaryBtn(selected).parentElement; // auf schmalen Bildschirmen den aktiven Reiter ins Bild holen
+  document.fonts.ready.then(() => { list.scrollLeft = primaryBtn(selected).offsetLeft - 16; });
   for (const id of primaryTabs) {
     const active = id === selected;
     primaryBtn(id).setAttribute('aria-selected', String(active));
@@ -322,7 +329,7 @@ function chart(label) {
 
 function grid(plot, max) {
   for (const [y, value] of [[22, max], [118, 0]]) {
-    plot.append(svg('line', {x1: 30, x2: 524, y1: y, y2: y, stroke: '#d8e2de'}),
+    plot.append(svg('line', {x1: 30, x2: 524, y1: y, y2: y, stroke: COLORS.grid}),
       svg('text', {x: 24, y: y + 4, 'text-anchor': 'end'}, num(value)));
   }
 }
@@ -359,9 +366,9 @@ function valueTable(caption, headers, rows) {
 
 function seriesLegend(series) {
   const legend = el('p', undefined, 'legend');
-  for (const [, label, color] of series) {
-    const item = el('span'), swatch = el('i');
-    swatch.style.backgroundColor = color;
+  for (const [, label, color, dashed] of series) {
+    const item = el('span'), swatch = el('i', undefined, dashed ? 'dashed' : undefined);
+    swatch.style.color = color;
     item.append(swatch, label);
     legend.append(item);
   }
@@ -379,22 +386,29 @@ function median(values) {
 function makeExecCard(cfg) {
   const card = el('article', undefined, 'exec-card state-' + (cfg.state || 'neutral'));
   const top = el('div', undefined, 'exec-top');
-  top.append(el('span', cfg.topic, 'exec-label'), el('span', cfg.badge, 'badge ' + (cfg.state || 'neutral')));
+  top.append(el('h3', cfg.topic, 'exec-label'), el('span', cfg.badge, 'badge ' + (cfg.state || 'neutral')));
   const flags = [];
   if (cfg.limited) flags.push(el('span', 'Basis begrenzt: ' + cfg.limited, 'badge limited'));
-  const btn = el('button', 'Details & Verlauf →', 'exec-cta');
+  const btn = el('button', 'Details & Verlauf', 'exec-cta');
   btn.type = 'button';
+  btn.setAttribute('aria-label', 'Details & Verlauf: ' + cfg.topic);
   btn.onclick = () => navigateTo(cfg.target, true);
   const footer = el('div', undefined, 'exec-footer');
   footer.append(el('span', cfg.meta + (cfg.asOf ? ' · Stand ' + cfg.asOf : ''), 'exec-meta'), btn);
-  const extras = [];
-  if (cfg.trend) extras.push(makeTrend(cfg.trend));
+  // Zahl mit Einheit groß, beschreibender Zusatz („offene Vorlagen“) klein darunter.
+  const [, figure, unit] = cfg.value.match(/^([^a-zäöü°]*(?:Mio\. €|Tage|°C)?)\s*(.*)$/i) ?? [null, cfg.value, ''];
+  const value = el('div', unit && !figure ? unit : figure.trim(), 'exec-value');
+  if (unit && figure) value.append(' ', el('span', unit, 'exec-unit'));
+  const story = el('div', undefined, 'exec-story'), notes = el('div', undefined, 'exec-notes');
+  story.append(el('p', cfg.context, 'exec-context'));
+  if (cfg.trend) story.append(makeTrend(cfg.trend));
   for (const b of [].concat(cfg.basis ?? [])) {
     const basis = el('p', undefined, 'exec-basis');
     basis.append(el('span', BASIS_KINDS[b.kind] ?? BASIS_KINDS.none, 'basis-kind basis-' + b.kind), ' ' + b.text);
-    extras.push(basis);
+    notes.append(basis);
   }
-  card.append(top, el('div', cfg.value, 'exec-value'), el('p', cfg.context, 'exec-context'), ...extras, ...flags, footer);
+  notes.append(...flags, footer);
+  card.append(top, value, story, notes);
   return card;
 }
 
@@ -439,7 +453,7 @@ function makeSynthesisCard(title, body, links) {
   card.append(el('h3', title), el('p', body));
   const row = el('div', undefined, 'synthesis-links');
   for (const [label, target] of links) {
-    const btn = el('button', label + ' →');
+    const btn = el('button', label);
     btn.type = 'button';
     btn.onclick = () => navigateTo(target, true);
     row.append(btn);
@@ -574,8 +588,8 @@ function renderReportDepartments(data) {
 
 function renderExecutiveOverview() {
   renderDepartments();
-  $('print-meta').textContent = 'Darmstadt · Kommunaldaten – Lagebild · Ausdruck vom ' + date(new Date().toISOString(), fmtDate) +
-    ' · Stand der Daten je Karte angegeben · ' + window.location.origin + window.location.pathname;
+  $('print-meta').textContent = 'Kommunaldaten Darmstadt – Lagebild · Ausdruck vom ' + date(new Date().toISOString(), fmtDate) +
+    ' · Stand der Daten je Zeile angegeben · Unabhängiges Projekt, kein Angebot der Stadt Darmstadt · ' + window.location.origin + window.location.pathname;
   $('print-brief').onclick = () => window.print();
   const cards = [];
 
@@ -698,7 +712,7 @@ function renderExecutiveOverview() {
     cards.push(makeExecCard({
       trend: {points: recentTemps.map(r => ({label: String(r.year), value: r.tmean_c})), label: 'Jahresmitteltemperatur', unit: '°C', delta: false},
       basis: [
-        {kind: 'legal', text: 'EU-Grenzwerte bestimmen die Farbe der Karte.'},
+        {kind: 'legal', text: 'EU-Grenzwerte bestimmen die Farbe der Zeile.'},
         {kind: 'science', text: 'WHO-Richtwerte 2021 (strenger) nur zur Einordnung, ohne Farbwertung.'}
       ],
       topic: 'Klima & Luftqualität',
@@ -1062,8 +1076,8 @@ function renderOffices(data, summary) {
     th.append(button);
     const cell = el('td');
     const bar = svg('svg', {class: 'meter', viewBox: '0 0 70 7', 'aria-hidden': 'true'});
-    bar.append(svg('rect', {width: 70, height: 7, fill: '#e4eeea', rx: 3}));
-    if (Number.isFinite(medianVal)) bar.append(svg('rect', {width: 70 * medianVal / max, height: 7, fill: '#298371', rx: 3}));
+    bar.append(svg('rect', {width: 70, height: 7, fill: COLORS.grid, rx: 3}));
+    if (Number.isFinite(medianVal)) bar.append(svg('rect', {width: 70 * medianVal / max, height: 7, fill: COLORS.blue, rx: 3}));
     cell.append(bar, num(medianVal));
     const totals = counts(services.filter(s => s.office === name && isMeasurableService(s)));
     const mCount = office.measurable_service_count ?? totals.ok + totals.no_slots + totals.error + totals.maintenance;
@@ -1113,7 +1127,7 @@ function renderHours(profile) {
       svg('rect', {x, y: 8, width: w + 8, height: 135, fill: 'transparent'})
     );
     const height = Math.max(3, val / max * 96);
-    group.append(svg('rect', {x, y: 118 - height, width: w, height, rx: 3, fill: '#237f72'}));
+    group.append(svg('rect', {x, y: 118 - height, width: w, height, rx: 3, fill: COLORS.blue}));
     group.append(svg('text', {x: x + w / 2, y: 140, 'text-anchor': 'middle'}, label));
     plot.append(group);
   });
@@ -1184,14 +1198,14 @@ function renderHistory(records) {
     const x = 33 + 485 * (span ? (r.time - runs[0].time) / span : i / (runs.length - 1));
     if (r.value == null) {
       previous = undefined;
-      const mark = svg('circle', {cx: x, cy: 118, r: 3.5, fill: '#fff', stroke: '#b06318', 'stroke-width': 1.5});
+      const mark = svg('circle', {cx: x, cy: 118, r: 3.5, fill: '#fff', stroke: COLORS.gold, 'stroke-width': 1.5});
       mark.append(svg('title', {}, date(r.time) + ' · Keine auswertbaren Termine (z. B. Wartung)'));
       plot.append(mark);
       return;
     }
     const y = 118 - 96 * r.value / max;
-    if (previous) plot.append(svg('line', {x1: previous.x, y1: previous.y, x2: x, y2: y, stroke: '#237f72', 'stroke-width': 2}));
-    const dot = svg('circle', {cx: x, cy: y, r: 3.5, fill: '#116a5d'});
+    if (previous) plot.append(svg('line', {x1: previous.x, y1: previous.y, x2: x, y2: y, stroke: COLORS.blue, 'stroke-width': 2}));
+    const dot = svg('circle', {cx: x, cy: y, r: 3.5, fill: COLORS.blue});
     dot.append(svg('title', {}, date(r.time) + ' · Median ' + num(r.value) + ' Tage'));
     plot.append(dot);
     previous = {x, y};
@@ -1301,9 +1315,9 @@ function reportOverview(summary) {
 }
 
 const monthSeries = [
-  ['created_count', 'Eingang', '#17695f'],
-  ['open_still_count', 'Noch offen', '#b06318'],
-  ['resolved_count', 'Datierte Erledigungen', '#5267a0']
+  ['created_count', 'Eingang', COLORS.blue],
+  ['open_still_count', 'Noch offen', COLORS.gold],
+  ['resolved_count', 'Datierte Erledigungen', COLORS.violet]
 ];
 function monthNumber(month) {
   const [year, part] = month.split('-').map(Number);
@@ -1323,7 +1337,7 @@ function renderMonths(data, lastRun) {
   const {scroll, plot} = chartArea('Monatliche Meldungen und Erledigungen', width, 188);
   const max = rows.reduce((m, [, row]) => Math.max(m, ...monthSeries.map(([key]) => row[key] ?? 0)), 1);
   for (const [y, tick] of [[22, max], [150, 0]]) {
-    plot.append(svg('line', {x1: 40, x2: width, y1: y, y2: y, stroke: '#c4d1cb'}),
+    plot.append(svg('line', {x1: 40, x2: width, y1: y, y2: y, stroke: COLORS.grid}),
       svg('text', {x: 34, y: y + 4, 'text-anchor': 'end'}, num(tick)));
   }
   rows.forEach(([month, row], index) => {
@@ -1381,7 +1395,7 @@ function renderDistricts(data, totalReports, geoCount) {
   const values = rows.map(([district, row], index) => {
     const y = 44 + index * 30;
     const cells = [district, num(row.report_count), percent(row.resolution_rate), num(row.open_gt_90d)];
-    const bar = svg('rect', {x: 175, y: y - 12, height: 15, width: 205 * (row.report_count ?? 0) / max, fill: '#237f72', rx: 2});
+    const bar = svg('rect', {x: 175, y: y - 12, height: 15, width: 205 * (row.report_count ?? 0) / max, fill: COLORS.blue, rx: 2});
     bar.append(svg('title', {}, district + ' · ' + cells[1] + ' Meldungen'));
     plot.append(bar);
     [8, 390, 454, 565].forEach((x, i) => plot.append(svg('text', {x, y}, cells[i])));
@@ -1503,7 +1517,7 @@ function renderRisYears(byYear) {
   const {plot, scroll} = chartArea('Median und P90 in Tagen je Eingangsjahr', width, 180);
   const max = Math.max(1, ...years.flatMap(([, r]) => [r?.median_answer_days ?? 0, r?.p90_answer_days ?? 0]));
   for (const [y, tick] of [[24, max], [144, 0]]) {
-    plot.append(svg('line', {x1: 40, x2: width, y1: y, y2: y, stroke: '#c4d1cb'}),
+    plot.append(svg('line', {x1: 40, x2: width, y1: y, y2: y, stroke: COLORS.grid}),
       svg('text', {x: 35, y: y + 4, 'text-anchor': 'end'}, num(tick)));
   }
   const rows = years.map(([year, r], i) => {
@@ -1518,7 +1532,7 @@ function renderRisYears(byYear) {
       if (value == null) group.append(svg('text', {x: left, y: 140}, dash));
       else {
         const height = 120 * value / max;
-        group.append(svg('rect', {x: left, y: 144 - height, width: 17, height, fill: j ? '#b06318' : '#17695f'}));
+        group.append(svg('rect', {x: left, y: 144 - height, width: 17, height, fill: j ? COLORS.gold : COLORS.blue}));
         if (value === 0) group.append(svg('text', {x: left, y: 140}, '0'));
       }
     });
@@ -1527,7 +1541,7 @@ function renderRisYears(byYear) {
     return values;
   });
   box.replaceChildren(
-    seriesLegend([[0, 'Median', '#17695f'], [1, 'P90', '#b06318']]),
+    seriesLegend([[0, 'Median', COLORS.blue], [1, 'P90', COLORS.gold]]),
     scroll,
     valueTable('Antwortzeiten nach Eingangsjahr', headers, rows)
   );
@@ -1540,7 +1554,7 @@ function renderMotionStatuses(status) {
   for (const [key, label] of motionStatuses) {
     const count = status[key], y = rows.length * 28 + 19;
     plot.append(svg('text', {x: 3, y}, label), svg('text', {x: 305, y}, num(count)));
-    if (Number.isFinite(count)) plot.append(svg('rect', {x: 116, y: y - 12, width: 180 * count / max, height: 13, fill: '#237f72'}));
+    if (Number.isFinite(count)) plot.append(svg('rect', {x: 116, y: y - 12, width: 180 * count / max, height: 13, fill: COLORS.blue}));
     rows.push([label, num(count)]);
   }
   $('ris-status-chart').replaceChildren(scroll, valueTable('Vorlagen nach Status', ['Status', 'Anzahl'], rows));
@@ -1708,9 +1722,9 @@ function renderPresseCards(summary) {
 }
 
 const pressePersonSeries = [
-  ['articles_mentioned', 'Nennungen', '#17695f'],
-  ['articles_quoted', 'Zitate', '#b06318'],
-  ['exclusive_articles', 'Exklusiv', '#5267a0']
+  ['articles_mentioned', 'Nennungen', COLORS.blue],
+  ['articles_quoted', 'Zitate', COLORS.gold],
+  ['exclusive_articles', 'Exklusiv', COLORS.violet]
 ];
 
 function renderComparisonChart(id, caption, rows, series, headers, tableRow, annotation) {
@@ -1739,8 +1753,8 @@ function renderComparisonChart(id, caption, rows, series, headers, tableRow, ann
 }
 
 const obSeries = [
-  ['ob_articles', 'Nennung des OB', '#17695f'],
-  ['non_ob_articles', 'Nennung weiterer Magistratsmitglieder', '#5267a0']
+  ['ob_articles', 'Nennung des OB', COLORS.blue],
+  ['non_ob_articles', 'Nennung weiterer Magistratsmitglieder', COLORS.violet]
 ];
 
 function renderMonthlyChart(id, caption, byMonth, series, shareHint, headers, tableRow) {
@@ -1753,7 +1767,7 @@ function renderMonthlyChart(id, caption, byMonth, series, shareHint, headers, ta
   const {scroll, plot} = chartArea(caption, width, 188);
   const max = Math.max(1, ...rows.flatMap(([, r]) => series.map(([k]) => r?.[k] ?? 0)));
   for (const [y, tick] of [[22, max], [150, 0]]) {
-    plot.append(svg('line', {x1: 40, x2: width, y1: y, y2: y, stroke: '#c4d1cb'}),
+    plot.append(svg('line', {x1: 40, x2: width, y1: y, y2: y, stroke: COLORS.grid}),
       svg('text', {x: 34, y: y + 4, 'text-anchor': 'end'}, num(tick)));
   }
   rows.forEach(([month, row], index) => {
@@ -1851,11 +1865,11 @@ function parseInstagram(text) {
 function renderIgCharts(d) {
   const people = [...d.by_person].sort((a, b) => b.posts - a.posts || collator.compare(a.name, b.name));
   renderComparisonChart('ig-persons-chart', 'Beiträge mit Personennennung', people,
-    [['posts', 'Beiträge', '#17695f'], ['exclusive_posts', 'Allein genannt', '#5267a0']],
+    [['posts', 'Beiträge', COLORS.blue], ['exclusive_posts', 'Allein genannt', COLORS.violet]],
     ['Name', 'Beiträge', 'Allein genannt'], r => [r.name, num(r.posts), num(r.exclusive_posts)], r => num(r.posts));
   renderMonthlyChart('ig-months-chart', 'Instagram-Beiträge je Monat mit Nennung des OB bzw. weiterer Magistratsmitglieder',
     Object.fromEntries(d.by_month.map(r => [r.month, r])),
-    [['ob_posts', 'Nennung des OB', '#17695f'], ['non_ob_posts', 'Nennung weiterer Magistratsmitglieder', '#5267a0']],
+    [['ob_posts', 'Nennung des OB', COLORS.blue], ['non_ob_posts', 'Nennung weiterer Magistratsmitglieder', COLORS.violet]],
     () => '', ['Monat', 'Beiträge', 'Nennung OB', 'Nennung weitere Mitglieder'], r => [num(r.post_count), num(r.ob_posts), num(r.non_ob_posts)]);
 }
 
@@ -1957,9 +1971,9 @@ function renderSdgDetail(ind) {
   const dec = Math.min(2, ind.decimal_places ?? 1);
   const years = ind.series?.years ?? [];
   const lines = [
-    ['darmstadt', 'Darmstadt', '#17695f'],
-    ['hessen', 'Hessen', '#b06318'],
-    ['deutschland', 'Deutschland', '#5267a0']
+    ['darmstadt', 'Darmstadt', COLORS.blue],
+    ['hessen', 'Hessen', COLORS.gold],
+    ['deutschland', 'Deutschland', COLORS.violet]
   ].filter(([key]) => ind.series?.[key]?.some(Number.isFinite));
   const points = lines.flatMap(([k]) => (ind.series?.[k] ?? []).filter(Number.isFinite));
   const box = $('sdg-detail');
@@ -1974,7 +1988,7 @@ function renderSdgDetail(ind) {
     wrap.append(el('h3', 'Zeitverlauf ' + years[0] + '–' + years.at(-1)));
     const plot = chart('Zeitverlauf ' + ind.name);
     for (const [y, val] of [[22, high], [118, low]]) {
-      plot.append(svg('line', {x1: 48, x2: 524, y1: y, y2: y, stroke: '#d8e2de'}),
+      plot.append(svg('line', {x1: 48, x2: 524, y1: y, y2: y, stroke: COLORS.grid}),
         svg('text', {x: 42, y: y + 4, 'text-anchor': 'end'}, fmtVal(val, dec)));
     }
     const minYear = Math.min(...years), maxYear = Math.max(...years);
@@ -2009,13 +2023,13 @@ function renderSdgDetail(ind) {
     const span = hi - lo || 1;
     const zeroX = 175 + 230 * (0 - lo) / span;
     const plot = svg('svg', {class: 'chart', viewBox: '0 0 540 ' + (22 + cities.length * 28), role: 'img', 'aria-label': 'Städtevergleich'});
-    if (lo < 0 && hi > 0) plot.append(svg('line', {x1: zeroX, x2: zeroX, y1: 6, y2: cities.length * 28, stroke: '#d8e2de'}));
+    if (lo < 0 && hi > 0) plot.append(svg('line', {x1: zeroX, x2: zeroX, y1: 6, y2: cities.length * 28, stroke: COLORS.grid}));
     cities.forEach(([city, v], i) => {
       const y = 20 + i * 28;
       const isDa = city === 'Darmstadt';
       const valX = 175 + 230 * (v - lo) / span;
       plot.append(svg('text', {x: 4, y: y + 4, 'font-weight': isDa ? 700 : 400}, city),
-        svg('rect', {x: Math.min(zeroX, valX), y: y - 8, width: Math.max(2, Math.abs(valX - zeroX)), height: 14, rx: 2, fill: isDa ? '#17695f' : '#85a39c'}),
+        svg('rect', {x: Math.min(zeroX, valX), y: y - 8, width: Math.max(2, Math.abs(valX - zeroX)), height: 14, rx: 2, fill: isDa ? COLORS.blue : COLORS.peer}),
         svg('text', {x: 416, y: y + 4, 'font-weight': isDa ? 700 : 400}, fmtVal(v, dec) + (ind.unit === '%' ? ' %' : '')));
     });
     wrap.append(plot);
@@ -2249,7 +2263,7 @@ function renderHaushaltCharts(series) {
     ['Finanzquoten (inkl. SDG 16)', '%', [['SDG 16 Nr. 93 Kreditfinanzierungsquote', series.kreditfinanzierungsquote],
       ['SDG 16 Nr. 94 Zins-Steuer-Quote', series.zins_steuer_quote], ['Investitionsquote', series.investitionsquote]]]
   ];
-  const colors = ['#17695f', '#a84a1a', '#536ca4', '#784784', '#735a1b'];
+  const colors = [COLORS.blue, COLORS.gold, COLORS.violet, COLORS.sky, COLORS.rust];
   $('haushalt-charts').replaceChildren();
   for (const [name, unit, groups] of charts) {
     const title = name + ' (' + unit + ')';
@@ -2269,7 +2283,7 @@ function renderHaushaltCharts(series) {
     const y = value => 183 - 165 * (value - min) / (max - min || 1);
     const format = value => fmtVal(value / (unit === '%' ? 1 : 1e6), 2);
     for (const tick of new Set([min, 0, max])) {
-      plot.append(svg('line', {x1: 50, x2: 540, y1: y(tick), y2: y(tick), stroke: '#c4ceca'}),
+      plot.append(svg('line', {x1: 50, x2: 540, y1: y(tick), y2: y(tick), stroke: COLORS.grid}),
         svg('text', {x: 46, y: y(tick) + 4, 'text-anchor': 'end'}, format(tick)));
     }
     for (const year of years.filter(year => years.length <= 9 || year % 3 === 0 || year === years[0])) {
@@ -2512,17 +2526,17 @@ function storyChart(title, series, ticks, mark) {
   const x = year => left + slot * (years.indexOf(year) + .5);
   const y = value => bottom - (bottom - top) * (value - low) / (high - low);
   for (const tick of ticks) {
-    plot.append(svg('line', {x1: left, x2: right, y1: y(tick), y2: y(tick), stroke: tick === 0 ? '#7f918f' : '#dfe7e4'}),
+    plot.append(svg('line', {x1: left, x2: right, y1: y(tick), y2: y(tick), stroke: tick === 0 ? COLORS.axis : COLORS.grid}),
       svg('text', {x: left - 7, y: y(tick) + 4, 'text-anchor': 'end'}, num(tick)));
   }
   for (const year of years.filter(v => v % 4 === 0)) {
     plot.append(svg('text', {x: x(year), y: height - 12, 'text-anchor': 'middle'}, year));
   }
   if (mark) {
-    plot.append(svg('line', {x1: x(mark.year), x2: x(mark.year), y1: top, y2: bottom, stroke: '#4e6368', 'stroke-dasharray': '6 4', 'stroke-width': 1.5}),
+    plot.append(svg('line', {x1: x(mark.year), x2: x(mark.year), y1: top, y2: bottom, stroke: COLORS.axis, 'stroke-dasharray': '6 4', 'stroke-width': 1.5}),
       svg('text', {x: x(mark.year) - 6, y: top - 8, 'text-anchor': 'middle'}, mark.label));
   }
-  const guide = svg('rect', {x: 0, y: top, width: slot, height: bottom - top, fill: '#17695f', opacity: 0});
+  const guide = svg('rect', {x: 0, y: top, width: slot, height: bottom - top, fill: COLORS.blue, opacity: 0});
   plot.append(guide);
   const bars = series.filter(s => s.kind === 'bar').length;
   let barIndex = 0;
@@ -2597,7 +2611,7 @@ function storyPanel({title, lead, facts, chartNode, table}) {
 
 function renderZeitreihen(data) {
   const s = data.series, b = data.klinikum_bruecke, k = data.kontext;
-  const green = '#17695f', orange = '#a84a1a', blue = '#536ca4';
+  const {blue, gold, violet} = COLORS;
   const m = value => teurMio(value) + ' Mio. €';
   const first = rows => rows[0], last = rows => rows.at(-1);
   const at = (rows, year) => rows.find(p => p.year === year)?.value;
@@ -2620,9 +2634,9 @@ function renderZeitreihen(data) {
         {text: 'Einzelabschluss der GmbH, nicht der Teilkonzern aus den Kacheln oben. 2008 war das Klinikum noch ein Eigenbetrieb.'}
       ],
       chartNode: storyChart('Klinikum Darmstadt GmbH: Jahresergebnis, sonstige Veränderung und Eigenkapital in Mio. Euro', [
-        {label: 'Jahresergebnis', color: orange, kind: 'bar', points: s.klinikum_ergebnis},
-        {label: 'sonstige Eigenkapitalveränderung (berechnet)', color: blue, kind: 'bar', points: other},
-        {label: 'Eigenkapital am Jahresende', color: green, kind: 'line', points: s.klinikum_eigenkapital}
+        {label: 'Jahresergebnis', color: gold, kind: 'bar', points: s.klinikum_ergebnis},
+        {label: 'sonstige Eigenkapitalveränderung (berechnet)', color: violet, kind: 'bar', points: other},
+        {label: 'Eigenkapital am Jahresende', color: blue, kind: 'line', points: s.klinikum_eigenkapital}
       ], [-40, -20, 0, 20, 40, 60, 80]),
       table: valueTable('Klinikum Darmstadt GmbH (Mio. €)', ['Jahr', 'Jahresergebnis', 'Sonstige Veränderung (berechnet)', 'Eigenkapital', 'Eigenkapitalquote', 'Quelle'],
         s.klinikum_ergebnis.map((p, i) => [p.year, teurMio(p.value), teurMio(at(other, p.year)), teurMio(s.klinikum_eigenkapital[i].value), fmtVal(quote[i].value, 1) + ' %', source(p) + '/' + quote[i].seite_pdf]))
@@ -2636,7 +2650,7 @@ function renderZeitreihen(data) {
           quelle: 'Beteiligungsbericht ' + grant.bericht + ', PDF-S. ' + grant.seite_pdf}
       ],
       chartNode: storyChart('HEAG mobilo GmbH: Verlustübernahme in Mio. Euro', [
-        {label: 'Verlustübernahme', color: green, kind: 'bar', points: loss}], [0, 10, 20, 30, 40, 50]),
+        {label: 'Verlustübernahme', color: blue, kind: 'bar', points: loss}], [0, 10, 20, 30, 40, 50]),
       table: valueTable('HEAG mobilo GmbH, Verlustübernahme (Mio. €)', ['Jahr', 'Verlustübernahme', 'Quelle'], loss.map(p => [p.year, teurMio(p.value), source(p)]))
     }),
     storyPanel({
@@ -2648,8 +2662,8 @@ function renderZeitreihen(data) {
         {text: 'Seit dem Tiefstand ' + equity.reduce((p, q) => q.value < p.value ? q : p).year + ' (' + m(Math.min(...equity.map(p => p.value))) + ') wächst das Eigenkapital wieder jedes Jahr.'}
       ],
       chartNode: storyChart('HEAG-Konzern: Bankverbindlichkeiten und Eigenkapital in Mio. Euro', [
-        {label: 'Bankverbindlichkeiten', color: orange, kind: 'line', points: debt},
-        {label: 'Eigenkapital', color: green, kind: 'line', points: equity}
+        {label: 'Bankverbindlichkeiten', color: gold, kind: 'line', points: debt},
+        {label: 'Eigenkapital', color: blue, kind: 'line', points: equity}
       ], [0, 300, 600, 900, 1200, 1500], {year: 2012, label: '2012: Rückkauf HSE-Anteil'}),
       table: valueTable('HEAG-Konzern (Mio. €)', ['Jahr', 'Bankverbindlichkeiten', 'Eigenkapital', 'Quelle'],
         debt.map((p, i) => [p.year, teurMio(p.value), teurMio(equity[i].value), source(p)]))
@@ -2715,9 +2729,12 @@ function renderKlimaCharts(data) {
   }
   const temperature = [['tmean_c', 'Jahresmittel'], ['tmax_c', 'Höchstwert'], ['tmin_c', 'Tiefstwert']]
     .map(([key, label]) => [label, data.temperature_series.map(row => ({year: row.year, value: row[key]}))]);
-  const colors = ['#17695f', '#a04d17', '#435fa2', '#873973', '#735a1b', '#32373a'];
+  // Luft: Farbe = Schadstoff, gestrichelt = Hintergrundstation; Temperatur: eine Farbe je Reihe.
+  const {blue, gold, violet} = COLORS;
+  const airStyles = [blue, blue, gold, gold, violet, violet].map((color, i) => [color, i % 2 === 0]);
+  const temperatureStyles = [blue, gold, violet].map(color => [color, false]);
   $('klima-charts').replaceChildren();
-  for (const [title, groups] of [['Luftqualität Darmstadt (µg/m³)', air], ['Lufttemperatur Darmstadt (°C)', temperature]]) {
+  for (const [title, groups, styles] of [['Luftqualität Darmstadt (µg/m³)', air, airStyles], ['Lufttemperatur Darmstadt (°C)', temperature, temperatureStyles]]) {
     const panel = el('section', undefined, 'panel');
     $('klima-charts').append(panel);
     panel.append(el('h3', title));
@@ -2732,24 +2749,25 @@ function renderKlimaCharts(data) {
     const y = value => 178 - 158 * (value - low) / (high - low || 1);
     const {scroll, plot} = chartArea(title, 560, 210);
     for (const tick of new Set([low, 0, high])) {
-      plot.append(svg('line', {x1: 46, x2: 532, y1: y(tick), y2: y(tick), stroke: '#c4ceca'}),
+      plot.append(svg('line', {x1: 46, x2: 532, y1: y(tick), y2: y(tick), stroke: COLORS.grid}),
         svg('text', {x: 41, y: y(tick) + 4, 'text-anchor': 'end'}, num(tick)));
     }
     const years = Array.from({length: last - first + 1}, (_, i) => first + i);
-    for (const year of years.filter(v => v === first || v === last || (v % 5 === 0 && v - first >= 4 && last - v >= 4))) {
+    for (const year of years.filter(v => v === first || v === last || (v % 5 === 0 && v - first > 4 && last - v >= 4))) {
       plot.append(svg('text', {x: x(year), y: 201, 'text-anchor': 'middle'}, year));
     }
     const series = groups.map(([label, rows], i) => {
+      const [color, dashed] = styles[i];
       const values = new Map(rows.map(p => [p.year, p.value]));
       let path = '';
       for (const year of years) {
         const value = values.get(year);
         if (!Number.isFinite(value)) continue;
         path += (Number.isFinite(values.get(year - 1)) ? 'L' : 'M') + x(year) + ' ' + y(value);
-        plot.append(svg('circle', {cx: x(year), cy: y(value), r: 2, fill: colors[i]}));
+        plot.append(svg('circle', {cx: x(year), cy: y(value), r: 2, fill: color}));
       }
-      plot.append(svg('path', {d: path, fill: 'none', stroke: colors[i], 'stroke-width': 2}));
-      return [values, label, colors[i]];
+      plot.append(svg('path', {d: path, fill: 'none', stroke: color, 'stroke-width': 2, 'stroke-dasharray': dashed ? '5 4' : 'none'}));
+      return [values, label, color, dashed];
     });
     const labels = series.map(([, label]) => label);
     panel.append(seriesLegend(series), scroll, valueTable(title, ['Jahr', ...labels],
@@ -2757,7 +2775,26 @@ function renderKlimaCharts(data) {
   }
 }
 
+/* Kopfgrafik: Abweichung jedes Jahres vom Mittel 1961–1990 (wärmer = Gold, kühler = Hellblau). */
+function renderHeaderChart(data) {
+  const rows = data.temperature_series.filter(r => Number.isFinite(r.tmean_c));
+  const reference = rows.filter(r => r.year >= 1961 && r.year <= 1990);
+  if (rows.length < 40 || reference.length < 30) return;
+  const mean = reference.reduce((sum, r) => sum + r.tmean_c, 0) / reference.length;
+  const values = rows.map(r => r.tmean_c - mean);
+  const high = Math.max(...values, 0), low = Math.min(...values, 0);
+  const width = 330, height = 96, slot = width / rows.length, scale = height / (high - low);
+  const caption = 'Jahrestemperatur in Darmstadt ' + rows[0].year + '–' + rows.at(-1).year + ', Abweichung vom Mittel 1961–1990';
+  const plot = svg('svg', {viewBox: '0 0 ' + width + ' ' + height, role: 'img',
+    'aria-label': caption + ': von ' + fmtVal(low, 1) + ' bis +' + fmtVal(high, 1) + ' °C'});
+  values.forEach((value, i) => plot.append(svg('rect', {x: i * slot, width: slot - 1.4, height: Math.abs(value) * scale,
+    y: (high - Math.max(value, 0)) * scale, class: value > 0 ? 'warm' : 'cool'})));
+  $('header-chart').replaceChildren(plot, el('figcaption', caption));
+  $('header-chart').hidden = false;
+}
+
 function initKlima(data) {
+  renderHeaderChart(data);
   $('klima-air-table').replaceChildren();
   for (const [component, info] of Object.entries(data.air_latest)) {
     for (const row of Object.values(info.stations)) {

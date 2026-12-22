@@ -3,26 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Darmstadt · Kommunaldaten</title>
+  <title>Kommunaldaten Darmstadt</title>
+  <meta name="theme-color" content="#0d3195">
   <link rel="stylesheet" href="./styles.css">
   <script defer src="./app.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Zum Inhalt</a>
 <header>
-  <div class="wrap">
-    <nav aria-label="Hauptnavigation">
-      <a class="brand" href="#ueberblick"><span aria-hidden="true">▥</span> Darmstadt · Kommunaldaten</a>
-      <div class="nav-right">
+  <div class="wrap masthead">
+    <div class="masthead-top">
+      <h1><a class="brand" href="#ueberblick"><svg class="mark" viewBox="0 0 40 32" aria-hidden="true" focusable="false"><path d="M0 18h10v14H0zM15 8h10v24H15zM30 0h10v32H30z"/></svg><span>Kommunaldaten Darmstadt</span></a></h1>
+      <nav aria-label="Datenquelle und Projekt">
         <span class="source-pill">Quelle: <b id="global-source">Lädt…</b></span>
         <a id="global-switch" class="nav-link" href="?source=live">Quelle wechseln</a>
-        <a class="nav-link" href="https://github.com/FreDJ1996/darmstadt-kommunaldaten">GitHub ↗</a>
-      </div>
-    </nav>
-    <div class="hero">
-      <h1>Darmstadt · Kommunaldaten</h1>
-      <p class="subtitle">Gestuftes Steuerungs- und Transparenz-Dashboard: kompakter Überblick für Bürger:innen, Vergleichsdaten für Stadtverordnete und offene Rohdaten im Detail.</p>
+        <a class="nav-link" href="https://github.com/FreDJ1996/darmstadt-kommunaldaten">GitHub</a>
+      </nav>
     </div>
+    <p class="subtitle">Öffentliche Zahlen zu Bürgerservice, Finanzen, Klima und Politik, jeweils mit Quelle und Stand. Ein unabhängiges Projekt, kein Angebot der Stadt Darmstadt.</p>
+    <figure class="header-chart" id="header-chart" hidden></figure>
     <div role="tablist" aria-label="Themenbereiche" class="primary-tabs">
       <button type="button" role="tab" id="tab-ueberblick" aria-selected="true" aria-controls="panel-ueberblick">Überblick</button>
       <button type="button" role="tab" id="tab-buergerservice" aria-selected="false" aria-controls="panel-buergerservice" tabindex="-1">Bürgerservice</button>
@@ -40,28 +39,28 @@
   <!-- ==================== EBENE 1: ÜBERBLICK ==================== -->
   <section role="tabpanel" id="panel-ueberblick" aria-labelledby="tab-ueberblick" tabindex="0">
     <p class="print-only" id="print-meta"></p>
-    <div class="print-actions"><button type="button" id="print-brief">Lagebild drucken / als PDF speichern</button></div>
-    <div class="global-legend" aria-label="Orientierungslegende">
-      <strong>Lesehilfe (Farben der Kennzahlen-Karten):</strong>
-      <span class="legend-item"><span class="badge ok">Grün</span> belegter Grenz-/Fristwert (Gesetz, Satzung, EU-Recht) eingehalten</span>
-      <span class="legend-item"><span class="badge bad">Rot</span> belegter Grenz-/Fristwert überschritten</span>
-      <span class="legend-item"><span class="badge neutral">Grau</span> Kennzahl ohne amtlichen Richtwert – nur beschreibend</span>
-      <span class="legend-item"><span class="badge limited">Basis begrenzt</span> kurze Messreihe, Stichprobe oder Datenlücke – Zahl mit Vorbehalt lesen</span>
-      <span class="legend-item"><span class="basis-kind basis-legal">Rechtliche Frist / Grenzwert (Gesetz, GO, EU-Recht)</span> <span class="basis-kind basis-science">Wissenschaftliche Empfehlung</span> <span class="basis-kind basis-own">Eigene Setzung</span> <span class="basis-kind basis-none">Kein Richtwert</span> Herkunft des Maßstabs je Karte</span>
-      <span class="legend-item"><strong>Verlauf:</strong> Kleine Liniengrafik nur dort, wo eine gleichartige, ausreichend lange Reihe existiert; Zeitraum und Einheit stehen daneben, ohne Farbwertung.</span>
-    </div>
-
     <section class="section-block">
       <div class="section-head">
         <div>
           <h2>Darmstadt auf einen Blick</h2>
-          <p>Zentrale Leitkennzahlen mit aktuellem Status. Klicken Sie auf eine Karte, um Verläufe, Vergleiche und Detailtabellen zu öffnen.</p>
+          <p>Sieben Themen, je eine Leitkennzahl. „Details &amp; Verlauf“ öffnet Zeitreihen, Vergleiche und Tabellen.</p>
         </div>
+        <div class="print-actions"><button type="button" id="print-brief">Lagebild drucken / als PDF speichern</button></div>
       </div>
       <div id="exec-cards" class="exec-grid" aria-live="polite">
         <p class="empty">Kennzahlen werden geladen …</p>
       </div>
     </section>
+
+    <div class="global-legend" aria-label="Orientierungslegende">
+      <strong>Lesehilfe zum Lagebild</strong>
+      <span class="legend-item"><span class="badge ok">Grün</span> belegter Grenz-/Fristwert (Gesetz, Satzung, EU-Recht) eingehalten</span>
+      <span class="legend-item"><span class="badge bad">Rot</span> belegter Grenz-/Fristwert überschritten</span>
+      <span class="legend-item"><span class="badge neutral">Grau</span> Kennzahl ohne amtlichen Richtwert – nur beschreibend</span>
+      <span class="legend-item"><span class="badge limited">Basis begrenzt</span> kurze Messreihe, Stichprobe oder Datenlücke – Zahl mit Vorbehalt lesen</span>
+      <span class="legend-item"><span class="basis-kind basis-legal">Rechtliche Frist / Grenzwert (Gesetz, GO, EU-Recht)</span> <span class="basis-kind basis-science">Wissenschaftliche Empfehlung</span> <span class="basis-kind basis-own">Eigene Setzung</span> <span class="basis-kind basis-none">Kein Richtwert</span> Herkunft des Maßstabs je Zeile</span>
+      <span class="legend-item"><strong>Verlauf:</strong> Kleine Liniengrafik nur dort, wo eine gleichartige, ausreichend lange Reihe existiert; Zeitraum und Einheit stehen daneben, ohne Farbwertung.</span>
+    </div>
 
     <section class="section-block">
       <div class="section-head">
@@ -108,7 +107,7 @@
         <span>Messungen <b id="measurements">–</b></span>
         <span class="source">Stand: <b id="source">Lädt…</b></span>
         <a id="switch" href="?source=live&amp;tab=termine#termine">Quelle wechseln</a>
-        <a id="raw" aria-disabled="true">KPI-JSON ↗</a>
+        <a id="raw" aria-disabled="true">KPI-JSON</a>
       </div>
 
       <div id="termine-notice" class="notice-banner" hidden></div>
@@ -200,7 +199,7 @@
         <span>Export <b id="report-export">–</b></span>
         <span class="source">Stand: <b id="report-source">Lädt…</b></span>
         <a id="report-switch" href="?source=live&amp;tab=maengelmelder#maengelmelder">Quelle wechseln</a>
-        <a id="report-raw" aria-disabled="true">KPI-JSON ↗</a>
+        <a id="report-raw" aria-disabled="true">KPI-JSON</a>
       </div>
 
       <details class="guide">
@@ -285,7 +284,7 @@
         <span>Export <b id="haushalt-export">–</b></span>
         <span class="source">Stand: <b id="haushalt-source">Lädt…</b></span>
         <a id="haushalt-switch" href="?source=live&amp;tab=haushalt#haushalt">Quelle wechseln</a>
-        <a id="haushalt-raw" aria-disabled="true">KPI-JSON ↗</a>
+        <a id="haushalt-raw" aria-disabled="true">KPI-JSON</a>
       </div>
 
       <details class="guide">
@@ -363,8 +362,8 @@
         <span>Export <b id="sdg-export">–</b></span>
         <span class="source">Stand: <b id="sdg-source">Lädt…</b></span>
         <a id="sdg-switch" href="?source=live&amp;tab=sdg#sdg">Quelle wechseln</a>
-        <a id="sdg-raw" aria-disabled="true">KPI-JSON ↗</a>
-        <a id="sdg-catalog" aria-disabled="true">Katalog 4. Aufl. (JSON) ↗</a>
+        <a id="sdg-raw" aria-disabled="true">KPI-JSON</a>
+        <a id="sdg-catalog" aria-disabled="true">Katalog 4. Aufl. (JSON)</a>
       </div>
 
       <details class="guide">
@@ -428,7 +427,7 @@
         <span>Export <b id="stadtwirtschaft-export">–</b></span>
         <span class="source">Stand: <b id="stadtwirtschaft-source">Lädt…</b></span>
         <a id="stadtwirtschaft-switch" href="?source=live&amp;tab=stadtwirtschaft#stadtwirtschaft">Quelle wechseln</a>
-        <a id="stadtwirtschaft-raw" aria-disabled="true">KPI-JSON ↗</a>
+        <a id="stadtwirtschaft-raw" aria-disabled="true">KPI-JSON</a>
       </div>
 
       <details class="guide">
@@ -494,7 +493,7 @@
       <span>Export <b id="klima-export">–</b></span>
       <span class="source">Stand: <b id="klima-source">Lädt…</b></span>
       <a id="klima-switch" href="?source=live&amp;tab=klima#klima">Quelle wechseln</a>
-      <a id="klima-raw" aria-disabled="true">KPI-JSON ↗</a>
+      <a id="klima-raw" aria-disabled="true">KPI-JSON</a>
     </div>
 
     <details class="guide">
@@ -552,7 +551,7 @@
         <span>Export <b id="ris-export">–</b></span>
         <span class="source">Stand: <b id="ris-source">Lädt…</b></span>
         <a id="ris-switch" href="?source=live&amp;tab=ris#ris">Quelle wechseln</a>
-        <a id="ris-raw" aria-disabled="true">KPI-JSON ↗</a>
+        <a id="ris-raw" aria-disabled="true">KPI-JSON</a>
       </div>
 
       <aside class="notice-banner" role="note">
@@ -629,7 +628,7 @@
         <span>Zeitraum <b id="presse-period">–</b></span>
         <span class="source">Stand: <b id="presse-source">Lädt…</b></span>
         <a id="presse-switch" href="?source=live&amp;tab=presse#presse">Quelle wechseln</a>
-        <a id="presse-raw" aria-disabled="true">Presseportal-JSON ↗</a>
+        <a id="presse-raw" aria-disabled="true">Presseportal-JSON</a>
       </div>
 
       <div class="channel-strip" id="media-channel-strip">
@@ -672,7 +671,7 @@
           <span>Zeitraum <b id="ig-period">–</b></span>
           <span>Beiträge <b id="ig-posts">–</b></span>
           <span class="source">Quelle: <b id="ig-source">–</b></span>
-          <a id="ig-raw" aria-disabled="true">Instagram-JSON ↗</a>
+          <a id="ig-raw" aria-disabled="true">Instagram-JSON</a>
         </div>
         <div class="cards" id="ig-kpis"></div>
         <div class="charts">
