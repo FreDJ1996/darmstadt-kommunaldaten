@@ -2494,6 +2494,172 @@ async function startStadtwirtschaft() {
   setSource('stadtwirtschaft', base, true);
   renderExecutiveOverview();
 }
+/* Verläufe 2008–2024: eigene Datei und eigener Fehlerfall, damit der übrige Tab unabhängig bleibt. */
+function parseZeitreihen(text) {
+  const data = JSON.parse(text);
+  if (!data?.series?.klinikum_ergebnis?.length || !data.klinikum_bruecke || !data.kontext) throw new Error('Ungültige Zeitreihen');
+  return data;
+}
+
+/* series: [{label, color, kind: 'bar'|'line', points: [{year, value (TEUR)}]}]; eine gemeinsame Achse in Mio. € */
+function storyChart(title, series, ticks, mark) {
+  const width = 620, height = 270, left = 66, right = 574, top = 24, bottom = 236;
+  const {scroll, plot} = chartArea(title, width, height);
+  plot.style.minWidth = '0'; // passt sich schmalen Bildschirmen an, Schriftgröße regelt styles.css
+  const maps = series.map(s => new Map(s.points.map(p => [p.year, p.value / 1000])));
+  const years = [...new Set(series.flatMap(s => s.points.map(p => p.year)))].sort((a, b) => a - b);
+  const low = ticks[0], high = ticks.at(-1), slot = (right - left) / years.length;
+  const x = year => left + slot * (years.indexOf(year) + .5);
+  const y = value => bottom - (bottom - top) * (value - low) / (high - low);
+  for (const tick of ticks) {
+    plot.append(svg('line', {x1: left, x2: right, y1: y(tick), y2: y(tick), stroke: tick === 0 ? '#7f918f' : '#dfe7e4'}),
+      svg('text', {x: left - 7, y: y(tick) + 4, 'text-anchor': 'end'}, num(tick)));
+  }
+  for (const year of years.filter(v => v % 4 === 0)) {
+    plot.append(svg('text', {x: x(year), y: height - 12, 'text-anchor': 'middle'}, year));
+  }
+  if (mark) {
+    plot.append(svg('line', {x1: x(mark.year), x2: x(mark.year), y1: top, y2: bottom, stroke: '#4e6368', 'stroke-dasharray': '6 4', 'stroke-width': 1.5}),
+      svg('text', {x: x(mark.year) - 6, y: top - 8, 'text-anchor': 'middle'}, mark.label));
+  }
+  const guide = svg('rect', {x: 0, y: top, width: slot, height: bottom - top, fill: '#17695f', opacity: 0});
+  plot.append(guide);
+  const bars = series.filter(s => s.kind === 'bar').length;
+  let barIndex = 0;
+  series.forEach((s, i) => {
+    const values = maps[i];
+    if (s.kind === 'bar') {
+      const w = Math.min(20, (slot - 4) / bars - 1), offset = barIndex++ * (w + 2) - (bars * (w + 2) - 2) / 2;
+      for (const [year, value] of values) {
+        if (!value) continue;
+        plot.append(svg('rect', {x: x(year) + offset, y: Math.min(y(value), y(0)), width: w, height: Math.abs(y(value) - y(0)), rx: 2, fill: s.color}));
+      }
+    } else {
+      plot.append(svg('path', {d: [...values].map(([year, value], n) => (n ? 'L' : 'M') + x(year) + ' ' + y(value)).join(''),
+        fill: 'none', stroke: s.color, 'stroke-width': 2, 'stroke-linejoin': 'round'}));
+      const last = years.at(-1);
+      for (const year of [years[0], last]) plot.append(svg('circle', {cx: x(year), cy: y(values.get(year)), r: 4.5, fill: s.color, stroke: '#fff', 'stroke-width': 2}));
+      plot.append(svg('text', {x: right + 2, y: y(values.get(last)) - 8, 'text-anchor': 'middle'}, fmtVal(values.get(last), 1)));
+    }
+  });
+  const readout = el('p', undefined, 'story-readout');
+  let current = years.at(-1);
+  const show = (year, active) => {
+    current = year;
+    guide.setAttribute('x', x(year) - slot / 2);
+    guide.setAttribute('opacity', active ? .1 : 0);
+    readout.replaceChildren(el('strong', String(year)));
+    series.forEach((s, i) => {
+      if (!maps[i].has(year)) return;
+      const item = el('span'), key = el('i');
+      key.style.backgroundColor = s.color;
+      item.append(key, el('b', fmtVal(maps[i].get(year), 1) + ' Mio. €'), ' ' + s.label);
+      readout.append(item);
+    });
+  };
+  for (const year of years) {
+    const hit = svg('rect', {x: x(year) - slot / 2, y: 0, width: slot, height, fill: 'transparent'});
+    hit.addEventListener('pointerenter', () => show(year, true));
+    hit.addEventListener('click', () => show(year, true));
+    plot.append(hit);
+  }
+  plot.addEventListener('pointerleave', () => show(current, false));
+  plot.setAttribute('tabindex', '0');
+  plot.setAttribute('aria-label', title + '. Mit den Pfeiltasten Jahre wählen, alle Werte in der Wertetabelle.');
+  readout.setAttribute('aria-live', 'polite');
+  plot.addEventListener('keydown', event => {
+    const step = {ArrowLeft: -1, ArrowRight: 1}[event.key];
+    if (!step) return;
+    event.preventDefault();
+    show(years[Math.min(years.length - 1, Math.max(0, years.indexOf(current) + step))], true);
+  });
+  show(current, false);
+  const box = el('div');
+  if (series.length > 1) box.append(seriesLegend(series.map(s => [null, s.label, s.color])));
+  box.append(el('p', 'Mio. €', 'story-unit'), scroll, readout);
+  return box;
+}
+
+function storyPanel({title, lead, facts, chartNode, table}) {
+  const article = el('article', undefined, 'story'), text = el('div');
+  text.append(el('h3', title), el('p', lead, 'story-lead'));
+  const list = el('ul');
+  for (const fact of facts) {
+    const li = el('li', fact.text);
+    if (fact.quelle) li.append(' ', el('small', fact.quelle));
+    list.append(li);
+  }
+  text.append(list);
+  chartNode.append(table);
+  article.append(text, chartNode);
+  return article;
+}
+
+function renderZeitreihen(data) {
+  const s = data.series, b = data.klinikum_bruecke, k = data.kontext;
+  const green = '#17695f', orange = '#a84a1a', blue = '#536ca4';
+  const m = value => teurMio(value) + ' Mio. €';
+  const first = rows => rows[0], last = rows => rows.at(-1);
+  const at = (rows, year) => rows.find(p => p.year === year)?.value;
+  const source = p => 'Bericht ' + p.bericht + ', PDF-S. ' + p.seite_pdf;
+  const other = b.sonstige_veraenderung, quote = s.klinikum_eigenkapitalquote;
+  const big = [...other].sort((p, q) => q.value - p.value).slice(0, 2).sort((p, q) => p.year - q.year);
+  const grant = data.mobilo_zuschuss_stadt, loss = s.mobilo_verlustuebernahme;
+  const debt = s.heag_bankverbindlichkeiten, equity = s.heag_eigenkapital;
+
+  $('stadtwirtschaft-stories').replaceChildren(
+    storyPanel({
+      title: 'Klinikum Darmstadt GmbH: Verluste zehren das Eigenkapital auf',
+      lead: 'Von 2009 bis ' + b.bis + ' summieren sich die Jahresergebnisse auf ' + m(b.summe_jahresergebnisse) +
+        '. Das Eigenkapital fiel von ' + m(b.eigenkapital_anfang) + ' auf ' + m(b.eigenkapital_ende) + '.',
+      facts: [
+        {text: 'Die Eigenkapitalquote sank von ' + fmtVal(first(quote).value, 1) + ' % auf ' + fmtVal(last(quote).value, 1) + ' %.'},
+        {text: 'Ohne weitere Zugänge wäre das Eigenkapital aufgebraucht: ' + m(b.summe_sonstige) + ' kamen neben den Ergebnissen hinzu, vor allem ' +
+          big.map(p => p.year + ' (' + m(p.value) + ')').join(' und ') + '. Dieser Betrag ist berechnet. Woher die Zugänge stammen, erklären die Berichte nicht.'},
+        ...k.klinikum,
+        {text: 'Einzelabschluss der GmbH, nicht der Teilkonzern aus den Kacheln oben. 2008 war das Klinikum noch ein Eigenbetrieb.'}
+      ],
+      chartNode: storyChart('Klinikum Darmstadt GmbH: Jahresergebnis, sonstige Veränderung und Eigenkapital in Mio. Euro', [
+        {label: 'Jahresergebnis', color: orange, kind: 'bar', points: s.klinikum_ergebnis},
+        {label: 'sonstige Eigenkapitalveränderung (berechnet)', color: blue, kind: 'bar', points: other},
+        {label: 'Eigenkapital am Jahresende', color: green, kind: 'line', points: s.klinikum_eigenkapital}
+      ], [-40, -20, 0, 20, 40, 60, 80]),
+      table: valueTable('Klinikum Darmstadt GmbH (Mio. €)', ['Jahr', 'Jahresergebnis', 'Sonstige Veränderung (berechnet)', 'Eigenkapital', 'Eigenkapitalquote', 'Quelle'],
+        s.klinikum_ergebnis.map((p, i) => [p.year, teurMio(p.value), teurMio(at(other, p.year)), teurMio(s.klinikum_eigenkapital[i].value), fmtVal(quote[i].value, 1) + ' %', source(p) + '/' + quote[i].seite_pdf]))
+    }),
+    storyPanel({
+      title: 'HEAG mobilo: Bus und Bahn brauchen mehr als doppelt so viel Ausgleich',
+      lead: 'Die Verlustübernahme stieg von ' + m(first(loss).value) + ' (' + first(loss).year + ') auf ' + m(last(loss).value) + ' (' + last(loss).year + ').',
+      facts: [
+        ...k.mobilo,
+        {text: 'Die Stadt zahlte ' + grant.year + ' einen Zuschuss von ' + m(grant.value) + ' an HEAG mobilo. Er ist eine eigene Größe und darf nicht zur Verlustübernahme addiert werden.',
+          quelle: 'Beteiligungsbericht ' + grant.bericht + ', PDF-S. ' + grant.seite_pdf}
+      ],
+      chartNode: storyChart('HEAG mobilo GmbH: Verlustübernahme in Mio. Euro', [
+        {label: 'Verlustübernahme', color: green, kind: 'bar', points: loss}], [0, 10, 20, 30, 40, 50]),
+      table: valueTable('HEAG mobilo GmbH, Verlustübernahme (Mio. €)', ['Jahr', 'Verlustübernahme', 'Quelle'], loss.map(p => [p.year, teurMio(p.value), source(p)]))
+    }),
+    storyPanel({
+      title: 'HEAG-Konzern: Bankschulden haben sich verdreifacht',
+      lead: 'Die Bankverbindlichkeiten stiegen von ' + m(first(debt).value) + ' auf ' + m(last(debt).value) + '. Das Eigenkapital lag ' + last(equity).year +
+        ' mit ' + m(last(equity).value) + ' noch unter dem Stand von ' + first(equity).year + ' (' + m(first(equity).value) + ').',
+      facts: [
+        ...k.heag,
+        {text: 'Seit dem Tiefstand ' + equity.reduce((p, q) => q.value < p.value ? q : p).year + ' (' + m(Math.min(...equity.map(p => p.value))) + ') wächst das Eigenkapital wieder jedes Jahr.'}
+      ],
+      chartNode: storyChart('HEAG-Konzern: Bankverbindlichkeiten und Eigenkapital in Mio. Euro', [
+        {label: 'Bankverbindlichkeiten', color: orange, kind: 'line', points: debt},
+        {label: 'Eigenkapital', color: green, kind: 'line', points: equity}
+      ], [0, 300, 600, 900, 1200, 1500], {year: 2012, label: '2012: Rückkauf HSE-Anteil'}),
+      table: valueTable('HEAG-Konzern (Mio. €)', ['Jahr', 'Bankverbindlichkeiten', 'Eigenkapital', 'Quelle'],
+        debt.map((p, i) => [p.year, teurMio(p.value), teurMio(equity[i].value), source(p)]))
+    }));
+}
+
+load('stadtwirtschaft/zeitreihen.json', parseZeitreihen).then(({data}) => renderZeitreihen(data)).catch(() => {
+  $('stadtwirtschaft-stories').replaceChildren(el('p', 'Die Verläufe konnten nicht geladen werden.', 'empty'));
+});
+
 startStadtwirtschaft().catch(() => {
   sourceFailed('stadtwirtschaft');
   $('stadtwirtschaft-kpis').replaceChildren(el('p', 'Die Stadtwirtschaftskennzahlen konnten nicht geladen werden.', 'empty'));

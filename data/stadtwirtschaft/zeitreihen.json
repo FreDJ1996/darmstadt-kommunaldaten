@@ -1,0 +1,739 @@
+{
+  "quelle": "Beteiligungsberichte der Wissenschaftsstadt Darmstadt, Geschäftsjahre 2008-2024",
+  "einheit": "TEUR, Eigenkapitalquote in %",
+  "hinweis": "Nominale Beträge, nicht inflationsbereinigt. Je Geschäftsjahr zählt der jüngste Bericht. Der HEAG-Konzern enthält HEAG mobilo; die Reihen dürfen nicht addiert werden.",
+  "series": {
+    "klinikum_ergebnis": [
+      {
+        "year": 2008,
+        "value": -3557,
+        "bericht": 2010,
+        "seite_pdf": 319
+      },
+      {
+        "year": 2009,
+        "value": -2092,
+        "bericht": 2011,
+        "seite_pdf": 380
+      },
+      {
+        "year": 2010,
+        "value": -4824,
+        "bericht": 2012,
+        "seite_pdf": 390
+      },
+      {
+        "year": 2011,
+        "value": -6037,
+        "bericht": 2013,
+        "seite_pdf": 392
+      },
+      {
+        "year": 2012,
+        "value": -17238,
+        "bericht": 2014,
+        "seite_pdf": 372
+      },
+      {
+        "year": 2013,
+        "value": -17438,
+        "bericht": 2015,
+        "seite_pdf": 358
+      },
+      {
+        "year": 2014,
+        "value": -7679,
+        "bericht": 2016,
+        "seite_pdf": 348
+      },
+      {
+        "year": 2015,
+        "value": -5956,
+        "bericht": 2017,
+        "seite_pdf": 365
+      },
+      {
+        "year": 2016,
+        "value": -4219,
+        "bericht": 2018,
+        "seite_pdf": 357
+      },
+      {
+        "year": 2017,
+        "value": 1245,
+        "bericht": 2019,
+        "seite_pdf": 339
+      },
+      {
+        "year": 2018,
+        "value": 3670,
+        "bericht": 2020,
+        "seite_pdf": 340
+      },
+      {
+        "year": 2019,
+        "value": 5115,
+        "bericht": 2021,
+        "seite_pdf": 362
+      },
+      {
+        "year": 2020,
+        "value": 2074,
+        "bericht": 2022,
+        "seite_pdf": 360
+      },
+      {
+        "year": 2021,
+        "value": -4753,
+        "bericht": 2023,
+        "seite_pdf": 339
+      },
+      {
+        "year": 2022,
+        "value": -6399,
+        "bericht": 2024,
+        "seite_pdf": 351
+      },
+      {
+        "year": 2023,
+        "value": -30159,
+        "bericht": 2024,
+        "seite_pdf": 351
+      },
+      {
+        "year": 2024,
+        "value": -9039,
+        "bericht": 2024,
+        "seite_pdf": 351
+      }
+    ],
+    "klinikum_eigenkapital": [
+      {
+        "year": 2008,
+        "value": 70767,
+        "bericht": 2010,
+        "seite_pdf": 319
+      },
+      {
+        "year": 2009,
+        "value": 69400,
+        "bericht": 2011,
+        "seite_pdf": 380
+      },
+      {
+        "year": 2010,
+        "value": 67375,
+        "bericht": 2012,
+        "seite_pdf": 390
+      },
+      {
+        "year": 2011,
+        "value": 63538,
+        "bericht": 2013,
+        "seite_pdf": 392
+      },
+      {
+        "year": 2012,
+        "value": 62020,
+        "bericht": 2014,
+        "seite_pdf": 372
+      },
+      {
+        "year": 2013,
+        "value": 45182,
+        "bericht": 2015,
+        "seite_pdf": 358
+      },
+      {
+        "year": 2014,
+        "value": 38353,
+        "bericht": 2016,
+        "seite_pdf": 348
+      },
+      {
+        "year": 2015,
+        "value": 38597,
+        "bericht": 2017,
+        "seite_pdf": 365
+      },
+      {
+        "year": 2016,
+        "value": 34378,
+        "bericht": 2018,
+        "seite_pdf": 357
+      },
+      {
+        "year": 2017,
+        "value": 35623,
+        "bericht": 2019,
+        "seite_pdf": 339
+      },
+      {
+        "year": 2018,
+        "value": 39293,
+        "bericht": 2020,
+        "seite_pdf": 340
+      },
+      {
+        "year": 2019,
+        "value": 44408,
+        "bericht": 2021,
+        "seite_pdf": 362
+      },
+      {
+        "year": 2020,
+        "value": 46483,
+        "bericht": 2022,
+        "seite_pdf": 360
+      },
+      {
+        "year": 2021,
+        "value": 41729,
+        "bericht": 2023,
+        "seite_pdf": 339
+      },
+      {
+        "year": 2022,
+        "value": 35330,
+        "bericht": 2024,
+        "seite_pdf": 351
+      },
+      {
+        "year": 2023,
+        "value": 20171,
+        "bericht": 2024,
+        "seite_pdf": 351
+      },
+      {
+        "year": 2024,
+        "value": 11132,
+        "bericht": 2024,
+        "seite_pdf": 351
+      }
+    ],
+    "klinikum_eigenkapitalquote": [
+      {
+        "year": 2008,
+        "value": 32.3,
+        "bericht": 2010,
+        "seite_pdf": 320
+      },
+      {
+        "year": 2009,
+        "value": 32.8,
+        "bericht": 2011,
+        "seite_pdf": 381
+      },
+      {
+        "year": 2010,
+        "value": 32.2,
+        "bericht": 2012,
+        "seite_pdf": 391
+      },
+      {
+        "year": 2011,
+        "value": 30.2,
+        "bericht": 2013,
+        "seite_pdf": 393
+      },
+      {
+        "year": 2012,
+        "value": 27.8,
+        "bericht": 2014,
+        "seite_pdf": 373
+      },
+      {
+        "year": 2013,
+        "value": 16.5,
+        "bericht": 2015,
+        "seite_pdf": 359
+      },
+      {
+        "year": 2014,
+        "value": 13.8,
+        "bericht": 2016,
+        "seite_pdf": 349
+      },
+      {
+        "year": 2015,
+        "value": 13.9,
+        "bericht": 2017,
+        "seite_pdf": 366
+      },
+      {
+        "year": 2016,
+        "value": 11.6,
+        "bericht": 2018,
+        "seite_pdf": 358
+      },
+      {
+        "year": 2017,
+        "value": 11.2,
+        "bericht": 2019,
+        "seite_pdf": 340
+      },
+      {
+        "year": 2018,
+        "value": 12.5,
+        "bericht": 2020,
+        "seite_pdf": 341
+      },
+      {
+        "year": 2019,
+        "value": 12.2,
+        "bericht": 2021,
+        "seite_pdf": 363
+      },
+      {
+        "year": 2020,
+        "value": 10.5,
+        "bericht": 2022,
+        "seite_pdf": 361
+      },
+      {
+        "year": 2021,
+        "value": 9.8,
+        "bericht": 2023,
+        "seite_pdf": 340
+      },
+      {
+        "year": 2022,
+        "value": 8.2,
+        "bericht": 2024,
+        "seite_pdf": 352
+      },
+      {
+        "year": 2023,
+        "value": 5,
+        "bericht": 2024,
+        "seite_pdf": 352
+      },
+      {
+        "year": 2024,
+        "value": 2.9,
+        "bericht": 2024,
+        "seite_pdf": 352
+      }
+    ],
+    "mobilo_verlustuebernahme": [
+      {
+        "year": 2008,
+        "value": 20375,
+        "bericht": 2010,
+        "seite_pdf": 285
+      },
+      {
+        "year": 2009,
+        "value": 22933,
+        "bericht": 2011,
+        "seite_pdf": 338
+      },
+      {
+        "year": 2010,
+        "value": 33681,
+        "bericht": 2012,
+        "seite_pdf": 350
+      },
+      {
+        "year": 2011,
+        "value": 24469,
+        "bericht": 2013,
+        "seite_pdf": 350
+      },
+      {
+        "year": 2012,
+        "value": 29845,
+        "bericht": 2014,
+        "seite_pdf": 335
+      },
+      {
+        "year": 2013,
+        "value": 29180,
+        "bericht": 2015,
+        "seite_pdf": 317
+      },
+      {
+        "year": 2014,
+        "value": 30085,
+        "bericht": 2016,
+        "seite_pdf": 310
+      },
+      {
+        "year": 2015,
+        "value": 32421,
+        "bericht": 2017,
+        "seite_pdf": 327
+      },
+      {
+        "year": 2016,
+        "value": 27703,
+        "bericht": 2018,
+        "seite_pdf": 319
+      },
+      {
+        "year": 2017,
+        "value": 28692,
+        "bericht": 2019,
+        "seite_pdf": 311
+      },
+      {
+        "year": 2018,
+        "value": 33499,
+        "bericht": 2020,
+        "seite_pdf": 313
+      },
+      {
+        "year": 2019,
+        "value": 35122,
+        "bericht": 2021,
+        "seite_pdf": 330
+      },
+      {
+        "year": 2020,
+        "value": 36464,
+        "bericht": 2022,
+        "seite_pdf": 328
+      },
+      {
+        "year": 2021,
+        "value": 35406,
+        "bericht": 2023,
+        "seite_pdf": 305
+      },
+      {
+        "year": 2022,
+        "value": 39336,
+        "bericht": 2024,
+        "seite_pdf": 315
+      },
+      {
+        "year": 2023,
+        "value": 43801,
+        "bericht": 2024,
+        "seite_pdf": 315
+      },
+      {
+        "year": 2024,
+        "value": 44522,
+        "bericht": 2024,
+        "seite_pdf": 315
+      }
+    ],
+    "heag_bankverbindlichkeiten": [
+      {
+        "year": 2008,
+        "value": 429352,
+        "bericht": 2010,
+        "seite_pdf": 71
+      },
+      {
+        "year": 2009,
+        "value": 591502,
+        "bericht": 2011,
+        "seite_pdf": 82
+      },
+      {
+        "year": 2010,
+        "value": 836142,
+        "bericht": 2012,
+        "seite_pdf": 68
+      },
+      {
+        "year": 2011,
+        "value": 863585,
+        "bericht": 2013,
+        "seite_pdf": 72
+      },
+      {
+        "year": 2012,
+        "value": 1219998,
+        "bericht": 2014,
+        "seite_pdf": 66
+      },
+      {
+        "year": 2013,
+        "value": 1280204,
+        "bericht": 2015,
+        "seite_pdf": 49
+      },
+      {
+        "year": 2014,
+        "value": 1209570,
+        "bericht": 2016,
+        "seite_pdf": 48
+      },
+      {
+        "year": 2015,
+        "value": 1120173,
+        "bericht": 2017,
+        "seite_pdf": 52
+      },
+      {
+        "year": 2016,
+        "value": 1026927,
+        "bericht": 2018,
+        "seite_pdf": 48
+      },
+      {
+        "year": 2017,
+        "value": 980589,
+        "bericht": 2019,
+        "seite_pdf": 45
+      },
+      {
+        "year": 2018,
+        "value": 1034336,
+        "bericht": 2020,
+        "seite_pdf": 46
+      },
+      {
+        "year": 2019,
+        "value": 1088076,
+        "bericht": 2021,
+        "seite_pdf": 46
+      },
+      {
+        "year": 2020,
+        "value": 1106694,
+        "bericht": 2022,
+        "seite_pdf": 46
+      },
+      {
+        "year": 2021,
+        "value": 1261136,
+        "bericht": 2023,
+        "seite_pdf": 42
+      },
+      {
+        "year": 2022,
+        "value": 1317862,
+        "bericht": 2024,
+        "seite_pdf": 42
+      },
+      {
+        "year": 2023,
+        "value": 1302638,
+        "bericht": 2024,
+        "seite_pdf": 42
+      },
+      {
+        "year": 2024,
+        "value": 1375296,
+        "bericht": 2024,
+        "seite_pdf": 42
+      }
+    ],
+    "heag_eigenkapital": [
+      {
+        "year": 2008,
+        "value": 600874,
+        "bericht": 2010,
+        "seite_pdf": 70
+      },
+      {
+        "year": 2009,
+        "value": 566829,
+        "bericht": 2011,
+        "seite_pdf": 81
+      },
+      {
+        "year": 2010,
+        "value": 530034,
+        "bericht": 2012,
+        "seite_pdf": 67
+      },
+      {
+        "year": 2011,
+        "value": 575115,
+        "bericht": 2013,
+        "seite_pdf": 71
+      },
+      {
+        "year": 2012,
+        "value": 236436,
+        "bericht": 2014,
+        "seite_pdf": 65
+      },
+      {
+        "year": 2013,
+        "value": 176778,
+        "bericht": 2015,
+        "seite_pdf": 48
+      },
+      {
+        "year": 2014,
+        "value": 150934,
+        "bericht": 2016,
+        "seite_pdf": 47
+      },
+      {
+        "year": 2015,
+        "value": 156899,
+        "bericht": 2017,
+        "seite_pdf": 51
+      },
+      {
+        "year": 2016,
+        "value": 179214,
+        "bericht": 2018,
+        "seite_pdf": 47
+      },
+      {
+        "year": 2017,
+        "value": 191023,
+        "bericht": 2019,
+        "seite_pdf": 44
+      },
+      {
+        "year": 2018,
+        "value": 238350,
+        "bericht": 2020,
+        "seite_pdf": 45
+      },
+      {
+        "year": 2019,
+        "value": 243493,
+        "bericht": 2021,
+        "seite_pdf": 45
+      },
+      {
+        "year": 2020,
+        "value": 268331,
+        "bericht": 2022,
+        "seite_pdf": 45
+      },
+      {
+        "year": 2021,
+        "value": 283946,
+        "bericht": 2023,
+        "seite_pdf": 41
+      },
+      {
+        "year": 2022,
+        "value": 340626,
+        "bericht": 2024,
+        "seite_pdf": 41
+      },
+      {
+        "year": 2023,
+        "value": 431375,
+        "bericht": 2024,
+        "seite_pdf": 41
+      },
+      {
+        "year": 2024,
+        "value": 483346,
+        "bericht": 2024,
+        "seite_pdf": 41
+      }
+    ]
+  },
+  "klinikum_bruecke": {
+    "von": 2008,
+    "bis": 2024,
+    "eigenkapital_anfang": 70767,
+    "summe_jahresergebnisse": -103729,
+    "summe_sonstige": 44094,
+    "eigenkapital_ende": 11132,
+    "sonstige_veraenderung": [
+      {
+        "year": 2009,
+        "value": 725
+      },
+      {
+        "year": 2010,
+        "value": 2799
+      },
+      {
+        "year": 2011,
+        "value": 2200
+      },
+      {
+        "year": 2012,
+        "value": 15720
+      },
+      {
+        "year": 2013,
+        "value": 600
+      },
+      {
+        "year": 2014,
+        "value": 850
+      },
+      {
+        "year": 2015,
+        "value": 6200
+      },
+      {
+        "year": 2016,
+        "value": 0
+      },
+      {
+        "year": 2017,
+        "value": 0
+      },
+      {
+        "year": 2018,
+        "value": 0
+      },
+      {
+        "year": 2019,
+        "value": 0
+      },
+      {
+        "year": 2020,
+        "value": 1
+      },
+      {
+        "year": 2021,
+        "value": -1
+      },
+      {
+        "year": 2022,
+        "value": 0
+      },
+      {
+        "year": 2023,
+        "value": 15000
+      },
+      {
+        "year": 2024,
+        "value": 0
+      }
+    ]
+  },
+  "mobilo_zuschuss_stadt": {
+    "year": 2024,
+    "value": 23487,
+    "bericht": 2024,
+    "seite_pdf": 29
+  },
+  "kontext": {
+    "klinikum": [
+      {
+        "text": "Für den Verlust 2023 nennt der Bericht vor allem die Tarifabschlüsse und den Wegfall der Corona-Ausgleichszahlungen. Dazu kamen Abschreibungen auf Forderungen und Ausleihungen an die Tochter Marienhospital von zusammen 11,3 Mio. €.",
+        "quelle": "Beteiligungsbericht 2023, PDF-S. 341; 2024, PDF-S. 353"
+      },
+      {
+        "text": "Für 2025 erwartet das Klinikum einen höheren Verlust als 2024.",
+        "quelle": "Beteiligungsbericht 2024, PDF-S. 354"
+      }
+    ],
+    "mobilo": [
+      {
+        "text": "Den Verlust trägt nicht allein die HEAG: Ihr Anteil ist seit einem Vertrag von 1995 auf 12,8 Mio. € im Jahr begrenzt.",
+        "quelle": "Beteiligungsbericht 2024, HEAG Holding AG, PDF-S. 487"
+      },
+      {
+        "text": "Für 2025 sind 53,0 Mio. € geplant (Plan, kein Ist), unter anderem wegen Abschreibungen und Zinsen für die neuen Straßenbahnen.",
+        "quelle": "Beteiligungsbericht 2024, PDF-S. 318"
+      }
+    ],
+    "heag": [
+      {
+        "text": "2012 kaufte die HEAG 40 % der HSE (heute ENTEGA) von E.ON zurück, finanziert mit Darlehen. Die Schulden stiegen. Das Eigenkapital sank, weil der Kaufpreisaufschlag und die Anteile anderer Gesellschafter verrechnet wurden.",
+        "quelle": "Beteiligungsbericht 2012, PDF-S. 70"
+      }
+    ]
+  }
+}

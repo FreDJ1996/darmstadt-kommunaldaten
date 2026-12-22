@@ -104,6 +104,18 @@ SCHEMA: dict[str, list[tuple[str, str]]] = {
         ("vorlage_reported.bilanzsumme.value", NUM),
         ("data_quality_notes", LIST),
     ],
+    "stadtwirtschaft/zeitreihen.json": [
+        ("series.klinikum_ergebnis", LIST),
+        ("series.klinikum_eigenkapital", LIST),
+        ("series.klinikum_eigenkapitalquote", LIST),
+        ("series.mobilo_verlustuebernahme", LIST),
+        ("series.heag_bankverbindlichkeiten", LIST),
+        ("series.heag_eigenkapital", LIST),
+        ("klinikum_bruecke.summe_sonstige", NUM),
+        ("klinikum_bruecke.sonstige_veraenderung", LIST),
+        ("mobilo_zuschuss_stadt.value", NUM),
+        ("kontext", DICT),
+    ],
     "klima/kpi_summary.json": [
         ("timestamp_utc", STR),
         ("temperature_kpis.warming_delta_c", NUM),
