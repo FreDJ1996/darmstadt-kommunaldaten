@@ -1,12 +1,12 @@
 {
-  "generated_at_utc": "2026-12-24T12:46:21.937078+00:00",
-  "generated_at_local": "2026-12-24T13:46:21.937078+01:00",
-  "run_count": 11,
+  "generated_at_utc": "2026-12-25T12:34:21.925892+00:00",
+  "generated_at_local": "2026-12-25T13:34:21.925892+01:00",
+  "run_count": 12,
   "report_count": 3671,
   "date_range": {
     "min_created_date": "2023-01-04",
     "max_created_date": "2026-12-23",
-    "last_run_local": "2026-12-24T13:44:18.430694+01:00"
+    "last_run_local": "2026-12-25T13:32:26.408701+01:00"
   },
   "overview": {
     "open_count": 759,
@@ -21,8 +21,8 @@
     "resolution_sample_count": 2223,
     "median_resolution_days": 12.781944444444445,
     "p90_resolution_days": 91.68194444444444,
-    "open_gt_30d": 996,
-    "open_gt_90d": 836,
+    "open_gt_30d": 999,
+    "open_gt_90d": 839,
     "open_gt_180d": 609,
     "district_geo_resolved_count": 2561
   },
@@ -59,8 +59,8 @@
       "resolution_sample_count": 1013,
       "median_resolution_days": 10.934027777777779,
       "p90_resolution_days": 76.025,
-      "open_gt_30d": 455,
-      "open_gt_90d": 383,
+      "open_gt_30d": 457,
+      "open_gt_90d": 384,
       "open_gt_180d": 279,
       "categories": [
         "Gehwegschäden > Kleinere Gehwegschäden",
@@ -85,8 +85,8 @@
       "resolution_sample_count": 1026,
       "median_resolution_days": 13.924305555555556,
       "p90_resolution_days": 98.22847222222222,
-      "open_gt_30d": 434,
-      "open_gt_90d": 369,
+      "open_gt_30d": 435,
+      "open_gt_90d": 371,
       "open_gt_180d": 289,
       "categories": [
         "Beleuchtung > Beleuchtung",
@@ -141,7 +141,7 @@
       "median_resolution_days": 14.015277777777778,
       "p90_resolution_days": 69.17708333333333,
       "open_gt_30d": 60,
-      "open_gt_90d": 36,
+      "open_gt_90d": 37,
       "open_gt_180d": 18,
       "categories": [
         "E-Roller",
@@ -165,8 +165,8 @@
       "resolution_sample_count": 787,
       "median_resolution_days": 13.838888888888889,
       "p90_resolution_days": 101.6138888888889,
-      "open_gt_30d": 374,
-      "open_gt_90d": 333,
+      "open_gt_30d": 375,
+      "open_gt_90d": 334,
       "open_gt_180d": 271,
       "categories": [
         "Beleuchtung > Beleuchtung",
@@ -213,8 +213,8 @@
       "resolution_sample_count": 1013,
       "median_resolution_days": 10.934027777777779,
       "p90_resolution_days": 76.025,
-      "open_gt_30d": 455,
-      "open_gt_90d": 383,
+      "open_gt_30d": 457,
+      "open_gt_90d": 384,
       "open_gt_180d": 279,
       "categories": [
         "Gehwegschäden > Kleinere Gehwegschäden",
@@ -425,7 +425,7 @@
       "resolution_sample_count": 237,
       "median_resolution_days": 7.839583333333334,
       "p90_resolution_days": 81.92916666666666,
-      "open_gt_30d": 137,
+      "open_gt_30d": 138,
       "open_gt_90d": 123,
       "open_gt_180d": 118,
       "dezernat": "Dezernat IV",
@@ -445,7 +445,7 @@
       "median_resolution_days": 26.823958333333334,
       "p90_resolution_days": 119.76597222222222,
       "open_gt_30d": 21,
-      "open_gt_90d": 12,
+      "open_gt_90d": 13,
       "open_gt_180d": 6,
       "dezernat": "Dezernat VI",
       "dezernent": "Paul Georg Wandrey (CDU)",
@@ -463,8 +463,8 @@
       "resolution_sample_count": 40,
       "median_resolution_days": 32.53923611111111,
       "p90_resolution_days": 343.6666666666667,
-      "open_gt_30d": 38,
-      "open_gt_90d": 31,
+      "open_gt_30d": 39,
+      "open_gt_90d": 32,
       "open_gt_180d": 25,
       "dezernat": "Dezernat VI",
       "dezernent": "Paul Georg Wandrey (CDU)",
@@ -672,8 +672,8 @@
       "resolution_sample_count": 654,
       "median_resolution_days": 11.978472222222223,
       "p90_resolution_days": 55.13472222222222,
-      "open_gt_30d": 217,
-      "open_gt_90d": 168,
+      "open_gt_30d": 218,
+      "open_gt_90d": 169,
       "open_gt_180d": 89,
       "dezernat": "Dezernat IV",
       "dezernent": "André Schellenberg (CDU)",
@@ -951,7 +951,7 @@
       "rejected_count": 0,
       "resolution_rate": 0.6038647342995169,
       "report_count": 414,
-      "open_gt_30d": 128,
+      "open_gt_30d": 129,
       "open_gt_90d": 101
     },
     "Bessungen": {
@@ -963,7 +963,7 @@
       "resolution_rate": 0.6252821670428894,
       "report_count": 443,
       "open_gt_30d": 118,
-      "open_gt_90d": 98
+      "open_gt_90d": 99
     },
     "Eberstadt": {
       "open_count": 107,
@@ -984,7 +984,7 @@
       "rejected_count": 0,
       "resolution_rate": 0.7058823529411765,
       "report_count": 136,
-      "open_gt_30d": 27,
+      "open_gt_30d": 28,
       "open_gt_90d": 25
     },
     "Mitte": {
@@ -996,7 +996,7 @@
       "resolution_rate": 0.609271523178808,
       "report_count": 453,
       "open_gt_30d": 123,
-      "open_gt_90d": 108
+      "open_gt_90d": 110
     },
     "Nord": {
       "open_count": 127,
@@ -1039,7 +1039,7 @@
       "rejected_count": 0,
       "resolution_rate": 0.6454352441613588,
       "report_count": 471,
-      "open_gt_30d": 121,
+      "open_gt_30d": 122,
       "open_gt_90d": 96
     },
     "Wixhausen": {
