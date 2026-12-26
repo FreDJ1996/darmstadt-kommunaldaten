@@ -1,12 +1,12 @@
 {
-  "generated_at_utc": "2026-12-25T12:34:21.925892+00:00",
-  "generated_at_local": "2026-12-25T13:34:21.925892+01:00",
-  "run_count": 12,
+  "generated_at_utc": "2026-12-26T11:55:55.936709+00:00",
+  "generated_at_local": "2026-12-26T12:55:55.936709+01:00",
+  "run_count": 13,
   "report_count": 3671,
   "date_range": {
     "min_created_date": "2023-01-04",
     "max_created_date": "2026-12-23",
-    "last_run_local": "2026-12-25T13:32:26.408701+01:00"
+    "last_run_local": "2026-12-26T12:53:57.755221+01:00"
   },
   "overview": {
     "open_count": 759,
@@ -21,9 +21,9 @@
     "resolution_sample_count": 2223,
     "median_resolution_days": 12.781944444444445,
     "p90_resolution_days": 91.68194444444444,
-    "open_gt_30d": 999,
+    "open_gt_30d": 1001,
     "open_gt_90d": 839,
-    "open_gt_180d": 609,
+    "open_gt_180d": 610,
     "district_geo_resolved_count": 2561
   },
   "by_dezernat": {
@@ -85,9 +85,9 @@
       "resolution_sample_count": 1026,
       "median_resolution_days": 13.924305555555556,
       "p90_resolution_days": 98.22847222222222,
-      "open_gt_30d": 435,
+      "open_gt_30d": 437,
       "open_gt_90d": 371,
-      "open_gt_180d": 289,
+      "open_gt_180d": 290,
       "categories": [
         "Beleuchtung > Beleuchtung",
         "E-Roller",
@@ -165,9 +165,9 @@
       "resolution_sample_count": 787,
       "median_resolution_days": 13.838888888888889,
       "p90_resolution_days": 101.6138888888889,
-      "open_gt_30d": 375,
+      "open_gt_30d": 377,
       "open_gt_90d": 334,
-      "open_gt_180d": 271,
+      "open_gt_180d": 272,
       "categories": [
         "Beleuchtung > Beleuchtung",
         "Radverkehr > Defekte Verkehrsschilder und Wegweiser",
@@ -332,7 +332,7 @@
       "p90_resolution_days": 41.636805555555554,
       "open_gt_30d": 186,
       "open_gt_90d": 178,
-      "open_gt_180d": 159,
+      "open_gt_180d": 160,
       "dezernat": "Dezernat VI",
       "dezernent": "Paul Georg Wandrey (CDU)",
       "amt": "Amt 66 (Mobilitäts- und Tiefbauamt)",
@@ -653,7 +653,7 @@
       "resolution_sample_count": 281,
       "median_resolution_days": 31.81875,
       "p90_resolution_days": 149.54513888888889,
-      "open_gt_30d": 135,
+      "open_gt_30d": 137,
       "open_gt_90d": 114,
       "open_gt_180d": 78,
       "dezernat": "Dezernat VI",
@@ -984,7 +984,7 @@
       "rejected_count": 0,
       "resolution_rate": 0.7058823529411765,
       "report_count": 136,
-      "open_gt_30d": 28,
+      "open_gt_30d": 29,
       "open_gt_90d": 25
     },
     "Mitte": {
@@ -995,7 +995,7 @@
       "rejected_count": 0,
       "resolution_rate": 0.609271523178808,
       "report_count": 453,
-      "open_gt_30d": 123,
+      "open_gt_30d": 124,
       "open_gt_90d": 110
     },
     "Nord": {
