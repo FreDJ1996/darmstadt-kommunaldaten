@@ -1,12 +1,12 @@
 {
-  "generated_at_utc": "2026-12-26T11:55:55.936709+00:00",
-  "generated_at_local": "2026-12-26T12:55:55.936709+01:00",
-  "run_count": 13,
+  "generated_at_utc": "2026-12-27T12:01:42.247231+00:00",
+  "generated_at_local": "2026-12-27T13:01:42.247231+01:00",
+  "run_count": 14,
   "report_count": 3671,
   "date_range": {
     "min_created_date": "2023-01-04",
     "max_created_date": "2026-12-23",
-    "last_run_local": "2026-12-26T12:53:57.755221+01:00"
+    "last_run_local": "2026-12-27T12:59:33.423595+01:00"
   },
   "overview": {
     "open_count": 759,
@@ -21,8 +21,8 @@
     "resolution_sample_count": 2223,
     "median_resolution_days": 12.781944444444445,
     "p90_resolution_days": 91.68194444444444,
-    "open_gt_30d": 1001,
-    "open_gt_90d": 839,
+    "open_gt_30d": 1005,
+    "open_gt_90d": 841,
     "open_gt_180d": 610,
     "district_geo_resolved_count": 2561
   },
@@ -59,7 +59,7 @@
       "resolution_sample_count": 1013,
       "median_resolution_days": 10.934027777777779,
       "p90_resolution_days": 76.025,
-      "open_gt_30d": 457,
+      "open_gt_30d": 459,
       "open_gt_90d": 384,
       "open_gt_180d": 279,
       "categories": [
@@ -85,8 +85,8 @@
       "resolution_sample_count": 1026,
       "median_resolution_days": 13.924305555555556,
       "p90_resolution_days": 98.22847222222222,
-      "open_gt_30d": 437,
-      "open_gt_90d": 371,
+      "open_gt_30d": 439,
+      "open_gt_90d": 372,
       "open_gt_180d": 290,
       "categories": [
         "Beleuchtung > Beleuchtung",
@@ -115,7 +115,7 @@
       "median_resolution_days": 21.94375,
       "p90_resolution_days": 523.8930555555555,
       "open_gt_30d": 65,
-      "open_gt_90d": 46,
+      "open_gt_90d": 47,
       "open_gt_180d": 14,
       "categories": [
         "Defekte & Störungen > Schäden an öffentlichen Einrichtungen",
@@ -140,8 +140,8 @@
       "resolution_sample_count": 239,
       "median_resolution_days": 14.015277777777778,
       "p90_resolution_days": 69.17708333333333,
-      "open_gt_30d": 60,
-      "open_gt_90d": 37,
+      "open_gt_30d": 61,
+      "open_gt_90d": 38,
       "open_gt_180d": 18,
       "categories": [
         "E-Roller",
@@ -165,7 +165,7 @@
       "resolution_sample_count": 787,
       "median_resolution_days": 13.838888888888889,
       "p90_resolution_days": 101.6138888888889,
-      "open_gt_30d": 377,
+      "open_gt_30d": 378,
       "open_gt_90d": 334,
       "open_gt_180d": 272,
       "categories": [
@@ -213,7 +213,7 @@
       "resolution_sample_count": 1013,
       "median_resolution_days": 10.934027777777779,
       "p90_resolution_days": 76.025,
-      "open_gt_30d": 457,
+      "open_gt_30d": 459,
       "open_gt_90d": 384,
       "open_gt_180d": 279,
       "categories": [
@@ -307,7 +307,7 @@
       "median_resolution_days": 21.491319444444443,
       "p90_resolution_days": 68.68958333333333,
       "open_gt_30d": 36,
-      "open_gt_90d": 20,
+      "open_gt_90d": 21,
       "open_gt_180d": 3,
       "categories": [
         "Defekte & Störungen > Schäden an öffentlichen Einrichtungen"
@@ -350,7 +350,7 @@
       "median_resolution_days": 21.491319444444443,
       "p90_resolution_days": 68.68958333333333,
       "open_gt_30d": 36,
-      "open_gt_90d": 20,
+      "open_gt_90d": 21,
       "open_gt_180d": 3,
       "dezernat": "Querschnitt",
       "dezernent": "Mehrere Dezernate",
@@ -407,7 +407,7 @@
       "median_resolution_days": 7.879861111111111,
       "p90_resolution_days": 59.94444444444444,
       "open_gt_30d": 29,
-      "open_gt_90d": 17,
+      "open_gt_90d": 18,
       "open_gt_180d": 7,
       "dezernat": "Dezernat VI",
       "dezernent": "Paul Georg Wandrey (CDU)",
@@ -577,7 +577,7 @@
       "resolution_sample_count": 87,
       "median_resolution_days": 30.693055555555556,
       "p90_resolution_days": 115.80902777777777,
-      "open_gt_30d": 8,
+      "open_gt_30d": 9,
       "open_gt_90d": 5,
       "open_gt_180d": 3,
       "dezernat": "Dezernat VI",
@@ -653,7 +653,7 @@
       "resolution_sample_count": 281,
       "median_resolution_days": 31.81875,
       "p90_resolution_days": 149.54513888888889,
-      "open_gt_30d": 137,
+      "open_gt_30d": 138,
       "open_gt_90d": 114,
       "open_gt_180d": 78,
       "dezernat": "Dezernat VI",
@@ -672,7 +672,7 @@
       "resolution_sample_count": 654,
       "median_resolution_days": 11.978472222222223,
       "p90_resolution_days": 55.13472222222222,
-      "open_gt_30d": 218,
+      "open_gt_30d": 220,
       "open_gt_90d": 169,
       "open_gt_180d": 89,
       "dezernat": "Dezernat IV",
@@ -962,8 +962,8 @@
       "rejected_count": 0,
       "resolution_rate": 0.6252821670428894,
       "report_count": 443,
-      "open_gt_30d": 118,
-      "open_gt_90d": 99
+      "open_gt_30d": 119,
+      "open_gt_90d": 100
     },
     "Eberstadt": {
       "open_count": 107,
@@ -974,7 +974,7 @@
       "resolution_rate": 0.6035242290748899,
       "report_count": 454,
       "open_gt_30d": 138,
-      "open_gt_90d": 119
+      "open_gt_90d": 120
     },
     "Kranichstein": {
       "open_count": 21,
@@ -984,7 +984,7 @@
       "rejected_count": 0,
       "resolution_rate": 0.7058823529411765,
       "report_count": 136,
-      "open_gt_30d": 29,
+      "open_gt_30d": 30,
       "open_gt_90d": 25
     },
     "Mitte": {
@@ -995,7 +995,7 @@
       "rejected_count": 0,
       "resolution_rate": 0.609271523178808,
       "report_count": 453,
-      "open_gt_30d": 124,
+      "open_gt_30d": 125,
       "open_gt_90d": 110
     },
     "Nord": {
@@ -1006,7 +1006,7 @@
       "rejected_count": 0,
       "resolution_rate": 0.6747503566333809,
       "report_count": 701,
-      "open_gt_30d": 170,
+      "open_gt_30d": 171,
       "open_gt_90d": 142
     },
     "Ost": {
