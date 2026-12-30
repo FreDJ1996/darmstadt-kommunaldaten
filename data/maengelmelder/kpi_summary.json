@@ -1,12 +1,12 @@
 {
-  "generated_at_utc": "2026-12-29T13:54:32.165041+00:00",
-  "generated_at_local": "2026-12-29T14:54:32.165041+01:00",
-  "run_count": 16,
+  "generated_at_utc": "2026-12-30T13:06:51.366746+00:00",
+  "generated_at_local": "2026-12-30T14:06:51.366746+01:00",
+  "run_count": 17,
   "report_count": 3671,
   "date_range": {
     "min_created_date": "2023-01-04",
     "max_created_date": "2026-12-23",
-    "last_run_local": "2026-12-29T14:52:24.296162+01:00"
+    "last_run_local": "2026-12-30T14:04:51.342904+01:00"
   },
   "overview": {
     "open_count": 759,
@@ -15,15 +15,15 @@
     "other_count": 241,
     "rejected_count": 0,
     "resolution_rate": 0.6314355761372923,
-    "archived_count": 47,
+    "archived_count": 54,
     "resolved_undated_count": 86,
     "details_fetched_count": 3659,
     "resolution_sample_count": 2232,
     "median_resolution_days": 12.774305555555557,
     "p90_resolution_days": 91.23958333333333,
-    "open_gt_30d": 1013,
-    "open_gt_90d": 848,
-    "open_gt_180d": 611,
+    "open_gt_30d": 1016,
+    "open_gt_90d": 850,
+    "open_gt_180d": 613,
     "district_geo_resolved_count": 2561
   },
   "by_dezernat": {
@@ -39,7 +39,7 @@
       "median_resolution_days": 12.855555555555554,
       "p90_resolution_days": 171.75208333333333,
       "open_gt_30d": 42,
-      "open_gt_90d": 38,
+      "open_gt_90d": 39,
       "open_gt_180d": 27,
       "categories": [
         "Spielplätze > Defekte an Spielgeräten"
@@ -60,8 +60,8 @@
       "median_resolution_days": 10.940277777777778,
       "p90_resolution_days": 75.23472222222222,
       "open_gt_30d": 462,
-      "open_gt_90d": 387,
-      "open_gt_180d": 280,
+      "open_gt_90d": 388,
+      "open_gt_180d": 282,
       "categories": [
         "Gehwegschäden > Kleinere Gehwegschäden",
         "Radverkehr > Oberflächenschäden",
@@ -85,7 +85,7 @@
       "resolution_sample_count": 1027,
       "median_resolution_days": 13.90625,
       "p90_resolution_days": 98.22847222222222,
-      "open_gt_30d": 442,
+      "open_gt_30d": 443,
       "open_gt_90d": 375,
       "open_gt_180d": 290,
       "categories": [
@@ -114,7 +114,7 @@
       "resolution_sample_count": 102,
       "median_resolution_days": 21.94375,
       "p90_resolution_days": 523.8930555555555,
-      "open_gt_30d": 67,
+      "open_gt_30d": 69,
       "open_gt_90d": 48,
       "open_gt_180d": 14,
       "categories": [
@@ -165,7 +165,7 @@
       "resolution_sample_count": 787,
       "median_resolution_days": 13.838888888888889,
       "p90_resolution_days": 101.6138888888889,
-      "open_gt_30d": 379,
+      "open_gt_30d": 380,
       "open_gt_90d": 334,
       "open_gt_180d": 272,
       "categories": [
@@ -192,7 +192,7 @@
       "median_resolution_days": 12.855555555555554,
       "p90_resolution_days": 171.75208333333333,
       "open_gt_30d": 42,
-      "open_gt_90d": 38,
+      "open_gt_90d": 39,
       "open_gt_180d": 27,
       "categories": [
         "Spielplätze > Defekte an Spielgeräten"
@@ -214,8 +214,8 @@
       "median_resolution_days": 10.940277777777778,
       "p90_resolution_days": 75.23472222222222,
       "open_gt_30d": 462,
-      "open_gt_90d": 387,
-      "open_gt_180d": 280,
+      "open_gt_90d": 388,
+      "open_gt_180d": 282,
       "categories": [
         "Gehwegschäden > Kleinere Gehwegschäden",
         "Radverkehr > Oberflächenschäden",
@@ -284,7 +284,7 @@
       "resolution_sample_count": 19,
       "median_resolution_days": 10.759722222222223,
       "p90_resolution_days": 52.12986111111111,
-      "open_gt_30d": 10,
+      "open_gt_30d": 11,
       "open_gt_90d": 10,
       "open_gt_180d": 1,
       "categories": [
@@ -306,7 +306,7 @@
       "resolution_sample_count": 42,
       "median_resolution_days": 21.491319444444443,
       "p90_resolution_days": 68.68958333333333,
-      "open_gt_30d": 38,
+      "open_gt_30d": 39,
       "open_gt_90d": 22,
       "open_gt_180d": 3,
       "categories": [
@@ -330,7 +330,7 @@
       "resolution_sample_count": 369,
       "median_resolution_days": 9.83125,
       "p90_resolution_days": 41.636805555555554,
-      "open_gt_30d": 186,
+      "open_gt_30d": 187,
       "open_gt_90d": 178,
       "open_gt_180d": 160,
       "dezernat": "Dezernat VI",
@@ -349,7 +349,7 @@
       "resolution_sample_count": 42,
       "median_resolution_days": 21.491319444444443,
       "p90_resolution_days": 68.68958333333333,
-      "open_gt_30d": 38,
+      "open_gt_30d": 39,
       "open_gt_90d": 22,
       "open_gt_180d": 3,
       "dezernat": "Querschnitt",
@@ -522,7 +522,7 @@
       "p90_resolution_days": 578.9916666666667,
       "open_gt_30d": 54,
       "open_gt_90d": 47,
-      "open_gt_180d": 36,
+      "open_gt_180d": 38,
       "dezernat": "Dezernat IV",
       "dezernent": "André Schellenberg (CDU)",
       "amt": "EB EAD (70)",
@@ -558,7 +558,7 @@
       "resolution_sample_count": 19,
       "median_resolution_days": 10.759722222222223,
       "p90_resolution_days": 52.12986111111111,
-      "open_gt_30d": 10,
+      "open_gt_30d": 11,
       "open_gt_90d": 10,
       "open_gt_180d": 1,
       "dezernat": "Querschnitt",
@@ -597,7 +597,7 @@
       "median_resolution_days": 12.855555555555554,
       "p90_resolution_days": 171.75208333333333,
       "open_gt_30d": 42,
-      "open_gt_90d": 38,
+      "open_gt_90d": 39,
       "open_gt_180d": 27,
       "dezernat": "Dezernat III",
       "dezernent": "Michael Kolmer (Bündnis 90/Die Grünen)",
@@ -673,7 +673,7 @@
       "median_resolution_days": 12.005902777777777,
       "p90_resolution_days": 54.84305555555556,
       "open_gt_30d": 221,
-      "open_gt_90d": 171,
+      "open_gt_90d": 172,
       "open_gt_180d": 90,
       "dezernat": "Dezernat IV",
       "dezernent": "André Schellenberg (CDU)",
@@ -962,7 +962,7 @@
       "rejected_count": 0,
       "resolution_rate": 0.6297968397291196,
       "report_count": 443,
-      "open_gt_30d": 121,
+      "open_gt_30d": 122,
       "open_gt_90d": 101
     },
     "Eberstadt": {
@@ -995,8 +995,8 @@
       "rejected_count": 0,
       "resolution_rate": 0.6136865342163356,
       "report_count": 453,
-      "open_gt_30d": 128,
-      "open_gt_90d": 110
+      "open_gt_30d": 129,
+      "open_gt_90d": 112
     },
     "Nord": {
       "open_count": 127,
@@ -1017,7 +1017,7 @@
       "rejected_count": 0,
       "resolution_rate": 0.5894495412844036,
       "report_count": 436,
-      "open_gt_30d": 125,
+      "open_gt_30d": 126,
       "open_gt_90d": 107
     },
     "Unbekannt": {
