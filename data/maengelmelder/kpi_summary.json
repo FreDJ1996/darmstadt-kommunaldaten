@@ -1,12 +1,12 @@
 {
-  "generated_at_utc": "2026-12-31T13:26:56.122553+00:00",
-  "generated_at_local": "2026-12-31T14:26:56.122553+01:00",
-  "run_count": 18,
+  "generated_at_utc": "2027-01-01T13:56:23.855364+00:00",
+  "generated_at_local": "2027-01-01T14:56:23.855364+01:00",
+  "run_count": 19,
   "report_count": 3671,
   "date_range": {
     "min_created_date": "2023-01-04",
     "max_created_date": "2026-12-23",
-    "last_run_local": "2026-12-31T14:24:51.563926+01:00"
+    "last_run_local": "2027-01-01T14:54:16.611830+01:00"
   },
   "overview": {
     "open_count": 758,
@@ -21,9 +21,9 @@
     "resolution_sample_count": 2233,
     "median_resolution_days": 12.766666666666667,
     "p90_resolution_days": 91.23958333333333,
-    "open_gt_30d": 1017,
-    "open_gt_90d": 851,
-    "open_gt_180d": 615,
+    "open_gt_30d": 1021,
+    "open_gt_90d": 854,
+    "open_gt_180d": 616,
     "district_geo_resolved_count": 2561
   },
   "by_dezernat": {
@@ -59,9 +59,9 @@
       "resolution_sample_count": 1022,
       "median_resolution_days": 10.93888888888889,
       "p90_resolution_days": 75.23472222222222,
-      "open_gt_30d": 462,
-      "open_gt_90d": 389,
-      "open_gt_180d": 282,
+      "open_gt_30d": 465,
+      "open_gt_90d": 391,
+      "open_gt_180d": 283,
       "categories": [
         "Gehwegschäden > Kleinere Gehwegschäden",
         "Radverkehr > Oberflächenschäden",
@@ -85,8 +85,8 @@
       "resolution_sample_count": 1027,
       "median_resolution_days": 13.90625,
       "p90_resolution_days": 98.22847222222222,
-      "open_gt_30d": 444,
-      "open_gt_90d": 375,
+      "open_gt_30d": 445,
+      "open_gt_90d": 376,
       "open_gt_180d": 292,
       "categories": [
         "Beleuchtung > Beleuchtung",
@@ -141,7 +141,7 @@
       "median_resolution_days": 13.978819444444444,
       "p90_resolution_days": 69.175,
       "open_gt_30d": 63,
-      "open_gt_90d": 41,
+      "open_gt_90d": 42,
       "open_gt_180d": 18,
       "categories": [
         "E-Roller",
@@ -165,7 +165,7 @@
       "resolution_sample_count": 787,
       "median_resolution_days": 13.838888888888889,
       "p90_resolution_days": 101.6138888888889,
-      "open_gt_30d": 381,
+      "open_gt_30d": 382,
       "open_gt_90d": 334,
       "open_gt_180d": 274,
       "categories": [
@@ -213,9 +213,9 @@
       "resolution_sample_count": 1022,
       "median_resolution_days": 10.93888888888889,
       "p90_resolution_days": 75.23472222222222,
-      "open_gt_30d": 462,
-      "open_gt_90d": 389,
-      "open_gt_180d": 282,
+      "open_gt_30d": 465,
+      "open_gt_90d": 391,
+      "open_gt_180d": 283,
       "categories": [
         "Gehwegschäden > Kleinere Gehwegschäden",
         "Radverkehr > Oberflächenschäden",
@@ -407,7 +407,7 @@
       "median_resolution_days": 7.81875,
       "p90_resolution_days": 59.94444444444444,
       "open_gt_30d": 29,
-      "open_gt_90d": 20,
+      "open_gt_90d": 21,
       "open_gt_180d": 7,
       "dezernat": "Dezernat VI",
       "dezernent": "Paul Georg Wandrey (CDU)",
@@ -425,8 +425,8 @@
       "resolution_sample_count": 238,
       "median_resolution_days": 7.790625,
       "p90_resolution_days": 81.92916666666666,
-      "open_gt_30d": 140,
-      "open_gt_90d": 123,
+      "open_gt_30d": 142,
+      "open_gt_90d": 124,
       "open_gt_180d": 118,
       "dezernat": "Dezernat IV",
       "dezernent": "André Schellenberg (CDU)",
@@ -653,7 +653,7 @@
       "resolution_sample_count": 281,
       "median_resolution_days": 31.81875,
       "p90_resolution_days": 149.54513888888889,
-      "open_gt_30d": 140,
+      "open_gt_30d": 141,
       "open_gt_90d": 114,
       "open_gt_180d": 78,
       "dezernat": "Dezernat VI",
@@ -672,9 +672,9 @@
       "resolution_sample_count": 662,
       "median_resolution_days": 12.005902777777777,
       "p90_resolution_days": 54.84305555555556,
-      "open_gt_30d": 221,
-      "open_gt_90d": 173,
-      "open_gt_180d": 90,
+      "open_gt_30d": 222,
+      "open_gt_90d": 174,
+      "open_gt_180d": 91,
       "dezernat": "Dezernat IV",
       "dezernent": "André Schellenberg (CDU)",
       "amt": "EB EAD (70)",
@@ -952,7 +952,7 @@
       "resolution_rate": 0.606280193236715,
       "report_count": 414,
       "open_gt_30d": 129,
-      "open_gt_90d": 102
+      "open_gt_90d": 103
     },
     "Bessungen": {
       "open_count": 90,
@@ -995,7 +995,7 @@
       "rejected_count": 0,
       "resolution_rate": 0.6136865342163356,
       "report_count": 453,
-      "open_gt_30d": 129,
+      "open_gt_30d": 131,
       "open_gt_90d": 112
     },
     "Nord": {
@@ -1006,7 +1006,7 @@
       "rejected_count": 0,
       "resolution_rate": 0.6761768901569187,
       "report_count": 701,
-      "open_gt_30d": 174,
+      "open_gt_30d": 176,
       "open_gt_90d": 144
     },
     "Ost": {
@@ -1018,7 +1018,7 @@
       "resolution_rate": 0.5894495412844036,
       "report_count": 436,
       "open_gt_30d": 127,
-      "open_gt_90d": 108
+      "open_gt_90d": 109
     },
     "Unbekannt": {
       "open_count": 4,
@@ -1040,7 +1040,7 @@
       "resolution_rate": 0.6518046709129511,
       "report_count": 471,
       "open_gt_30d": 122,
-      "open_gt_90d": 96
+      "open_gt_90d": 97
     },
     "Wixhausen": {
       "open_count": 31,
