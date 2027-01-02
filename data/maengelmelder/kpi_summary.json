@@ -1,12 +1,12 @@
 {
-  "generated_at_utc": "2027-01-01T13:56:23.855364+00:00",
-  "generated_at_local": "2027-01-01T14:56:23.855364+01:00",
-  "run_count": 19,
+  "generated_at_utc": "2027-01-02T12:36:56.567116+00:00",
+  "generated_at_local": "2027-01-02T13:36:56.567116+01:00",
+  "run_count": 20,
   "report_count": 3671,
   "date_range": {
     "min_created_date": "2023-01-04",
     "max_created_date": "2026-12-23",
-    "last_run_local": "2027-01-01T14:54:16.611830+01:00"
+    "last_run_local": "2027-01-02T13:35:00.780373+01:00"
   },
   "overview": {
     "open_count": 758,
@@ -21,9 +21,9 @@
     "resolution_sample_count": 2233,
     "median_resolution_days": 12.766666666666667,
     "p90_resolution_days": 91.23958333333333,
-    "open_gt_30d": 1021,
-    "open_gt_90d": 854,
-    "open_gt_180d": 616,
+    "open_gt_30d": 1023,
+    "open_gt_90d": 855,
+    "open_gt_180d": 617,
     "district_geo_resolved_count": 2561
   },
   "by_dezernat": {
@@ -60,7 +60,7 @@
       "median_resolution_days": 10.93888888888889,
       "p90_resolution_days": 75.23472222222222,
       "open_gt_30d": 465,
-      "open_gt_90d": 391,
+      "open_gt_90d": 392,
       "open_gt_180d": 283,
       "categories": [
         "Gehwegschäden > Kleinere Gehwegschäden",
@@ -85,9 +85,9 @@
       "resolution_sample_count": 1027,
       "median_resolution_days": 13.90625,
       "p90_resolution_days": 98.22847222222222,
-      "open_gt_30d": 445,
+      "open_gt_30d": 446,
       "open_gt_90d": 376,
-      "open_gt_180d": 292,
+      "open_gt_180d": 293,
       "categories": [
         "Beleuchtung > Beleuchtung",
         "E-Roller",
@@ -114,7 +114,7 @@
       "resolution_sample_count": 102,
       "median_resolution_days": 21.94375,
       "p90_resolution_days": 523.8930555555555,
-      "open_gt_30d": 69,
+      "open_gt_30d": 70,
       "open_gt_90d": 48,
       "open_gt_180d": 14,
       "categories": [
@@ -165,9 +165,9 @@
       "resolution_sample_count": 787,
       "median_resolution_days": 13.838888888888889,
       "p90_resolution_days": 101.6138888888889,
-      "open_gt_30d": 382,
+      "open_gt_30d": 383,
       "open_gt_90d": 334,
-      "open_gt_180d": 274,
+      "open_gt_180d": 275,
       "categories": [
         "Beleuchtung > Beleuchtung",
         "Radverkehr > Defekte Verkehrsschilder und Wegweiser",
@@ -214,7 +214,7 @@
       "median_resolution_days": 10.93888888888889,
       "p90_resolution_days": 75.23472222222222,
       "open_gt_30d": 465,
-      "open_gt_90d": 391,
+      "open_gt_90d": 392,
       "open_gt_180d": 283,
       "categories": [
         "Gehwegschäden > Kleinere Gehwegschäden",
@@ -306,7 +306,7 @@
       "resolution_sample_count": 42,
       "median_resolution_days": 21.491319444444443,
       "p90_resolution_days": 68.68958333333333,
-      "open_gt_30d": 39,
+      "open_gt_30d": 40,
       "open_gt_90d": 22,
       "open_gt_180d": 3,
       "categories": [
@@ -332,7 +332,7 @@
       "p90_resolution_days": 41.636805555555554,
       "open_gt_30d": 187,
       "open_gt_90d": 178,
-      "open_gt_180d": 162,
+      "open_gt_180d": 163,
       "dezernat": "Dezernat VI",
       "dezernent": "Paul Georg Wandrey (CDU)",
       "amt": "Amt 66 (Mobilitäts- und Tiefbauamt)",
@@ -349,7 +349,7 @@
       "resolution_sample_count": 42,
       "median_resolution_days": 21.491319444444443,
       "p90_resolution_days": 68.68958333333333,
-      "open_gt_30d": 39,
+      "open_gt_30d": 40,
       "open_gt_90d": 22,
       "open_gt_180d": 3,
       "dezernat": "Querschnitt",
@@ -426,7 +426,7 @@
       "median_resolution_days": 7.790625,
       "p90_resolution_days": 81.92916666666666,
       "open_gt_30d": 142,
-      "open_gt_90d": 124,
+      "open_gt_90d": 125,
       "open_gt_180d": 118,
       "dezernat": "Dezernat IV",
       "dezernent": "André Schellenberg (CDU)",
@@ -634,7 +634,7 @@
       "resolution_sample_count": 86,
       "median_resolution_days": 7.770833333333333,
       "p90_resolution_days": 27.55625,
-      "open_gt_30d": 8,
+      "open_gt_30d": 9,
       "open_gt_90d": 4,
       "open_gt_180d": 3,
       "dezernat": "Dezernat VI",
@@ -962,7 +962,7 @@
       "rejected_count": 0,
       "resolution_rate": 0.6297968397291196,
       "report_count": 443,
-      "open_gt_30d": 122,
+      "open_gt_30d": 123,
       "open_gt_90d": 101
     },
     "Eberstadt": {
@@ -1006,8 +1006,8 @@
       "rejected_count": 0,
       "resolution_rate": 0.6761768901569187,
       "report_count": 701,
-      "open_gt_30d": 176,
-      "open_gt_90d": 144
+      "open_gt_30d": 177,
+      "open_gt_90d": 145
     },
     "Ost": {
       "open_count": 96,
